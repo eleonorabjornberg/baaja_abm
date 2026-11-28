@@ -215,7 +215,7 @@ tenth to a half) do not enter, with the requests that fail at any cost at the bo
 (C) shortens how long a developer holds its position after an adverse result. A quarter is close to the median share
 of 2015-19 requests that RTOs saw withdrawn within a year (about 0.3 across the six RTOs in LBNL's data, from 0.14 in
 SPP to 0.58 in CAISO), the requests that Johnston, Liu and Yang (2023, revised 2026) find higher entry costs deter.
-For PJM they find that higher queue-entry costs have little effect on completed capacity (-1.2% to +0.8%), because
+For PJM they find that higher queue-entry costs have little effect on completed capacity (-1.2% to +0.8% at $20,000 per MW), because
 they mainly deter requests that would have left quickly. Each RTO's process changes with probability 0.5 in the
 central case, drawn independently for each RTO.
 
@@ -678,7 +678,7 @@ provisions is the better-validated part of the result. The uncertainty intervals
 |---|---|---|---|---|
 | This brief | queue model with operator and developer rules, plus permitting and courts | Senate-passed (19 Nov) | with every RTO changing, -22.1 to +42.7 GW of new capacity by Nov 2041 across readings of the single decision point; +6.2 GW if no RTO changes; 0.0 GW by 2028 | Sec.2106 only in FERC-jurisdictional RTOs; whether each changes its process, what the single decision point removes, and how strictly the security screens are assumptions |
 | Rhodium Group (2 Nov 2026) | RHG-NEMS, capacity expansion | as introduced | 17 to 249 GW more clean capacity through 2040 across its high-, mid- and low-emissions scenarios (technology costs, fuel prices); mid case 56 GW | "we reduce barriers in the existing interconnection process" |
-| Resources for the Future (Rennert and Bergman, 29 Oct 2026) | ReEDS, capacity expansion | as introduced | about 60 GW more clean capacity in 2028; transmission about 30% above baseline in 2041 | baseline interconnection limits removed in the policy cases; results reported as robust to that representation |
+| Resources for the Future (Rennert and Bergman, 29 Oct 2026) | ReEDS, capacity expansion | as introduced | about 60 GW more clean capacity in 2028; transmission about 30% above baseline in 2041 | baseline interconnection limits removed in the policy cases; overall clean build-out reported as robust to that representation, though its timing shifts |
 | SEIA (10 Nov 2026) | not retrieved | not stated | 167 GW more solar, 2028-35 | not retrieved |
 
 The closest quantity to the published figures is this model's change in clean capacity (new renewables and storage)
