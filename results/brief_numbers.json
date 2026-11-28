@@ -67,6 +67,18 @@
   "value": 0.42846000000000006,
   "text": "0.4"
  },
+ "dec:A|without Sec.2106/diff_region/MISO - dec:A|single decision point only/diff_region/MISO ; .1f": {
+  "value": 6.798519999999998,
+  "text": "6.8"
+ },
+ "dec:A|+ published locations (no screen)/diff_region/MISO - dec:A|single decision point only/diff_region/MISO ; .1f": {
+  "value": 1.1148599999999993,
+  "text": "1.1"
+ },
+ "dec:A|+ relative screen (central)/diff_region/MISO - dec:A|+ published locations (no screen)/diff_region/MISO ; .1f": {
+  "value": 5.2551999999999985,
+  "text": "5.3"
+ },
  "dec:A|re-study cost change kept/diff_region/MISO ; .1f": {
   "value": 26.926340000000003,
   "text": "26.9"
@@ -599,6 +611,14 @@
   "value": 0.9688157466570524,
   "text": "0.97"
  },
+ "dec:_meta/throughput_over_arrivals/NYISO ; .2f": {
+  "value": 0.5585403961906386,
+  "text": "0.56"
+ },
+ "dec:A|+ relative screen (central)/diff_region/NYISO - dec:A|+ published locations (no screen)/diff_region/NYISO ; +.1f": {
+  "value": -0.32833999999999985,
+  "text": "-0.3"
+ },
  "dec:C MISO throughput = PJM's|full Sec.2106/diff_region/MISO ; +.1f": {
   "value": -10.3565,
   "text": "-10.4"
@@ -822,6 +842,14 @@
  "dec:A|law/GW_new/mean - dec:B costs unchanged by re-study|law/GW_new/mean ; .0f": {
   "value": 107.17322000000024,
   "text": "107"
+ },
+ "dec:A|+ published locations (no screen)/diff_GW_new/mean - dec:A|single decision point only/diff_GW_new/mean ; +.1f": {
+  "value": 1.871780000000001,
+  "text": "+1.9"
+ },
+ "dec:A|+ relative screen (central)/diff_GW_new/mean - dec:A|relative screen, no published locations/diff_GW_new/mean ; +.1f": {
+  "value": 1.9725400000000022,
+  "text": "+2.0"
  },
  "sim7:adequacy_current_law/grid agents (this simulation)/national/2027/mean ; .0f": {
   "value": 9.452759450045244,

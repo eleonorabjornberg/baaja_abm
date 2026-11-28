@@ -60,8 +60,12 @@ PJM loses most on the first-result reading
 (9.0 GW less with every RTO changing), and MISO gains a
 little (+1.8 GW), mostly from Sec.2109 on its approved long-range
 lines. Sec.2106 itself costs MISO only
-0.4 GW, because
-MISO's study capacity falls well short of the requests arriving and a single decision shortens its queue. On the reading that keeps the re-studied cost,
+0.4 GW. The single
+decision point alone costs it 6.8 GW; published locations give back
+1.1 GW and the
+entry screen 5.3 GW, because
+MISO's study capacity falls well short of the requests arriving, and keeping out the requests least likely to complete
+shortens its queue for everyone. On the reading that keeps the re-studied cost,
 MISO gains 26.9 of the
 42.7 GW.
 
@@ -80,7 +84,7 @@ sign by 2041 set by a design choice the statute leaves to FERC.
 
 Two features of the evidence make the negative numbers likely to be too negative. SPP's re-study changes are measured
 on the requests still in a cluster at its later postings, which leans the sample toward cost falls; with the measured
-changes halved, the central case becomes +5.7 GW (20 paired runs). And in
+changes halved in log terms, the central case becomes +5.7 GW (20 paired runs). And in
 the 2010-25 backcast the model's completion falls more steeply with upgrade cost than in LBNL's data (section 6),
 which raises the cost of deciding on a higher first-result cost.
 
@@ -203,7 +207,7 @@ that are sufficient to deter speculative projects" (s.228(a)(3)). The statute do
 point removes, and the result turns on it. I model three readings. In the central one, the single decision point
 removes the re-study round for every request made after the rule in an RTO whose process changes: requests decide
 once, at their first result and its cost, and those that stay sign then. In the second, only requests at published
-locations, whose cost is fixed, skip the round, and the rest keep it, since "any limitations from contingencies" may
+locations, whose cost is fixed, skip the round, and the rest keep it (with the shorter hold after an adverse result), since "any limitations from contingencies" may
 still have to be studied. In the third, the round's cost changes still happen but are known at the single decision.
 The cost that other requests' withdrawals would have shifted onto those who stay is assumed to be covered by forfeited
 security and penalties, which the model does not check.
@@ -357,8 +361,10 @@ West also gain from Sec.2109, which reaches the public-utility share of each reg
 
 MISO stands apart on every reading. Its fitted study capacity at the end of 2025 is
 0.59 of the requests arriving, against
-0.97 in PJM, so in MISO fewer and faster decisions shorten the queue for
-everyone, and that offsets the requests lost at the first result. With PJM's ratio, MISO's result with every RTO
+0.97 in PJM, so in MISO the requests the entry screen keeps out shorten the
+queue for everyone, and that offsets the requests lost at the first result. The ratio is not the whole story: NYISO's is
+similar (0.56), yet there the screen changes the result by only
+-0.3 GW. With PJM's ratio, MISO's result with every RTO
 changing on the first-result reading falls to -10.4
 GW, and the national result to -31.3 GW. On the
 reading that keeps the re-studied cost, MISO carries
@@ -441,8 +447,11 @@ ISO-NE and SPP's existing DISIS timeframes. The 8-month row is the on-time path 
 (150-day restudy plus 90-day facilities study). The model lets the requests that stay at the single decision point
 sign at their first-result cost; who pays for upgrades that withdrawn requests would have shared is not modeled.
 
-Published locations add little on any reading, because the fee is set at the region's expected upgrade cost, which
-with skewed costs is more than most requests would pay.
+On the first-result reading published locations add little
+(+1.9 GW without the screen,
++2.0 GW with it), because the fee is set
+at the region's expected upgrade cost, which with skewed costs is more than most requests would pay. On the second
+reading they are the only requests that skip the round.
 
 ### 4.6 Adequacy
 
@@ -516,8 +525,9 @@ Latin-hypercube samples, and splits the variance of the result by rank regressio
 | hold after an adverse result under Sec.2106, relative to current law (0 / 1) | -7.1 / -7.1 |
 
 Whether RTOs change their process matters most, then the Sec.2110 gain, which the bill does not size, and then the
-scale of the re-study cost changes: halving SPP's measured changes turns the central case positive, and raising them
-by half more than doubles the loss. The hold row has no effect by construction: with a single
+scale of the re-study cost changes: halving SPP's measured changes in log terms turns the central case positive, and raising them
+by half more than doubles the loss. On the first-result reading used in this table, the hold row has no effect by
+construction: with a single
 decision point a held request has no later stage at which it could stay, so the hold only delays when its withdrawal
 is recorded. Upgrade-cost growth matters more for the level of current law than
 for the bill's effect: at zero, current law brings 1065 GW online, against
@@ -562,10 +572,11 @@ In the simpler model, with Sec.2106 and Sec.2110 at zero, the result is a median
 +13.1], and
 52% of its variance comes from one assumption:
 the share of new applications for rights-of-way on federal land whose Sec.2213 intake deadlines are met. When that
-model's study-time cut for Sec.2106 is instead drawn from zero to ERCOT's pace, the range becomes
+model's study-time cuts for Sec.2106 (zero to ERCOT's pace) and Sec.2110 (0 to 5%) are instead drawn across their
+ranges, the range becomes
 +33.5 GW
 [+6.5, +188.7],
-with 76% of the variance from that cut alone. That
+with 76% of the variance from the Sec.2106 cut alone. That
 model can only make a faster process add capacity; the grid agents show that what the process removes can matter
 more than how fast it is.
 
@@ -602,7 +613,8 @@ at the upper bound. In those cells the fitted value is a corner. The fitted hold
 shares down to the data (MISO 0.74 against
 0.62). The 24-month withdrawal shares, which were left out of the fit,
 are within 0.08 of the data in every region; the largest gap is SPP's,
-0.15 against 0.23.
+0.15 against 0.23. These
+are the calibration runs; the backcast runs in section 6 use other seeds and differ from them by at most 0.01.
 
 Completion by upgrade cost (out of sample). Sec.2106 acts on how completion responds to the allocated cost, so this
 is the test that matters most here. Across cost bins from $0-10/kW to over $400/kW, the model completes
