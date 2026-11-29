@@ -147,7 +147,8 @@ with an agent-based queue that sizes the bill's actual mechanisms (below).
      cost-kept reading MISO gains 26.9 of the 42.7.
    - Adequacy: current-law shortfall below NERC's Reference Margin Levels about 70 GW in 2035 (PJM 57); BAAJA reduces
      it by 1.7 GW (p = 0.5) to 3.0 GW (every RTO) in 2035 and raises it in 2041 on the first-result reading.
-   - Likely too negative: SPP's changes are measured on survivors (halving them in log terms gives +5.7 GW at p = 0.5), and the
+   - Likely too negative: SPP's changes are measured on survivors (halving them in log terms gives +5.7 GW at p = 0.5;
+     requests that left after a later posting support a smaller correction, `data/spp_restudy.json` after_P2/survivors), and the
      model's completion falls more steeply with upgrade cost than LBNL's (brief section 6).
    - The screen in 2106(a)(3) keeps out the quarter of new requests least likely to complete within their technology
      and region (range 10-50%), ranked by the chance of completing; it replaced an absolute threshold after results
