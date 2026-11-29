@@ -86,3 +86,16 @@ Not obtained: MISO's Order 2023 compliance order (ER24-2046) and MISO LRTP proje
 - All hashes are also in `raw/SHA256SUMS`.
 - Refused automated requests (HTTP 403): emp.lbl.gov, congress.gov (site and API), ferc.gov, misoenergy.org.
 - api.eia.gov needs a free API key.
+
+## Added 29 Nov 2026 (commentary on Sec.2106's single decision point)
+
+Read to see whether any source says what the single decision point follows (the first study result or the cost after a re-study). None does; the brief keeps all three readings. Pages read, not stored.
+
+| Source | URL | Retrieved | What it says on the single decision point |
+|---|---|---|---|
+| Mackenzie (2026, 12 Oct), Institute for Progress, on the introduced text | https://ifp.org/how-the-permitting-deal-works/ | 29 Nov 2026 | the point "at which developers must decide to either move forward or withdraw from the queue"; no study result named |
+| Saltzman and Fidler (2026, 5 Nov), Clean Air Task Force | https://www.catf.us/2026/11/getting-interconnection-reform-right-how-congress-can-strengthen-baajas-consolidated-planning-process/ | 29 Nov 2026 | the provision "leaves all necessary details on how to meet these requirements to FERC" |
+| Earthjustice, manager's amendment analysis (Nov 2026) | https://earthjustice.org/wp-content/uploads/2026/11/baaja_managers-amendment-final-analysis.pdf | 29 Nov 2026 | covers only the narrowing of Sec.2106 to RTOs |
+| C2ES, comprehensive summary | https://www.c2es.org/document/comprehensive-summary-of-the-bipartisan-american-affordability-and-jobs-act/ | 29 Nov 2026 | names the single decision point without defining it |
+| CRS R49506 | https://www.congress.gov/crs-product/R49506 | 29 Nov 2026 | not retrieved (HTTP 403) |
+| Columbia CGEP white paper (27 Oct 2026) | https://www.energypolicy.columbia.edu/publications/what-the-bipartisan-american-affordability-and-jobs-act-means-for-the-u-s-energy-system/ | 29 Nov 2026 | Sec.2106 passage not read verbatim; not used |

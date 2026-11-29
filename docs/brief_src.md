@@ -16,7 +16,11 @@ by November 2041, in which regions, and what that does to regional reserve margi
 
 Whether the bill adds capacity or removes it depends on how its interconnection reform is read, and the statute does
 not settle that. Sec.2106 requires the study process of each regional transmission organization (RTO) to have "a single decision point" (new Federal Power Act
-s.228(a)(3)(A)) without saying what that point replaces. Under current law RTOs re-study a cluster after its first
+s.228(a)(3)(A)) without saying what that point replaces. The commentaries I found do not settle it either: the
+Institute for Progress, writing on the introduced text, describes it as the point "at which developers must decide to
+either move forward or withdraw from the queue" without saying which study result it follows (Mackenzie 2026), and
+the Clean Air Task Force notes that the provision "leaves all necessary details on how to meet these requirements to
+FERC" (Saltzman and Fidler 2026). FERC's rule will decide it. Under current law RTOs re-study a cluster after its first
 results, and in SPP's posted studies the upgrade costs of most requests that stayed fell at the re-study. I model three
 readings, each with every RTO changing its process:
 
@@ -741,7 +745,9 @@ The largest limit is that the Sec.2106 effect rests on three things the statute 
 process changes, what the single decision point removes, and how the non-refundable security and withdrawal penalties
 screen entry. On the second, the sign of the result changes with the reading. The entry screen was also respecified
 after the first results were seen (section 2). Reading the result as a range across those choices is safer than
-reading any one number.
+reading any one number. Two things would narrow the range on the second: FERC's rulemaking record on what the single
+decision point removes, due within 18 months of enactment, and cluster postings that follow the requests that
+withdrew between SPP's re-studies, which would show how much of the measured cost fall comes from who stays.
 
 The re-study round. The fitted round comes from one RTO, SPP, and from clusters studied before Order No. 2023 took
 effect. Its cost changes are measured on requests still in a cluster at its later postings, a sample that leans toward
@@ -893,6 +899,9 @@ Lawrence Berkeley National Laboratory (2021-24). Interconnection cost analysis d
 (2022), NYISO (2022), SPP (2023), ISO-NE, and non-ISO balancing areas (2024). Berkeley, CA: LBNL.
 https://emp.lbl.gov/interconnection_costs
 
+Mackenzie, A. (2026, 12 October). How the permitting deal works. Institute for Progress.
+https://ifp.org/how-the-permitting-deal-works/
+
 Midcontinent Independent System Operator (2025). *MTEP25*, Chapter 2: Regional/Long Range Transmission Planning.
 Carmel, IN: MISO.
 
@@ -917,6 +926,10 @@ https://www.rff.org/publications/issue-briefs/projected-effects-of-the-bipartisa
 
 Saltelli, A., Ratto, M., Andres, T., Campolongo, F., Cariboni, J., Gatelli, D., Saisana, M. and Tarantola, S.
 (2008). *Global Sensitivity Analysis: The Primer.* Chichester: Wiley.
+
+Saltzman, V. and Fidler, D. (2026, 5 November). Getting interconnection reform right: how Congress can strengthen
+BAAJA's Consolidated Planning Process. Clean Air Task Force.
+https://www.catf.us/2026/11/getting-interconnection-reform-right-how-congress-can-strengthen-baajas-consolidated-planning-process/
 
 *Seven County Infrastructure Coalition v. Eagle County*, 605 U.S. ___ (2025), decided 29 May 2025.
 
