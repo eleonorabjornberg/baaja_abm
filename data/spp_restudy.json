@@ -1517,7 +1517,51 @@
    1.961143431445206,
    3.0205652768621447
   ],
-  "logchange_n": 325
+  "logchange_n": 325,
+  "survivors": {
+   "stayed": {
+    "n": 342,
+    "mw": 63068.49000000001,
+    "usd_kw_at_P2_median": 68.60078623387986,
+    "n_change": 325,
+    "dlog_median": -0.1672650818184718,
+    "dlog_mean": -0.7023654853421165,
+    "share_up10": 0.2276923076923077,
+    "share_down10": 0.5415384615384615,
+    "mw_share": 0.5013744204682045,
+    "pct_median": -15.402467106666807
+   },
+   "left after a later posting": {
+    "n": 45,
+    "mw": 8076.9000000000015,
+    "usd_kw_at_P2_median": 74.18781950660659,
+    "n_change": 45,
+    "dlog_median": 0.0799480645473704,
+    "dlog_mean": -0.00927074273955853,
+    "share_up10": 0.4888888888888889,
+    "share_down10": 0.37777777777777777,
+    "mw_share": 0.06420878408028542,
+    "pct_median": 8.323080813171613
+   },
+   "left before any later posting": {
+    "n": 259,
+    "mw": 54645.81000000001,
+    "usd_kw_at_P2_median": 242.15716563120972,
+    "n_change": 0,
+    "mw_share": 0.43441679545151013
+   },
+   "stayed and left after a later posting": {
+    "n_change": 370,
+    "dlog_median": -0.13567402098578354,
+    "dlog_mean": -0.6180701788093729,
+    "pct_median": -12.687279275019584
+   },
+   "stayed, halved": {
+    "dlog_median": -0.0836325409092359,
+    "dlog_mean": -0.35118274267105826,
+    "pct_median": -8.023082845023994
+   }
+  }
  },
  "timing": {
   "months_P1_to_last": {

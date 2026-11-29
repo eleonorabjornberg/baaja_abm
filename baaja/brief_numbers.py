@@ -11,7 +11,7 @@ A placeholder is one or more paths joined by " - " or " + ", then " ; " and a Py
 
     sim7 results/sim7_grid_agents.json      dec  results/sec2106_decomposition.json
     unc  results/uncertainty.json           cal  results/calibration.json
-    back results/backcast.json
+    back results/backcast.json          spp  data/spp_restudy.json
 
 `python -m baaja.brief_numbers` writes docs/brief.md from the template and results/brief_numbers.json (every
 placeholder and its value). tests/test_brief_numbers.py fails if docs/brief.md is not the rendering of the template
@@ -23,7 +23,8 @@ import re
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 FILES = dict(sim7="results/sim7_grid_agents.json", dec="results/sec2106_decomposition.json",
-             unc="results/uncertainty.json", cal="results/calibration.json", back="results/backcast.json")
+             unc="results/uncertainty.json", cal="results/calibration.json", back="results/backcast.json",
+             spp="data/spp_restudy.json")
 SRC = os.path.join(ROOT, "docs", "brief_src.md")
 OUT = os.path.join(ROOT, "docs", "brief.md")
 NUMS = os.path.join(ROOT, "results", "brief_numbers.json")

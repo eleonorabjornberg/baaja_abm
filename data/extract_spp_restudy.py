@@ -226,6 +226,43 @@ def run(dirs):
     d1 = np.log(np.maximum(b_[a1], 1.0) / a_[a1])
     out["after_P2"]["logchange_q"] = [float(np.quantile(d1, q / 100)) for q in range(101)]
     out["after_P2"]["logchange_n"] = int(a1.sum())
+    # survivor check: the draw above covers requests still in the cluster at its latest posting. Requests that left
+    # inside the window but appear in at least one posting after Phase 2 show their change from Phase 2 to the last
+    # posting they appear in; requests gone by the first posting after Phase 2 show none.
+    grp = {k: dict(n=0, mw=0.0, usd_kw=[], d=[]) for k in ("stayed", "left after a later posting", "left before any later posting")}
+    for c, v in clusters.items():
+        st = [p["stage"] for p in v["postings"]]
+        if "P2" not in st or st.index("P2") == len(st) - 1:
+            continue
+        a = posts_by[c]["P2"]; later = [posts_by[c][s] for s in st[st.index("P2") + 1:]]
+        for g, x in a["reqs"].items():
+            kw = x["mw"] * 1000
+            if x["queue"] not in LABEL[c] or kw <= 0:
+                continue
+            seen = [p for p in later if g in p["reqs"]]
+            k = "stayed" if g in later[-1]["reqs"] else ("left after a later posting" if seen else "left before any later posting")
+            pa = a["cost"][g]["total"] / kw
+            grp[k]["n"] += 1; grp[k]["mw"] += x["mw"]; grp[k]["usd_kw"].append(pa)
+            if seen and pa > 1:
+                grp[k]["d"].append(np.log(max(seen[-1]["cost"][g]["total"] / kw, 1.0) / pa))
+    sv = {}
+    for k, v in grp.items():
+        d = np.array(v["d"])
+        sv[k] = dict(n=v["n"], mw=v["mw"], usd_kw_at_P2_median=float(np.median(v["usd_kw"])), n_change=len(d))
+        if len(d):
+            sv[k].update(dlog_median=float(np.median(d)), dlog_mean=float(d.mean()),
+                         share_up10=float((d > np.log(1.1)).mean()), share_down10=float((d < -np.log(1.1)).mean()))
+    pool = np.concatenate([grp["stayed"]["d"], grp["left after a later posting"]["d"]])
+    sv["stayed and left after a later posting"] = dict(n_change=len(pool), dlog_median=float(np.median(pool)),
+                                                       dlog_mean=float(pool.mean()))
+    sv["stayed, halved"] = dict(dlog_median=float(np.median(grp["stayed"]["d"])) / 2, dlog_mean=float(np.mean(grp["stayed"]["d"])) / 2)
+    mw_all = sum(v["mw"] for v in grp.values())
+    for k, v in sv.items():
+        if "mw" in v:
+            v["mw_share"] = v["mw"] / mw_all
+        if "dlog_median" in v:
+            v["pct_median"] = float(np.expm1(v["dlog_median"])) * 100
+    out["after_P2"]["survivors"] = sv
     S = [s for s in steps if s["kind"] == "total"]
     first = {}
     for s in S:

@@ -92,6 +92,18 @@ changes halved in log terms, the central case becomes +5.7 GW (20 paired runs). 
 the 2010-25 backcast the model's completion falls more steeply with upgrade cost than in LBNL's data (section 6),
 which raises the cost of deciding on a higher first-result cost.
 
+The postings let me check part of that lean. Of the capacity in SPP's clusters at the first complete study,
+50% stayed to the latest posting, and the median cost of those requests fell
+15.4%. Another 6% appears in at least
+one later posting before leaving, and its median cost rose 8.3%.
+Adding those requests moves the median change only to -12.7%,
+against -8.0% in the halved case. The other
+43% left before any later posting, at a median
+$242/kW in the first complete study against
+$69/kW for the requests that stayed, and SPP never posted their re-studied cost.
+So the requests I can follow support a smaller correction than the halved case, and whether the halved case is too
+large depends on requests whose re-studied cost is not observed.
+
 My previous draft gave 36.5 GW in the central case and 65.0 GW with every RTO changing its process. A third review
 found three bugs, and a design choice that favored the bill: in the model, the re-study could only push requests
 out, because a request whose cost fell at the re-study could not return. With SPP's measured cost changes and that
@@ -746,8 +758,9 @@ process changes, what the single decision point removes, and how the non-refunda
 screen entry. On the second, the sign of the result changes with the reading. The entry screen was also respecified
 after the first results were seen (section 2). Reading the result as a range across those choices is safer than
 reading any one number. Two things would narrow the range on the second: FERC's rulemaking record on what the single
-decision point removes, due within 18 months of enactment, and cluster postings that follow the requests that
-withdrew between SPP's re-studies, which would show how much of the measured cost fall comes from who stays.
+decision point removes, due within 18 months of enactment, and the re-studied cost of the SPP requests that left before
+any later posting, which the postings do not show. The requests that left after a later posting confirm that the
+measured cost fall leans toward who stays, but by less than the halved case assumes (Summary).
 
 The re-study round. The fitted round comes from one RTO, SPP, and from clusters studied before Order No. 2023 took
 effect. Its cost changes are measured on requests still in a cluster at its later postings, a sample that leans toward

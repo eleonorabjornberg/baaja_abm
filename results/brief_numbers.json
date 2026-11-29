@@ -103,6 +103,42 @@
   "value": 5.713599999999997,
   "text": "+5.7"
  },
+ "spp:after_P2/survivors/stayed/mw_share ; .0%": {
+  "value": 0.5013744204682045,
+  "text": "50%"
+ },
+ "spp:after_P2/survivors/stayed/pct_median ; abs.1f": {
+  "value": 15.402467106666807,
+  "text": "15.4"
+ },
+ "spp:after_P2/survivors/left after a later posting/mw_share ; .0%": {
+  "value": 0.06420878408028542,
+  "text": "6%"
+ },
+ "spp:after_P2/survivors/left after a later posting/pct_median ; .1f": {
+  "value": 8.323080813171613,
+  "text": "8.3"
+ },
+ "spp:after_P2/survivors/stayed and left after a later posting/pct_median ; .1f": {
+  "value": -12.687279275019584,
+  "text": "-12.7"
+ },
+ "spp:after_P2/survivors/stayed, halved/pct_median ; .1f": {
+  "value": -8.023082845023994,
+  "text": "-8.0"
+ },
+ "spp:after_P2/survivors/left before any later posting/mw_share ; .0%": {
+  "value": 0.43441679545151013,
+  "text": "43%"
+ },
+ "spp:after_P2/survivors/left before any later posting/usd_kw_at_P2_median ; .0f": {
+  "value": 242.15716563120972,
+  "text": "242"
+ },
+ "spp:after_P2/survivors/stayed/usd_kw_at_P2_median ; .0f": {
+  "value": 68.60078623387986,
+  "text": "69"
+ },
  "dec:B costs unchanged by re-study|full Sec.2106/diff_GW_new/mean ; .1f": {
   "value": 30.66740000000001,
   "text": "30.7"
