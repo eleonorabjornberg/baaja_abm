@@ -1,6 +1,6 @@
 # What BAAJA would do to US electricity supply: a simulation of permitting, courts and the interconnection queue
 
-*Methods and results brief, 25 November 2026. Model, data and code: this repository. Full model description:
+*Methods and results brief, 28 November 2026. Model, data and code: this repository. Full model description:
 [`docs/ODD.md`](ODD.md). Section map of the bill: [`docs/bill_question_map.md`](bill_question_map.md). Every model
 number in this brief is generated from the results files by `baaja/brief_numbers.py` from the template
 `docs/brief_src.md`.*
