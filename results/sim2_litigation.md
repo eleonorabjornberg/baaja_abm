@@ -6,48 +6,48 @@ Suits are drawn only for projects with a federal decision that are still alive a
 
 | scenario | renewable GW | gas GW | storage GW | renewable share of new TWh |
 |---|---|---|---|---|
-| Current law | 657 [643, 674] | 178 [169, 187] | 255 [246, 264] | 64.4% |
-| Court provisions only (Sec.1110/2201) | +0.7 [+0.1, +1.8] | +0.0 [+0.0, +0.2] | +0.2 [+0.0, +0.4] | +0.03 pts |
-| All data-based provisions | +6.6 [+4.7, +8.2] | +1.0 [+0.4, +1.6] | +0.3 [+0.1, +0.6] | +0.13 pts |
+| Current law | 659 [643, 675] | 178 [169, 187] | 254 [245, 263] | 64.4% |
+| Court provisions only (Sec.1110/2201) | +0.6 [+0.0, +1.8] | +0.0 [+0.0, +0.2] | +0.1 [+0.0, +0.3] | +0.03 pts |
+| All data-based provisions | +5.2 [+3.5, +7.4] | +1.0 [+0.4, +1.6] | +5.0 [+3.8, +6.1] | +0.08 pts |
 
 ## Same comparison if 2025's request mix continues (regime "2025")
 
 | scenario | renewable GW | gas GW | storage GW | renewable share of new TWh |
 |---|---|---|---|---|
-| Current law | 583 [566, 600] | 305 [294, 319] | 203 [195, 211] | 48.7% |
-| Court provisions only (Sec.1110/2201) | +0.4 [+0.0, +1.0] | +0.1 [+0.0, +0.2] | +0.1 [+0.0, +0.3] | +0.02 pts |
-| All data-based provisions | +4.5 [+3.2, +5.8] | +2.3 [+1.1, +3.8] | +0.2 [+0.0, +0.5] | +0.05 pts |
+| Current law | 585 [568, 600] | 305 [294, 319] | 202 [194, 209] | 48.7% |
+| Court provisions only (Sec.1110/2201) | +0.3 [+0.0, +0.9] | +0.1 [+0.0, +0.2] | +0.1 [+0.0, +0.2] | +0.01 pts |
+| All data-based provisions | +3.5 [+2.3, +4.7] | +2.3 [+1.1, +3.8] | +3.4 [+2.4, +4.5] | -0.00 pts |
 
 ## Who sues: suits 2026-41 by lead challenger (current law / court provisions / all provisions)
 
 | group | challenger | law | courts only | all | challenger win rate (law) |
 |---|---|---|---|---|---|
-| Renewable (new) | National NGO | 2.2 | 0.8 | 0.9 | 34% |
-| Renewable (new) | Local group / residents | 36.9 | 11.0 | 13.6 | 23% |
-| Renewable (new) | Tribe | 6.0 | 1.7 | 2.1 | 19% |
-| Renewable (new) | State / local government | 1.2 | 0.3 | 0.4 | 29% |
-| Renewable (new) | Business | 6.0 | 1.4 | 1.9 | 16% |
+| Renewable (new) | National NGO | 2.4 | 0.8 | 0.9 | 35% |
+| Renewable (new) | Local group / residents | 37.6 | 11.3 | 13.2 | 23% |
+| Renewable (new) | Tribe | 6.2 | 1.8 | 2.0 | 18% |
+| Renewable (new) | State / local government | 1.4 | 0.4 | 0.4 | 27% |
+| Renewable (new) | Business | 6.2 | 1.6 | 1.8 | 15% |
 | Fossil (gas) | National NGO | 0.4 | 0.1 | 0.1 | 52% |
 | Fossil (gas) | Local group / residents | 0.5 | 0.1 | 0.1 | 29% |
 | Fossil (gas) | Tribe | 0.2 | 0.1 | 0.1 | 31% |
 | Fossil (gas) | State / local government | 0.1 | 0.0 | 0.0 | 60% |
 | Fossil (gas) | Business | 0.3 | 0.1 | 0.1 | 13% |
-| Storage | National NGO | 1.9 | 0.5 | 0.5 | 24% |
-| Storage | Local group / residents | 29.7 | 9.0 | 8.7 | 22% |
-| Storage | Tribe | 4.2 | 1.4 | 1.4 | 16% |
-| Storage | State / local government | 1.2 | 0.3 | 0.3 | 26% |
-| Storage | Business | 4.8 | 1.3 | 1.3 | 16% |
+| Storage | National NGO | 1.3 | 0.3 | 0.4 | 25% |
+| Storage | Local group / residents | 18.7 | 5.7 | 7.0 | 22% |
+| Storage | Tribe | 2.7 | 0.9 | 1.2 | 18% |
+| Storage | State / local government | 0.8 | 0.2 | 0.2 | 22% |
+| Storage | Business | 3.0 | 0.8 | 1.0 | 16% |
 
 ## By technology: suits per year, permits vacated, projects cancelled by courts or halts (law -> court provisions)
 
 | technology | suits / yr | vacated | cancelled |
 |---|---|---|---|
 | Gas | 0.10 -> 0.03 | 0.4 -> 0.0 | 0.5 -> 0.4 |
-| Geothermal | 0.21 -> 0.06 | 0.5 -> 0.0 | 0.1 -> 0.0 |
+| Geothermal | 0.19 -> 0.06 | 0.4 -> 0.0 | 0.1 -> 0.0 |
 | Offshore wind | 0.67 -> 0.20 | 1.4 -> 0.0 | 1.4 -> 1.2 |
-| Onshore wind | 0.62 -> 0.16 | 1.3 -> 0.0 | 0.7 -> 0.4 |
-| Solar | 1.99 -> 0.59 | 4.7 -> 0.0 | 2.8 -> 1.8 |
-| Storage | 2.79 -> 0.83 | 6.2 -> 0.0 | 1.6 -> 0.4 |
+| Onshore wind | 0.64 -> 0.18 | 1.3 -> 0.0 | 0.9 -> 0.6 |
+| Solar | 2.09 -> 0.62 | 5.0 -> 0.0 | 3.2 -> 2.1 |
+| Storage | 1.77 -> 0.52 | 3.9 -> 0.0 | 1.0 -> 0.3 |
 | Transmission | 1.27 -> 0.39 | 5.9 -> 0.0 | 1.7 -> 0.6 |
 | Hydro relicense | 0.30 -> 0.08 | 1.0 -> 0.0 | 0.2 -> 0.0 |
 
@@ -76,21 +76,21 @@ In *Seven County Infrastructure Coalition v. Eagle County* (May 2025) the Suprem
 
 | court baseline | suits 2026-41, law -> court provisions | current law: GW vs 2001-22 baseline | court provisions (Sec.1110/2201): GW vs law | all data-sized provisions: GW vs law |
 |---|---|---|---|---|
-| 2001-22 case rates (central) | 119 -> 35 | +0.0 [+0.0, +0.0] | +0.9 [+0.3, +2.0] | +9.7 [+7.8, +11.5] |
-| NEPA remedies x0.7 | 119 -> 35 | +0.4 [+0.0, +1.3] | +0.5 [+0.0, +1.3] | +9.3 [+7.2, +11.2] |
-| NEPA remedies x0.7, suits x0.8 | 95 -> 28 | +0.5 [+0.0, +1.5] | +0.4 [+0.0, +1.0] | +9.2 [+7.2, +11.0] |
-| NEPA remedies x0.5, suits x0.6 | 72 -> 21 | +0.7 [+0.1, +1.8] | +0.2 [+0.0, +0.8] | +9.0 [+7.1, +10.7] |
+| 2001-22 case rates (central) | 105 -> 31 | +0.0 [+0.0, +0.0] | +0.8 [+0.1, +2.0] | +13.1 [+10.9, +15.5] |
+| NEPA remedies x0.7 | 105 -> 31 | +0.4 [+0.0, +1.3] | +0.4 [+0.0, +1.1] | +12.7 [+10.6, +15.3] |
+| NEPA remedies x0.7, suits x0.8 | 84 -> 25 | +0.5 [+0.0, +1.6] | +0.3 [+0.0, +1.0] | +12.6 [+10.6, +15.2] |
+| NEPA remedies x0.5, suits x0.6 | 64 -> 19 | +0.7 [+0.1, +1.6] | +0.2 [+0.0, +0.8] | +12.4 [+10.5, +14.8] |
 
 ## Sensitivity (court provisions; other values central)
 
 | assumption | low / high | renewable GW gain | gas GW gain | suits change | what it is |
 |---|---|---|---|---|---|
-| late_adapt | 0.26 / 1.0 | +0.7 / +0.7 | +0.0 / +0.0 | -88.5 / -61.4 | Sec.1110/2201: share of would-be late filers who file within 150 days instead [D: FHWA/FTA limitation natural experiment, data/limitation_experiment.json; high end = all late highway suits lacked a notice] |
-| exhaust_injury | 0.6 / 0.95 | +0.7 / +0.7 | +0.0 / +0.0 | -93.0 / -77.7 | Sec.1110: share of timely suits that pass comment exhaustion + direct injury |
-| suit_payoff | 0.4 / 1.0 | +0.7 / +0.7 | +0.0 / +0.0 | -95.6 / -59.7 | Sec.1110: suits filed relative to current law when the only remedy is remand |
-| inj_nonNEPA | 0.0 / 0.5 | +0.7 / +0.7 | +0.0 / +0.0 | -84.0 / -84.0 | Sec.1110: share of injunctions that rest on non-NEPA laws (still allowed) |
-| lit_months_baaja | 8 / 16.4 | +0.7 / +0.7 | +0.0 / +0.0 | -84.0 / -84.0 | Sec.1110/2201: months in litigation with appeals-court original jurisdiction + expedited review |
-| lit_data_mult (current law) | 0.5 / 1.0 | +0.7 / +0.7 | +0.0 / +0.0 | -68.7 / -99.6 | scale on the energy-specific EA/CE suit rates (renewables, transmission) [D: suits / BLM + DOE reviews, 2012-21]; < 1 because other agencies' reviews are missing from the denominator |
-| lit_ea (current law) | 0.0025 / 0.01 | +0.7 / +0.7 | +0.0 / +0.1 | -83.1 / -85.3 | P(sued | EA) for gas and hydro: all-sector case data x ~10,000 EAs/yr (CEQ estimate) |
-| p_kill_vac (current law) | 0.1 / 0.4 | +0.7 / +0.7 | +0.0 / +0.0 | -84.0 / -84.0 | P(project cancelled | permit vacated) |
-| remand_months (current law) | 6 / 18 | +0.6 / +0.7 | +0.0 / +0.0 | -84.0 / -84.0 | delay after vacatur, current law |
+| late_adapt | 0.26 / 1.0 | +0.6 / +0.6 | +0.0 / +0.0 | -78.1 / -54.0 | Sec.1110/2201: share of would-be late filers who file within 150 days instead [D: FHWA/FTA limitation natural experiment, data/limitation_experiment.json; high end = all late highway suits lacked a notice] |
+| exhaust_injury | 0.6 / 0.95 | +0.7 / +0.6 | +0.0 / +0.0 | -81.9 / -68.5 | Sec.1110: share of timely suits that pass comment exhaustion + direct injury |
+| suit_payoff | 0.4 / 1.0 | +0.7 / +0.6 | +0.0 / +0.0 | -84.3 / -52.8 | Sec.1110: suits filed relative to current law when the only remedy is remand |
+| inj_nonNEPA | 0.0 / 0.5 | +0.7 / +0.6 | +0.0 / +0.0 | -74.1 / -74.1 | Sec.1110: share of injunctions that rest on non-NEPA laws (still allowed) |
+| lit_months_baaja | 8 / 16.4 | +0.7 / +0.6 | +0.0 / +0.0 | -74.1 / -74.1 | Sec.1110/2201: months in litigation with appeals-court original jurisdiction + expedited review |
+| lit_data_mult (current law) | 0.5 / 1.0 | +0.6 / +0.7 | +0.0 / +0.0 | -61.6 / -86.8 | scale on the energy-specific EA/CE suit rates (renewables, transmission) [D: suits / BLM + DOE reviews, 2012-21]; < 1 because other agencies' reviews are missing from the denominator |
+| lit_ea (current law) | 0.0025 / 0.01 | +0.6 / +0.6 | +0.0 / +0.1 | -73.2 / -75.3 | P(sued | EA) for gas and hydro: all-sector case data x ~10,000 EAs/yr (CEQ estimate) |
+| p_kill_vac (current law) | 0.1 / 0.4 | +0.6 / +0.7 | +0.0 / +0.0 | -74.1 / -74.1 | P(project cancelled | permit vacated) |
+| remand_months (current law) | 6 / 18 | +0.5 / +0.7 | +0.0 / +0.0 | -74.1 / -74.1 | delay after vacatur, current law |

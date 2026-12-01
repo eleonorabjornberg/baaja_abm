@@ -9,23 +9,23 @@ Each project is in an ISO/RTO market (mostly merchant developers) or a non-ISO r
 | Gas | 50% | 33% / 19% | 51% | 107 / 71 | +0.6 / +0.4 | +5.4 / +0.4 |
 | Geothermal | 95% | 6% / 17% | 1% | 0 / 2 | +0.0 / +0.3 | +0.0 / +0.3 |
 | Offshore wind | 0% | 3% / - | 7% | 16 / 0 | +1.2 / +0.0 | +2.9 / +0.0 |
-| Onshore wind | 30% | 20% / 16% | 21% | 138 / 51 | +1.0 / +0.3 | +10.5 / +0.3 |
-| Solar | 39% | 13% / 12% | 16% | 270 / 181 | +2.1 / +1.6 | +23.5 / +1.6 |
-| Storage | 21% | 7% / 19% | 11% | 167 / 88 | +0.2 / +0.1 | +13.0 / +0.1 |
+| Onshore wind | 30% | 20% / 16% | 21% | 138 / 51 | +0.6 / +0.2 | +10.2 / +0.2 |
+| Solar | 39% | 13% / 12% | 16% | 271 / 181 | +1.7 / +1.3 | +23.0 / +1.3 |
+| Storage | 21% | 7% / 19% | 11% | 166 / 87 | +3.2 / +1.8 | +16.2 / +1.8 |
 
 ## Same comparison if 2025's request mix continues (regime "2025")
 
 | scenario | renewable GW | gas GW | storage GW | renewable share of new TWh |
 |---|---|---|---|---|
-| Current law | 583 [566, 600] | 305 [294, 319] | 203 [195, 211] | 48.7% |
-| BAAJA (data-based) | +4.5 [+3.2, +5.8] | +2.3 [+1.1, +3.8] | +0.2 [+0.0, +0.5] | +0.05 pts |
+| Current law | 585 [568, 600] | 305 [294, 319] | 202 [194, 209] | 48.7% |
+| BAAJA (data-based) | +3.5 [+2.3, +4.7] | +2.3 [+1.1, +3.8] | +3.4 [+2.4, +4.5] | -0.00 pts |
 
 ## Who gets the gain: utility-owned vs merchant (EIA-860 ownership shares applied to each technology's gain)
 
 | scenario | total GW gain | utility-owned | merchant / other |
 |---|---|---|---|
-| BAAJA (data-based) | +8.0 | +1.5 | +6.4 |
-| BAAJA + Sec.2106 at 15% | +58.2 | +10.9 | +47.3 |
+| BAAJA (data-based) | +11.3 | +1.8 | +9.5 |
+| BAAJA + Sec.2106 at 15% | +61.9 | +11.3 | +50.6 |
 
 ## Not modelled with data
 

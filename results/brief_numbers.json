@@ -1,107 +1,143 @@
 {
  "sim7:results/Current law/totals/GW_new/mean ; .0f": {
-  "value": 983.3893400000001,
+  "value": 982.7858399999999,
   "text": "983"
  },
  "sim7:results/BAAJA, Sec.2106 adopted by every RTO/diff_vs_baseline/GW_new/mean ; abs.1f": {
-  "value": 19.14774,
-  "text": "19.1"
+  "value": 17.902960000000004,
+  "text": "17.9"
  },
  "dec:B months=8 (Order No. 2023 pro forma)|full Sec.2106/diff_GW_new/mean ; abs.1f": {
-  "value": 22.11066,
-  "text": "22.1"
+  "value": 20.851559999999996,
+  "text": "20.9"
  },
  "dec:A|only published locations skip the round/diff_GW_new/mean ; .1f": {
-  "value": 12.235339999999999,
-  "text": "12.2"
+  "value": 13.291819999999994,
+  "text": "13.3"
  },
  "dec:A|re-study cost change kept/diff_GW_new/mean ; .1f": {
-  "value": 42.67253999999999,
-  "text": "42.7"
+  "value": 44.00228,
+  "text": "44.0"
+ },
+ "dec:A|re-study cost known, sign at current-law date/diff_GW_new/mean ; .1f": {
+  "value": 19.9392,
+  "text": "19.9"
  },
  "sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW_new/mean ; .1f": {
-  "value": 6.163859999999993,
-  "text": "6.2"
+  "value": 6.9269,
+  "text": "6.9"
  },
  "sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW_new/p5 ; .1f": {
-  "value": 4.505399999999963,
-  "text": "4.5"
+  "value": 5.031200000000041,
+  "text": "5.0"
  },
  "sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW_new/p95 ; .1f": {
-  "value": 8.223199999999991,
-  "text": "8.2"
+  "value": 9.135099999999891,
+  "text": "9.1"
  },
  "sim7:results/BAAJA/diff_vs_baseline/GW_new/mean ; +.1f": {
-  "value": -8.000279999999997,
-  "text": "-8.0"
+  "value": -7.017720000000002,
+  "text": "-7.0"
  },
  "sim7:results/BAAJA/diff_vs_baseline/GW_new/p5 ; +.1f": {
-  "value": -19.174399999999952,
-  "text": "-19.2"
+  "value": -18.615999999999907,
+  "text": "-18.6"
  },
  "sim7:results/BAAJA/diff_vs_baseline/GW_new/p95 ; +.1f": {
-  "value": 3.360300000000062,
-  "text": "+3.4"
+  "value": 4.2063000000000095,
+  "text": "+4.2"
+ },
+ "tc1:cohort/mw ; gw.1f": {
+  "value": 62.61799,
+  "text": "62.6"
+ },
+ "tc1:stages/0/mw_left ; gw.1f": {
+  "value": 19.87383,
+  "text": "19.9"
+ },
+ "tc1:stages/1/mw_left ; gw.1f": {
+  "value": 18.72006,
+  "text": "18.7"
+ },
+ "tc1:stages/2/mw_left ; gw.1f": {
+  "value": 7.802899999999999,
+  "text": "7.8"
+ },
+ "tc1:restudy/stayed/median ; .2f": {
+  "value": -0.5059547159847191,
+  "text": "-0.51"
+ },
+ "tc1:restudy/left_after_a_later_posting/median ; +.2f": {
+  "value": 0.36548113237410984,
+  "text": "+0.37"
+ },
+ "pjm:_meta/restudy_months_pjm ; .0f": {
+  "value": 23.9,
+  "text": "24"
+ },
+ "pjm:SPP revisions (model central)|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f": {
+  "value": 7.847220000000002,
+  "text": "+7.8"
+ },
+ "pjm:PJM TC1 revisions|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f": {
+  "value": 13.295479999999998,
+  "text": "+13.3"
+ },
+ "pjm:SPP revisions (model central)|binding at first estimate, sign at current-law date/diff_pjm_online/mean ; +.1f": {
+  "value": -6.995159999999999,
+  "text": "-7.0"
+ },
+ "pjm:PJM TC1 revisions|binding at first estimate, sign at current-law date/diff_pjm_online/mean ; +.1f": {
+  "value": -1.829319999999999,
+  "text": "-1.8"
+ },
+ "pjm:_meta/break_even/SPP revisions (model central) ; .0f": {
+  "value": 14.348147597738963,
+  "text": "14"
  },
  "sim7:timing/BAAJA, Sec.2106 adopted by every RTO/7/mean ; .1f": {
-  "value": 6.5144800000000025,
-  "text": "6.5"
- },
- "dec:A|+ relative screen (central)/diff_new_rto_online ; abs.1f": {
-  "value": 21.316219999999998,
-  "text": "21.3"
- },
- "dec:A|+ relative screen (central)/diff_new_rto_ever ; abs.1f": {
-  "value": 54.41766,
-  "text": "54.4"
- },
- "dec:A|+ relative screen (central)/diff_region/PJM ; abs.1f": {
-  "value": 9.04218,
-  "text": "9.0"
- },
- "dec:A|+ relative screen (central)/diff_region/MISO ; +.1f": {
-  "value": 1.7535400000000003,
-  "text": "+1.8"
- },
- "dec:A|without Sec.2106/diff_region/MISO - dec:A|+ relative screen (central)/diff_region/MISO ; .1f": {
-  "value": 0.42846000000000006,
-  "text": "0.4"
- },
- "dec:A|without Sec.2106/diff_region/MISO - dec:A|single decision point only/diff_region/MISO ; .1f": {
-  "value": 6.798519999999998,
+  "value": 6.827860000000015,
   "text": "6.8"
  },
+ "dec:A|+ relative screen (central)/diff_new_rto_online ; abs.1f": {
+  "value": 20.54822,
+  "text": "20.5"
+ },
+ "dec:A|+ relative screen (central)/diff_new_rto_ever ; abs.1f": {
+  "value": 53.72014000000001,
+  "text": "53.7"
+ },
+ "dec:A|+ relative screen (central)/diff_region/PJM ; abs.1f": {
+  "value": 8.855300000000002,
+  "text": "8.9"
+ },
+ "dec:A|+ relative screen (central)/diff_region/MISO ; +.1f": {
+  "value": 2.074299999999999,
+  "text": "+2.1"
+ },
+ "dec:A|without Sec.2106/diff_region/MISO - dec:A|+ relative screen (central)/diff_region/MISO ; .1f": {
+  "value": 0.08624000000000098,
+  "text": "0.1"
+ },
+ "dec:A|without Sec.2106/diff_region/MISO - dec:A|single decision point only/diff_region/MISO ; .1f": {
+  "value": 6.674139999999998,
+  "text": "6.7"
+ },
  "dec:A|+ published locations (no screen)/diff_region/MISO - dec:A|single decision point only/diff_region/MISO ; .1f": {
-  "value": 1.1148599999999993,
+  "value": 1.115260000000001,
   "text": "1.1"
  },
  "dec:A|+ relative screen (central)/diff_region/MISO - dec:A|+ published locations (no screen)/diff_region/MISO ; .1f": {
-  "value": 5.2551999999999985,
-  "text": "5.3"
+  "value": 5.472639999999996,
+  "text": "5.5"
  },
  "dec:A|re-study cost change kept/diff_region/MISO ; .1f": {
-  "value": 26.926340000000003,
-  "text": "26.9"
- },
- "sim7:adequacy_current_law/grid agents (this simulation)/national/2035/mean ; .0f": {
-  "value": 69.96957317545841,
-  "text": "70"
- },
- "sim7:adequacy_current_law/grid agents (this simulation)/region_2035/PJM ; .0f": {
-  "value": 57.23839343888984,
-  "text": "57"
- },
- "sim7:supply/BAAJA/shortfall_2035/mean ; abs.1f": {
-  "value": 1.6699967243275102,
-  "text": "1.7"
- },
- "sim7:supply/BAAJA, Sec.2106 adopted by every RTO/shortfall_2035/mean ; abs.1f": {
-  "value": 3.049092168346873,
-  "text": "3.0"
+  "value": 27.38028,
+  "text": "27.4"
  },
  "sim7:sensitivity/restudy_scale/diff_low ; +.1f": {
-  "value": 5.713599999999997,
-  "text": "+5.7"
+  "value": 6.4947,
+  "text": "+6.5"
  },
  "spp:after_P2/survivors/stayed/mw_share ; .0%": {
   "value": 0.5013744204682045,
@@ -140,504 +176,524 @@
   "text": "69"
  },
  "dec:B costs unchanged by re-study|full Sec.2106/diff_GW_new/mean ; .1f": {
-  "value": 30.66740000000001,
-  "text": "30.7"
+  "value": 31.89824,
+  "text": "31.9"
  },
  "cal:calibration/grid_cal/value_a/ISO ; .0%": {
-  "value": 0.8350730852945142,
-  "text": "84%"
+  "value": 0.8338776101657966,
+  "text": "83%"
  },
  "cal:calibration/grid_cal/value_a/non-ISO ; .0%": {
   "value": 0.49329397395513885,
   "text": "49%"
  },
  "sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW_new/mean ; +.1f": {
-  "value": 6.163859999999993,
-  "text": "+6.2"
+  "value": 6.9269,
+  "text": "+6.9"
  },
  "sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW_new/p5 ; +.1f": {
-  "value": 4.505399999999963,
-  "text": "+4.5"
+  "value": 5.031200000000041,
+  "text": "+5.0"
  },
  "sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW_new/p95 ; +.1f": {
-  "value": 8.223199999999991,
-  "text": "+8.2"
+  "value": 9.135099999999891,
+  "text": "+9.1"
  },
  "sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW Renewable (new)/mean ; +.1f": {
-  "value": 4.911979999999995,
-  "text": "+4.9"
+  "value": 4.425700000000002,
+  "text": "+4.4"
  },
  "sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW Fossil (gas)/mean ; +.1f": {
-  "value": 0.5727599999999998,
+  "value": 0.5771999999999986,
   "text": "+0.6"
  },
  "sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW Storage/mean ; +.1f": {
-  "value": 0.6791199999999997,
-  "text": "+0.7"
+  "value": 1.9239999999999993,
+  "text": "+1.9"
  },
  "sim7:results/BAAJA/diff_vs_baseline/GW Renewable (new)/mean ; +.1f": {
-  "value": -6.391360000000001,
-  "text": "-6.4"
+  "value": -6.8100599999999964,
+  "text": "-6.8"
  },
  "sim7:results/BAAJA/diff_vs_baseline/GW Fossil (gas)/mean ; +.1f": {
-  "value": 3.5120399999999994,
-  "text": "+3.5"
+  "value": 3.567539999999998,
+  "text": "+3.6"
  },
  "sim7:results/BAAJA/diff_vs_baseline/GW Storage/mean ; +.1f": {
-  "value": -5.12096,
-  "text": "-5.1"
+  "value": -3.7752000000000008,
+  "text": "-3.8"
  },
  "sim7:results/BAAJA, Sec.2106 adopted by every RTO/diff_vs_baseline/GW_new/mean ; +.1f": {
-  "value": -19.14774,
-  "text": "-19.1"
+  "value": -17.902960000000004,
+  "text": "-17.9"
  },
  "sim7:results/BAAJA, Sec.2106 adopted by every RTO/diff_vs_baseline/GW_new/p5 ; +.1f": {
-  "value": -25.717100000000034,
-  "text": "-25.7"
+  "value": -24.214699999999937,
+  "text": "-24.2"
  },
  "sim7:results/BAAJA, Sec.2106 adopted by every RTO/diff_vs_baseline/GW_new/p95 ; +.1f": {
-  "value": -12.041400000000005,
-  "text": "-12.0"
+  "value": -10.370400000000023,
+  "text": "-10.4"
  },
  "sim7:results/BAAJA, Sec.2106 adopted by every RTO/diff_vs_baseline/GW Renewable (new)/mean ; +.1f": {
-  "value": -15.509739999999997,
-  "text": "-15.5"
+  "value": -15.770480000000003,
+  "text": "-15.8"
  },
  "sim7:results/BAAJA, Sec.2106 adopted by every RTO/diff_vs_baseline/GW Fossil (gas)/mean ; +.1f": {
-  "value": 6.562320000000001,
-  "text": "+6.6"
+  "value": 6.7044,
+  "text": "+6.7"
  },
  "sim7:results/BAAJA, Sec.2106 adopted by every RTO/diff_vs_baseline/GW Storage/mean ; +.1f": {
-  "value": -10.20032,
-  "text": "-10.2"
+  "value": -8.836879999999999,
+  "text": "-8.8"
  },
  "sim7:results/BAAJA + Sec.2110 throughput +25%/diff_vs_baseline/GW_new/mean ; +.1f": {
-  "value": 12.652199999999993,
-  "text": "+12.7"
+  "value": 14.073420000000004,
+  "text": "+14.1"
  },
  "sim7:results/BAAJA + Sec.2110 throughput +25%/diff_vs_baseline/GW_new/p5 ; +.1f": {
-  "value": -4.88270000000004,
-  "text": "-4.9"
+  "value": -3.225600000000031,
+  "text": "-3.2"
  },
  "sim7:results/BAAJA + Sec.2110 throughput +25%/diff_vs_baseline/GW_new/p95 ; +.1f": {
-  "value": 29.85270000000009,
-  "text": "+29.9"
+  "value": 30.929999999999986,
+  "text": "+30.9"
  },
  "sim7:results/BAAJA + Sec.2110 throughput +25%/diff_vs_baseline/GW Renewable (new)/mean ; +.1f": {
-  "value": 5.340519999999995,
-  "text": "+5.3"
+  "value": 5.161700000000003,
+  "text": "+5.2"
  },
  "sim7:results/BAAJA + Sec.2110 throughput +25%/diff_vs_baseline/GW Fossil (gas)/mean ; +.1f": {
-  "value": 7.725600000000002,
-  "text": "+7.7"
+  "value": 7.898759999999998,
+  "text": "+7.9"
  },
  "sim7:results/BAAJA + Sec.2110 throughput +25%/diff_vs_baseline/GW Storage/mean ; +.1f": {
-  "value": -0.41391999999999995,
-  "text": "-0.4"
+  "value": 1.0129599999999988,
+  "text": "+1.0"
  },
  "sim7:results/Current law/totals/GW_new/p5 ; .0f": {
-  "value": 964.1861,
+  "value": 964.0655,
   "text": "964"
  },
  "sim7:results/Current law/totals/GW_new/p95 ; .0f": {
-  "value": 1004.4725,
+  "value": 1003.8107,
   "text": "1004"
  },
  "dec:A|Titles I-II only (no Sec.2106, no Sec.2109)/diff_GW_new/mean ; .1f": {
-  "value": 3.2930599999999948,
-  "text": "3.3"
+  "value": 3.9993799999999986,
+  "text": "4.0"
  },
  "dec:A|Titles I-II only (no Sec.2106, no Sec.2109)/diff_GW_new/p5 ; .1f": {
-  "value": 1.8050000000000352,
-  "text": "1.8"
+  "value": 2.3334000000000517,
+  "text": "2.3"
  },
  "dec:A|Titles I-II only (no Sec.2106, no Sec.2109)/diff_GW_new/p95 ; .1f": {
-  "value": 5.196900000000028,
-  "text": "5.2"
+  "value": 5.906600000000043,
+  "text": "5.9"
  },
  "sim7:results/BAAJA/diff_vs_baseline/GW_new/mean - sim7:results/BAAJA without Sec.2109 hosting/diff_vs_baseline/GW_new/mean ; .1f": {
-  "value": 3.1381400000000053,
-  "text": "3.1"
+  "value": 3.200799999999999,
+  "text": "3.2"
  },
  "sim7:results/BAAJA/diff_vs_baseline/GW Renewable (retained hydro)/mean ; .1f": {
   "value": 1.7665,
   "text": "1.8"
  },
  "dec:A|+ relative screen (central)/diff_GW_new/mean ; +.1f": {
-  "value": -19.14774,
-  "text": "-19.1"
+  "value": -17.902960000000004,
+  "text": "-17.9"
  },
  "dec:A|+ relative screen (central)/diff_GW_new/p5 ; +.1f": {
-  "value": -25.717100000000034,
-  "text": "-25.7"
+  "value": -24.214699999999937,
+  "text": "-24.2"
  },
  "dec:A|+ relative screen (central)/diff_GW_new/p95 ; +.1f": {
-  "value": -12.041400000000005,
-  "text": "-12.0"
+  "value": -10.370400000000023,
+  "text": "-10.4"
  },
  "dec:A|p=0.5: relative screen (central)/diff_GW_new/mean ; +.1f": {
-  "value": -8.000279999999997,
-  "text": "-8.0"
+  "value": -7.017720000000002,
+  "text": "-7.0"
  },
  "dec:B months=8 (Order No. 2023 pro forma)|full Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": -22.11066,
-  "text": "-22.1"
+  "value": -20.851559999999996,
+  "text": "-20.9"
  },
  "dec:B months=8 (Order No. 2023 pro forma)|full Sec.2106/diff_GW_new/p5 ; +.1f": {
-  "value": -28.64659999999994,
-  "text": "-28.6"
+  "value": -27.12959999999996,
+  "text": "-27.1"
  },
  "dec:B months=8 (Order No. 2023 pro forma)|full Sec.2106/diff_GW_new/p95 ; +.1f": {
-  "value": -15.046499999999957,
-  "text": "-15.0"
+  "value": -13.377700000000079,
+  "text": "-13.4"
  },
  "dec:B months=8 (Order No. 2023 pro forma)|p=0.5/diff_GW_new/mean ; +.1f": {
-  "value": -9.66012,
-  "text": "-9.7"
+  "value": -8.610939999999994,
+  "text": "-8.6"
  },
  "dec:A|only published locations skip the round/diff_GW_new/mean ; +.1f": {
-  "value": 12.235339999999999,
-  "text": "+12.2"
+  "value": 13.291819999999994,
+  "text": "+13.3"
  },
  "dec:A|only published locations skip the round/diff_GW_new/p5 ; +.1f": {
-  "value": 8.311500000000006,
-  "text": "+8.3"
- },
- "dec:A|only published locations skip the round/diff_GW_new/p95 ; +.1f": {
-  "value": 17.798299999999944,
-  "text": "+17.8"
- },
- "dec:A|p=0.5: only published locations skip the round/diff_GW_new/mean ; +.1f": {
-  "value": 8.607299999999997,
-  "text": "+8.6"
- },
- "dec:A|re-study cost change kept/diff_GW_new/mean ; +.1f": {
-  "value": 42.67253999999999,
-  "text": "+42.7"
- },
- "dec:A|re-study cost change kept/diff_GW_new/p5 ; +.1f": {
-  "value": 37.041099999999986,
-  "text": "+37.0"
- },
- "dec:A|re-study cost change kept/diff_GW_new/p95 ; +.1f": {
-  "value": 48.72529999999997,
-  "text": "+48.7"
- },
- "dec:A|p=0.5: re-study cost change kept/diff_GW_new/mean ; +.1f": {
-  "value": 24.74741999999999,
-  "text": "+24.7"
- },
- "sim7:exogenous/BAAJA (exogenous grid)/diff_vs_baseline/GW_new/mean ; +.1f": {
-  "value": 7.958100000000004,
-  "text": "+8.0"
- },
- "sim7:exogenous/BAAJA (exogenous grid)/diff_vs_baseline/GW_new/p5 ; +.1f": {
-  "value": 6.111000000000115,
-  "text": "+6.1"
- },
- "sim7:exogenous/BAAJA (exogenous grid)/diff_vs_baseline/GW_new/p95 ; +.1f": {
-  "value": 9.561899999999866,
+  "value": 9.627399999999932,
   "text": "+9.6"
  },
+ "dec:A|only published locations skip the round/diff_GW_new/p95 ; +.1f": {
+  "value": 18.328700000000037,
+  "text": "+18.3"
+ },
+ "dec:A|p=0.5: only published locations skip the round/diff_GW_new/mean ; +.1f": {
+  "value": 9.552199999999996,
+  "text": "+9.6"
+ },
+ "dec:A|re-study cost change kept/diff_GW_new/mean ; +.1f": {
+  "value": 44.00228,
+  "text": "+44.0"
+ },
+ "dec:A|re-study cost change kept/diff_GW_new/p5 ; +.1f": {
+  "value": 38.37770000000007,
+  "text": "+38.4"
+ },
+ "dec:A|re-study cost change kept/diff_GW_new/p95 ; +.1f": {
+  "value": 50.878100000000046,
+  "text": "+50.9"
+ },
+ "dec:A|p=0.5: re-study cost change kept/diff_GW_new/mean ; +.1f": {
+  "value": 25.812680000000004,
+  "text": "+25.8"
+ },
+ "dec:A|re-study cost known, sign at current-law date/diff_GW_new/mean ; +.1f": {
+  "value": 19.9392,
+  "text": "+19.9"
+ },
+ "dec:A|re-study cost known, sign at current-law date/diff_GW_new/p5 ; +.1f": {
+  "value": 15.789599999999968,
+  "text": "+15.8"
+ },
+ "dec:A|re-study cost known, sign at current-law date/diff_GW_new/p95 ; +.1f": {
+  "value": 24.09399999999989,
+  "text": "+24.1"
+ },
+ "dec:A|p=0.5: re-study cost known, sign at current-law date/diff_GW_new/mean ; +.1f": {
+  "value": 13.179719999999989,
+  "text": "+13.2"
+ },
+ "dec:A|re-study cost change kept/diff_GW_new/mean - dec:A|re-study cost known, sign at current-law date/diff_GW_new/mean ; .1f": {
+  "value": 24.06308,
+  "text": "24.1"
+ },
+ "sim7:exogenous/BAAJA (exogenous grid)/diff_vs_baseline/GW_new/mean ; +.1f": {
+  "value": 11.297179999999996,
+  "text": "+11.3"
+ },
+ "sim7:exogenous/BAAJA (exogenous grid)/diff_vs_baseline/GW_new/p5 ; +.1f": {
+  "value": 9.086599999999919,
+  "text": "+9.1"
+ },
+ "sim7:exogenous/BAAJA (exogenous grid)/diff_vs_baseline/GW_new/p95 ; +.1f": {
+  "value": 13.632399999999837,
+  "text": "+13.6"
+ },
  "sim7:timing/current_law_additions/1 ; .0f": {
-  "value": 89.54975999999995,
+  "value": 89.82873999999998,
   "text": "90"
  },
  "sim7:timing/BAAJA/1/mean ; +.1f": {
-  "value": 0.04716000000000065,
+  "value": 0.04816000000000002,
   "text": "+0.0"
  },
  "sim7:timing/BAAJA without Sec.2106/1/mean ; +.1f": {
-  "value": 0.04716000000000065,
+  "value": 0.04816000000000002,
   "text": "+0.0"
  },
  "sim7:timing/BAAJA, Sec.2106 adopted by every RTO/1/mean ; +.1f": {
-  "value": 0.04716000000000065,
+  "value": 0.04816000000000002,
   "text": "+0.0"
  },
  "sim7:timing/current_law_additions/3 ; .0f": {
-  "value": 106.84609999999996,
+  "value": 106.98424000000004,
   "text": "107"
  },
  "sim7:timing/BAAJA/3/mean ; +.1f": {
-  "value": 0.2495999999999998,
-  "text": "+0.2"
+  "value": 0.2567400000000021,
+  "text": "+0.3"
  },
  "sim7:timing/BAAJA without Sec.2106/3/mean ; +.1f": {
-  "value": 0.2495999999999998,
-  "text": "+0.2"
+  "value": 0.2567400000000021,
+  "text": "+0.3"
  },
  "sim7:timing/BAAJA, Sec.2106 adopted by every RTO/3/mean ; +.1f": {
-  "value": 0.2495999999999998,
-  "text": "+0.2"
+  "value": 0.2567400000000021,
+  "text": "+0.3"
  },
  "sim7:timing/current_law_additions/5 ; .0f": {
-  "value": 56.32673999999998,
+  "value": 56.096860000000014,
   "text": "56"
  },
  "sim7:timing/BAAJA/5/mean ; +.1f": {
-  "value": 0.6674799999999976,
-  "text": "+0.7"
+  "value": 0.8473600000000073,
+  "text": "+0.8"
  },
  "sim7:timing/BAAJA without Sec.2106/5/mean ; +.1f": {
-  "value": 0.6696999999999974,
-  "text": "+0.7"
+  "value": 0.8495800000000071,
+  "text": "+0.8"
  },
  "sim7:timing/BAAJA, Sec.2106 adopted by every RTO/5/mean ; +.1f": {
-  "value": 0.6674799999999976,
-  "text": "+0.7"
+  "value": 0.8473600000000073,
+  "text": "+0.8"
  },
  "sim7:timing/current_law_additions/7 ; .0f": {
-  "value": 61.32284000000001,
+  "value": 61.27886000000002,
   "text": "61"
  },
  "sim7:timing/BAAJA/7/mean ; +.1f": {
-  "value": 4.122720000000008,
-  "text": "+4.1"
+  "value": 4.42868000000001,
+  "text": "+4.4"
  },
  "sim7:timing/BAAJA without Sec.2106/7/mean ; +.1f": {
-  "value": 1.516139999999997,
-  "text": "+1.5"
+  "value": 1.8057600000000116,
+  "text": "+1.8"
  },
  "sim7:timing/BAAJA, Sec.2106 adopted by every RTO/7/mean ; +.1f": {
-  "value": 6.5144800000000025,
-  "text": "+6.5"
+  "value": 6.827860000000015,
+  "text": "+6.8"
  },
  "sim7:timing/current_law_additions/8 ; .0f": {
-  "value": 56.88192,
-  "text": "57"
+  "value": 57.55233999999998,
+  "text": "58"
  },
  "sim7:timing/BAAJA/8/mean ; +.1f": {
-  "value": 3.8576000000000104,
-  "text": "+3.9"
+  "value": 4.2593200000000095,
+  "text": "+4.3"
  },
  "sim7:timing/BAAJA/8/p5 ; +.1f": {
-  "value": 1.2817000000000236,
-  "text": "+1.3"
+  "value": 1.5293999999999925,
+  "text": "+1.5"
  },
  "sim7:timing/BAAJA/8/p95 ; +.1f": {
-  "value": 7.46570000000014,
-  "text": "+7.5"
+  "value": 7.826500000000089,
+  "text": "+7.8"
  },
  "sim7:timing/BAAJA without Sec.2106/8/mean ; +.1f": {
-  "value": 1.905219999999996,
-  "text": "+1.9"
+  "value": 2.2670000000000106,
+  "text": "+2.3"
  },
  "sim7:timing/BAAJA, Sec.2106 adopted by every RTO/8/mean ; +.1f": {
-  "value": 5.6479200000000045,
-  "text": "+5.6"
+  "value": 6.019200000000011,
+  "text": "+6.0"
  },
  "sim7:timing/current_law_additions/11 ; .0f": {
-  "value": 54.426140000000004,
-  "text": "54"
+  "value": 54.51588000000001,
+  "text": "55"
  },
  "sim7:timing/BAAJA/11/mean ; +.1f": {
-  "value": -1.3422199999999749,
-  "text": "-1.3"
+  "value": -0.5638399999999968,
+  "text": "-0.6"
  },
  "sim7:timing/BAAJA without Sec.2106/11/mean ; +.1f": {
-  "value": 3.7096600000000035,
-  "text": "+3.7"
+  "value": 4.2862200000000055,
+  "text": "+4.3"
  },
  "sim7:timing/BAAJA, Sec.2106 adopted by every RTO/11/mean ; +.1f": {
-  "value": -5.0306199999999865,
-  "text": "-5.0"
+  "value": -4.056059999999989,
+  "text": "-4.1"
  },
  "sim7:timing/current_law_additions/14 ; .0f": {
-  "value": 51.993479999999984,
+  "value": 51.97420000000002,
   "text": "52"
  },
  "sim7:timing/BAAJA/14/mean ; +.1f": {
-  "value": -8.000279999999968,
-  "text": "-8.0"
+  "value": -7.017719999999998,
+  "text": "-7.0"
  },
  "sim7:timing/BAAJA without Sec.2106/14/mean ; +.1f": {
-  "value": 6.16386000000001,
-  "text": "+6.2"
+  "value": 6.926900000000001,
+  "text": "+6.9"
  },
  "sim7:timing/BAAJA, Sec.2106 adopted by every RTO/14/mean ; +.1f": {
-  "value": -19.14773999999999,
-  "text": "-19.1"
+  "value": -17.902959999999993,
+  "text": "-17.9"
  },
  "sim7:timing/current_law_additions/2 ; .0f": {
-  "value": 114.36999999999998,
-  "text": "114"
+  "value": 112.86901999999998,
+  "text": "113"
  },
  "sim7:regions/Current law/CAISO/GW_online ; .0f": {
-  "value": 38.83062,
+  "value": 38.84946,
   "text": "39"
  },
  "sim7:regions/BAAJA/CAISO/GW_online - sim7:regions/Current law/CAISO/GW_online ; +.1f": {
-  "value": -1.1812200000000033,
-  "text": "-1.2"
+  "value": -1.0821200000000033,
+  "text": "-1.1"
  },
  "dec:A|+ relative screen (central)/diff_region/CAISO ; +.1f": {
-  "value": -2.2741000000000007,
-  "text": "-2.3"
+  "value": -2.1584000000000003,
+  "text": "-2.2"
  },
  "dec:A|only published locations skip the round/diff_region/CAISO ; +.1f": {
-  "value": -0.2241399999999995,
-  "text": "-0.2"
+  "value": -0.13260000000000033,
+  "text": "-0.1"
  },
  "dec:A|re-study cost change kept/diff_region/CAISO ; +.1f": {
-  "value": 1.7407399999999995,
-  "text": "+1.7"
+  "value": 1.8120599999999991,
+  "text": "+1.8"
  },
  "sim7:regions/Current law/ISO-NE/GW_online ; .0f": {
-  "value": 22.691799999999997,
+  "value": 22.8698,
   "text": "23"
  },
  "sim7:regions/BAAJA/ISO-NE/GW_online - sim7:regions/Current law/ISO-NE/GW_online ; +.1f": {
-  "value": -1.1567800000000013,
-  "text": "-1.2"
+  "value": -1.1075000000000017,
+  "text": "-1.1"
  },
  "dec:A|+ relative screen (central)/diff_region/ISO-NE ; +.1f": {
-  "value": -2.5853199999999994,
-  "text": "-2.6"
+  "value": -2.51068,
+  "text": "-2.5"
  },
  "dec:A|only published locations skip the round/diff_region/ISO-NE ; +.1f": {
-  "value": 0.013959999999999511,
-  "text": "+0.0"
+  "value": 0.06721999999999988,
+  "text": "+0.1"
  },
  "dec:A|re-study cost change kept/diff_region/ISO-NE ; +.1f": {
-  "value": 1.7620999999999998,
+  "value": 1.83606,
   "text": "+1.8"
  },
  "sim7:regions/Current law/MISO/GW_online ; .0f": {
-  "value": 157.43652000000003,
-  "text": "157"
+  "value": 158.21418,
+  "text": "158"
  },
  "sim7:regions/BAAJA/MISO/GW_online - sim7:regions/Current law/MISO/GW_online ; +.1f": {
-  "value": 1.8469599999999673,
-  "text": "+1.8"
+  "value": 1.9851999999999919,
+  "text": "+2.0"
  },
  "dec:A|only published locations skip the round/diff_region/MISO ; +.1f": {
-  "value": 15.33468,
-  "text": "+15.3"
+  "value": 15.45492,
+  "text": "+15.5"
  },
  "dec:A|re-study cost change kept/diff_region/MISO ; +.1f": {
-  "value": 26.926340000000003,
-  "text": "+26.9"
+  "value": 27.38028,
+  "text": "+27.4"
  },
  "sim7:regions/Current law/NYISO/GW_online ; .0f": {
-  "value": 29.983399999999993,
+  "value": 29.9018,
   "text": "30"
  },
  "sim7:regions/BAAJA/NYISO/GW_online - sim7:regions/Current law/NYISO/GW_online ; +.1f": {
-  "value": -2.0543799999999983,
-  "text": "-2.1"
+  "value": -2.02064,
+  "text": "-2.0"
  },
  "dec:A|+ relative screen (central)/diff_region/NYISO ; +.1f": {
-  "value": -4.1299399999999995,
+  "value": -4.08564,
   "text": "-4.1"
  },
  "dec:A|only published locations skip the round/diff_region/NYISO ; +.1f": {
-  "value": 0.12726000000000023,
-  "text": "+0.1"
+  "value": 0.1693600000000004,
+  "text": "+0.2"
  },
  "dec:A|re-study cost change kept/diff_region/NYISO ; +.1f": {
-  "value": 2.20128,
+  "value": 2.23816,
   "text": "+2.2"
  },
  "sim7:regions/Current law/PJM/GW_online ; .0f": {
-  "value": 125.22072,
+  "value": 124.93931999999997,
   "text": "125"
  },
  "sim7:regions/BAAJA/PJM/GW_online - sim7:regions/Current law/PJM/GW_online ; +.1f": {
-  "value": -4.934820000000002,
-  "text": "-4.9"
+  "value": -4.766779999999983,
+  "text": "-4.8"
  },
  "dec:A|+ relative screen (central)/diff_region/PJM ; +.1f": {
-  "value": -9.04218,
-  "text": "-9.0"
+  "value": -8.855300000000002,
+  "text": "-8.9"
  },
  "dec:A|only published locations skip the round/diff_region/PJM ; +.1f": {
-  "value": -2.7888199999999994,
-  "text": "-2.8"
+  "value": -2.5747800000000014,
+  "text": "-2.6"
  },
  "dec:A|re-study cost change kept/diff_region/PJM ; +.1f": {
-  "value": 3.4650800000000004,
-  "text": "+3.5"
+  "value": 3.5914400000000004,
+  "text": "+3.6"
  },
  "sim7:regions/Current law/SPP/GW_online ; .0f": {
-  "value": 61.645360000000004,
+  "value": 61.67365999999999,
   "text": "62"
  },
  "sim7:regions/BAAJA/SPP/GW_online - sim7:regions/Current law/SPP/GW_online ; +.1f": {
-  "value": -2.5968599999999995,
+  "value": -2.5889199999999875,
   "text": "-2.6"
  },
  "dec:A|+ relative screen (central)/diff_region/SPP ; +.1f": {
-  "value": -4.946560000000002,
+  "value": -4.930280000000001,
   "text": "-4.9"
  },
  "dec:A|only published locations skip the round/diff_region/SPP ; +.1f": {
-  "value": -2.3044200000000004,
+  "value": -2.2553400000000003,
   "text": "-2.3"
  },
  "dec:A|re-study cost change kept/diff_region/SPP ; +.1f": {
-  "value": 4.500179999999999,
-  "text": "+4.5"
+  "value": 4.58124,
+  "text": "+4.6"
  },
  "sim7:regions/Current law/ERCOT/GW_online ; .0f": {
-  "value": 214.08962,
-  "text": "214"
+  "value": 212.7051,
+  "text": "213"
  },
  "sim7:regions/BAAJA/ERCOT/GW_online - sim7:regions/Current law/ERCOT/GW_online ; +.1f": {
-  "value": 0.4876000000000147,
-  "text": "+0.5"
+  "value": 0.7320200000000057,
+  "text": "+0.7"
  },
  "dec:A|+ relative screen (central)/diff_region/ERCOT ; +.1f": {
-  "value": 0.48759999999999676,
-  "text": "+0.5"
+  "value": 0.7320200000000014,
+  "text": "+0.7"
  },
  "dec:A|only published locations skip the round/diff_region/ERCOT ; +.1f": {
-  "value": 0.48759999999999676,
-  "text": "+0.5"
+  "value": 0.7320200000000014,
+  "text": "+0.7"
  },
  "dec:A|re-study cost change kept/diff_region/ERCOT ; +.1f": {
-  "value": 0.48759999999999676,
-  "text": "+0.5"
+  "value": 0.7320200000000014,
+  "text": "+0.7"
  },
  "sim7:regions/Current law/Southeast/GW_online ; .0f": {
-  "value": 139.85110000000003,
+  "value": 139.58266,
   "text": "140"
  },
  "sim7:regions/BAAJA/Southeast/GW_online - sim7:regions/Current law/Southeast/GW_online ; +.1f": {
-  "value": 0.46815999999995483,
-  "text": "+0.5"
+  "value": 0.5709599999999853,
+  "text": "+0.6"
  },
  "dec:A|+ relative screen (central)/diff_region/Southeast ; +.1f": {
-  "value": 0.4681599999999992,
-  "text": "+0.5"
+  "value": 0.57096,
+  "text": "+0.6"
  },
  "dec:A|only published locations skip the round/diff_region/Southeast ; +.1f": {
-  "value": 0.4681599999999992,
-  "text": "+0.5"
+  "value": 0.57096,
+  "text": "+0.6"
  },
  "dec:A|re-study cost change kept/diff_region/Southeast ; +.1f": {
-  "value": 0.4681599999999992,
-  "text": "+0.5"
+  "value": 0.57096,
+  "text": "+0.6"
  },
  "sim7:regions/Current law/West/GW_online ; .0f": {
-  "value": 193.6402,
+  "value": 194.04986,
   "text": "194"
  },
  "sim7:regions/BAAJA/West/GW_online - sim7:regions/Current law/West/GW_online ; +.1f": {
-  "value": 1.12106,
-  "text": "+1.1"
+  "value": 1.2600600000000384,
+  "text": "+1.3"
  },
  "dec:A|+ relative screen (central)/diff_region/West ; +.1f": {
-  "value": 1.1210599999999986,
-  "text": "+1.1"
+  "value": 1.260060000000001,
+  "text": "+1.3"
  },
  "dec:A|only published locations skip the round/diff_region/West ; +.1f": {
-  "value": 1.1210599999999986,
-  "text": "+1.1"
+  "value": 1.260060000000001,
+  "text": "+1.3"
  },
  "dec:A|re-study cost change kept/diff_region/West ; +.1f": {
-  "value": 1.1210599999999986,
-  "text": "+1.1"
+  "value": 1.260060000000001,
+  "text": "+1.3"
  },
  "dec:_meta/throughput_over_arrivals/MISO ; .2f": {
   "value": 0.5906406143917856,
@@ -652,31 +708,31 @@
   "text": "0.56"
  },
  "dec:A|+ relative screen (central)/diff_region/NYISO - dec:A|+ published locations (no screen)/diff_region/NYISO ; +.1f": {
-  "value": -0.32833999999999985,
+  "value": -0.32736000000000054,
   "text": "-0.3"
  },
  "dec:C MISO throughput = PJM's|full Sec.2106/diff_region/MISO ; +.1f": {
-  "value": -10.3565,
-  "text": "-10.4"
+  "value": -10.580319999999997,
+  "text": "-10.6"
  },
  "dec:C MISO throughput = PJM's|full Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": -31.257779999999993,
-  "text": "-31.3"
+  "value": -30.55758000000001,
+  "text": "-30.6"
  },
  "dec:A|+ relative screen (central)/zero_cost/PJM|Solar/1 ; .0f": {
-  "value": 226.24,
-  "text": "226"
+  "value": 226.58,
+  "text": "227"
  },
  "dec:A|+ relative screen (central)/zero_cost/PJM|Solar/0 ; .0f": {
-  "value": 322.29,
+  "value": 322.42,
   "text": "322"
  },
  "dec:A|+ relative screen (central)/zero_cost/PJM|Storage/1 ; .0f": {
-  "value": 139.89,
+  "value": 140.17,
   "text": "140"
  },
  "dec:A|+ relative screen (central)/zero_cost/PJM|Storage/0 ; .0f": {
-  "value": 142.59,
+  "value": 142.9,
   "text": "143"
  },
  "dec:_meta/cost/PJM/zero_share ; .1%": {
@@ -696,496 +752,740 @@
   "text": "2.5%"
  },
  "dec:C PJM zero-cost share = MISO's|full Sec.2106/diff_region/PJM ; +.1f": {
-  "value": -11.41644,
+  "value": -11.378860000000001,
   "text": "-11.4"
  },
  "dec:A|+ published locations (no screen)/diff_GW_new/mean ; +.1f": {
-  "value": -20.42256,
-  "text": "-20.4"
+  "value": -19.570100000000014,
+  "text": "-19.6"
  },
  "dec:A|p=0.5: no screen/diff_GW_new/mean ; +.1f": {
-  "value": -8.199600000000006,
-  "text": "-8.2"
+  "value": -7.388800000000004,
+  "text": "-7.4"
  },
  "dec:A|screen ranked by value/diff_GW_new/mean ; +.1f": {
-  "value": -29.17156000000001,
-  "text": "-29.2"
+  "value": -27.952140000000007,
+  "text": "-28.0"
  },
  "dec:A|p=0.5: screen ranked by value/diff_GW_new/mean ; +.1f": {
-  "value": -13.514300000000008,
-  "text": "-13.5"
+  "value": -12.513899999999996,
+  "text": "-12.5"
  },
  "dec:A|+ absolute screen instead/diff_GW_new/mean ; +.1f": {
-  "value": -68.15671999999999,
-  "text": "-68.2"
+  "value": -66.79808000000001,
+  "text": "-66.8"
  },
  "dec:A|p=0.5: absolute screen/diff_GW_new/mean ; +.1f": {
-  "value": -34.62458000000001,
-  "text": "-34.6"
+  "value": -33.52960000000001,
+  "text": "-33.5"
  },
  "dec:A|+ relative screen (central)/diff_GW_new/mean - dec:A|+ published locations (no screen)/diff_GW_new/mean ; +.1f": {
-  "value": 1.2748200000000018,
-  "text": "+1.3"
+  "value": 1.6671400000000105,
+  "text": "+1.7"
  },
  "sim7:screen_sensitivity/current law: none; Sec.2106: relative 0.25 (central)/baaja ; +.1f": {
-  "value": -7.058099999999991,
-  "text": "-7.1"
+  "value": -6.039999999999987,
+  "text": "-6.0"
  },
  "sim7:screen_sensitivity/current law: none; Sec.2106: relative 0.25 (central)/every_rto ; +.1f": {
-  "value": -19.019699999999993,
-  "text": "-19.0"
+  "value": -17.575999999999993,
+  "text": "-17.6"
  },
  "sim7:screen_sensitivity/current law: 0.1 share screened (Order 2023 deposits)/baaja ; +.1f": {
-  "value": -8.210500000000014,
-  "text": "-8.2"
+  "value": -7.201699999999988,
+  "text": "-7.2"
  },
  "sim7:screen_sensitivity/current law: 0.1 share screened (Order 2023 deposits)/every_rto ; +.1f": {
-  "value": -22.63300000000002,
-  "text": "-22.6"
+  "value": -21.346599999999995,
+  "text": "-21.3"
  },
  "sim7:sensitivity/screen_2106/diff_high ; +.1f": {
-  "value": -17.151399999999995,
-  "text": "-17.2"
+  "value": -16.056699999999978,
+  "text": "-16.1"
  },
  "sim7:sensitivity/screen_2106/diff_low ; +.1f": {
-  "value": -5.438600000000013,
-  "text": "-5.4"
+  "value": -4.536799999999976,
+  "text": "-4.5"
  },
  "dec:A|law/GW_new/mean ; .0f": {
-  "value": 983.3893400000001,
+  "value": 982.7858399999999,
   "text": "983"
  },
  "dec:A|without Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": 6.163859999999993,
-  "text": "+6.2"
+  "value": 6.9269,
+  "text": "+6.9"
  },
  "dec:A|single decision point only/diff_GW_new/mean ; +.1f": {
-  "value": -22.294340000000002,
-  "text": "-22.3"
+  "value": -21.417800000000007,
+  "text": "-21.4"
  },
  "dec:B months=8 (Order No. 2023 pro forma)|law/GW_new/mean ; .0f": {
-  "value": 985.2998999999999,
+  "value": 984.67304,
   "text": "985"
  },
  "dec:B months=8 (Order No. 2023 pro forma)|without Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": 6.129420000000001,
-  "text": "+6.1"
+  "value": 6.960519999999999,
+  "text": "+7.0"
  },
  "dec:B months=8 (Order No. 2023 pro forma)|single decision point only/diff_GW_new/mean ; +.1f": {
-  "value": -26.04866000000001,
-  "text": "-26.0"
+  "value": -25.17502,
+  "text": "-25.2"
  },
  "dec:B no request-level cost change (scale 0)|law/GW_new/mean ; .0f": {
-  "value": 871.4449400000001,
+  "value": 870.8520999999997,
   "text": "871"
  },
  "dec:B no request-level cost change (scale 0)|without Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": 5.479119999999999,
-  "text": "+5.5"
+  "value": 6.109500000000005,
+  "text": "+6.1"
  },
  "dec:B no request-level cost change (scale 0)|single decision point only/diff_GW_new/mean ; +.1f": {
-  "value": 28.699820000000003,
-  "text": "+28.7"
+  "value": 29.539620000000003,
+  "text": "+29.5"
  },
  "dec:B no request-level cost change (scale 0)|full Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": 32.62350000000001,
-  "text": "+32.6"
+  "value": 33.83996,
+  "text": "+33.8"
  },
  "dec:B no request-level cost change (scale 0)|p=0.5/diff_GW_new/mean ; +.1f": {
-  "value": 19.274880000000003,
-  "text": "+19.3"
+  "value": 20.140439999999998,
+  "text": "+20.1"
  },
  "dec:B costs unchanged by re-study|law/GW_new/mean ; .0f": {
-  "value": 876.2161199999998,
+  "value": 875.58248,
   "text": "876"
  },
  "dec:B costs unchanged by re-study|without Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": 5.602279999999999,
-  "text": "+5.6"
+  "value": 6.293999999999996,
+  "text": "+6.3"
  },
  "dec:B costs unchanged by re-study|single decision point only/diff_GW_new/mean ; +.1f": {
-  "value": 26.757880000000004,
-  "text": "+26.8"
+  "value": 27.693019999999994,
+  "text": "+27.7"
  },
  "dec:B costs unchanged by re-study|full Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": 30.66740000000001,
-  "text": "+30.7"
+  "value": 31.89824,
+  "text": "+31.9"
  },
  "dec:B costs unchanged by re-study|p=0.5/diff_GW_new/mean ; +.1f": {
-  "value": 18.24867999999999,
-  "text": "+18.2"
+  "value": 19.124839999999992,
+  "text": "+19.1"
  },
  "dec:B no re-study round|law/GW_new/mean ; .0f": {
-  "value": 876.2161199999998,
+  "value": 875.58248,
   "text": "876"
  },
  "dec:B no re-study round|without Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": 5.602279999999999,
-  "text": "+5.6"
+  "value": 6.293999999999996,
+  "text": "+6.3"
  },
  "dec:B no re-study round|single decision point only/diff_GW_new/mean ; +.1f": {
-  "value": 5.602279999999999,
-  "text": "+5.6"
+  "value": 6.293999999999996,
+  "text": "+6.3"
  },
  "dec:B no re-study round|full Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": 12.911019999999999,
-  "text": "+12.9"
+  "value": 13.809460000000001,
+  "text": "+13.8"
  },
  "dec:B no re-study round|p=0.5/diff_GW_new/mean ; +.1f": {
-  "value": 8.970820000000002,
-  "text": "+9.0"
+  "value": 9.716499999999991,
+  "text": "+9.7"
  },
  "dec:H no background withdrawal during the round|law/GW_new/mean ; .0f": {
-  "value": 1019.1055600000001,
+  "value": 1018.56486,
   "text": "1019"
  },
  "dec:H no background withdrawal during the round|without Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": 6.612200000000007,
-  "text": "+6.6"
+  "value": 7.3536,
+  "text": "+7.4"
  },
  "dec:H no background withdrawal during the round|single decision point only/diff_GW_new/mean ; +.1f": {
-  "value": -37.1846,
-  "text": "-37.2"
+  "value": -36.39849999999999,
+  "text": "-36.4"
  },
  "dec:H no background withdrawal during the round|full Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": -34.095839999999995,
-  "text": "-34.1"
+  "value": -32.95644,
+  "text": "-33.0"
  },
  "dec:H no background withdrawal during the round|p=0.5/diff_GW_new/mean ; +.1f": {
-  "value": -15.564939999999993,
-  "text": "-15.6"
+  "value": -14.625539999999996,
+  "text": "-14.6"
  },
  "dec:H MISO later hazard = PJM's|law/GW_new/mean ; .0f": {
-  "value": 998.1547599999999,
+  "value": 997.7319000000002,
   "text": "998"
  },
  "dec:H MISO later hazard = PJM's|without Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": 6.293580000000005,
-  "text": "+6.3"
+  "value": 7.055500000000004,
+  "text": "+7.1"
  },
  "dec:H MISO later hazard = PJM's|single decision point only/diff_GW_new/mean ; +.1f": {
-  "value": -31.86834,
-  "text": "-31.9"
+  "value": -31.40043999999999,
+  "text": "-31.4"
  },
  "dec:H MISO later hazard = PJM's|full Sec.2106/diff_GW_new/mean ; +.1f": {
-  "value": -24.658460000000005,
-  "text": "-24.7"
+  "value": -23.758440000000004,
+  "text": "-23.8"
  },
  "dec:H MISO later hazard = PJM's|p=0.5/diff_GW_new/mean ; +.1f": {
-  "value": -10.678159999999998,
-  "text": "-10.7"
+  "value": -9.848959999999998,
+  "text": "-9.8"
  },
  "dec:A|law/GW_new/mean - dec:B costs unchanged by re-study|law/GW_new/mean ; .0f": {
-  "value": 107.17322000000024,
+  "value": 107.20335999999986,
   "text": "107"
  },
  "dec:A|+ published locations (no screen)/diff_GW_new/mean - dec:A|single decision point only/diff_GW_new/mean ; +.1f": {
-  "value": 1.871780000000001,
-  "text": "+1.9"
+  "value": 1.8476999999999926,
+  "text": "+1.8"
  },
  "dec:A|+ relative screen (central)/diff_GW_new/mean - dec:A|relative screen, no published locations/diff_GW_new/mean ; +.1f": {
-  "value": 1.9725400000000022,
+  "value": 1.9926999999999957,
   "text": "+2.0"
  },
  "sim7:adequacy_current_law/grid agents (this simulation)/national/2027/mean ; .0f": {
-  "value": 9.452759450045244,
+  "value": 9.442746010471515,
   "text": "9"
  },
+ "sim7:adequacy_current_law/grid agents (this simulation)/national/2035/mean ; .0f": {
+  "value": 70.05040539118849,
+  "text": "70"
+ },
  "sim7:adequacy_current_law/grid agents (this simulation)/national/2035/p5 ; .0f": {
-  "value": 66.35051943323218,
+  "value": 66.2512147354,
   "text": "66"
  },
  "sim7:adequacy_current_law/grid agents (this simulation)/national/2035/p95 ; .0f": {
-  "value": 73.87985747237272,
+  "value": 74.13286976552041,
   "text": "74"
  },
  "sim7:adequacy_current_law/grid agents (this simulation)/national/2041/mean ; .0f": {
-  "value": 114.71527907209142,
+  "value": 114.74898642672589,
   "text": "115"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/bands/law shortfall GW 2035/p50 ; .0f": {
-  "value": 68.43971735976473,
-  "text": "68"
+  "value": 68.53274449576739,
+  "text": "69"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/bands/law shortfall GW 2035/p5 ; .0f": {
-  "value": 25.39301871496175,
-  "text": "25"
+  "value": 25.571494583006025,
+  "text": "26"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/bands/law shortfall GW 2035/p95 ; .0f": {
-  "value": 132.56673779786314,
+  "value": 132.85901315438653,
   "text": "133"
  },
+ "sim7:adequacy_current_law/grid agents (this simulation)/region_2035/PJM ; .0f": {
+  "value": 57.351881641643445,
+  "text": "57"
+ },
  "sim7:adequacy_current_law/grid agents (this simulation)/region_2035/CAISO ; .0f": {
-  "value": 7.363792386546104,
+  "value": 7.389194109386881,
   "text": "7"
  },
  "sim7:adequacy_current_law/grid agents (this simulation)/region_2035/MISO ; .0f": {
-  "value": 4.9145573495501775,
+  "value": 4.880684161360312,
   "text": "5"
  },
  "sim7:supply/BAAJA without Sec.2106/shortfall_2035/mean ; +.1f": {
-  "value": -0.2557602908543888,
+  "value": -0.3193157054934754,
   "text": "-0.3"
  },
  "sim7:supply/BAAJA without Sec.2106/shortfall_2041/mean ; +.1f": {
-  "value": -1.0219888274200697,
-  "text": "-1.0"
+  "value": -1.174367838748477,
+  "text": "-1.2"
  },
  "sim7:supply/BAAJA/shortfall_2035/mean ; +.1f": {
-  "value": -1.6699967243275102,
+  "value": -1.7400549554511997,
   "text": "-1.7"
  },
  "sim7:supply/BAAJA/shortfall_2035/p5 ; +.1f": {
-  "value": -3.843923783084758,
+  "value": -3.8375699681599813,
   "text": "-3.8"
  },
  "sim7:supply/BAAJA/shortfall_2035/p95 ; +.1f": {
-  "value": -0.10487670241141832,
-  "text": "-0.1"
+  "value": -0.21801795714767366,
+  "text": "-0.2"
  },
  "sim7:supply/BAAJA/shortfall_2041/mean ; +.1f": {
-  "value": 3.7424960812743393,
-  "text": "+3.7"
+  "value": 3.604165549131809,
+  "text": "+3.6"
  },
  "sim7:supply/BAAJA, Sec.2106 adopted by every RTO/shortfall_2035/mean ; +.1f": {
-  "value": -3.049092168346873,
-  "text": "-3.0"
+  "value": -3.1139144480524283,
+  "text": "-3.1"
  },
  "sim7:supply/BAAJA, Sec.2106 adopted by every RTO/shortfall_2041/mean ; +.1f": {
-  "value": 7.205494761399466,
-  "text": "+7.2"
+  "value": 7.0815303855836405,
+  "text": "+7.1"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/bands/shortfall change GW 2035/p50 ; +.1f": {
-  "value": -1.1019818365945393,
-  "text": "-1.1"
+  "value": -1.1783138550083314,
+  "text": "-1.2"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/bands/shortfall change GW 2035/p5 ; +.1f": {
-  "value": -5.174129180867234,
-  "text": "-5.2"
+  "value": -5.383570580890542,
+  "text": "-5.4"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/bands/shortfall change GW 2035/p95 ; +.1f": {
-  "value": 0.38189321334436854,
-  "text": "+0.4"
+  "value": 0.12552549307162095,
+  "text": "+0.1"
+ },
+ "tc1:restudy/months_first_to_final ; .0f": {
+  "value": 23.9,
+  "text": "24"
+ },
+ "tc1:cohort/n ; .0f": {
+  "value": 306.0,
+  "text": "306"
+ },
+ "tc1:stages/0/months ; .0f": {
+  "value": 7.1,
+  "text": "7"
+ },
+ "tc1:stages/0/share_left_of_alive ; .0%": {
+  "value": 0.31738211335113126,
+  "text": "32%"
+ },
+ "tc1:stages/0/pct_change_median ; +.0%": {
+  "value": 0.1658648802736602,
+  "text": "+17%"
+ },
+ "tc1:stages/0/usd_kw_at_from_median_left ; .0f": {
+  "value": 254.51074,
+  "text": "255"
+ },
+ "tc1:stages/0/usd_kw_at_from_median_stayed ; .0f": {
+  "value": 139.47195,
+  "text": "139"
+ },
+ "tc1:stages/1/months ; .0f": {
+  "value": 9.0,
+  "text": "9"
+ },
+ "tc1:stages/1/share_left_of_alive ; .0%": {
+  "value": 0.43795596872180903,
+  "text": "44%"
+ },
+ "tc1:stages/1/pct_change_median ; +.0%": {
+  "value": 0.0,
+  "text": "+0%"
+ },
+ "tc1:stages/1/usd_kw_at_from_median_left ; .0f": {
+  "value": 312.49578898538505,
+  "text": "312"
+ },
+ "tc1:stages/1/usd_kw_at_from_median_stayed ; .0f": {
+  "value": 117.70762790697674,
+  "text": "118"
+ },
+ "tc1:stages/2/months ; .0f": {
+  "value": 7.8,
+  "text": "8"
+ },
+ "tc1:stages/2/share_left_of_alive ; .0%": {
+  "value": 0.3247946853368076,
+  "text": "32%"
+ },
+ "tc1:stages/2/pct_change_median ; +.0%": {
+  "value": -0.07359626153337828,
+  "text": "-7%"
+ },
+ "tc1:stages/2/usd_kw_at_from_median_left ; .0f": {
+  "value": 172.53676883116884,
+  "text": "173"
+ },
+ "tc1:stages/2/usd_kw_at_from_median_stayed ; .0f": {
+  "value": 100.11396444444445,
+  "text": "100"
+ },
+ "tc1:restudy/stayed/share_down ; .0%": {
+  "value": 0.75,
+  "text": "75%"
+ },
+ "tc1:restudy/left_after_a_later_posting/share_down ; .0%": {
+  "value": 0.2727272727272727,
+  "text": "27%"
+ },
+ "tc1:restudy/pooled/median ; +.2f": {
+  "value": 0.12335113408649052,
+  "text": "+0.12"
+ },
+ "tc1:restudy/mw_share/left before any later posting ; .0%": {
+  "value": 0.31738211335113126,
+  "text": "32%"
+ },
+ "tc1:restudy/usd_kw_PH1_median/left before any later posting ; .0f": {
+  "value": 254.51074,
+  "text": "255"
+ },
+ "tc1:restudy/usd_kw_PH1_median/stayed ; .0f": {
+  "value": 132.129764,
+  "text": "132"
+ },
+ "pjm:SPP revisions (model central)|current process/pjm_online/mean ; .1f": {
+  "value": 108.15014,
+  "text": "108.2"
+ },
+ "pjm:PJM TC1 revisions|current process/pjm_online/mean ; .1f": {
+  "value": 97.78756000000001,
+  "text": "97.8"
+ },
+ "pjm:PJM TC1 revisions|current process/total/signed ; .1f": {
+  "value": 31.720180000000003,
+  "text": "31.7"
+ },
+ "pjm:PJM TC1 revisions|current process/total/months_result_to_agreement ; .0f": {
+  "value": 23.99942734248089,
+  "text": "24"
+ },
+ "pjm:PJM TC1 revisions|binding at first estimate, sign at first result/total/signed ; .1f": {
+  "value": 34.831360000000004,
+  "text": "34.8"
+ },
+ "pjm:PJM TC1 revisions|binding at first estimate, sign at first result/total/months_result_to_agreement ; .0f": {
+  "value": 0.0,
+  "text": "0"
+ },
+ "pjm:PJM TC1 revisions|binding at first estimate, sign at current-law date/total/signed ; .1f": {
+  "value": 29.63402,
+  "text": "29.6"
+ },
+ "pjm:PJM TC1 revisions|binding at first estimate, sign at current-law date/total/months_result_to_agreement ; .0f": {
+  "value": 24.012152355103378,
+  "text": "24"
+ },
+ "pjm:SPP revisions (model central)|binding after revised cost, sign at first result/diff_pjm_online/mean ; +.1f": {
+  "value": 20.798,
+  "text": "+20.8"
+ },
+ "pjm:PJM TC1 revisions|binding after revised cost, sign at first result/diff_pjm_online/mean ; +.1f": {
+  "value": 17.665059999999997,
+  "text": "+17.7"
+ },
+ "pjm:PJM TC1 revisions|binding after revised cost, sign at first result/total/signed ; .1f": {
+  "value": 38.5704,
+  "text": "38.6"
+ },
+ "pjm:PJM TC1 revisions|binding after revised cost, sign at first result/total/months_result_to_agreement ; .0f": {
+  "value": 0.0,
+  "text": "0"
+ },
+ "pjm:SPP revisions (model central)|binding after revised cost, sign at current-law date/diff_pjm_online/mean ; +.1f": {
+  "value": 2.1555400000000002,
+  "text": "+2.2"
+ },
+ "pjm:PJM TC1 revisions|binding after revised cost, sign at current-law date/diff_pjm_online/mean ; +.1f": {
+  "value": 1.0559799999999984,
+  "text": "+1.1"
+ },
+ "pjm:PJM TC1 revisions|binding after revised cost, sign at current-law date/total/signed ; .1f": {
+  "value": 32.89564,
+  "text": "32.9"
+ },
+ "pjm:PJM TC1 revisions|binding after revised cost, sign at current-law date/total/months_result_to_agreement ; .0f": {
+  "value": 24.01605129428705,
+  "text": "24"
+ },
+ "pjm:PJM TC1 revisions|binding at first estimate, sign at first result/total/months_request_to_agreement ; .0f": {
+  "value": 22.87157598391605,
+  "text": "23"
+ },
+ "pjm:PJM TC1 revisions|current process/total/months_request_to_agreement ; .0f": {
+  "value": 46.85749661684322,
+  "text": "47"
+ },
+ "pjm:SPP revisions (model central)|binding after revised cost, sign at first result/diff_pjm_online/mean - pjm:SPP revisions (model central)|binding at first estimate, sign at first result/diff_pjm_online/mean ; .1f": {
+  "value": 12.950779999999996,
+  "text": "13.0"
+ },
+ "pjm:PJM TC1 revisions|binding after revised cost, sign at first result/diff_pjm_online/mean - pjm:PJM TC1 revisions|binding at first estimate, sign at first result/diff_pjm_online/mean ; .1f": {
+  "value": 4.369579999999999,
+  "text": "4.4"
+ },
+ "pjm:SPP revisions (model central)|current process/total/left_first ; .0f": {
+  "value": 167.56712,
+  "text": "168"
+ },
+ "pjm:SPP revisions (model central)|current process/total/left_agreement ; .1f": {
+  "value": 0.8179600000000001,
+  "text": "0.8"
+ },
+ "pjm:SPP revisions (model central)|binding at first estimate, sign at first result/total/left_first - pjm:SPP revisions (model central)|current process/total/left_first ; .1f": {
+  "value": 8.878080000000011,
+  "text": "8.9"
+ },
+ "pjm:SPP revisions (model central)|current process/total/left_first - pjm:SPP revisions (model central)|binding after revised cost, sign at first result/total/left_first ; .1f": {
+  "value": 3.785999999999973,
+  "text": "3.8"
+ },
+ "pjm:PJM TC1 revisions|binding at first estimate, sign at first result/total/left_first - pjm:PJM TC1 revisions|current process/total/left_first ; .1f": {
+  "value": 3.3884000000000185,
+  "text": "3.4"
+ },
+ "pjm:SPP revisions (model central)|current process/by_type/Solar/left_first ; .0f": {
+  "value": 89.93888000000001,
+  "text": "90"
+ },
+ "pjm:SPP revisions (model central)|current process/by_type/Storage/left_first ; .0f": {
+  "value": 59.53791999999999,
+  "text": "60"
+ },
+ "pjm:SPP revisions (model central)|binding at first estimate, sign at first result/by_type/Solar/signed - pjm:SPP revisions (model central)|current process/by_type/Solar/signed ; +.1f": {
+  "value": -2.9203000000000046,
+  "text": "-2.9"
+ },
+ "pjm:SPP revisions (model central)|binding at first estimate, sign at first result/by_type/Storage/signed - pjm:SPP revisions (model central)|current process/by_type/Storage/signed ; +.1f": {
+  "value": 0.08943999999999974,
+  "text": "+0.1"
+ },
+ "pjm:SPP revisions (model central)|binding after revised cost, sign at first result/by_type/Solar/signed - pjm:SPP revisions (model central)|current process/by_type/Solar/signed ; +.1f": {
+  "value": 5.405999999999992,
+  "text": "+5.4"
+ },
+ "pjm:SPP revisions (model central)|binding after revised cost, sign at first result/by_type/Storage/signed - pjm:SPP revisions (model central)|current process/by_type/Storage/signed ; +.1f": {
+  "value": 1.9032,
+  "text": "+1.9"
+ },
+ "pjm:SPP revisions (model central)|binding after revised cost, sign at first result/by_type/Gas/signed - pjm:SPP revisions (model central)|current process/by_type/Gas/signed ; .1f": {
+  "value": 0.5749799999999996,
+  "text": "0.6"
+ },
+ "pjm:_meta/sweep_gap/PJM TC1 revisions/0 ; .0f": {
+  "value": 7.043020696584764,
+  "text": "7"
+ },
+ "pjm:sweep X=0 PJM TC1 revisions|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f": {
+  "value": 0.6699599999999987,
+  "text": "+0.7"
  },
  "sim7:sensitivity/g_2110/diff_low ; +.1f": {
-  "value": -7.058099999999991,
-  "text": "-7.1"
+  "value": -6.039999999999987,
+  "text": "-6.0"
  },
  "sim7:sensitivity/adopt_2106/diff_low ; +.1f": {
-  "value": 6.5358,
-  "text": "+6.5"
+  "value": 7.432400000000024,
+  "text": "+7.4"
  },
  "sim7:sensitivity/adopt_2106/diff_high ; +.1f": {
-  "value": -19.019699999999993,
-  "text": "-19.0"
+  "value": -17.575999999999993,
+  "text": "-17.6"
  },
  "sim7:sensitivity/g_2110/diff_high ; +.1f": {
-  "value": 17.343299999999992,
-  "text": "+17.3"
+  "value": 18.870400000000025,
+  "text": "+18.9"
  },
  "sim7:sensitivity/restudy_scale/diff_high ; +.1f": {
-  "value": -18.353500000000025,
-  "text": "-18.4"
+  "value": -17.053800000000024,
+  "text": "-17.1"
  },
  "sim7:sensitivity/kappa/diff_low ; +.1f": {
-  "value": -10.640199999999982,
-  "text": "-10.6"
+  "value": -9.37560000000002,
+  "text": "-9.4"
  },
  "sim7:sensitivity/kappa/diff_high ; +.1f": {
-  "value": -2.316399999999993,
-  "text": "-2.3"
+  "value": -1.483699999999999,
+  "text": "-1.5"
  },
  "sim7:sensitivity/tx_hosting_gw/diff_low ; +.1f": {
-  "value": -9.876900000000017,
-  "text": "-9.9"
+  "value": -8.893500000000017,
+  "text": "-8.9"
  },
  "sim7:sensitivity/tx_hosting_gw/diff_high ; +.1f": {
-  "value": -0.738800000000009,
-  "text": "-0.7"
+  "value": 0.42000000000001025,
+  "text": "+0.4"
  },
  "sim7:sensitivity/hosting_2109/diff_low ; +.1f": {
-  "value": -10.087299999999994,
-  "text": "-10.1"
+  "value": -9.035599999999988,
+  "text": "-9.0"
  },
  "sim7:sensitivity/hosting_2109/diff_high ; +.1f": {
-  "value": -0.6074999999999988,
-  "text": "-0.6"
+  "value": 0.4565000000000282,
+  "text": "+0.5"
  },
  "sim7:sensitivity/restudy_rho/diff_low ; +.1f": {
-  "value": -7.670699999999999,
-  "text": "-7.7"
+  "value": -6.772299999999984,
+  "text": "-6.8"
  },
  "sim7:sensitivity/restudy_rho/diff_high ; +.1f": {
-  "value": -3.2918999999999983,
-  "text": "-3.3"
+  "value": -2.345100000000002,
+  "text": "-2.3"
  },
  "sim7:sensitivity/scarcity_beta/diff_low ; +.1f": {
-  "value": -6.147499999999991,
-  "text": "-6.1"
+  "value": -5.205599999999987,
+  "text": "-5.2"
  },
  "sim7:sensitivity/scarcity_beta/diff_high ; +.1f": {
-  "value": -9.639500000000004,
-  "text": "-9.6"
+  "value": -8.274500000000007,
+  "text": "-8.3"
  },
  "sim7:sensitivity/entry_wait_elast/diff_low ; +.1f": {
-  "value": -8.499099999999975,
-  "text": "-8.5"
+  "value": -7.587300000000004,
+  "text": "-7.6"
  },
  "sim7:sensitivity/entry_wait_elast/diff_high ; +.1f": {
-  "value": -4.5647999999999795,
-  "text": "-4.6"
+  "value": -3.4324000000000296,
+  "text": "-3.4"
  },
  "sim7:sensitivity/restudy_months/diff_low ; +.1f": {
-  "value": -8.46019999999998,
-  "text": "-8.5"
+  "value": -7.423799999999977,
+  "text": "-7.4"
  },
  "sim7:sensitivity/restudy_months/diff_high ; +.1f": {
-  "value": -6.9162000000000035,
-  "text": "-6.9"
+  "value": -5.860799999999983,
+  "text": "-5.9"
  },
  "sim7:sensitivity/planned_share_2106/diff_low ; +.1f": {
-  "value": -7.5339,
-  "text": "-7.5"
+  "value": -6.504899999999992,
+  "text": "-6.5"
  },
  "sim7:sensitivity/planned_share_2106/diff_high ; +.1f": {
-  "value": -6.388899999999984,
-  "text": "-6.4"
+  "value": -5.340099999999973,
+  "text": "-5.3"
  },
  "sim7:sensitivity/fee_mult_2106/diff_low ; +.1f": {
-  "value": -6.627599999999996,
-  "text": "-6.6"
+  "value": -5.53399999999998,
+  "text": "-5.5"
  },
  "sim7:sensitivity/fee_mult_2106/diff_high ; +.1f": {
-  "value": -7.4656000000000065,
-  "text": "-7.5"
+  "value": -6.442399999999981,
+  "text": "-6.4"
  },
  "sim7:sensitivity/lag_2106/diff_low ; +.1f": {
-  "value": -7.058099999999991,
-  "text": "-7.1"
+  "value": -6.039999999999987,
+  "text": "-6.0"
  },
  "sim7:sensitivity/lag_2106/diff_high ; +.1f": {
-  "value": -7.058099999999991,
-  "text": "-7.1"
+  "value": -6.039999999999987,
+  "text": "-6.0"
  },
  "sim7:sensitivity/kappa/law_low ; .0f": {
-  "value": 1064.7016,
+  "value": 1064.5232,
   "text": "1065"
  },
  "sim7:sensitivity/kappa/law_high ; .0f": {
-  "value": 915.7097000000001,
-  "text": "916"
+  "value": 915.1188,
+  "text": "915"
  },
  "sim7:planned_tx_sensitivity/with SPP's 2025 ITP and PJM's 2025 RTEP/baaja ; +.1f": {
-  "value": -6.348799999999983,
-  "text": "-6.3"
+  "value": -5.317200000000014,
+  "text": "-5.3"
  },
  "sim7:planned_tx_sensitivity/with SPP's 2025 ITP and PJM's 2025 RTEP/every_rto ; +.1f": {
-  "value": -18.54339999999998,
-  "text": "-18.5"
+  "value": -17.071700000000003,
+  "text": "-17.1"
  },
  "sim7:planned_tx_sensitivity/left out/baaja ; +.1f": {
-  "value": -9.062400000000007,
-  "text": "-9.1"
+  "value": -8.218900000000001,
+  "text": "-8.2"
  },
  "sim7:planned_tx_sensitivity/left out/every_rto ; +.1f": {
-  "value": -23.775800000000004,
-  "text": "-23.8"
+  "value": -22.594299999999993,
+  "text": "-22.6"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/bands/GW new/p50 ; +.1f": {
-  "value": 3.038000000000011,
-  "text": "+3.0"
+  "value": 4.194000000000017,
+  "text": "+4.2"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/bands/GW new/p5 ; +.1f": {
-  "value": -32.866899999999994,
-  "text": "-32.9"
+  "value": -31.048399999999933,
+  "text": "-31.0"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/bands/GW new/p95 ; +.1f": {
-  "value": 30.469200000000015,
-  "text": "+30.5"
+  "value": 32.48840000000002,
+  "text": "+32.5"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/variance/GW new/top/0/1 ; .0%": {
-  "value": 0.22673181443977494,
+  "value": 0.22899903330476373,
   "text": "23%"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/variance/GW new/top/1/1 ; .0%": {
-  "value": 0.22354251888886953,
+  "value": 0.22061980216557042,
   "text": "22%"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/variance/GW new/top/2/1 ; .0%": {
-  "value": 0.12673467205990485,
-  "text": "13%"
+  "value": 0.12190824871717189,
+  "text": "12%"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/by_adoption/no RTO adopts/p50 ; +.1f": {
-  "value": 13.839999999999975,
-  "text": "+13.8"
+  "value": 13.71999999999997,
+  "text": "+13.7"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/by_adoption/no RTO adopts/p5 ; +.1f": {
-  "value": 2.5287999999999444,
-  "text": "+2.5"
+  "value": 3.0928000000000395,
+  "text": "+3.1"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/by_adoption/no RTO adopts/p95 ; +.1f": {
-  "value": 34.358,
-  "text": "+34.4"
+  "value": 34.95719999999998,
+  "text": "+35.0"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/by_adoption/some adopt/p50 ; +.1f": {
-  "value": 2.3120000000000687,
-  "text": "+2.3"
+  "value": 3.437999999999988,
+  "text": "+3.4"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/by_adoption/some adopt/p5 ; +.1f": {
-  "value": -28.159999999999947,
-  "text": "-28.2"
+  "value": -26.72650000000002,
+  "text": "-26.7"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/by_adoption/some adopt/p95 ; +.1f": {
-  "value": 30.105899999999924,
-  "text": "+30.1"
+  "value": 31.62580000000011,
+  "text": "+31.6"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/by_adoption/every RTO adopts/p50 ; +.1f": {
-  "value": -7.938000000000073,
-  "text": "-7.9"
+  "value": -5.530000000000001,
+  "text": "-5.5"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/by_adoption/every RTO adopts/p5 ; +.1f": {
-  "value": -52.43479999999999,
-  "text": "-52.4"
+  "value": -51.41799999999994,
+  "text": "-51.4"
  },
  "unc:grid agents (Phase 2), their assumptions drawn/by_adoption/every RTO adopts/p95 ; +.1f": {
-  "value": 23.066000000000024,
-  "text": "+23.1"
+  "value": 25.005600000000012,
+  "text": "+25.0"
  },
  "unc:grid dials at 0 (data-sized provisions)/bands/GW new/p50 ; +.1f": {
-  "value": 7.967000000000056,
-  "text": "+8.0"
+  "value": 11.353000000000094,
+  "text": "+11.4"
  },
  "unc:grid dials at 0 (data-sized provisions)/bands/GW new/p5 ; +.1f": {
-  "value": 4.580500000000052,
-  "text": "+4.6"
+  "value": 6.874199999999991,
+  "text": "+6.9"
  },
  "unc:grid dials at 0 (data-sized provisions)/bands/GW new/p95 ; +.1f": {
-  "value": 13.128499999999992,
-  "text": "+13.1"
+  "value": 19.622399999999963,
+  "text": "+19.6"
  },
  "unc:grid dials at 0 (data-sized provisions)/variance/GW new/top/0/1 ; .0%": {
-  "value": 0.520914069980868,
-  "text": "52%"
+  "value": 0.72402480372386,
+  "text": "72%"
+ },
+ "sim1:scenarios/only Sec.2213 renewable rights-of-way/diff_vs_baseline/GW Renewable (new)/mean ; .1f": {
+  "value": 2.661240000000006,
+  "text": "2.7"
+ },
+ "sim1:scenarios/only Sec.2213 renewable rights-of-way/diff_vs_baseline/GW Storage/mean ; .1f": {
+  "value": 4.7008,
+  "text": "4.7"
  },
  "unc:grid dials across their ranges/bands/GW new/p50 ; +.1f": {
-  "value": 33.490000000000066,
-  "text": "+33.5"
+  "value": 36.64399999999996,
+  "text": "+36.6"
  },
  "unc:grid dials across their ranges/bands/GW new/p5 ; +.1f": {
-  "value": 6.4629000000001104,
-  "text": "+6.5"
+  "value": 8.95390000000011,
+  "text": "+9.0"
  },
  "unc:grid dials across their ranges/bands/GW new/p95 ; +.1f": {
-  "value": 188.65829999999983,
-  "text": "+188.7"
+  "value": 193.17279999999985,
+  "text": "+193.2"
  },
  "unc:grid dials across their ranges/variance/GW new/top/0/1 ; .0%": {
-  "value": 0.7644718151941241,
-  "text": "76%"
+  "value": 0.7687507062908433,
+  "text": "77%"
  },
  "cal:grid_fit/cost_completion/ISO/zero/0 ; .3f": {
-  "value": 0.7708812579467138,
-  "text": "0.771"
+  "value": 0.7704936072634374,
+  "text": "0.770"
  },
  "cal:grid_fit/cost_completion/ISO/zero/1 ; .3f": {
   "value": 0.7722480871056785,
@@ -1200,8 +1500,8 @@
   "text": "0.493"
  },
  "cal:grid_fit/completion/Storage|ERCOT/0 ; .1%": {
-  "value": 0.15850485148142401,
-  "text": "15.9%"
+  "value": 0.156004851481424,
+  "text": "15.6%"
  },
  "cal:grid_fit/completion/Storage|ERCOT/1 ; .1%": {
   "value": 0.11718880516057378,
@@ -1216,7 +1516,7 @@
   "text": "13.7%"
  },
  "cal:grid_fit/withdrawn_by_month/MISO/60/0 ; .2f": {
-  "value": 0.7439187392137215,
+  "value": 0.7435553258806908,
   "text": "0.74"
  },
  "cal:grid_fit/withdrawn_by_month/MISO/60/1 ; .2f": {
@@ -1224,7 +1524,7 @@
   "text": "0.62"
  },
  "cal:grid_fit/withdrawn_by_month/SPP/24/0 ; .2f": {
-  "value": 0.1516727119749726,
+  "value": 0.15154771197497258,
   "text": "0.15"
  },
  "cal:grid_fit/withdrawn_by_month/SPP/24/1 ; .2f": {
@@ -1232,27 +1532,27 @@
   "text": "0.23"
  },
  "cal:grid_fit/cost_completion/ISO/by_bin/0 ; .2f": {
-  "value": 0.6359801972991155,
+  "value": 0.6357185750178134,
   "text": "0.64"
  },
  "cal:grid_fit/cost_completion/ISO/by_bin/1 ; .2f": {
-  "value": 0.2933379418957015,
+  "value": 0.2939057690724268,
   "text": "0.29"
  },
  "cal:grid_fit/cost_completion/ISO/by_bin/2 ; .2f": {
-  "value": 0.15765276559582186,
+  "value": 0.157557190274597,
   "text": "0.16"
  },
  "cal:grid_fit/cost_completion/ISO/by_bin/3 ; .2f": {
-  "value": 0.09186595183118924,
+  "value": 0.09222392795421042,
   "text": "0.09"
  },
  "cal:grid_fit/cost_completion/ISO/by_bin/4 ; .2f": {
-  "value": 0.04913776919494806,
+  "value": 0.04865228803112294,
   "text": "0.05"
  },
  "cal:grid_fit/cost_completion/ISO/by_bin/5 ; .2f": {
-  "value": 0.014259085681839565,
+  "value": 0.014502961598977243,
   "text": "0.01"
  },
  "cal:grid_fit/cost_completion/ISO/lbnl_by_bin/0 ; .2f": {
@@ -1280,7 +1580,7 @@
   "text": "0.07"
  },
  "back:model/agents/national/Solar/2018..2025 ; .1f": {
-  "value": 86.71860000000001,
+  "value": 86.655,
   "text": "86.7"
  },
  "back:eia/national/Solar/2018..2025 ; .1f": {
@@ -1288,15 +1588,15 @@
   "text": "127.2"
  },
  "back:model/agents/national/Onshore wind/2018..2025 ; .1f": {
-  "value": 59.8416,
-  "text": "59.8"
+  "value": 59.6752,
+  "text": "59.7"
  },
  "back:eia/national/Onshore wind/2018..2025 ; .1f": {
   "value": 71.75280000000001,
   "text": "71.8"
  },
  "back:model/agents/national/Gas/2018..2025 ; .1f": {
-  "value": 55.89959999999999,
+  "value": 55.8996,
   "text": "55.9"
  },
  "back:eia/national/Gas/2018..2025 ; .1f": {
@@ -1304,31 +1604,31 @@
   "text": "69.3"
  },
  "back:model/agents/national/Storage/2018..2025 ; .1f": {
-  "value": 18.4808,
-  "text": "18.5"
+  "value": 18.3144,
+  "text": "18.3"
  },
  "back:eia/national/Storage/2018..2025 ; .1f": {
   "value": 43.1231,
   "text": "43.1"
  },
  "back:model/exogenous/national/Solar/2018..2025 ; .1f": {
-  "value": 104.0814,
-  "text": "104.1"
+  "value": 104.28280000000001,
+  "text": "104.3"
  },
  "back:model/exogenous/national/Storage/2018..2025 ; .1f": {
-  "value": 46.4256,
-  "text": "46.4"
+  "value": 46.2384,
+  "text": "46.2"
  },
  "back:regional_error/agents ; .2f": {
-  "value": 0.5241830805317863,
-  "text": "0.52"
+  "value": 0.5257006722894821,
+  "text": "0.53"
  },
  "back:regional_error/exogenous ; .2f": {
-  "value": 0.4170583726522064,
+  "value": 0.4191571966049483,
   "text": "0.42"
  },
  "back:model/agents/region/Solar/MISO + back:model/agents/region/Onshore wind/MISO + back:model/agents/region/Gas/MISO + back:model/agents/region/Storage/MISO ; .1f": {
-  "value": 23.3822,
+  "value": 23.3832,
   "text": "23.4"
  },
  "back:eia/region/Solar/MISO + back:eia/region/Onshore wind/MISO + back:eia/region/Gas/MISO + back:eia/region/Storage/MISO ; .1f": {
@@ -1336,7 +1636,7 @@
   "text": "46.8"
  },
  "back:model/agents/region/Storage/PJM ; .1f": {
-  "value": 3.9311999999999996,
+  "value": 3.8999999999999995,
   "text": "3.9"
  },
  "back:eia/region/Storage/PJM ; .1f": {
@@ -1439,20 +1739,40 @@
   "value": 0.03296703296703297,
   "text": "3%"
  },
+ "cal:grid_fit/cost_completion/ISO/by_bin/0 ; .0%": {
+  "value": 0.6357185750178134,
+  "text": "64%"
+ },
+ "cal:grid_fit/cost_completion/ISO/by_bin/1 ; .0%": {
+  "value": 0.2939057690724268,
+  "text": "29%"
+ },
+ "cal:grid_fit/cost_completion/ISO/lbnl_by_bin/0 ; .0%": {
+  "value": 0.795774647887324,
+  "text": "80%"
+ },
+ "cal:grid_fit/cost_completion/ISO/lbnl_by_bin/1 ; .0%": {
+  "value": 0.6659663865546218,
+  "text": "67%"
+ },
  "sim7:timing/BAAJA/1/mean ; .1f": {
-  "value": 0.04716000000000065,
+  "value": 0.04816000000000002,
   "text": "0.0"
  },
  "sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW Renewable (new)/mean + sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW Storage/mean ; +.1f": {
-  "value": 5.5910999999999955,
-  "text": "+5.6"
+  "value": 6.349700000000001,
+  "text": "+6.3"
  },
  "sim7:results/BAAJA/diff_vs_baseline/GW Renewable (new)/mean + sim7:results/BAAJA/diff_vs_baseline/GW Storage/mean ; +.1f": {
-  "value": -11.51232,
-  "text": "-11.5"
+  "value": -10.585259999999998,
+  "text": "-10.6"
  },
  "sim7:results/BAAJA, Sec.2106 adopted by every RTO/diff_vs_baseline/GW Renewable (new)/mean + sim7:results/BAAJA, Sec.2106 adopted by every RTO/diff_vs_baseline/GW Storage/mean ; +.1f": {
-  "value": -25.71006,
-  "text": "-25.7"
+  "value": -24.60736,
+  "text": "-24.6"
+ },
+ "tc1:restudy/left_after_a_later_posting/median ; .2f": {
+  "value": 0.36548113237410984,
+  "text": "0.37"
  }
 }

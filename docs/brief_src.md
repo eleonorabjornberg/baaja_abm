@@ -1,6 +1,6 @@
 # What BAAJA would do to US electricity supply: a simulation of permitting, courts and the interconnection queue
 
-*Methods and results brief, 29 November 2026. Model, data and code: this repository. Full model description:
+*Methods and results brief, 1 December 2026. Model, data and code: this repository. Full model description:
 [`docs/ODD.md`](ODD.md). Section map of the bill: [`docs/bill_question_map.md`](bill_question_map.md). Every model
 number in this brief is generated from the results files by `baaja/brief_numbers.py` from the template
 `docs/brief_src.md`.*
@@ -69,8 +69,11 @@ signing at once changes PJM's capacity online by 2041 by
 {{pjm:SPP revisions (model central)|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f}} GW
 with SPP's revisions and
 {{pjm:PJM TC1 revisions|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f}} GW with PJM's.
-The binding decision at the first estimate stops costing capacity once current law's wait from first result to
-agreement exceeds about {{pjm:_meta/break_even/SPP revisions (model central) ; .0f}} months on SPP's revisions.
+If requests instead sign when they would today, the same rule gives
+{{pjm:SPP revisions (model central)|binding at first estimate, sign at current-law date/diff_pjm_online/mean ; +.1f}} and
+{{pjm:PJM TC1 revisions|binding at first estimate, sign at current-law date/diff_pjm_online/mean ; +.1f}} GW, so the gain is the time saved. On SPP's
+revisions that time outweighs the requests lost once the current wait from first result to agreement exceeds about
+{{pjm:_meta/break_even/SPP revisions (model central) ; .0f}} months; on PJM's it does at every wait I tested.
 
 Little changes before 2033. The bill gives FERC 18 months for the rule and RTOs two years from enactment to file; at
 Order No. 2023's pace a first compliance order would come 35 to 38 months after enactment, and the model starts
@@ -591,7 +594,60 @@ separately, from PJM's pooled changes:
 | binding after revised cost, sign at first result | {{pjm:SPP revisions (model central)|binding after revised cost, sign at first result/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at first result/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at first result/total/signed ; .1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at first result/total/months_result_to_agreement ; .0f}} |
 | binding after revised cost, sign at current-law date | {{pjm:SPP revisions (model central)|binding after revised cost, sign at current-law date/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at current-law date/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at current-law date/total/signed ; .1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at current-law date/total/months_result_to_agreement ; .0f}} |
 
-CASE_TEXT
+The signing date does most of the work. Every design that signs at the first result adds capacity. With the
+agreement at the date it would come under the current process, binding at the first estimate gives
+{{pjm:SPP revisions (model central)|binding at first estimate, sign at current-law date/diff_pjm_online/mean ; +.1f}} GW on SPP's revisions and
+{{pjm:PJM TC1 revisions|binding at first estimate, sign at current-law date/diff_pjm_online/mean ; +.1f}} GW on PJM's, and binding after the revised cost
+{{pjm:SPP revisions (model central)|binding after revised cost, sign at current-law date/diff_pjm_online/mean ; +.1f}} and
+{{pjm:PJM TC1 revisions|binding after revised cost, sign at current-law date/diff_pjm_online/mean ; +.1f}} GW. Signing at the first result saves the
+{{pjm:PJM TC1 revisions|current process/total/months_result_to_agreement ; .0f}} months between first result and agreement, so that a request
+that signs reaches its agreement
+{{pjm:PJM TC1 revisions|binding at first estimate, sign at first result/total/months_request_to_agreement ; .0f}} months after it applies
+instead of {{pjm:PJM TC1 revisions|current process/total/months_request_to_agreement ; .0f}}, and that is where the capacity comes from.
+
+Which cost the decision follows matters next. When requests sign at once, binding after the revised cost adds
+{{pjm:SPP revisions (model central)|binding after revised cost, sign at first result/diff_pjm_online/mean - pjm:SPP revisions (model central)|binding at first estimate, sign at first result/diff_pjm_online/mean ; .1f}} GW more
+than binding at the first estimate on SPP's revisions and
+{{pjm:PJM TC1 revisions|binding after revised cost, sign at first result/diff_pjm_online/mean - pjm:PJM TC1 revisions|binding at first estimate, sign at first result/diff_pjm_online/mean ; .1f}} GW more
+on PJM's. The difference is in who leaves. Under the current process,
+{{pjm:SPP revisions (model central)|current process/total/left_first ; .0f}} GW of the cohort's requests leave at the first result and
+{{pjm:SPP revisions (model central)|current process/total/left_agreement ; .1f}} GW more at the agreement stage (SPP revisions). Binding
+at the first estimate adds
+{{pjm:SPP revisions (model central)|binding at first estimate, sign at first result/total/left_first - pjm:SPP revisions (model central)|current process/total/left_first ; .1f}} GW
+to the first exit, requests that the re-study would have kept; binding after the revised cost removes
+{{pjm:SPP revisions (model central)|current process/total/left_first - pjm:SPP revisions (model central)|binding after revised cost, sign at first result/total/left_first ; .1f}} GW
+from it. On PJM's revisions, where the median request's estimate rises at the re-study, the first estimate loses less
+({{pjm:PJM TC1 revisions|binding at first estimate, sign at first result/total/left_first - pjm:PJM TC1 revisions|current process/total/left_first ; .1f}} GW
+more leave), and more requests sign than under the current process
+({{pjm:PJM TC1 revisions|binding at first estimate, sign at first result/total/signed ; .1f}} against
+{{pjm:PJM TC1 revisions|current process/total/signed ; .1f}} GW).
+
+Solar carries most of the effect, because it is most of what leaves at the first result
+({{pjm:SPP revisions (model central)|current process/by_type/Solar/left_first ; .0f}} of the
+{{pjm:SPP revisions (model central)|current process/total/left_first ; .0f}} GW under the current process, with storage
+{{pjm:SPP revisions (model central)|current process/by_type/Storage/left_first ; .0f}} GW). On SPP's revisions, binding at the first estimate
+and signing at once changes the solar that signs by
+{{pjm:SPP revisions (model central)|binding at first estimate, sign at first result/by_type/Solar/signed - pjm:SPP revisions (model central)|current process/by_type/Solar/signed ; +.1f}} GW
+and storage by
+{{pjm:SPP revisions (model central)|binding at first estimate, sign at first result/by_type/Storage/signed - pjm:SPP revisions (model central)|current process/by_type/Storage/signed ; +.1f}} GW;
+binding after the revised cost changes them by
+{{pjm:SPP revisions (model central)|binding after revised cost, sign at first result/by_type/Solar/signed - pjm:SPP revisions (model central)|current process/by_type/Solar/signed ; +.1f}} and
+{{pjm:SPP revisions (model central)|binding after revised cost, sign at first result/by_type/Storage/signed - pjm:SPP revisions (model central)|current process/by_type/Storage/signed ; +.1f}} GW.
+Gas and wind change by {{pjm:SPP revisions (model central)|binding after revised cost, sign at first result/by_type/Gas/signed - pjm:SPP revisions (model central)|current process/by_type/Gas/signed ; .1f}} GW or less in every design. Fewer solar requests sign under the first design and
+PJM still gains capacity by 2041, because those that sign do so two years sooner. Every technology's figures are in
+`results/pjm_case.md`.
+
+The trade-off has a threshold. Binding at the first estimate and signing at once adds capacity in PJM only if the
+current process takes long enough from first result to agreement for the time saved to outweigh the requests lost.
+Varying that span in both arms of the comparison, the break-even is about
+{{pjm:_meta/break_even/SPP revisions (model central) ; .0f}} months on SPP's revisions. On PJM's pooled revisions the design does not lose capacity at any
+span I tested, down to the {{pjm:_meta/sweep_gap/PJM TC1 revisions/0 ; .0f}} months of the calibrated model
+({{pjm:sweep X=0 PJM TC1 revisions|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f}} GW there). TC1's
+{{pjm:_meta/restudy_months_pjm ; .0f}} months are above both. A rule that binds at the first estimate is therefore worth more in an RTO
+whose re-studies are slow. Where the first result comes within about a year of the agreement it would cost capacity,
+unless the re-studies mostly raise costs.
+
+## 5. What drives the result
 
 
 Two analyses answer this. The first moves one assumption at a time to the low and high end of its range, holding the
