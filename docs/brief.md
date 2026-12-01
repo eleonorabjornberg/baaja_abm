@@ -19,7 +19,7 @@ moves every date below by the same amount. Current law brings about
 983 GW of new capacity online by then.
 
 Whether the bill adds capacity or removes it depends on how its interconnection reform is read, and the statute does
-not settle that. Sec.2106 requires the study process of each regional transmission organization (RTO) to have "a single decision point" (new Federal Power Act
+not settle that. Sec.2106 requires the study process of each RTO to have "a single decision point" (new Federal Power Act
 s.228(a)(3)(A)) without saying what that point replaces. The commentaries I found do not settle it either: the
 Institute for Progress, writing on the introduced text, describes it as the point "at which developers must decide to
 either move forward or withdraw from the queue" without saying which study result it follows (Mackenzie 2026), and
@@ -245,11 +245,14 @@ upfront, fixed, subregional, per-megawatt fee" (new FPA s.228(a)(2)(B)) and esta
 single decision point; (B) meaningful and nonrefundable financial security; and (C) withdrawal penalties after the
 determination of total costs of interconnection and any limitations from contingencies are provided to the customer
 that are sufficient to deter speculative projects" (s.228(a)(3)). The statute does not say what the single decision
-point removes, and the result turns on it. I model three readings. In the central one, the single decision point
+point removes, and the result turns on it. I model four readings. In the central one, the single decision point
 removes the re-study round for every request made after the rule in an RTO whose process changes: requests decide
 once, at their first result and its cost, and those that stay sign then. In the second, only requests at published
 locations, whose cost is fixed, skip the round, and the rest keep it (with the shorter hold after an adverse result), since "any limitations from contingencies" may
-still have to be studied. In the third, the round's cost changes still happen but are known at the single decision.
+still have to be studied. In the third, the round's cost changes still happen but are known at the single decision,
+and requests that stay sign then. The fourth is the third with the agreement where it comes under current law, which
+separates the value of the revised cost from the value of signing sooner. In the PJM case study (section 4.7) I run
+the first and third readings with each signing date, in PJM alone.
 The cost that other requests' withdrawals would have shifted onto those who stay is assumed to be covered by forfeited
 security and penalties, which the model does not check.
 
@@ -285,7 +288,9 @@ All inputs are public. Sources, retrieval dates and file hashes are in `data/SOU
 - Interconnection: LBNL *Queued Up* workbook (requests through 2025) and LBNL interconnection-cost studies for MISO,
   PJM, SPP, NYISO, ISO-NE and non-ISO balancing areas (used for the Southeast and West). SPP's DISIS results
   workbooks for clusters 2016-2 to 2023-1, every posting (the re-study round). PJM's planning-queue export and ERCOT's
-  monthly Generator Interconnection Status reports (December 2018-2025 and October 2026), used as checks. The CAISO,
+  monthly Generator Interconnection Status reports (December 2018-2025 and October 2026), used as checks. PJM's
+  Transition Cycle 1 System Impact Study executive summaries at Phase I, II, III and the final retool (the case study
+  in section 4.7, `data/pjm_tc1.json`). The CAISO,
   MISO and NYISO queue files were downloaded for cross-checks but are not used.
 - Transmission plans: MISO MTEP25 Chapter 2 (Regional/Long Range Transmission Planning), SPP's 2025 Integrated
   Transmission Plan and PJM's 2025 Regional Transmission Expansion Plan.
@@ -552,7 +557,7 @@ This section asks one design question of one RTO's data: which cost information 
 decision to stay becomes binding, and when should it sign? PJM's Transition Cycle 1 (TC1) is the first cycle of its
 reformed process, and PJM posted a System Impact Study for the same requests four times: Phase I (May 2024), Phase II
 (December 2024), Phase III (September 2025) and the final retool (May 2026), 24
-months from first to last (`data/pjm_tc1.json`, built by `data/extract_pjm_tc1.py`). I follow the
+months from first to last (PJM 2024-26; `data/pjm_tc1.json`, built by `data/extract_pjm_tc1.py`). I follow the
 306 requests in the Phase I posting (62.6 GW). A request missing from a later
 posting has left; it stays in the cohort denominator, and its later costs are recorded as missing, not zero. One wind
 request, AE1-114, shows the pattern of the requests that stayed: PJM's planning-level estimate of its upgrade cost
@@ -575,7 +580,7 @@ after a later posting +0.37
 (27% fell), and the two pooled
 +0.12. The other 32% of the
 capacity left after Phase I, at a median $255/kW
-against $132/kW for the requests that stayed, and its later cost is not
+against $132/kW for the requests still in the final retool, and its later cost is not
 observed. SPP's re-study shock in the central case uses requests that stayed; PJM's pooled changes are the other end
 of what the postings can show.
 
@@ -992,6 +997,10 @@ python run.py --decomposition --runs 100
 ```
 
 ```bash
+python run.py --pjm-case --runs 100
+```
+
+```bash
 python run.py --brief-figures
 ```
 
@@ -1005,11 +1014,12 @@ python -m pytest -q
 
 `--all` recalibrates, runs the 2010-25 backcast and all seven simulations, and writes `results/*.md|json` and
 `figures/`; `--decomposition` writes `results/sec2106_decomposition.md|json`, the readings and breakdown of Sec.2106
-in sections 4.1 and 4.3 to 4.5. `python -m baaja.brief_numbers` writes this brief from `docs/brief_src.md`, and
+in sections 4.1 and 4.3 to 4.5; `--pjm-case` writes `results/pjm_case.md|json`, the experiments in section 4.7.
+`python -m baaja.brief_numbers` writes this brief from `docs/brief_src.md`, and
 `tests/test_brief_numbers.py` fails if the brief does not match the current results. Runs are seeded, so the same
 commands reproduce the committed results. Every parameter is tagged in `baaja/params.py` as data (with source) or
 assumption (with range). Raw downloads are not committed; extractors in `data/` rebuild the JSON summaries from them
-(`extract_spp_restudy.py` for the re-study round, `extract_pu_share.py` for the public-utility share, and
+(`extract_spp_restudy.py` for the re-study round, `extract_pjm_tc1.py` for PJM's TC1 postings, `extract_pu_share.py` for the public-utility share, and
 `planned_tx.json` for approved transmission), and `data/SOURCES.md` lists where each file comes from.
 
 ## References
@@ -1077,6 +1087,10 @@ Carmel, IN: MISO.
 North American Electric Reliability Corporation (2026). *2025 Long-Term Reliability Assessment* (January 2026,
 errata February 2026). Atlanta: NERC.
 https://www.nerc.com/pa/RAPA/ra/Reliability%20Assessments%20DL/NERC_LTRA_2025.pdf
+
+PJM Interconnection (2024-26). Transition Cycle 1 System Impact Study executive summaries: Phase I (16 May 2024),
+Phase II (18 December 2024), Phase III (18 September 2025) and Final Retool (14 May 2026); cycle and service request
+status page. https://www.pjm.com/planning/m/cycle-service-request-status
 
 PJM Interconnection (2026a, 17 April). *2025 Regional Transmission Expansion Plan.* Audubon, PA: PJM.
 https://www.pjm.com/planning
