@@ -13,6 +13,7 @@ A placeholder is one or more paths joined by " - " or " + ", then " ; " and a Py
     unc  results/uncertainty.json           cal  results/calibration.json
     back results/backcast.json          spp  data/spp_restudy.json
     pjm  results/pjm_case.json          tc1  data/pjm_tc1.json
+    sim1 results/sim1_permitting.json
 
 `python -m baaja.brief_numbers` writes docs/brief.md from the template and results/brief_numbers.json (every
 placeholder and its value). tests/test_brief_numbers.py fails if docs/brief.md is not the rendering of the template
@@ -25,7 +26,8 @@ import re
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 FILES = dict(sim7="results/sim7_grid_agents.json", dec="results/sec2106_decomposition.json",
              unc="results/uncertainty.json", cal="results/calibration.json", back="results/backcast.json",
-             spp="data/spp_restudy.json", pjm="results/pjm_case.json", tc1="data/pjm_tc1.json")
+             spp="data/spp_restudy.json", pjm="results/pjm_case.json", tc1="data/pjm_tc1.json",
+             sim1="results/sim1_permitting.json")
 SRC = os.path.join(ROOT, "docs", "brief_src.md")
 OUT = os.path.join(ROOT, "docs", "brief.md")
 NUMS = os.path.join(ROOT, "results", "brief_numbers.json")
@@ -104,6 +106,14 @@ def main():
     left = typed_numbers()
     if left:
         print("typed by hand (use placeholders):", left)
+    note = os.path.join(ROOT, "docs", "pjm_note_src.md")    # the two-page PJM note, same placeholders
+    if os.path.exists(note):
+        out, n2 = render(note)
+        open(os.path.join(ROOT, "docs", "pjm_note.md"), "w").write(out)
+        print(f"docs/pjm_note.md: {len(n2)} numbers from results")
+        left = typed_numbers(note)
+        if left:
+            print("typed by hand in the note (use placeholders):", left)
 
 
 if __name__ == "__main__":

@@ -665,7 +665,10 @@ In the simpler model, with Sec.2106 and Sec.2110 at zero, the result is a median
 [{{unc:grid dials at 0 (data-sized provisions)/bands/GW new/p5 ; +.1f}},
 {{unc:grid dials at 0 (data-sized provisions)/bands/GW new/p95 ; +.1f}}], and
 {{unc:grid dials at 0 (data-sized provisions)/variance/GW new/top/0/1 ; .0%}} of its variance comes from one assumption:
-the share of new applications for rights-of-way on federal land whose Sec.2213 intake deadlines are met. When that
+the share of new applications for rights-of-way on federal land whose Sec.2213 intake deadlines are met. In that
+model Sec.2213 alone adds {{sim1:scenarios/only Sec.2213 renewable rights-of-way/diff_vs_baseline/GW Renewable (new)/mean ; .1f}} GW of renewables and
+{{sim1:scenarios/only Sec.2213 renewable rights-of-way/diff_vs_baseline/GW Storage/mean ; .1f}} GW of storage; the storage part rests on Sec.2213(d), which adds "or store" to the
+eligible-project definition, and is zero if storage is read as outside it. When that
 model's study-time cuts for Sec.2106 (zero to ERCOT's pace) and Sec.2110 (0 to 5%) are instead drawn across their
 ranges, the range becomes
 {{unc:grid dials across their ranges/bands/GW new/p50 ; +.1f}} GW
@@ -772,9 +775,16 @@ model against {{sim7:operators/PJM/holdout/2020/data_share ; .0%}} in LBNL's dat
 
 What follows for the result. The Sec.2106 effect is a difference from the same current-law run, which removes errors
 in the level but not errors in how completion responds to cost and waiting. The model's completion responds too
-steeply to cost, which inflates the loss on the first-result reading and the gain on the reading that keeps the
-re-studied cost as well; the re-study changes come from one RTO and lean toward falls; and the regional result rests in
-part on fitted values that are corners. The headline comes from the variant that validates worse by region. I use it
+steeply to cost (in the two lowest cost bins it falls from {{cal:grid_fit/cost_completion/ISO/by_bin/0 ; .0%}} to
+{{cal:grid_fit/cost_completion/ISO/by_bin/1 ; .0%}}, against {{cal:grid_fit/cost_completion/ISO/lbnl_by_bin/0 ; .0%}}
+to {{cal:grid_fit/cost_completion/ISO/lbnl_by_bin/1 ; .0%}} in LBNL's data), which inflates the loss on the
+first-result reading and the gain on the reading that keeps the re-studied cost as well. The re-study changes come
+from SPP alone, before Order No. 2023, and from the requests still there at a later posting;
+{{spp:after_P2/survivors/left before any later posting/mw_share ; .0%}} of the capacity left before SPP posted a
+revised cost for it. PJM's TC1 postings show that adding the requests that left after a later posting reverses the
+median change (section 4.7), so the central case's re-study shock likely overstates what a re-study saves. I have
+not found successive postings for a cluster studied under an Order No. 2023 compliance process. The regional result
+rests in part on fitted values that are corners. The headline comes from the variant that validates worse by region. I use it
 because the simpler model cannot represent Sec.2106; the simpler model's figure for the permitting and court
 provisions is the better-validated part of the result. The uncertainty intervals include none of this.
 
