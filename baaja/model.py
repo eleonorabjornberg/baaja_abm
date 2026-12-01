@@ -91,13 +91,14 @@ def _pre(name, ty, p, rng, side, side_reg):
     sig = np.where(kind == 0, 1.0, np.where(kind == 1, .6, .74))
     D = med * np.exp(sig * z_D)
     D = D + np.where((kind > 0) & (u_esa < p["esa_share"]), p["esa_months"], 0)
-    if ty["pub"]:                                           # filing -> NEPA notice, lognormal around the MLRS median
-        intake = p["intake_pub"] * np.exp(p["intake_pub_logsd"] * z_in)
-        if p["intake_pub_2213"] is not None:                # Sec.2213 deadlines cap new applications,
-            met = (t0 >= 0) & (u_2213 < p["comply_2213"])  # where the agency meets them (no enforcement)
-            intake = np.where(met, np.minimum(intake, p["intake_pub_2213"]), intake)
-    else:
-        intake = np.full(n, float(p["intake_oth"]))
+    intake = np.full(n, float(p["intake_oth"]))
+    if ty["pub"]:                                           # federal-land right-of-way (a subset of the nexus draws):
+        land = u_nex < min(1.0, ty["nex"] * p["nex_mult"]) * ty["land_frac"]   # filing -> NEPA notice, lognormal
+        row = p["intake_pub"] * np.exp(p["intake_pub_logsd"] * z_in)            # around the MLRS median
+        if p["intake_pub_2213"] is not None and (name != "Storage" or p["storage_2213"]):
+            met = (t0 >= 0) & (u_2213 < p["comply_2213"])  # Sec.2213 deadlines cap new applications, where the
+            row = np.where(met, np.minimum(row, p["intake_pub_2213"]), row)     # agency meets them (no enforcement)
+        intake = np.where(land, row, intake)
     review_start = t0 + intake
     cap = np.where(kind == 1, 12 + 4, np.where(kind == 2, 24 + 4, np.inf))
     if p["ce_cap"]:
@@ -209,7 +210,7 @@ def _post(s, p, hostile_to):
                review_start=s["review_start"], region=s["region"], W=W)
     if g is not None:
         row.update(entered=g["entered"], cost=g["cost"], planned=g["planned"], tIA=np.where(ia_done, 0.0, g["tIA"]),
-                   gwd=gwd, cand=s["cand"])
+                   gwd=gwd, cand=s["cand"], stage=g["stage"], tres=g["tres"])
     return row
 
 

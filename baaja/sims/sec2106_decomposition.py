@@ -120,6 +120,9 @@ def _cases(cal):
                     ("p=0.5: only published locations skip the round", dict(B, sdp_scope_2106="planned")),
                     ("re-study cost change kept", dict(EV, sdp_cost_2106=True)),
                     ("p=0.5: re-study cost change kept", dict(B, sdp_cost_2106=True)),
+                    ("re-study cost known, sign at current-law date", dict(EV, sdp_cost_2106=True, sdp_sign_2106="agreement")),
+                    ("p=0.5: re-study cost known, sign at current-law date",
+                     dict(B, sdp_cost_2106=True, sdp_sign_2106="agreement")),
                     ("screen ranked by value", dict(EV, screen_rank="value")),
                     ("p=0.5: screen ranked by value", dict(B, screen_rank="value"))):
         bill("A", name, o)
@@ -218,8 +221,10 @@ def report(res):
                       f"{g0('p=0.5: relative screen (central)'):+.1f}"])
     rows_g = [[name, _f(A(name)["diff_GW_new"]), _f(A(name)["diff_RTO"])]
               for name in ("+ relative screen (central)", "only published locations skip the round", "re-study cost change kept",
+                           "re-study cost known, sign at current-law date",
                            "screen ranked by value", "p=0.5: relative screen (central)",
                            "p=0.5: only published locations skip the round", "p=0.5: re-study cost change kept",
+                           "p=0.5: re-study cost known, sign at current-law date",
                            "p=0.5: screen ranked by value")]
     t_g = table(["reading of Sec.2106 (every RTO adopts unless p=0.5)", "BAAJA minus current law, new GW", "RTO regions, GW"],
                 rows_g)

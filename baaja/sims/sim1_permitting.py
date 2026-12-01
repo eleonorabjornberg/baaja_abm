@@ -25,6 +25,7 @@ SWEEP = ["deadline_bind", "ce_shift", "comply_2213", "intake_pub_baaja", "intake
 def run(n_runs, cal, res_dir, fig_dir):
     scen = {"Current law": {}, "Permitting provisions (central)": P}
     scen.update({f"only {k}": v for k, v in ALONE.items()})
+    scen["Sec.2213 renewable rights-of-way, storage not eligible"] = dict(intake_pub_2213=P["intake_pub_2213"], storage_2213=False)
     raw = {k: ex.run_scenario(o, n_runs, cal) for k, o in scen.items()}
     base = raw["Current law"]
     res = {k: ex.aggregate(r, None if k == "Current law" else base) for k, r in raw.items()}

@@ -172,7 +172,16 @@ for t, ty in TYPES.items():
     _bm = BLM["median_months"].get(t, {})                   # [D] BLM ePlanning medians where n >= 20, else DOE EA 12 / USFS CE 4
     ty["ea_med"] = _bm["EA"]["median"] if _bm.get("EA", {}).get("n", 0) >= 20 else 12.0
     ty["ce_med"] = _bm["CE"]["median"] if _bm.get("CE", {}).get("n", 0) >= 20 else 4.0
-    ty["pub"] = t in ("Solar", "Onshore wind", "Geothermal")  # rights-of-way on federal land (Sec.2213 eligible)
+    # Sec.2213 eligible projects (Energy Act of 2020 s.3101(4), with "or store" added by Sec.2213(d)): wind, solar,
+    # geothermal and storage on federal land. Only the federal-land share of the nexus files a FLPMA right-of-way;
+    # the rest of the nexus (federal balancing areas, Corps permits, RUS, wind HCPs) keeps the generic intake [D]
+    ty["pub"] = t in ("Solar", "Onshore wind", "Geothermal", "Storage")
+    if ty["pub"]:
+        _f = FED["types"][t]
+        _land = (_f["federal_land_share_MW_buf0"] + _f["federal_land_share_MW_buf1000"]) / 2
+        ty["land_frac"] = min(1.0, _land / ty["nex"])     # share of the nexus that is a federal-land right-of-way
+    else:
+        ty["land_frac"] = 0.0
     ty["nonnepa"] = t == "Hydro relicense"
 # gas: federal nexus is mostly Corps individual permits (28 of 33 points), each with a Corps EA [D]
 TYPES["Gas"]["ea_share_nonEIS"] = min(1.0, _n["Gas"]["corps_individual_net"] / TYPES["Gas"]["nex"])
@@ -282,6 +291,13 @@ GRID_BASE = dict(grid="exogenous", grid_cal=None, region_by_year=False, entry_ma
                  sdp_scope_2106="all",      # requests that skip the re-study round: "all" new requests in an adopting
                                             # RTO, or "planned" (published locations only)
                  sdp_cost_2106=False,       # True: the re-study cost change still applies under the single decision
+                 sdp_sign_2106="first",     # single decision point: sign at the first result ("first") or at the
+                                            # current-law agreement date, after the re-study ("agreement")
+                 adopt_only=None,           # case studies: list of RTO names where the Sec.2106 design applies
+                 restudy_extra=None,        # case studies: {region: months} added between the calibrated agreement
+                                            # date and the agreement under the current process (longer re-study)
+                 restudy_q=None,            # case studies: percentiles (0..100) of the re-study log cost change, in
+                                            # place of SPP's (e.g. PJM TC1, data/pjm_tc1.json)
                  hazard_pause_ia=False,     # True: no background withdrawal between first result and agreement
                  **{k: v[1] for k, v in GRID_LAW.items()},
                  grid_2106=False, grid_2110=0.0, grid_2109=0.0,
@@ -297,6 +313,7 @@ BASE = dict(T=T, turnovers=TURNOVERS, n_scale=1.0, seed_queue=True, arrivals=Non
             nonnepa_hydro=A["nonnepa_hydro"], esa_months=3.0, esa_share=0.25, regime="2021-25",
             intake_pub_2213=None, nonnepa_hydro_1202=None,    # BAAJA overrides (None = current-law value applies)
             comply_2213=A["comply_2213"],                     # only matters when intake_pub_2213 is set
+            storage_2213=True,                                # Sec.2213(d) "or store": storage on federal land gets the clocks
             lit_ea=A["lit_ea"], lit_ce=A["lit_ce"], lit_data_mult=A["lit_data_mult"], p_kill_vac=A["p_kill_vac"], remand_months=A["remand_months"],
             delay_weight=A["delay_weight"], halt_len=A["halt_len"], p_kill_halt=A["p_kill_halt"],
             halt_mult_other=A["halt_mult_other"],

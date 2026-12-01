@@ -342,7 +342,7 @@ def run_agents(states, p, seed, hostile_to):
     onpk = np.array([ctx["onpeak"][states[i]["name"]] for i in gen_idx])[np.searchsorted(gen_idx, F["typ"])]
     tx = _tx_counts(states, p, hostile_to, u_txreg, T_ext) if p["tx_hosting_gw"] > 0 else None
     out = dict(entered=F["seeded"].copy(), tIA=np.full(n, np.inf), gwd=np.full(n, np.inf), cost=np.full(n, np.nan),
-               planned=np.zeros(n, bool), W=F["W"].copy())
+               planned=np.zeros(n, bool), W=F["W"].copy(), stage=np.zeros(n, np.int8), tres=np.full(n, np.nan))
     h_pre = (p.get("grid_cal") or {}).get("h_pre") or {}
     lag = (p.get("grid_cal") or {}).get("exit_lag") or {}
     backcast = p["arrivals"] is not None
@@ -386,6 +386,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     n = len(idx)
     entered = seeded.copy(); started = seeded & ia_done
     tIA = np.full(n, np.inf); gwd = np.full(n, np.inf); cost = np.full(n, np.nan); planned = np.zeros(n, bool)
+    stage = np.zeros(n, np.int8); trs = np.full(n, np.nan)      # 1 left at first result, 2 at agreement stage, 3 signed
     fee = np.zeros(n)
     C, serial, d, lam, sig = op["C"], op["serial"], op["d"], op["lam"], op["sig"]
     cst, val = COST[r], VALUE[r]
@@ -394,7 +395,8 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     # re-study: each remaining request's cost moves by a draw from SPP's request-level changes, Phase 2 to the latest
     # posting [D: data/spp_restudy.json], scaled by restudy_scale (the SPP changes already include the effect of
     # withdrawals at SPP's median withdrawn share; restudy_rho adds the effect of a share above or below it)
-    shock = np.exp(p["restudy_scale"] * np.interp(ndtr(zr) * 100, np.arange(101), RESTUDY_Q))
+    rq = np.asarray(p["restudy_q"]) if p.get("restudy_q") is not None else RESTUDY_Q   # case studies: another source
+    shock = np.exp(p["restudy_scale"] * np.interp(ndtr(zr) * 100, np.arange(101), rq))
     v0 = np.exp(val["mu"] + val["sigma"] * zv) * F["vmult"][idx]   # private value, $/kW (technology x region scale)
     # LBNL's P(complete | cost) = a x P(value >= cost): a share 1 - a of requests that receive a study result do not
     # complete at any cost, zero cost included [D: same fit as value mu, sigma; ISO 0.77, non-ISO 0.49]
@@ -411,6 +413,8 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     rule = p["ix_rule_month"]
     in_rto = r in RTO_IDX
     adopt = p["grid_2106"] and in_rto and (u_adopt < p["adopt_2106"])
+    if p.get("adopt_only"):                                         # case studies: the design in named regions only
+        adopt = adopt and REGIONS[r] in p["adopt_only"]
     # a developer whose study result makes it unprofitable holds its queue position for a while before withdrawing
     # (mean exit_lag months, fitted by region to LBNL's 60-month withdrawal share); under Sec.2106(a)(3)'s single
     # decision point and withdrawal penalties the hold shrinks by lag_2106, for requests made from the rule month
@@ -420,6 +424,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     # current-law entry screen (sensitivity only; Order 2023 readiness deposits), FERC-jurisdictional providers
     q_law = p.get("q_min_law", 0.0) if (r != ERCOT and not backcast) else 0.0
     R = p["restudy_months"] if serial else 0
+    xtra = float((p.get("restudy_extra") or {}).get(REGIONS[r], 0.0))   # months added after the calibrated study
     # ---- throughput: start from end-2025 (scaled to the model's request units) or, in a backcast, from 2010 ----
     base_new = ~seeded & ~cand
     if backcast:
@@ -474,6 +479,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
         """Record agreements (only those alive then): GW signed and firm capacity expected online."""
         ok = sel & (W >= when - t0)
         tIA[ok] = when[ok] if np.ndim(when) else when
+        stage[ok] = 3
         w = np.broadcast_to(when, (n,))
         mi = np.clip(np.ceil(w[ok]).astype(int), 0, len(A) - 1)
         np.add.at(A, mi, mw[ok] / 1000)
@@ -499,29 +505,30 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
         over each month's batch. Returns the MW leaving at the first result."""
         vm = v0 * np.exp(beta * (scar(tnow) - s0))
         alive1 = sel & (W >= t_res - t0)
+        trs[alive1] = np.broadcast_to(t_res, (n,))[alive1]
         tot = mw[(sel if pool is None else pool) & (W >= t_res - t0)].sum()
         if R == 0 or (single and not sdp_cost):
             stay1 = alive1 & ((c <= vm) | planned)
-            gwd[alive1 & ~stay1] = (t_res + lag)[alive1 & ~stay1]
+            gwd[alive1 & ~stay1] = (t_res + lag)[alive1 & ~stay1]; stage[alive1 & ~stay1] = 1
             sign(stay1, t_sign); cost[alive1] = c[alive1]; return mw[alive1 & ~stay1].sum()
         bad1 = alive1 & ~planned & (c > vm)
         w0 = (mw[bad1].sum() + w_extra) / tot if tot > 0 else 0.0
         if single:                                                    # sdp_cost: one decision, re-studied cost
             c2 = restudied(c, w0)
             stay1 = alive1 & ((c2 <= vm) | planned)
-            gwd[alive1 & ~stay1] = (t_res + lag)[alive1 & ~stay1]
+            gwd[alive1 & ~stay1] = (t_res + lag)[alive1 & ~stay1]; stage[alive1 & ~stay1] = 1
             sign(stay1, t_sign); cost[alive1] = c2[alive1]; return mw[alive1 & ~stay1].sum()
         held = (t_res + lag >= t_sign)                                # still holding when the re-study comes
         leave1 = bad1 & ~(held & (restudied(c, w0) <= vm))
         wsh = (mw[leave1].sum() + w_extra) / tot if tot > 0 else 0.0
         c2 = restudied(c, wsh)
-        gwd[leave1] = (t_res + lag)[leave1]
+        gwd[leave1] = (t_res + lag)[leave1]; stage[leave1] = 1
         rest = alive1 & ~leave1
         if p.get("hazard_pause_ia", False):                          # no background withdrawal during the round
             W[rest] = W[rest] + np.maximum(t_sign - t_res, 0.0)[rest]
         alive2 = rest & (W >= t_sign - t0)
         stay2 = alive2 & ((c2 <= vm) | planned)
-        gwd[alive2 & ~stay2] = (t_sign + lag)[alive2 & ~stay2]
+        gwd[alive2 & ~stay2] = (t_sign + lag)[alive2 & ~stay2]; stage[alive2 & ~stay2] = 2
         sign(stay2, t_sign); cost[alive1] = c2[alive1]
         return mw[leave1].sum()
 
@@ -631,12 +638,14 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
             # first study result: R months before the agreement, and no sooner than 5 months (150 days) after the
             # cluster study starts
             tres = np.maximum(Ti - R, t + 5) if serial else Ti
-            tsig = np.maximum(Ti, tres)
+            tsig = np.maximum(Ti, tres) + (xtra if serial else 0.0)   # case studies: extra re-study months
             c = np.where(planned, fee, cmed * cong(t) * craw)
             if serial and adopt:
                 # requests from the rule month: one decision at the first result; earlier ones: current process
                 s1 = mem & single
-                w1 = decide(s1, tres, tres, c, True, t, p.get("sdp_cost_2106", False), pool=mem)
+                sc = p.get("sdp_cost_2106", False)
+                t1 = tsig if p.get("sdp_sign_2106", "first") == "agreement" else tres   # sign at the current-law date
+                w1 = decide(s1, tres, t1, c, True, t, sc, pool=mem)
                 decide(mem & ~single, tres, tsig, c, False, t, pool=mem, w_extra=w1)
             else:
                 decide(mem, tres, tsig, c, not serial, t)
@@ -645,3 +654,4 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     out["W"][idx] = W
     out["entered"][idx] = entered; out["tIA"][idx] = tIA; out["gwd"][idx] = gwd
     out["cost"][idx] = cost; out["planned"][idx] = planned
+    out["stage"][idx] = stage; out["tres"][idx] = trs
