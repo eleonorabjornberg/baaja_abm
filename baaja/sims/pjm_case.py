@@ -123,6 +123,14 @@ def run(n_runs, cal, res_dir, procs=None, sweep_runs=None):
                          for m in ("requests", "left_first", "left_agreement", "signed", "other", "online",
                                    "months_result_to_agreement", "months_request_to_agreement")}
                      for t in IX_TYPES if t in R[k][seeds[0]]["by_type"]})
+        bt = res[k]["by_type"]
+        sg = sum(v["signed"] for v in bt.values())
+        res[k]["total"] = dict({m: sum(v[m] for v in bt.values())
+                                for m in ("requests", "left_first", "left_agreement", "signed", "other", "online")},
+                               months_result_to_agreement=_gap(bt),
+                               months_request_to_agreement=(sum(v["months_request_to_agreement"] * v["signed"]
+                                                                for v in bt.values() if v["signed"] > 0) / sg)
+                               if sg else float("nan"))
     res["_meta"] = dict(n_runs=n_runs, sweep_runs=sweep_runs, restudy_months_pjm=R_PJM, extra_months_tc1=X_TC1,
                         tc1_restudy=dict((a, {x: TC1["restudy"][a][x] for x in ("n", "median", "q10", "q90", "share_down")})
                                          for a in ("stayed", "left_after_a_later_posting", "pooled")),

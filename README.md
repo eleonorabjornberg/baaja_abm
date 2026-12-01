@@ -321,10 +321,16 @@ python run.py --uncertainty 400   # all assumption ranges at once -> results/unc
 python run.py --backcast          # 2010-25 backcast, both grid models -> results/backcast.md
 python run.py --decomposition --runs 100   # where the Sec.2106 gain comes from -> results/sec2106_decomposition.md
 python run.py --brief-figures     # figures for docs/brief.md from results/*.json -> figures/brief_*.png
+python run.py --pjm-case --runs 100   # PJM case study (decision timing, cost information) -> results/pjm_case.md
+python -m baaja.pjm_figure        # PJM TC1 cost revisions and exits -> figures/pjm_tc1.png
+python3 -I data/extract_pjm_tc1.py raw/pjm_tc1   # rebuild data/pjm_tc1.json from the PJM postings
 python -m baaja.brief_numbers      # renders docs/brief.md from docs/brief_src.md and results/*.json
 python run.py --sim 3 --runs 50   # one simulation, reusing results/calibration.json
 python -m pytest -q
 ```
+
+`run.py` keeps its work in `main()` behind an `if __name__ == "__main__":` guard, so the worker processes that
+multiprocessing starts on macOS and Windows (which re-import the script) do not rerun it.
 
 ## Layout
 `baaja/params.py` parameters, data hooks, assumption register · `baaja/model.py` engine · `baaja/calibrate.py` ·

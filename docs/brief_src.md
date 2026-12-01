@@ -9,9 +9,13 @@ number in this brief is generated from the results files by `baaja/brief_numbers
 
 The Bipartisan American Affordability and Jobs Act (BAAJA) was introduced as S.5653 on 30 September 2026 and adopted
 with changes as S.Amdt. 6883 to H.R. 2347, which the Senate passed on 19 November 2026 by 62 to 33. The House has not
-yet acted on it. The model assumes enactment in November 2026; later enactment moves every date below by the same
-amount. I ask how much generating and storage capacity the Senate-passed text would bring online in the United States
-by November 2041, in which regions, and what that does to regional reserve margins. Current law brings about
+yet acted on it. The question I put first is one of queue design: what cost and grid information should a developer
+have before it must make a binding decision to stay in an interconnection queue, and when should its financial
+commitment begin? Sec.2106 makes that a statutory question for every regional transmission organization (RTO), and in
+my model the answer decides whether the bill adds capacity or removes it. I estimate how much generating and storage
+capacity the Senate-passed text would bring online in the United States by November 2041, and I test the design
+question on PJM's own cluster postings (section 4.7). The model assumes enactment in November 2026; later enactment
+moves every date below by the same amount. Current law brings about
 {{sim7:results/Current law/totals/GW_new/mean ; .0f}} GW of new capacity online by then.
 
 Whether the bill adds capacity or removes it depends on how its interconnection reform is read, and the statute does
@@ -21,7 +25,7 @@ Institute for Progress, writing on the introduced text, describes it as the poin
 either move forward or withdraw from the queue" without saying which study result it follows (Mackenzie 2026), and
 the Clean Air Task Force notes that the provision "leaves all necessary details on how to meet these requirements to
 FERC" (Saltzman and Fidler 2026). FERC's rule will decide it. Under current law RTOs re-study a cluster after its first
-results, and in SPP's posted studies the upgrade costs of most requests that stayed fell at the re-study. I model three
+results, and in SPP's posted studies the upgrade costs of most requests that stayed fell at the re-study. I model four
 readings, each with every RTO changing its process:
 
 - If a request decides once, on its first-result cost, the bill brings
@@ -33,6 +37,9 @@ readings, each with every RTO changing its process:
   {{dec:A|only published locations skip the round/diff_GW_new/mean ; .1f}} GW.
 - If requests still learn their re-studied cost but decide and sign at the first result, the bill adds
   {{dec:A|re-study cost change kept/diff_GW_new/mean ; .1f}} GW.
+- If requests learn their re-studied cost and decide once, but sign when they would under current law, the bill adds
+  {{dec:A|re-study cost known, sign at current-law date/diff_GW_new/mean ; .1f}} GW. The difference from the reading
+  above is what signing sooner is worth; the rest is the value of deciding on the revised cost.
 
 If no RTO changes its process, which the Federal Energy Regulatory Commission (FERC) may allow under s.228(d), the bill adds
 {{sim7:results/BAAJA without Sec.2106/diff_vs_baseline/GW_new/mean ; .1f}} GW
@@ -49,6 +56,21 @@ of the five RTOs whose compliance orders I could read (CAISO, ISO-NE, NYISO, PJM
 accepted none of the five filings as filed; ISO-NE moved from serial to cluster studies and NYISO ended its Class Year
 process. What FERC will count as a single decision point is not known, and one rule sets the standard for every RTO,
 so outcomes are likely to move together.
+
+PJM's Transition Cycle 1 shows what the choice turns on. PJM posted cost estimates for the same requests four times
+between May 2024 and May 2026. Of the {{tc1:cohort/mw ; gw.1f}} GW in the Phase I posting,
+{{tc1:stages/0/mw_left ; gw.1f}} GW left before Phase II, {{tc1:stages/1/mw_left ; gw.1f}} GW before Phase III and
+{{tc1:stages/2/mw_left ; gw.1f}} GW before the final retool. The requests still there at the end saw their estimates
+fall (median {{tc1:restudy/stayed/median ; .2f}} in logs, per kW), but the requests that left after a later posting
+had seen theirs rise ({{tc1:restudy/left_after_a_later_posting/median ; +.2f}}). The survivor-only change that the
+model takes from SPP therefore overstates what a re-study saves. With Sec.2106 applied in PJM alone and PJM's
+{{pjm:_meta/restudy_months_pjm ; .0f}} months from first result to agreement, binding at the first estimate and
+signing at once changes PJM's capacity online by 2041 by
+{{pjm:SPP revisions (model central)|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f}} GW
+with SPP's revisions and
+{{pjm:PJM TC1 revisions|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f}} GW with PJM's.
+The binding decision at the first estimate stops costing capacity once current law's wait from first result to
+agreement exceeds about {{pjm:_meta/break_even/SPP revisions (model central) ; .0f}} months on SPP's revisions.
 
 Little changes before 2033. The bill gives FERC 18 months for the rule and RTOs two years from enactment to file; at
 Order No. 2023's pace a first compliance order would come 35 to 38 months after enactment, and the model starts
@@ -73,13 +95,7 @@ shortens its queue for everyone. On the reading that keeps the re-studied cost,
 MISO gains {{dec:A|re-study cost change kept/diff_region/MISO ; .1f}} of the
 {{dec:A|re-study cost change kept/diff_GW_new/mean ; .1f}} GW.
 
-Under current law the national shortfall below NERC's Reference Margin Levels reaches about
-{{sim7:adequacy_current_law/grid agents (this simulation)/national/2035/mean ; .0f}} GW in 2035, most of it in PJM
-({{sim7:adequacy_current_law/grid agents (this simulation)/region_2035/PJM ; .0f}} GW). Because the bill brings some
-capacity sooner, it reduces the 2035 shortfall by
-{{sim7:supply/BAAJA/shortfall_2035/mean ; abs.1f}} GW with each RTO changing with probability one half and
-{{sim7:supply/BAAJA, Sec.2106 adopted by every RTO/shortfall_2035/mean ; abs.1f}} GW with every RTO changing; on the
-first-result reading it raises the 2041 shortfall. In no case does it close the gap.
+The bill does not close the projected shortfall below NERC's planning reserve margins in any reading (section 4.6).
 
 The published estimates (Resources for the Future, about 60 GW more clean capacity in 2028; Rhodium Group, 17 to 249
 GW through 2040) come from capacity-expansion models that set the extent of interconnection relief by assumption and
@@ -166,7 +182,13 @@ Projects. Every generation and storage request from 2026 to 2041, plus the queue
 drawn from LBNL interconnection-queue data by technology and region (Rand et al. 2026). Transmission projects arrive
 at an assumed rate, placed in regions in proportion to generation requests. Each goes through
 federal permitting if it has a federal hook, possible litigation, possible federal halt, interconnection and
-construction. Permitting and litigation are sized from CEQ, BLM, Army Corps and NEPA-litigation data.
+construction. Permitting and litigation are sized from CEQ, BLM, Army Corps and NEPA-litigation data. Sec.2213's
+30-day completeness and 90-day notice deadlines apply to applications for rights-of-way on federal land under FLPMA
+s.501 for an "eligible project" (Energy Act of 2020 s.3101(4)), which Sec.2213(d) extends to storage. The model
+applies them only to solar, onshore wind, geothermal and storage projects whose federal hook is federal land, the
+share of each technology's federal-nexus capacity sited on federal land in my data (77% for solar, 32% for
+onshore wind), and not to projects whose only hook is a federal balancing area, a Corps
+permit or federal financing. An earlier draft applied them to every federal-nexus project.
 
 Grid operators, one per region, study requests in clusters (ERCOT one at a time) with a throughput fitted to LBNL
 request-to-agreement times. They allocate network-upgrade costs drawn from LBNL's regional cost studies (LBNL
@@ -312,7 +334,14 @@ The readings of Sec.2106 change the result more than anything else:
 | decision on the first-result cost, 17-month current-law round (central reading) | {{dec:A|+ relative screen (central)/diff_GW_new/mean ; +.1f}} [{{dec:A|+ relative screen (central)/diff_GW_new/p5 ; +.1f}}, {{dec:A|+ relative screen (central)/diff_GW_new/p95 ; +.1f}}] | {{dec:A|p=0.5: relative screen (central)/diff_GW_new/mean ; +.1f}} |
 | decision on the first-result cost, 8-month current-law round | {{dec:B months=8 (Order No. 2023 pro forma)|full Sec.2106/diff_GW_new/mean ; +.1f}} [{{dec:B months=8 (Order No. 2023 pro forma)|full Sec.2106/diff_GW_new/p5 ; +.1f}}, {{dec:B months=8 (Order No. 2023 pro forma)|full Sec.2106/diff_GW_new/p95 ; +.1f}}] | {{dec:B months=8 (Order No. 2023 pro forma)|p=0.5/diff_GW_new/mean ; +.1f}} |
 | only requests at published locations skip the round | {{dec:A|only published locations skip the round/diff_GW_new/mean ; +.1f}} [{{dec:A|only published locations skip the round/diff_GW_new/p5 ; +.1f}}, {{dec:A|only published locations skip the round/diff_GW_new/p95 ; +.1f}}] | {{dec:A|p=0.5: only published locations skip the round/diff_GW_new/mean ; +.1f}} |
-| re-studied cost known at the single decision | {{dec:A|re-study cost change kept/diff_GW_new/mean ; +.1f}} [{{dec:A|re-study cost change kept/diff_GW_new/p5 ; +.1f}}, {{dec:A|re-study cost change kept/diff_GW_new/p95 ; +.1f}}] | {{dec:A|p=0.5: re-study cost change kept/diff_GW_new/mean ; +.1f}} |
+| re-studied cost known at the single decision, signing at the first result | {{dec:A|re-study cost change kept/diff_GW_new/mean ; +.1f}} [{{dec:A|re-study cost change kept/diff_GW_new/p5 ; +.1f}}, {{dec:A|re-study cost change kept/diff_GW_new/p95 ; +.1f}}] | {{dec:A|p=0.5: re-study cost change kept/diff_GW_new/mean ; +.1f}} |
+| re-studied cost known, signing at the current-law date | {{dec:A|re-study cost known, sign at current-law date/diff_GW_new/mean ; +.1f}} [{{dec:A|re-study cost known, sign at current-law date/diff_GW_new/p5 ; +.1f}}, {{dec:A|re-study cost known, sign at current-law date/diff_GW_new/p95 ; +.1f}}] | {{dec:A|p=0.5: re-study cost known, sign at current-law date/diff_GW_new/mean ; +.1f}} |
+
+The last two rows separate the two things the re-studied-cost reading gives a developer. Both decide on the revised
+cost; only the first also signs sooner. Restoring the current-law signing date takes the gain from
+{{dec:A|re-study cost change kept/diff_GW_new/mean ; .1f}} to {{dec:A|re-study cost known, sign at current-law date/diff_GW_new/mean ; .1f}} GW, so
+{{dec:A|re-study cost change kept/diff_GW_new/mean - dec:A|re-study cost known, sign at current-law date/diff_GW_new/mean ; .1f}} GW of that reading's gain is
+the time saved, and the rest is fewer requests leaving on a first cost that would have fallen.
 
 The interval on the probability-0.5 row of the first table is wide because it mostly records which RTOs happen to
 change their process in each run. The probability of one half is an assumption. The closest precedent is Order No.
@@ -514,7 +543,56 @@ These figures are a benchmark against planning margins. They are not a forecast 
 entering faster where a shortfall is projected, the model has no response from prices, no demand response beyond
 NERC's forecast and no delayed retirements, all of which narrow a shortfall in practice.
 
-## 5. What drives the result
+### 4.7 PJM case study: what a developer should know before a binding decision
+
+This section asks one design question of one RTO's data: which cost information should a developer have when its
+decision to stay becomes binding, and when should it sign? PJM's Transition Cycle 1 (TC1) is the first cycle of its
+reformed process, and PJM posted a System Impact Study for the same requests four times: Phase I (May 2024), Phase II
+(December 2024), Phase III (September 2025) and the final retool (May 2026), {{tc1:restudy/months_first_to_final ; .0f}}
+months from first to last (`data/pjm_tc1.json`, built by `data/extract_pjm_tc1.py`). I follow the
+{{tc1:cohort/n ; .0f}} requests in the Phase I posting ({{tc1:cohort/mw ; gw.1f}} GW). A request missing from a later
+posting has left; it stays in the cohort denominator, and its later costs are recorded as missing, not zero. One wind
+request, AE1-114, shows the pattern of the requests that stayed: PJM's planning-level estimate of its upgrade cost
+was $63.5 million at Phase I, $39.1 million at Phase II, $20.3 million at Phase III and $17.4 million at the final
+retool.
+
+| decision point | months | GW that left | share of the capacity still in | median cost change, requests that stayed | median $/kW at the earlier posting, left vs stayed |
+|---|---|---|---|---|---|
+| Phase I to Phase II | {{tc1:stages/0/months ; .0f}} | {{tc1:stages/0/mw_left ; gw.1f}} | {{tc1:stages/0/share_left_of_alive ; .0%}} | {{tc1:stages/0/pct_change_median ; +.0%}} | {{tc1:stages/0/usd_kw_at_from_median_left ; .0f}} vs {{tc1:stages/0/usd_kw_at_from_median_stayed ; .0f}} |
+| Phase II to Phase III | {{tc1:stages/1/months ; .0f}} | {{tc1:stages/1/mw_left ; gw.1f}} | {{tc1:stages/1/share_left_of_alive ; .0%}} | {{tc1:stages/1/pct_change_median ; +.0%}} | {{tc1:stages/1/usd_kw_at_from_median_left ; .0f}} vs {{tc1:stages/1/usd_kw_at_from_median_stayed ; .0f}} |
+| Phase III to final retool | {{tc1:stages/2/months ; .0f}} | {{tc1:stages/2/mw_left ; gw.1f}} | {{tc1:stages/2/share_left_of_alive ; .0%}} | {{tc1:stages/2/pct_change_median ; +.0%}} | {{tc1:stages/2/usd_kw_at_from_median_left ; .0f}} vs {{tc1:stages/2/usd_kw_at_from_median_stayed ; .0f}} |
+
+![PJM TC1: cost estimates by posting and where the capacity left](../figures/pjm_tc1.png)
+
+At every decision point the requests that left had higher estimates at the posting before they left than the
+requests that stayed, so exits follow cost, as the model assumes. The cost path depends on who is still there to
+measure. From Phase I to the last posting each request appears in, the requests in the final retool saw a median log
+change of {{tc1:restudy/stayed/median ; .2f}} ({{tc1:restudy/stayed/share_down ; .0%}} fell), the requests that left
+after a later posting {{tc1:restudy/left_after_a_later_posting/median ; +.2f}}
+({{tc1:restudy/left_after_a_later_posting/share_down ; .0%}} fell), and the two pooled
+{{tc1:restudy/pooled/median ; +.2f}}. The other {{tc1:restudy/mw_share/left before any later posting ; .0%}} of the
+capacity left after Phase I, at a median ${{tc1:restudy/usd_kw_PH1_median/left before any later posting ; .0f}}/kW
+against ${{tc1:restudy/usd_kw_PH1_median/stayed ; .0f}}/kW for the requests that stayed, and its later cost is not
+observed. SPP's re-study shock in the central case uses requests that stayed; PJM's pooled changes are the other end
+of what the postings can show.
+
+Model experiments. I apply Sec.2106 in PJM alone, with every other region under current law, no entry screen and no
+published locations, so that only the decision rule changes. Under PJM's current process the first result comes
+{{pjm:_meta/restudy_months_pjm ; .0f}} months before the agreement, TC1's span; the calibrated model gives about 7, so I
+add the difference after the calibrated study. Each design is paired with the current process under the same seeds,
+for requests made in PJM in the rule's first six years, with the revision drawn from SPP's survivor changes and,
+separately, from PJM's pooled changes:
+
+| design (PJM only) | SPP revisions: PJM GW online 2041 vs current process | PJM revisions | GW signing, PJM revisions | months from first result to agreement |
+|---|---|---|---|---|
+| current process | {{pjm:SPP revisions (model central)|current process/pjm_online/mean ; .1f}} (level) | {{pjm:PJM TC1 revisions|current process/pjm_online/mean ; .1f}} (level) | {{pjm:PJM TC1 revisions|current process/total/signed ; .1f}} | {{pjm:PJM TC1 revisions|current process/total/months_result_to_agreement ; .0f}} |
+| binding at first estimate, sign at first result | {{pjm:SPP revisions (model central)|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding at first estimate, sign at first result/total/signed ; .1f}} | {{pjm:PJM TC1 revisions|binding at first estimate, sign at first result/total/months_result_to_agreement ; .0f}} |
+| binding at first estimate, sign at current-law date | {{pjm:SPP revisions (model central)|binding at first estimate, sign at current-law date/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding at first estimate, sign at current-law date/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding at first estimate, sign at current-law date/total/signed ; .1f}} | {{pjm:PJM TC1 revisions|binding at first estimate, sign at current-law date/total/months_result_to_agreement ; .0f}} |
+| binding after revised cost, sign at first result | {{pjm:SPP revisions (model central)|binding after revised cost, sign at first result/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at first result/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at first result/total/signed ; .1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at first result/total/months_result_to_agreement ; .0f}} |
+| binding after revised cost, sign at current-law date | {{pjm:SPP revisions (model central)|binding after revised cost, sign at current-law date/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at current-law date/diff_pjm_online/mean ; +.1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at current-law date/total/signed ; .1f}} | {{pjm:PJM TC1 revisions|binding after revised cost, sign at current-law date/total/months_result_to_agreement ; .0f}} |
+
+CASE_TEXT
+
 
 Two analyses answer this. The first moves one assumption at a time to the low and high end of its range, holding the
 others central, on the first-result reading with probability 0.5 (20 paired runs each,
@@ -760,19 +838,28 @@ after the first results were seen (section 2). Reading the result as a range acr
 reading any one number. Two things would narrow the range on the second: FERC's rulemaking record on what the single
 decision point removes, due within 18 months of enactment, and the re-studied cost of the SPP requests that left before
 any later posting, which the postings do not show. The requests that left after a later posting confirm that the
-measured cost fall leans toward who stays, but by less than the halved case assumes (Summary).
+measured cost fall leans toward who stays, but by less than the halved case assumes (Summary). PJM's Transition
+Cycle 1 points the same way more strongly: there, the costs of requests that left after a later posting rose by a
+median {{tc1:restudy/left_after_a_later_posting/median ; .2f}} in logs, and pooling them with the requests that stayed
+turns the median change from a fall into a rise (section 4.7).
 
 The re-study round. The fitted round comes from one RTO, SPP, and from clusters studied before Order No. 2023 took
-effect. Its cost changes are measured on requests still in a cluster at its later postings, a sample that leans toward
-cost falls, and its 17 months is censored. I could not obtain successive cluster postings for the other RTOs, and no
-posting gives the cost at which a request actually decided. The cost rise per withdrawn share is not distinguishable
-from zero.
+effect, so it says how re-studies behaved under the old rules, not how they will behave under the cluster processes
+RTOs now run. Its cost changes are measured on requests still in a cluster at a later posting, and
+{{spp:after_P2/survivors/left before any later posting/mw_share ; .0%}} of the capacity at the first complete study
+left before any later posting, so its re-studied cost is never seen. Its 17 months is censored. PJM's Transition
+Cycle 1 adds a second RTO for the case study, but one cycle, run while PJM moved to its reformed process. No posting
+gives the cost at which a request actually decided. The cost rise per withdrawn share is not distinguishable from
+zero.
 
 Whether RTOs change their process. The probability is drawn independently for each RTO, but the closest precedent
 suggests their outcomes move together. MISO's Order No. 2023 compliance order could not be retrieved (MISO's and FERC's
 sites refused automated requests).
 
-Completion and cost. The model's completion falls more steeply with upgrade cost than LBNL's data, and in PJM most
+Completion and cost. The model's completion falls more steeply with upgrade cost than LBNL's data (from
+{{cal:grid_fit/cost_completion/ISO/by_bin/0 ; .0%}} to {{cal:grid_fit/cost_completion/ISO/by_bin/1 ; .0%}} between the
+two lowest cost bins, against {{cal:grid_fit/cost_completion/ISO/lbnl_by_bin/0 ; .0%}} to
+{{cal:grid_fit/cost_completion/ISO/lbnl_by_bin/1 ; .0%}} in the data), and in PJM most
 requests that sign pay no upgrade cost, a route to completion the data do not show (sections 4.3 and 6). Both bear on
 how much a different decision cost changes completions. Eight developer value scales and the failure share outside
 RTOs sit at a bound of their range, the hold is at its upper bound in three regions, and the backcast fails out of
@@ -782,13 +869,16 @@ errors.
 Transmission. The model includes MISO's approved Long Range Transmission Plan lines, with SPP's and PJM's 2025 plans
 as a sensitivity, but plans no lines in response to the bill. Sec.2103 (interregional planning with cost allocation)
 is, in my reading, the bill's main route to new lines, and both published studies credit the bill with more
-transmission. The approved lines enter as project-equivalents at an average cost, Tranche 1's in-service years are my
+transmission. Any transmission Sec.2103 induces is outside the model; it would add hosting room and lower upgrade
+costs, so leaving it out biases every reading of Sec.2106 downward, and most in the regions with the highest costs. The approved lines enter as project-equivalents at an average cost, Tranche 1's in-service years are my
 assumption, and the GW of hosting room per project is itself an assumption (0.5 to 3.0 GW in section 5).
 
 Developers respond to upgrade costs, published waits and their region's projected shortfall, but not to prices, tax
 credits or offtake contracts, so the model says nothing about how the bill interacts with federal tax credits or
-power prices. Demand is NERC's 2025 forecast and does not respond to the bill; the s.229(c)(1)(D) authority for
-states on data-center supply is outside the model. On-peak shares of wind, solar and batteries start at NERC's
+power prices. Demand is NERC's 2025 forecast and does not respond to the bill. Sec.2107's s.229(c)(1)(D) authority,
+which lets a state require a data center to procure new generation sufficient to serve its demand, is outside the
+model; where states use it, it would add capacity tied to new load or slow that load, and either narrows the
+shortfall in section 4.6. On-peak shares of wind, solar and batteries start at NERC's
 national values and fall halfway to PJM's ELCC class ratings for 2041/42 by 2041, except in PJM, where they stay at
 2026 values; they do not respond to how much of each is built.
 

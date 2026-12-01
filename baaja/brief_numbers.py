@@ -7,11 +7,12 @@ docs/brief_src.md is the brief with each model number written as a placeholder t
 
 A placeholder is one or more paths joined by " - " or " + ", then " ; " and a Python format spec. A path is
 `file:key/key/...`; list items are addressed by index, and a last key `A..B` sums the numeric keys from A to B
-(`back:eia/national/Solar/2018..2025`). A format spec starting with "abs" prints the absolute value. Files:
+(`back:eia/national/Solar/2018..2025`). A format spec starting with "abs" prints the absolute value; "gw" divides MW by 1000. Files:
 
     sim7 results/sim7_grid_agents.json      dec  results/sec2106_decomposition.json
     unc  results/uncertainty.json           cal  results/calibration.json
     back results/backcast.json          spp  data/spp_restudy.json
+    pjm  results/pjm_case.json          tc1  data/pjm_tc1.json
 
 `python -m baaja.brief_numbers` writes docs/brief.md from the template and results/brief_numbers.json (every
 placeholder and its value). tests/test_brief_numbers.py fails if docs/brief.md is not the rendering of the template
@@ -24,7 +25,7 @@ import re
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 FILES = dict(sim7="results/sim7_grid_agents.json", dec="results/sec2106_decomposition.json",
              unc="results/uncertainty.json", cal="results/calibration.json", back="results/backcast.json",
-             spp="data/spp_restudy.json")
+             spp="data/spp_restudy.json", pjm="results/pjm_case.json", tc1="data/pjm_tc1.json")
 SRC = os.path.join(ROOT, "docs", "brief_src.md")
 OUT = os.path.join(ROOT, "docs", "brief.md")
 NUMS = os.path.join(ROOT, "results", "brief_numbers.json")
@@ -68,6 +69,8 @@ def placeholder(body):
     expr, fmt = body.rsplit(";", 1)
     v = value(expr)
     fmt = fmt.strip()
+    if fmt.startswith("gw"):                 # MW in the source, GW in the text
+        v, fmt = v / 1000, fmt[2:]
     if fmt.startswith("abs"):
         v, fmt = abs(v), fmt[3:]
     s = format(v, fmt)

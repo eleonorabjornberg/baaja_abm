@@ -113,7 +113,7 @@ def main(d):
                 last = k
         row["last_posting"] = last
         panel[pid] = row
-    later = {k: sorted(set(P[k]["req"]) - set(base)) for k in keys[1:]}
+    not_p1 = {k: sorted(set(P[k]["req"]) - set(base)) for k in keys[1:]}
 
     def mw(sel):
         return float(sum(panel[p]["mfo"] or 0 for p in sel))
@@ -180,7 +180,7 @@ def main(d):
                   postings=[dict(key=k, name=n, released=r, n_requests=len(P[k]["req"]), n_costed=len(P[k]["cost"]),
                                  mw=float(sum(x["mfo"] or 0 for x in P[k]["req"].values()))) for k, n, r in POST],
                   cohort="projects in the Phase I request list; MW = maximum facility output (MFO) at Phase I",
-                  not_in_phase1=later,
+                  not_in_phase1=not_p1,
                   note="a project missing from a later list has left the cycle; its later costs are missing (null), "
                        "never zero. Dollar totals are PJM's planning-level estimates, nominal."),
         cohort=dict(n=len(panel), mw=tot0, by_tech={t: mw([p for p in panel if panel[p]["tech"] == t]) for t in techs}),
