@@ -222,3 +222,37 @@ footer{display:flex;justify-content:space-between;gap:1rem;align-items:center;pa
   .cinema-body{min-height:max(41.5rem,100svh);min-height:max(41.5rem,100dvh);padding-top:3rem}
   .film-object-detail{font-size:.67rem}
 }
+
+.cinema[data-story=permit][data-frame=intro] .cinema-image{
+  inset:0;width:100%;height:100%;translate:none;background-image:url('/assets/permit-site.jpg');background-position:78% center;background-size:cover;
+}
+.cinema[data-story=permit]:is([data-frame=review],[data-frame=tracking][data-scene=review]) .cinema-image{
+  inset:0;width:100%;height:100%;translate:none;background-image:url('/assets/permit-review.jpg');background-position:center;background-size:100% 100%;
+}
+.cinema[data-story=permit]:is([data-frame=gates],[data-frame=tracking][data-scene=grid]) .cinema-image{
+  inset:0;width:100%;height:100%;translate:none;background-image:url('/assets/permit-gates.jpg');background-position:center;background-size:100% 100%;
+}
+.cinema[data-story=permit][data-frame=intro] .film-object{--object-x:78%;--object-y:83%;--object-w:36%;--object-h:25%}
+.cinema[data-story=permit][data-frame=review] .film-object[data-prop=rulebook],
+.cinema[data-story=permit][data-frame=tracking][data-scene=review] .film-object{--object-x:26%;--object-y:65.5%;--object-w:44%;--object-h:54%}
+.cinema[data-story=permit][data-frame=review] .film-object[data-prop=deadline]{--object-x:72%;--object-y:65.5%;--object-w:44%;--object-h:56%}
+.cinema[data-story=permit][data-frame=review] .film-object-caption{top:75%}
+.cinema[data-story=permit][data-frame=gates] .film-object[data-prop=review-gate]{--object-x:29%;--object-y:62%;--object-w:28%;--object-h:36%}
+.cinema[data-story=permit][data-frame=gates] .film-object[data-prop=grid-gate],
+.cinema[data-story=permit][data-frame=tracking][data-scene=grid] .film-object{--object-x:79%;--object-y:51%;--object-w:42%;--object-h:66%}
+.cinema[data-story=permit][data-frame=tracking] .film-object-caption{top:80%}
+.cinema[data-story=permit][data-frame=tracking][data-scene=review] .cinema-image{transform:scale(1.15);transform-origin:26% 65%}
+.cinema[data-story=permit][data-frame=tracking][data-scene=grid] .cinema-image{transform:scale(1.15);transform-origin:79% 51%}
+@media(max-aspect-ratio:6/5){
+  .cinema[data-story=permit]:is([data-frame=review],[data-frame=tracking][data-scene=review]) .cinema-image{background-image:url('/assets/permit-review-portrait.jpg')}
+  .cinema[data-story=permit]:is([data-frame=gates],[data-frame=tracking][data-scene=grid]) .cinema-image{background-image:url('/assets/permit-gates-portrait.jpg')}
+  .cinema[data-story=permit][data-frame=intro] .film-object{--object-x:72%;--object-y:82%;--object-w:51%;--object-h:25%}
+  .cinema[data-story=permit][data-frame=review] .film-object[data-prop=rulebook],
+  .cinema[data-story=permit][data-frame=tracking][data-scene=review] .film-object{--object-x:29%;--object-y:47.7%;--object-w:56%;--object-h:27%}
+  .cinema[data-story=permit][data-frame=review] .film-object[data-prop=deadline]{--object-x:66%;--object-y:77%;--object-w:59%;--object-h:29%}
+  .cinema[data-story=permit][data-frame=gates] .film-object[data-prop=review-gate]{--object-x:21%;--object-y:45%;--object-w:39%;--object-h:23%}
+  .cinema[data-story=permit][data-frame=gates] .film-object[data-prop=grid-gate],
+  .cinema[data-story=permit][data-frame=tracking][data-scene=grid] .film-object{--object-x:74%;--object-y:63%;--object-w:49%;--object-h:51%}
+  .cinema[data-story=permit][data-frame=tracking][data-scene=review] .cinema-image{transform-origin:29% 48%}
+  .cinema[data-story=permit][data-frame=tracking][data-scene=grid] .cinema-image{transform-origin:74% 67%}
+}

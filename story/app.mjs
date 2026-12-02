@@ -1,4 +1,5 @@
-import { reelOrder, reelCase, reelShot } from './reels.mjs';
+import * as pjmReel from './reels.mjs';
+import * as permitReel from './permit-reel.mjs';
 import { STORIES, DEFAULT_PJM, PJM_CHOICES, SOURCES, POLICY, OUTCOME, candidatesFor, caseLabel, metricsFor, briefing } from './evidence.mjs';
 
 const movie = document.body.classList.contains('movie');
@@ -13,8 +14,11 @@ if (tokens.has('access_token')) {
   } catch {}
   localStorage.removeItem('baaja_sign_in_case');
 }
-const requestedStory = movie ? 'pjm' : resumedCase?.story ?? storyParam;
-const story = Object.hasOwn(STORIES, requestedStory) ? requestedStory : 'pjm';
+const movieReels = {pjm:pjmReel, permit:permitReel};
+const requestedStory = resumedCase?.story ?? storyParam;
+const availableStories = movie ? movieReels : STORIES;
+const story = Object.hasOwn(availableStories, requestedStory) ? requestedStory : 'pjm';
+const reel = movieReels[story];
 const config = STORIES[story];
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -226,13 +230,23 @@ function selectPanel(index, navigate = false) {
 }
 
 function startMovie() {
-  put('cover-tag', 'Experiment 7 · PJM case');
-  put('source-note', 'The pilot follows one project from a model draw. The report includes 100 paired runs for the PJM case and separate historical postings.');
-  document.title = 'The Grid Queue · BAAJA';
+  el('story').dataset.story = story;
+  put('cover-tag', config.tag);
+  put('source-note', story === 'pjm'
+    ? 'The pilot follows one project from a model draw. The report includes 100 paired runs for the PJM case and separate historical postings.'
+    : 'The story follows one simulated project. The report compares Experiment 1 under current law and the modeled BAAJA permitting package.');
+  show('pjm-source',story === 'pjm');
+  document.title = config.title + ' · BAAJA';
+  const portrait = matchMedia('(max-aspect-ratio: 6/5)').matches ? '-portrait' : '';
+  const artwork = story === 'pjm' ? ['pjm-envelopes', 'pjm-office'] : ['permit-review', 'permit-gates'];
+  for (const asset of artwork) {
+    const link = Object.assign(create('link'), {rel:'prefetch', as:'image',href:'/assets/' + asset + portrait + '.jpg'});
+    document.head.append(link);
+  }
   el('film-home').addEventListener('click', () => location.assign('/'));
   el('film-back').addEventListener('click', rewindMovie);
-  if (resumedCase?.story === 'pjm' && resumedCase.film && Object.hasOwn(data.pjm.cases,resumedCase.key)) {
-    const selected = data.pjm.projects.find(item=>item.id===resumedCase.project);
+  if (resumedCase?.story === story && resumedCase.film && Object.hasOwn(data[story].cases,resumedCase.key)) {
+    const selected = data[story].projects.find(item=>item.id===resumedCase.project);
     if (selected) {
       Object.assign(filmChoices,resumedCase.film);
       project = selected;
@@ -241,12 +255,12 @@ function startMovie() {
       compare = alternatives.includes(resumedCase.compare) ? resumedCase.compare : alternatives[0];
       const allowedMetrics = config.metrics.filter(([id])=>resumedCase.metrics?.includes(id)).map(([id])=>id);
       if (allowedMetrics.length) metrics = new Set(allowedMetrics);
-      filmStep = reelOrder(filmChoices).length - 1;
+      filmStep = reel.reelOrder(filmChoices).length - 1;
       finishMovie();
       return;
     }
   }
-  project = data.pjm.projects[0];
+  project = data[story].projects[0];
   renderMovie();
 }
 
@@ -262,18 +276,18 @@ function rewindMovie() {
     location.assign('/');
     return;
   }
-  const order = reelOrder(filmChoices);
+  const order = reel.reelOrder(filmChoices);
   for (const stage of order.slice(filmStep)) delete filmChoices[stage];
   clearCaseChat();
   renderMovie(true);
 }
 
 function renderMovie(focus = false) {
-  key = reelCase(filmChoices);
-  if (filmChoices.project) project = data.pjm.projects.find(item=>item.id===filmChoices.project);
-  const order = reelOrder(filmChoices);
+  key = reel.reelCase(filmChoices);
+  if (filmChoices.project) project = data[story].projects.find(item=>item.id===filmChoices.project);
+  const order = reel.reelOrder(filmChoices);
   const stage = order[filmStep];
-  const shot = reelShot(stage,{issue:data.pjm, config, choices:filmChoices, project, key, month, money, formatter});
+  const shot = reel.reelShot(stage,{issue:data[story], config, choices:filmChoices, project, key, month, money, formatter});
   const screen = el('story');
   screen.dataset.scene = shot.scene;
   screen.dataset.frame = stage;
@@ -594,6 +608,10 @@ function attachReport() {
 }
 
 async function start() {
+  if (!movie && storyParam === 'permit' && !tokens.has('access_token')) {
+    location.replace('/movie?story=permit');
+    return;
+  }
   if (!movie) setCover();
   if (tokens.has('access_token')) {
     browserToken=tokens.get('access_token');
