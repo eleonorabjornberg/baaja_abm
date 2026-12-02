@@ -2,7 +2,17 @@ import { STORIES, DEFAULT_PJM, PJM_CHOICES, SOURCES, POLICY, OUTCOME, candidates
 
 const el = id => document.getElementById(id);
 const storyParam = new URLSearchParams(location.search).get('story');
-const story = Object.hasOwn(STORIES, storyParam) ? storyParam : 'pjm';
+const tokens = new URLSearchParams(location.hash.slice(1));
+let resumedCase;
+if (tokens.has('access_token')) {
+  try {
+    const saved = JSON.parse(localStorage.getItem('baaja_sign_in_case'));
+    if (saved && Date.now() - saved.savedAt < 3600000 && Object.hasOwn(STORIES, saved.story)) resumedCase = saved;
+  } catch {}
+  localStorage.removeItem('baaja_sign_in_case');
+}
+const requestedStory = resumedCase?.story ?? storyParam;
+const story = Object.hasOwn(STORIES, requestedStory) ? requestedStory : 'pjm';
 const config = STORIES[story];
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -33,7 +43,9 @@ let activeCaseVersion = 0;
 
 function setCover() {
   put('cover-tag', config.tag);
-  el('cover-title').replaceChildren(document.createTextNode(config.title), create('span', '.'));
+  const punctuation = config.title.endsWith('?') ? '?' : '.';
+  const headline = punctuation === '?' ? config.title.slice(0, -1) : config.title;
+  el('cover-title').replaceChildren(document.createTextNode(headline), create('span', punctuation));
   put('cover-lede', config.lede);
   put('cover-caption', config.caption);
   put('source-note', story === 'pjm'
@@ -47,18 +59,29 @@ function setCover() {
 function options() {
   const choices = data[story].projects;
   el('project').replaceChildren(...choices.map((item, i) => new Option(item.tech + ' · case ' + (i + 1), item.id)));
-  project = story === 'pjm' ? choices.find(item => item.tech === 'Onshore wind') ?? choices[0] : choices[0];
+  project = choices.find(item => item.id === resumedCase?.project)
+    ?? (story === 'pjm' ? choices.find(item => item.tech === 'Onshore wind') ?? choices[0] : choices[0]);
+  if (resumedCase && Object.hasOwn(data[story].cases, resumedCase.key)) {
+    key = resumedCase.key;
+    const alternatives = candidatesFor(story, key);
+    compare = alternatives.includes(resumedCase.compare) ? resumedCase.compare : alternatives[0];
+    const selectedMetrics = config.metrics.filter(([id]) => resumedCase.metrics?.includes(id));
+    if (selectedMetrics.length) metrics = new Set(selectedMetrics.map(([id]) => id));
+  }
   el('project').value = project.id;
   const choiceWrap = el('choices');
   if (story === 'pjm') {
+    const [source, choice] = key.split(':');
+    const [cost='first', signing='now'] = choice === 'baseline' ? [] : choice.split('-');
     choiceWrap.replaceChildren(
-      radios('Cost evidence', 'source', [['pjm', SOURCES.pjm], ['spp', SOURCES.spp]], 'pjm'),
-      radios('Policy design', 'design', [['scenario', 'Single decision point'], ['baseline', 'Current process']], 'scenario'),
-      radios('When commitment binds', 'disclose', [['first', 'First estimate'], ['revised', 'Revised cost']], 'first'),
-      radios('When the agreement is signed', 'sign', [['now', 'At the first result'], ['later', 'At the current date']], 'now')
+      radios('Cost evidence', 'source', [['pjm', SOURCES.pjm], ['spp', SOURCES.spp]], source),
+      radios('Policy design', 'design', [['scenario', 'Single decision point'], ['baseline', 'Current process']], choice === 'baseline' ? 'baseline' : 'scenario'),
+      radios('Cost the developer sees at commitment', 'disclose', [['first', 'First estimate'], ['revised', 'Revised cost']], cost),
+      radios('When the agreement is signed', 'sign', [['now', 'At the first result'], ['later', 'At the current date']], signing)
     );
+    readCase();
   } else {
-    choiceWrap.replaceChildren(radios('Policy design', 'policy', Object.entries(config.options ?? POLICY), 'reform'));
+    choiceWrap.replaceChildren(radios('Policy design', 'policy', Object.entries(config.options ?? POLICY), key));
   }
   for (const [id, label] of config.metrics) {
     const input = Object.assign(create('input'), {type:'checkbox',value:id,checked:metrics.has(id)});
@@ -398,7 +421,8 @@ function attach() {
   el('login-form').addEventListener('submit',async event=>{
     event.preventDefault(); const button=event.submitter; button.disabled=true;
     try {
-      await api('login',{email:el('email').value.trim(),story});
+      localStorage.setItem('baaja_sign_in_case',JSON.stringify({savedAt:Date.now(),story,key,compare,project:project.id,metrics:[...metrics]}));
+      await api('login',{email:el('email').value.trim()});
       put('ai-status','Check your email for the sign-in link.');
     }catch(error){put('ai-status',error.message);}
     finally{button.disabled=false;}
@@ -420,11 +444,10 @@ function attach() {
 
 async function start() {
   setCover();
-  const tokens=new URLSearchParams(location.hash.slice(1));
   if (tokens.has('access_token')) {
     browserToken=tokens.get('access_token');
     sessionStorage.setItem('baaja_access',browserToken);
-    history.replaceState(null,'',location.pathname+location.search+'#story');
+    history.replaceState(null,'',location.pathname+'?story='+story+'#story');
   }else browserToken=sessionStorage.getItem('baaja_access')||'';
   const response=await fetch('/cases.json');
   if(!response.ok)throw Error('The model’s case files could not be loaded.');
