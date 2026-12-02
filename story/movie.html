@@ -10,7 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link rel="preload" href="/assets/decision-atlas.jpg" as="image" fetchpriority="low">
+  <link rel="preload" href="/assets/pjm-folders.jpg" as="image" media="(aspect-ratio > 6/5)" fetchpriority="low">
+  <link rel="preload" href="/assets/pjm-folders-portrait.jpg" as="image" media="(aspect-ratio <= 6/5)" fetchpriority="low">
+  <link rel="preload" href="/assets/pjm-envelopes.jpg" as="image" media="(aspect-ratio > 6/5)" fetchpriority="low">
+  <link rel="preload" href="/assets/pjm-envelopes-portrait.jpg" as="image" media="(aspect-ratio <= 6/5)" fetchpriority="low">
+  <link rel="preload" href="/assets/pjm-office.jpg" as="image" media="(aspect-ratio > 6/5)" fetchpriority="low">
+  <link rel="preload" href="/assets/pjm-office-portrait.jpg" as="image" media="(aspect-ratio <= 6/5)" fetchpriority="low">
   <script type="module" src="/app.mjs"></script>
 </head>
 <body class="movie">
@@ -26,19 +31,18 @@
     </header>
     <section class="cinema" id="story" data-scene="field" aria-label="Interactive story">
       <div class="cinema-body" id="film-strip">
-        <div class="film-panel">
-          <div class="film-copy" id="film-copy" aria-live="polite">
+        <div class="film-picture" aria-hidden="true"><div class="cinema-image"></div></div>
+        <div class="film-copy" id="film-copy">
+          <div class="film-caption">
             <p class="film-location" id="film-location"></p>
             <h1 id="cover-title" tabindex="-1"></h1>
             <p class="film-line" id="scene-line"></p>
-            <dl class="film-figures" id="scene-figures"></dl>
-            <p class="film-rule" id="rule-copy"></p>
+            <p class="film-prompt" id="film-prompt"></p>
           </div>
-          <div class="film-scene">
-            <div class="film-picture" id="film-picture" aria-hidden="true"><div class="cinema-image"></div></div>
-            <nav class="film-objects" id="film-objects" aria-label="Story choices" hidden></nav>
-          </div>
+          <p class="film-rule film-caption" id="rule-copy"></p>
+          <dl class="film-figures" id="scene-figures"></dl>
         </div>
+        <nav class="film-objects" id="film-objects" aria-label="Story choices" hidden></nav>
         <p class="status film-status" id="load-status" role="status">Loading the model’s case files…</p>
       </div>
     </section>

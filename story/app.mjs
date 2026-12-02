@@ -265,10 +265,10 @@ function rewindMovie() {
   const order = reelOrder(filmChoices);
   for (const stage of order.slice(filmStep)) delete filmChoices[stage];
   clearCaseChat();
-  renderMovie(true,-1);
+  renderMovie(true);
 }
 
-function renderMovie(focus = false, direction = 1) {
+function renderMovie(focus = false) {
   key = reelCase(filmChoices);
   if (filmChoices.project) project = data.pjm.projects.find(item=>item.id===filmChoices.project);
   const order = reelOrder(filmChoices);
@@ -278,7 +278,7 @@ function renderMovie(focus = false, direction = 1) {
   screen.dataset.scene = shot.scene;
   screen.dataset.frame = stage;
   put('film-location',shot.place);
-  show('film-picture',stage !== 'design');
+  put('film-prompt',shot.prompt);
   put('cover-title',shot.title);
   put('scene-line',shot.line);
   put('rule-copy',shot.note ?? '');
@@ -295,9 +295,8 @@ function renderMovie(focus = false, direction = 1) {
   strip.getAnimations?.().forEach(animation=>animation.cancel());
   if (focus && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     strip.animate([
-      {transform:'translateX(' + direction * 3.1 + '%)'},
-      {transform:'translateX(0)'}
-    ],{duration:360,easing:'cubic-bezier(.16,.85,.3,1)'});
+      {opacity:.5}, {opacity:1}
+    ],{duration:230,easing:'ease-out'});
   }
   renderObjects(shot, stage);
   window.scrollTo(0,0);
@@ -307,24 +306,28 @@ function renderMovie(focus = false, direction = 1) {
 function renderObjects(shot, stage) {
   const objects = el('film-objects');
   objects.setAttribute('aria-label', shot.prompt);
-  const prompt = create('p',shot.prompt,'film-object-prompt');
-  const props = create('div',null,'film-props');
-  props.dataset.count = String(shot.choices.length);
+  const links = [];
+  objects.dataset.count = String(shot.choices.length);
 
   for (const choice of shot.choices) {
     const link = create('a',null,'film-object');
     link.href = '#cover-title';
     link.dataset.prop = choice.kind;
-    const art = create('span',choice.mark,'film-object-art');
-    art.setAttribute('aria-hidden','true');
+    const caption = create('span',null,'film-object-caption');
+    if (shot.choices.length === 1 && choice.mark) {
+      const stamp = create('span',choice.mark,'film-object-stamp');
+      stamp.setAttribute('aria-hidden','true');
+      caption.append(stamp);
+    }
     const label = create('strong',choice.label,'film-object-label');
     const detail = create('span',choice.detail,'film-object-detail');
     label.id = 'prop-label-' + choice.value;
     detail.id = 'prop-detail-' + choice.value;
     link.setAttribute('aria-labelledby',label.id);
     if (choice.detail) link.setAttribute('aria-describedby',detail.id);
-    link.append(art, label, detail);
-    props.append(link);
+    caption.append(label,detail);
+    link.append(caption);
+    links.push(link);
 
     link.addEventListener('click',event=>{
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -342,7 +345,7 @@ function renderObjects(shot, stage) {
     });
   }
 
-  objects.replaceChildren(prompt,props);
+  objects.replaceChildren(...links);
   show('film-objects',true);
 }
 

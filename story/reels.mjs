@@ -37,10 +37,10 @@ export function reelShot(stage, context) {
   };
 
   if (stage === 'evidence') return {
-    title:'Two archive boxes', place:'The study office', scene:'control',
+    title:'Two envelopes from the archive', place:'The study office', scene:'control',
     line:'The engineer pulls up a chair. “Bills have changed before. Which files should we use to see how?”',
     note:'When a project leaves before the next study, the later bill can be missing from its folder.',
-    prompt:'Choose a set of past bills',
+    prompt:'Open an envelope of past bills',
     choices:[
       prop('pjm','PJM project files','archive','Includes records for projects that left the queue. Later bills can be missing.','PJM'),
       prop('spp','SPP projects that stayed','archive','Uses projects in another grid region that stayed long enough to get a later bill.','SPP'),
