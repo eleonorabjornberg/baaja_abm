@@ -8,13 +8,14 @@ number in this brief is generated from the results files by `baaja/brief_numbers
 ## Summary
 
 The Bipartisan American Affordability and Jobs Act (BAAJA) was introduced as S.5653 on 30 September 2026 and adopted
-with changes as S.Amdt. 6883 to H.R. 2347, which the Senate passed on 19 November 2026 by 62 to 33. The House has not
-yet acted on it. The question I put first is one of queue design: what cost and grid information should a developer
+with changes as S.Amdt. 6883 to H.R. 2347, which the Senate passed on 19 November 2026 by 62 to 33. The House passed it
+on 1 December 2026 by 249 to 176, and it now goes to the President (Yilek 2026), so the Senate-passed text is
+the text that would become law. The question I put first is one of queue design: what cost and grid information should a developer
 have before it must make a binding decision to stay in an interconnection queue, and when should its financial
 commitment begin? Sec.2106 makes that a statutory question for every regional transmission organization (RTO), and in
 my model the answer decides whether the bill adds capacity or removes it. I estimate how much generating and storage
 capacity the Senate-passed text would bring online in the United States by November 2041, and I test the design
-question on PJM's own cluster postings (section 4.7). The model assumes enactment in November 2026; later enactment
+question on PJM's own cluster postings (section 4.7). The model assumes enactment in November 2026; a signature in December or later
 moves every date below by the same amount. Current law brings about
 983 GW of new capacity online by then.
 
@@ -853,7 +854,7 @@ provisions is the better-validated part of the result. The uncertainty intervals
 
 | study | model | bill text | headline | how interconnection is treated |
 |---|---|---|---|---|
-| This brief | queue model with operator and developer rules, plus permitting and courts | Senate-passed (19 Nov) | with every RTO changing, -20.9 to +44.0 GW of new capacity by Nov 2041 across readings of the single decision point; +6.9 GW if no RTO changes; 0.0 GW by 2028 | Sec.2106 only in FERC-jurisdictional RTOs; whether each changes its process, what the single decision point removes, and how strictly the security screens are assumptions |
+| This brief | queue model with operator and developer rules, plus permitting and courts | Senate-passed (19 Nov); passed by the House 1 Dec | with every RTO changing, -20.9 to +44.0 GW of new capacity by Nov 2041 across readings of the single decision point; +6.9 GW if no RTO changes; 0.0 GW by 2028 | Sec.2106 only in FERC-jurisdictional RTOs; whether each changes its process, what the single decision point removes, and how strictly the security screens are assumptions |
 | Rhodium Group (2 Nov 2026) | RHG-NEMS, capacity expansion | as introduced | 17 to 249 GW more clean capacity through 2040 across its high-, mid- and low-emissions scenarios (technology costs, fuel prices); mid case 56 GW | "we reduce barriers in the existing interconnection process" |
 | Resources for the Future (Rennert and Bergman, 29 Oct 2026) | ReEDS, capacity expansion | as introduced | about 60 GW more clean capacity in 2028; transmission about 30% above baseline in 2041 | baseline interconnection limits removed in the policy cases; overall clean build-out reported as robust to that representation, though its timing shifts |
 | SEIA (10 Nov 2026) | not retrieved | not stated | 167 GW more solar, 2028-35 | not retrieved |
@@ -1025,7 +1026,7 @@ assumption (with range). Raw downloads are not committed; extractors in `data/` 
 ## References
 
 Bipartisan American Affordability and Jobs Act of 2026. S.5653, 119th Congress, introduced 30 September 2026;
-adopted as S.Amdt. 6883 to H.R. 2347 and passed by the Senate on 19 November 2026 (engrossed amendment,
+adopted as S.Amdt. 6883 to H.R. 2347 and passed by the Senate on 19 November 2026 and by the House on 1 December 2026 (engrossed amendment,
 BILLS-119hr2347eas). https://www.congress.gov
 
 Federal Energy Regulatory Commission (2023, 28 July). Improvements to Generator Interconnection Procedures and
@@ -1134,3 +1135,6 @@ https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-cert
 
 Windrum, P., Fagiolo, G. and Moneta, A. (2007). Empirical validation of agent-based models: alternatives and
 prospects. *Journal of Artificial Societies and Social Simulation* 10(2): 8.
+
+Yilek, C. (2026, 1 December). House passes permitting reform bill that divided Democrats, sending it to Trump. CBS
+News. https://www.cbsnews.com/news/house-permitting-reform-bill/

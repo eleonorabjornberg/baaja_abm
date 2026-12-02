@@ -7,7 +7,7 @@ Code references are to `baaja/`. Every parameter is tagged in `baaja/params.py` 
 ## 1. Purpose and patterns
 
 **Purpose.** Estimate how S.5653, the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA; Senate-passed
-substitute to H.R. 2347, 19 Nov 2026), changes US electricity supply from Nov 2026 to Oct 2041. The output is new
+substitute to H.R. 2347, 19 Nov 2026; passed by the House 1 Dec 2026), changes US electricity supply from Nov 2026 to Oct 2041. The output is new
 capacity by technology, region and year, and resource adequacy (on-peak accredited capacity against NERC reference margin levels), each
 compared with current law in paired runs. The model is built to separate what the bill text and the data can size
 from what depends on how agencies, FERC and RTOs implement it.

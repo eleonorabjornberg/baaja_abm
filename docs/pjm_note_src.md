@@ -5,10 +5,11 @@
 
 ## The question
 
-Sec.2106 of the Senate-passed BAAJA (H.R. 2347) requires each RTO's interconnection process to have "(A) a single
+BAAJA (H.R. 2347) passed the House on 1 December 2026 in the Senate's text and goes to the President. Its Sec.2106
+requires each RTO's interconnection process to have "(A) a single
 decision point; (B) meaningful and nonrefundable financial security; and (C) withdrawal penalties after the
 determination of total costs of interconnection and any limitations from contingencies are provided to the customer
-that are sufficient to deter speculative projects" (new FPA s.228(a)(3)). The statute does not say which cost estimate the decision follows. I ask what cost and grid
+that are sufficient to deter speculative projects" (new FPA s.228(a)(3)). The statute does not say which cost estimate the decision follows; FERC's rule, due 18 months after enactment, will. I ask what cost and grid
 information a developer should have before its decision binds, and when its financial commitment should begin, and I
 test the answer on PJM's first transition cycle.
 

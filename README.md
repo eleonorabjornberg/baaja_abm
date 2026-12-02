@@ -1,7 +1,7 @@
 # baaja_abm
 
 Agent-based model of what the **Bipartisan American Affordability and Jobs Act of 2026 (BAAJA)**, introduced as S.5653 and
-passed by the Senate on 19 Nov 2026 as a substitute to H.R. 2347, would do to
+passed by the Senate on 19 Nov 2026 as a substitute to H.R. 2347 and by the House unchanged on 1 Dec 2026, would do to
 US electricity supply through Nov 2041: what gets built (**renewables vs gas**), and whether each region keeps enough
 firm capacity to meet peak demand. Personal experiment, not peer reviewed.
 Parameters come from data wherever data exist; the rest are listed below as assumptions with ranges, and each
