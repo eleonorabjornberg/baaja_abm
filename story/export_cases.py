@@ -102,7 +102,8 @@ def paths(cases, cal, kind):
         elif kind == "permit":
             score = 5 * any(x["reviewCut"] for x in outcomes) + len({x["stop"] for x in outcomes})
         else:
-            score = 5 * any(x["sued"] for x in outcomes) + 3 * any(x["paused"] for x in outcomes) + len({x["stop"] for x in outcomes})
+            stops = {x["stop"] for x in outcomes}
+            score = 10 * (len(stops) > 1) + 5 * any(x["sued"] for x in outcomes) + 3 * any(x["paused"] for x in outcomes)
         eligible.append((score, key, traces_by_policy))
     eligible.sort(key=lambda x: (-x[0], x[1]))
     choices = []

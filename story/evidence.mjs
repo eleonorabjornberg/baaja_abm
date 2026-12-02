@@ -34,12 +34,13 @@ export const STORIES = {
     tag: 'EXPERIMENT 2 · LITIGATION', title: 'Objection Pending', caption: '“Your honor, the turbines can wait.”',
     lede: 'Follow the case after a federal decision and compare whether a challenge, a pause, or a court outcome changes the build.',
     chapters: [['▣', 'File a request'], ['▤', 'Federal decision'], ['⚖', 'Read the docket'], ['⌁', 'Check construction'], ['▥', 'Compare outcomes']],
+    options: { baseline: 'Current law', reform: 'BAAJA court provisions' },
     metrics: [['online', 'Online by 2041', 'GW'], ['suits', 'Lawsuits simulated', 'count'], ['court', 'Renewable challenger wins', 'count']],
     splash: ['Case opening', 'Decision posted', 'Order in the court!', 'Back to site?', 'Review the docket'],
     rules: [
       'A project’s technology and federal review type both affect the chance of a lawsuit in the model.',
       'The model draws lawsuits after a federal decision using rates estimated from past federal cases. State litigation is outside this experiment.',
-      'A lawsuit, a pause, and a vacated approval are separate events. The model draws each separately, and the proposed court rules change those chances.',
+      'If a lawsuit is filed, the model draws whether work pauses and whether the challenger wins. When the challenger wins, the model can also set the approval aside.',
       'A sponsor’s withdrawal clock continues while a lawsuit or pause delays the project. A sponsor may leave before the court decides.',
       'The case count covers all modeled technologies. A decrease in cases can have a small effect on capacity if few cases would have stopped construction.'
     ],
@@ -173,7 +174,9 @@ export function briefing(data, story, projectId, key, compare, metrics) {
       ({ label, unit, selected: current[id], comparison: alternative[id] })),
     assumptions: config.rules,
     alternatives: candidatesFor(story, key).map(id => ({ id, label: caseLabel(story, id) })),
-    scope: 'One selected modeled project and separate experiment-level model outputs. The optional PJM observed panel is historical evidence. Null means unavailable.',
+    scope: story === 'court'
+      ? 'One selected paired model draw and separate experiment-wide averages for federal cases only. The case-rate inputs are from 2001–22. Null means unavailable.'
+      : 'One selected modeled project and separate experiment-level model outputs. The optional PJM observed panel is historical evidence. Null means unavailable.',
     ...(story === 'pjm' && { datedContext: 'PJM TC1, May 2024 to May 2026. Phase I cohort 306 requests and 62.6 GW. The SPP revisions were measured on survivors. Policies and producer value are model assumptions.',
       onlineDelta: issue.cases[key].diff_pjm_online, pairedRuns: issue.meta.n_runs, nationalComparison: issue.national })
   };

@@ -256,3 +256,32 @@ footer{display:flex;justify-content:space-between;gap:1rem;align-items:center;pa
   .cinema[data-story=permit][data-frame=tracking][data-scene=review] .cinema-image{transform-origin:29% 48%}
   .cinema[data-story=permit][data-frame=tracking][data-scene=grid] .cinema-image{transform-origin:74% 67%}
 }
+
+.cinema[data-story=court] :is([data-prop=court-file],[data-prop=court-order],[data-prop=site-plan]){
+  --object-x:56%;
+  --object-y:73%;
+  --object-w:35%;
+  --object-h:40%;
+}
+.cinema[data-story=court]:is([data-scene=exterior],[data-scene=hearing],[data-scene=rulebooks],[data-scene=site]) .cinema-image{
+  inset:0;width:100%;height:100%;translate:none;background-position:center;background-size:cover;
+}
+.cinema[data-story=court][data-scene=exterior] .cinema-image{background-image:url('/assets/court-exterior.jpg');background-position:56% center}
+.cinema[data-story=court][data-scene=hearing] .cinema-image{background-image:url('/assets/court-chamber.jpg');background-position:54% center}
+.cinema[data-story=court][data-scene=site] .cinema-image{background-image:url('/assets/permit-site.jpg');background-position:78% center}
+.cinema[data-story=court][data-scene=rulebooks] .cinema-image{background-image:url('/assets/court-rulebooks.jpg');background-size:100% 100%}
+.cinema[data-story=court] .film-object[data-prop=site-plan]{--object-x:72%;--object-y:86%;--object-w:43%;--object-h:25%}
+.cinema[data-story=court][data-frame=rules] .film-object{--object-x:28%;--object-y:62%;--object-w:36%;--object-h:52%}
+.cinema[data-story=court][data-frame=rules] .film-object[data-prop=court-packet]{--object-x:72%}
+.cinema[data-story=court][data-frame=rules] .film-object-caption{top:74%}
+.court-docket{margin:1.2rem 0 1.5rem}
+.court-docket caption{text-align:left;font:900 1.45rem/1.1 var(--display)}
+.court-docket+h4{margin:1.2rem 0 .75rem;font:900 1.45rem/1.1 var(--display)}
+@media(max-aspect-ratio:6/5){
+  .cinema[data-story=court][data-scene=rulebooks] .cinema-image{background-image:url('/assets/court-rulebooks-portrait.jpg')}
+  .cinema[data-story=court][data-frame=rules] .film-object{--object-x:31%;--object-y:46%;--object-w:56%;--object-h:28%}
+  .cinema[data-story=court][data-frame=rules] .film-object[data-prop=court-packet]{--object-x:62%;--object-y:77%;--object-w:66%;--object-h:32%}
+  .cinema[data-story=court][data-frame=rules] .film-object-caption{top:73%}
+  .cinema[data-story=court] :is([data-prop=court-file],[data-prop=court-order]){--object-w:70%;--object-h:36%}
+  .cinema[data-story=court] .film-object[data-prop=site-plan]{--object-x:70%;--object-y:87%;--object-w:53%}
+}
