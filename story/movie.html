@@ -56,7 +56,7 @@
           <div id="comparison-figure"></div>
         </article>
         <article class="panel ai-panel">
-          <div class="ai-title"><h3>Ask the investigator</h3><span id="quota" class="quota">5 AI requests per day</span></div>
+          <div class="ai-title"><h3>Ask the investigator</h3><span id="quota" class="quota">5 daily requests per browser</span></div>
           <p id="guide"></p>
           <div id="ai-tools" class="actions">
             <a href="#ai-status" class="file-tab" data-ai="explain">✦ Explain my result</a>
@@ -65,10 +65,6 @@
           <form id="ask-form" class="ask-form">
             <label for="question">Ask about your project or its metrics</label>
             <div class="input-row"><input id="question" maxlength="400" required placeholder="Type a question and press Enter"></div>
-          </form>
-          <form id="login-form" hidden>
-            <label for="email">Sign in to use the AI investigator</label>
-            <div class="input-row"><input id="email" required type="email" autocomplete="email" placeholder="Email address · press Enter"></div>
           </form>
           <p class="status" id="ai-status" role="status"></p>
           <ol id="conversation" class="conversation" aria-live="polite"></ol>

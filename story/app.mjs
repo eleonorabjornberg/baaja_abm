@@ -5,19 +5,12 @@ import { STORIES, DEFAULT_PJM, PJM_CHOICES, SOURCES, POLICY, OUTCOME, candidates
 const movie = document.body.classList.contains('movie');
 const el = id => document.getElementById(id);
 const storyParam = new URLSearchParams(location.search).get('story');
-const tokens = new URLSearchParams(location.hash.slice(1));
-let resumedCase;
-if (tokens.has('access_token')) {
-  try {
-    const saved = JSON.parse(localStorage.getItem('baaja_sign_in_case'));
-    if (saved && Date.now() - saved.savedAt < 3600000 && Object.hasOwn(STORIES, saved.story)) resumedCase = saved;
-  } catch {}
-  localStorage.removeItem('baaja_sign_in_case');
+if (new URLSearchParams(location.hash.slice(1)).has('access_token')) {
+  history.replaceState(null,'',location.pathname + location.search);
 }
 const movieReels = {pjm:pjmReel, permit:permitReel};
-const requestedStory = resumedCase?.story ?? storyParam;
 const availableStories = movie ? movieReels : STORIES;
-const story = Object.hasOwn(availableStories, requestedStory) ? requestedStory : 'pjm';
+const story = Object.hasOwn(availableStories, storyParam) ? storyParam : 'pjm';
 const reel = movieReels[story];
 const config = STORIES[story];
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
@@ -42,14 +35,12 @@ let metrics = new Set(config.metrics.slice(0, 3).map(x => x[0]));
 let pending;
 let proposal;
 let turns = [];
-let browserToken = '';
 let accessInfo;
 let localAvailability;
 let activeCaseVersion = 0;
 const filmChoices = {};
 let filmStep = 0;
 let filmFinished = false;
-let loginPending = false;
 
 function setCover() {
   put('cover-tag', config.tag);
@@ -69,15 +60,7 @@ function setCover() {
 function options() {
   const choices = data[story].projects;
   el('project').replaceChildren(...choices.map((item, i) => new Option(item.tech + ' · case ' + (i + 1), item.id)));
-  project = choices.find(item => item.id === resumedCase?.project)
-    ?? (story === 'pjm' ? choices.find(item => item.tech === 'Onshore wind') ?? choices[0] : choices[0]);
-  if (resumedCase && Object.hasOwn(data[story].cases, resumedCase.key)) {
-    key = resumedCase.key;
-    const alternatives = candidatesFor(story, key);
-    compare = alternatives.includes(resumedCase.compare) ? resumedCase.compare : alternatives[0];
-    const selectedMetrics = config.metrics.filter(([id]) => resumedCase.metrics?.includes(id));
-    if (selectedMetrics.length) metrics = new Set(selectedMetrics.map(([id]) => id));
-  }
+  project = story === 'pjm' ? choices.find(item => item.tech === 'Onshore wind') ?? choices[0] : choices[0];
   el('project').value = project.id;
   const choiceWrap = el('choices');
   if (story === 'pjm') {
@@ -245,21 +228,6 @@ function startMovie() {
   }
   el('film-home').addEventListener('click', () => location.assign('/'));
   el('film-back').addEventListener('click', rewindMovie);
-  if (resumedCase?.story === story && resumedCase.film && Object.hasOwn(data[story].cases,resumedCase.key)) {
-    const selected = data[story].projects.find(item=>item.id===resumedCase.project);
-    if (selected) {
-      Object.assign(filmChoices,resumedCase.film);
-      project = selected;
-      key = resumedCase.key;
-      const alternatives = candidatesFor(story,key);
-      compare = alternatives.includes(resumedCase.compare) ? resumedCase.compare : alternatives[0];
-      const allowedMetrics = config.metrics.filter(([id])=>resumedCase.metrics?.includes(id)).map(([id])=>id);
-      if (allowedMetrics.length) metrics = new Set(allowedMetrics);
-      filmStep = reel.reelOrder(filmChoices).length - 1;
-      finishMovie();
-      return;
-    }
-  }
   project = data[story].projects[0];
   renderMovie();
 }
@@ -466,10 +434,10 @@ function addTurn(role, text) {
 }
 
 async function api(path, body) {
-  const response=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',
-    ...(browserToken&&{Authorization:'Bearer '+browserToken})},body:JSON.stringify(body),signal:AbortSignal.timeout(35000)});
+  const response=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body),signal:AbortSignal.timeout(35000)});
   const result=await response.json().catch(()=>({error:'The investigator is unavailable.'}));
-  if (!response.ok) throw Object.assign(new Error(result.error),{status:response.status});
+  if (!response.ok) throw Object.assign(new Error(result.error),{status:response.status,remaining:result.remaining});
   return result;
 }
 
@@ -482,12 +450,6 @@ async function ai(mode, question='') {
   const local = !accessInfo.hostedModel;
   if (local && (!localAvailability || localAvailability === 'unavailable')) {
     put('ai-status','The AI investigator uses Chrome’s on-device model where supported. You can still investigate both routes using the evidence.');
-    return;
-  }
-  if (!browserToken) {
-    show('login-form',true);
-    put('ai-status','Sign in to use your five daily AI requests.');
-    el('email').focus();
     return;
   }
   pending=true;
@@ -534,11 +496,7 @@ async function ai(mode, question='') {
     }
     put('ai-status','');
   } catch(error) {
-    if(error.status===401) {
-      browserToken='';
-      sessionStorage.removeItem('baaja_access');
-      show('login-form',true);
-    }
+    if (error.remaining != null) put('quota',error.remaining + ' AI requests left today');
     if (version === activeCaseVersion) put('ai-status',error.status ? error.message : local ? 'The on-device investigator could not answer. Try again after the model finishes starting.' : error.message);
   } finally { localSession?.destroy(); pending=false; }
 }
@@ -578,19 +536,6 @@ function attachReport() {
   el('download').addEventListener('click',event=>{event.preventDefault();download();});
   for(const button of document.querySelectorAll('[data-ai]'))button.addEventListener('click',event=>{event.preventDefault();ai(button.dataset.ai);});
   el('ask-form').addEventListener('submit',event=>{event.preventDefault();const question=el('question').value.trim();if(question)ai('chat',question);});
-  el('login-form').addEventListener('submit',async event=>{
-    event.preventDefault();
-    if (loginPending) return;
-    loginPending = true;
-    const button=event.submitter;
-    if (button) button.disabled=true;
-    try {
-      localStorage.setItem('baaja_sign_in_case',JSON.stringify({savedAt:Date.now(),story,key,compare,project:project.id,metrics:[...metrics],...(movie&&{film:filmChoices})}));
-      await api('login',{email:el('email').value.trim(),movie});
-      put('ai-status','Check your email for the sign-in link.');
-    }catch(error){put('ai-status',error.message);}
-    finally{loginPending=false;if(button)button.disabled=false;}
-  });
   el('approve').addEventListener('click',async event=>{
     event.preventDefault();
     if(!proposal||pending)return;
@@ -608,16 +553,11 @@ function attachReport() {
 }
 
 async function start() {
-  if (!movie && storyParam === 'permit' && !tokens.has('access_token')) {
+  if (!movie && storyParam === 'permit') {
     location.replace('/movie?story=permit');
     return;
   }
   if (!movie) setCover();
-  if (tokens.has('access_token')) {
-    browserToken=tokens.get('access_token');
-    sessionStorage.setItem('baaja_access',browserToken);
-    history.replaceState(null,'',location.pathname+'?story='+story+'#story');
-  }else browserToken=sessionStorage.getItem('baaja_access')||'';
   const response=await fetch('/cases.json');
   if(!response.ok)throw Error('The model’s case files could not be loaded.');
   data=await response.json();
@@ -625,7 +565,6 @@ async function start() {
   if (movie) startMovie();
   else {
     options();attach();render();
-    if(tokens.has('access_token'))selectPanel(4,true);
   }
   put('load-status','');
   try {

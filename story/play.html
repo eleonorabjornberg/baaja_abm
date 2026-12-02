@@ -86,7 +86,7 @@
           <div id="comparison-figure"></div>
         </article>
         <article class="panel ai-panel">
-          <div class="ai-title"><h3>Ask the investigator</h3><span id="quota" class="quota">5 AI requests per day</span></div>
+          <div class="ai-title"><h3>Ask the investigator</h3><span id="quota" class="quota">5 daily requests per browser</span></div>
           <p id="guide"></p>
           <div id="ai-tools" class="actions">
             <button class="button outline" type="button" data-ai="explain">✦ Explain my result</button>
@@ -95,10 +95,6 @@
           <form id="ask-form" class="ask-form">
             <label for="question">Ask about your project or its metrics</label>
             <div class="input-row"><input id="question" maxlength="400" required placeholder="Why would this project withdraw?"><button class="button ink" type="submit">Ask</button></div>
-          </form>
-          <form id="login-form" hidden>
-            <label for="email">Sign in to use the AI investigator</label>
-            <div class="input-row"><input id="email" required type="email" autocomplete="email" placeholder="Email address"><button class="button ink" type="submit">Email a sign-in link</button></div>
           </form>
           <p class="status" id="ai-status" role="status"></p>
           <ol id="conversation" class="conversation" aria-live="polite"></ol>
