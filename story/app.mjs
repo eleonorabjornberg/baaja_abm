@@ -371,6 +371,7 @@ function renderInstrument(shot, stage, focus) {
   }
   dial.append(ticks,markerRail,slider);
   instrument.replaceChildren(title,dial,help);
+  highlight();
   show('cinema-instrument',true);
   if (focus) slider.focus({preventScroll:true});
 }
