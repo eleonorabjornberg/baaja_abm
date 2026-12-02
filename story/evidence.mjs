@@ -175,7 +175,7 @@ export function briefing(data, story, projectId, key, compare, metrics) {
     assumptions: config.rules,
     alternatives: candidatesFor(story, key).map(id => ({ id, label: caseLabel(story, id) })),
     scope: story === 'court'
-      ? 'One selected paired model draw and separate experiment-wide averages for federal cases only. The case-rate inputs are from 2001–22. Null means unavailable.'
+      ? 'One selected paired model draw and separate experiment-wide averages for federal cases only. The case-rate inputs are from 2001–22. Path dates such as online and gridReady are month numbers on the simulation clock. The waitClock and waitMonths fields are durations measured from the project request. Null means unavailable.'
       : 'One selected modeled project and separate experiment-level model outputs. The optional PJM observed panel is historical evidence. Null means unavailable.',
     ...(story === 'pjm' && { datedContext: 'PJM TC1, May 2024 to May 2026. Phase I cohort 306 requests and 62.6 GW. The SPP revisions were measured on survivors. Policies and producer value are model assumptions.',
       onlineDelta: issue.cases[key].diff_pjm_online, pairedRuns: issue.meta.n_runs, nationalComparison: issue.national })
