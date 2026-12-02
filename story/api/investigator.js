@@ -60,18 +60,21 @@ module.exports = async function handler(req,res){
     const purpose={explain:'Explain the result and one uncertainty.',chat:'Answer the question from the supplied evidence.',
       suggest:'Pick a comparison from alternatives. Explain in one or two sentences what changing that choice would test.'}[body.mode];
     const contextual={purpose,question,recent,facts};
-    if(body.mode==='suggest'){
-      const proposals=facts.alternatives.map(candidate=>({caseId:candidate.id,label:caseLabel(body.story,candidate.id),
-        token:seal({user:browser,id:randomUUID(),story:body.story,reference:body.case,comparison:candidate.id,expires:Date.now()+900000},secret)}));
-      if(!hosted)return res.status(200).json({remaining,local:{instruction,contextual},proposals});
-      const response=await askHostedModel(instruction,contextual,proposals.map(p=>p.caseId));
-      const proposal=proposals.find(p=>p.caseId===response.comparison);
-      if(!proposal)fail(502,'The investigator suggested an unavailable comparison.');
-      return res.status(200).json({remaining,text:response.text,proposal});
+    const proposals=body.mode==='suggest' ? facts.alternatives.map(candidate=>({
+      caseId:candidate.id,label:caseLabel(body.story,candidate.id),
+      token:seal({user:browser,id:randomUUID(),story:body.story,reference:body.case,comparison:candidate.id,expires:Date.now()+900000},secret)
+    })) : undefined;
+    if(hosted){
+      try {
+        const response=await askHostedModel(instruction,contextual,proposals?.map(p=>p.caseId));
+        const proposal=proposals?.find(p=>p.caseId===response.comparison);
+        if(proposals&&!proposal)fail(502,'The investigator suggested an unavailable comparison.');
+        return res.status(200).json({remaining,text:response.text,proposal});
+      } catch (error) {
+        if(body.local!==true)throw error;
+      }
     }
-    if(!hosted)return res.status(200).json({remaining,local:{instruction,contextual}});
-    const response=await askHostedModel(instruction,contextual);
-    return res.status(200).json({remaining,text:response.text});
+    return res.status(200).json({remaining,local:{instruction,contextual},proposals});
   }catch(error){
     return res.status(error.status||502).json({error:error.status?error.message:'The investigator could not answer.',remaining});
   }

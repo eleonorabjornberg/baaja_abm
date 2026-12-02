@@ -456,8 +456,9 @@ async function ai(mode, question='') {
   const version=activeCaseVersion;
   put('ai-status','Checking the selected evidence…');
   let localSession;
-  try {
-    if (local) localSession = await LanguageModel.create({
+  let usingBrowserModel = local;
+  async function openBrowserModel() {
+    return LanguageModel.create({
       monitor(download) {
         download.addEventListener('downloadprogress', event => {
           if (version === activeCaseVersion && event.loaded < 1) {
@@ -466,12 +467,19 @@ async function ai(mode, question='') {
         });
       }
     });
+  }
+  try {
+    if (local) localSession = await openBrowserModel();
     if (version !== activeCaseVersion) return;
     put('ai-status','Checking the selected evidence…');
-    const result=await api('investigator',{mode,question,story,case:key,compare,project:project.id,metrics:[...metrics],recent:turns,local});
+    const result=await api('investigator',{mode,question,story,case:key,compare,project:project.id,
+      metrics:[...metrics],recent:turns,local:local || localAvailability === 'available'});
     if (result.remaining!=null) put('quota',result.remaining + ' AI requests left today');
     if (version !== activeCaseVersion) return;
-    if (result.local && localSession) {
+    if (result.local) {
+      usingBrowserModel = true;
+      put('ai-status','Reading the evidence with the browser’s model…');
+      localSession ??= await openBrowserModel();
       const properties = {text:{type:'string'}};
       if (result.proposals) properties.comparison = {type:'string',enum:result.proposals.map(item=>item.caseId)};
       const schema = {type:'object',properties,required:Object.keys(properties),additionalProperties:false};
@@ -497,7 +505,7 @@ async function ai(mode, question='') {
     put('ai-status','');
   } catch(error) {
     if (error.remaining != null) put('quota',error.remaining + ' AI requests left today');
-    if (version === activeCaseVersion) put('ai-status',error.status ? error.message : local ? 'The on-device investigator could not answer. Try again after the model finishes starting.' : error.message);
+    if (version === activeCaseVersion) put('ai-status',error.status ? error.message : usingBrowserModel ? 'The browser’s model could not answer. You can still compare both routes in the evidence.' : error.message);
   } finally { localSession?.destroy(); pending=false; }
 }
 
@@ -569,7 +577,7 @@ async function start() {
   put('load-status','');
   try {
     accessInfo = await api('configuration',{});
-    if (accessInfo.enabled && !accessInfo.hostedModel) {
+    if (accessInfo.enabled) {
       localAvailability = await globalThis.LanguageModel?.availability().catch(()=>'unavailable');
     }
   } catch {
