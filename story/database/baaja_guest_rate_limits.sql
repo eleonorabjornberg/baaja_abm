@@ -11,7 +11,7 @@ grant usage on schema baaja_story to service_role;
 grant select, insert, update, delete on baaja_story.guest_rate_limits to service_role;
 grant insert on baaja_story.approved_comparisons to service_role;
 
-create function public.baaja_guest_consume(p_browser uuid, p_network text)
+create or replace function public.baaja_guest_consume(p_browser uuid, p_network text)
 returns jsonb language plpgsql security invoker set search_path = '' as $$
 declare
   today date := (now() at time zone 'UTC')::date;
@@ -24,17 +24,21 @@ begin
 
   delete from baaja_story.guest_rate_limits where day_utc < today - 2;
   insert into baaja_story.guest_rate_limits(day_utc, scope, subject)
-    values (today, 'browser', p_browser::text), (today, 'network', p_network)
-    on conflict do nothing;
-  select used into browser_count from baaja_story.guest_rate_limits
-    where day_utc = today and scope = 'browser' and subject = p_browser::text for update;
+    values (today, 'network', p_network) on conflict do nothing;
   select used into network_count from baaja_story.guest_rate_limits
     where day_utc = today and scope = 'network' and subject = p_network for update;
+  if network_count >= 30 then
+    select used into browser_count from baaja_story.guest_rate_limits
+      where day_utc = today and scope = 'browser' and subject = p_browser::text;
+    return jsonb_build_object('remaining',5 - coalesce(browser_count,0),'limited','network');
+  end if;
 
+  insert into baaja_story.guest_rate_limits(day_utc, scope, subject)
+    values (today, 'browser', p_browser::text) on conflict do nothing;
+  select used into browser_count from baaja_story.guest_rate_limits
+    where day_utc = today and scope = 'browser' and subject = p_browser::text for update;
   if browser_count >= 5 then
     return jsonb_build_object('remaining',0,'limited','browser');
-  elsif network_count >= 30 then
-    return jsonb_build_object('remaining',5 - browser_count,'limited','network');
   end if;
 
   update baaja_story.guest_rate_limits set used = used + 1
