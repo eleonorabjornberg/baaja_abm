@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5fbf8">
+  <title>The Queue · Baaja ABM</title>
+  <meta name="description" content="An interactive utility comic about how a power project gets to the grid.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body class="movie">
+  <a class="skip" href="#cinema-instrument">Skip to the instrument</a>
+  <main>
+    <header class="film-header">
+      <div class="film-navigation">
+        <button type="button" id="film-back"><b aria-hidden="true">↶</b> Back</button>
+        <button type="button" id="film-home"><b aria-hidden="true">▦</b> Home</button>
+      </div>
+      <div class="film-issue" id="cover-tag"></div>
+      <progress id="film-progress" max="6" value="1" aria-label="Story progress"></progress>
+    </header>
+    <section class="cinema" id="story" data-scene="field" aria-label="Interactive story">
+      <div class="cinema-image" aria-hidden="true"></div>
+      <div class="cinema-body">
+        <div class="film-copy" id="film-copy" aria-live="polite">
+          <p class="film-previous" id="previous"></p>
+          <h1 id="cover-title"></h1>
+          <p class="film-line" id="scene-line"></p>
+          <dl class="film-figures" id="scene-figures"></dl>
+          <p class="film-rule" id="rule-copy"></p>
+        </div>
+        <p class="status film-status" id="load-status" role="status">Loading the model’s case files…</p>
+        <div class="instrument" id="cinema-instrument" hidden></div>
+      </div>
+    </section>
+    <section id="results" class="results" hidden aria-labelledby="results-title">
+      <div class="result-top">
+        <div><p class="eyebrow">AFTER THE DECISION</p><h2 id="results-title">The evidence</h2></div>
+        <a class="file-tab" id="download" href="#results" download>▤ Download report</a>
+      </div>
+      <div class="result-grid">
+        <article class="panel comparison">
+          <h3>Change one choice</h3>
+          <p id="comparison-lede"></p>
+          <div class="outcome-strip" id="outcome-strip" aria-label="Project outcomes"></div>
+          <label for="compare-case">Compare with</label><select id="compare-case"></select>
+          <div id="comparison-figure"></div>
+        </article>
+        <article class="panel ai-panel">
+          <div class="ai-title"><h3>Ask the investigator</h3><span id="quota" class="quota">5 AI requests per day</span></div>
+          <p id="guide"></p>
+          <div id="ai-tools" class="actions">
+            <a href="#ai-status" class="file-tab" data-ai="explain">✦ Explain my result</a>
+            <a href="#ai-status" class="file-tab" data-ai="suggest">⇄ Suggest another route</a>
+          </div>
+          <form id="ask-form" class="ask-form">
+            <label for="question">Ask about your project or its metrics</label>
+            <div class="input-row"><input id="question" maxlength="400" required placeholder="Type a question and press Enter"></div>
+          </form>
+          <form id="login-form" hidden>
+            <label for="email">Sign in to use the AI investigator</label>
+            <div class="input-row"><input id="email" required type="email" autocomplete="email" placeholder="Email address · press Enter"></div>
+          </form>
+          <p class="status" id="ai-status" role="status"></p>
+          <ol id="conversation" class="conversation" aria-live="polite"></ol>
+          <div id="proposal" class="proposal" hidden>
+            <p id="proposal-text"></p>
+            <div class="actions"><a id="approve" class="file-tab" href="#ai-status">✓ Approve comparison</a><a id="reject" class="file-tab" href="#ai-status">× Reject</a></div>
+          </div>
+        </article>
+      </div>
+      <article class="panel observed" id="observed" hidden></article>
+    </section>
+    <footer id="sources" hidden>
+      <p id="source-note"></p>
+      <div><a href="https://github.com/eleonorabjornberg/baaja_abm/blob/pjm-life-story/docs/ODD.md" target="_blank" rel="noopener">Full ODD+D ↗</a><a href="https://github.com/eleonorabjornberg/baaja_abm/tree/pjm-life-story" target="_blank" rel="noopener">Model &amp; data ↗</a><a id="pjm-source" href="https://www.pjm.com/pjmfiles/pub/planning/project-queues/Cluster-Reports/TC1/TC1_FINAL_Executive_Summary.htm" target="_blank" rel="noopener">PJM postings ↗</a></div>
+    </footer>
+  </main>
+</body>
+</html>

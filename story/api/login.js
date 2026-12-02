@@ -3,13 +3,13 @@ module.exports = async function handler(req, res) {
   const base = process.env.BAAJA_SUPABASE_URL;
   const key = process.env.BAAJA_SUPABASE_KEY;
   const site = process.env.BAAJA_SITE_URL;
-  const { email } = req.body ?? {};
+  const { email, movie } = req.body ?? {};
   if (req.method !== 'POST') return res.status(405).json({error:'Use POST.'});
   if (!base || !key || !site) return res.status(503).json({error:'Sign-in is unavailable.'});
   if (req.headers.origin !== site || typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({error:'Enter a valid email address from the Baaja story.'});
   }
-  const redirect = site + '/play';
+  const redirect = site + (movie === true ? '/movie' : '/play');
   try {
     const url = new URL('/auth/v1/otp', base);
     url.searchParams.set('redirect_to', redirect);

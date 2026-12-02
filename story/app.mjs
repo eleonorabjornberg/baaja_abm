@@ -1,5 +1,7 @@
+import { reelOrder, reelCase, reelShot } from './reels.mjs';
 import { STORIES, DEFAULT_PJM, PJM_CHOICES, SOURCES, POLICY, OUTCOME, candidatesFor, caseLabel, metricsFor, briefing } from './evidence.mjs';
 
+const movie = document.body.classList.contains('movie');
 const el = id => document.getElementById(id);
 const storyParam = new URLSearchParams(location.search).get('story');
 const tokens = new URLSearchParams(location.hash.slice(1));
@@ -11,7 +13,7 @@ if (tokens.has('access_token')) {
   } catch {}
   localStorage.removeItem('baaja_sign_in_case');
 }
-const requestedStory = resumedCase?.story ?? storyParam;
+const requestedStory = movie ? 'pjm' : resumedCase?.story ?? storyParam;
 const story = Object.hasOwn(STORIES, requestedStory) ? requestedStory : 'pjm';
 const config = STORIES[story];
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
@@ -40,6 +42,11 @@ let browserToken = '';
 let accessInfo;
 let localAvailability;
 let activeCaseVersion = 0;
+const filmChoices = {};
+let filmStep = 0;
+let filmFinished = false;
+let filmPrevious = '';
+let loginPending = false;
 
 function setCover() {
   put('cover-tag', config.tag);
@@ -217,6 +224,169 @@ function selectPanel(index, navigate = false) {
   steps = index;
   render();
   if (navigate) (steps === 4 ? el('results') : el('story')).scrollIntoView({block:'start'});
+}
+
+function startMovie() {
+  put('cover-tag', 'Experiment 7 · PJM case');
+  put('source-note', 'The pilot follows one project from a model draw. The report includes 100 paired runs for the PJM case and separate historical postings.');
+  document.title = 'The Grid Queue · BAAJA';
+  el('film-home').addEventListener('click', () => location.assign('/'));
+  el('film-back').addEventListener('click', rewindMovie);
+  if (resumedCase?.story === 'pjm' && resumedCase.film && Object.hasOwn(data.pjm.cases,resumedCase.key)) {
+    const selected = data.pjm.projects.find(item=>item.id===resumedCase.project);
+    if (selected) {
+      Object.assign(filmChoices,resumedCase.film);
+      project = selected;
+      key = resumedCase.key;
+      const alternatives = candidatesFor(story,key);
+      compare = alternatives.includes(resumedCase.compare) ? resumedCase.compare : alternatives[0];
+      const allowedMetrics = config.metrics.filter(([id])=>resumedCase.metrics?.includes(id)).map(([id])=>id);
+      if (allowedMetrics.length) metrics = new Set(allowedMetrics);
+      filmStep = reelOrder(filmChoices).length - 1;
+      finishMovie();
+      return;
+    }
+  }
+  project = data.pjm.projects[0];
+  renderMovie();
+}
+
+function rewindMovie() {
+  if (filmFinished) {
+    filmFinished = false;
+    show('results',false);
+    show('sources',false);
+    show('story',true);
+  } else if (filmStep > 0) {
+    filmStep -= 1;
+  } else {
+    location.assign('/');
+    return;
+  }
+  const order = reelOrder(filmChoices);
+  for (const stage of order.slice(filmStep)) delete filmChoices[stage];
+  filmPrevious = '';
+  clearCaseChat();
+  renderMovie(true);
+}
+
+function renderMovie(focus = false) {
+  key = reelCase(filmChoices);
+  if (filmChoices.project) project = data.pjm.projects.find(item=>item.id===filmChoices.project);
+  const order = reelOrder(filmChoices);
+  const stage = order[filmStep];
+  const shot = reelShot(stage,{issue:data.pjm, config, choices:filmChoices, project, key, month, money, formatter});
+  const screen = el('story');
+  screen.dataset.scene = shot.scene;
+  screen.dataset.frame = String(filmStep);
+  put('previous',filmPrevious);
+  show('previous',Boolean(filmPrevious));
+  put('cover-title',shot.title);
+  put('scene-line',shot.line);
+  put('rule-copy',shot.note);
+  el('scene-figures').replaceChildren(...(shot.figures ?? []).map(([label,value])=>{
+    const cell = create('div');
+    cell.append(create('dt',label),create('dd',value));
+    return cell;
+  }));
+  const progress = el('film-progress');
+  progress.max = order.length + 1;
+  progress.value = filmStep + 1;
+  screen.getAnimations?.({subtree:true}).forEach(animation=>animation.cancel());
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el('film-copy').animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out'});
+    document.querySelector('.cinema-image').animate([
+      {transform:filmStep % 2 ? 'scale(1.12) translateX(-1.2%)' : 'scale(1.06)'},
+      {transform:filmStep % 2 ? 'scale(1.04)' : 'scale(1.13) translateX(-1.1%)'}
+    ],{duration:9000,fill:'both',easing:'ease-out'});
+  }
+  renderInstrument(shot, stage, focus);
+  window.scrollTo(0,0);
+}
+
+function renderInstrument(shot, stage, focus) {
+  const instrument = el('cinema-instrument');
+  instrument.dataset.instrument = shot.style;
+  const title = create('label',shot.instrument,'instrument-title');
+  title.htmlFor = 'film-choice';
+  const slider = Object.assign(create('input'),{id:'film-choice',type:'range',min:0,max:100,value:shot.choices.length===1?0:50});
+  slider.setAttribute('aria-describedby','film-instructions');
+  const help = create('p', 'Slide to a marker and release. Keyboard: arrow keys, then Enter.', 'instrument-help');
+  help.id = 'film-instructions';
+  const dial = create('div',null,'instrument-dial');
+  const ticks = create('div',null,'instrument-ticks');
+  const marks = shot.choices.map((choice,i) => {
+    const mark = create('div',null,'instrument-mark');
+    const icon = create('b',choice.icon);
+    icon.setAttribute('aria-hidden','true');
+    mark.append(icon,create('span',choice.label));
+    ticks.append(mark);
+    return {...choice,element:mark,position:shot.choices.length === 1 ? 85 : (i+.5)*100/shot.choices.length};
+  });
+  const closest = () => marks.reduce((a,b)=>Math.abs(Number(slider.value)-a.position)<=Math.abs(Number(slider.value)-b.position)?a:b);
+  const highlight = () => {
+    const chosen = closest();
+    for (const mark of marks) mark.element.classList.toggle('is-near',mark===chosen);
+    slider.setAttribute('aria-valuetext', chosen.label);
+  };
+  const advance = () => {
+    if (!slider.isConnected) return;
+    const choice = closest();
+    if (marks.length === 1 && Number(slider.value) < 50) return;
+    filmChoices[stage] = choice.value;
+    filmPrevious = choice.label;
+    if (stage === 'report') {
+      const ids = config.metrics.map(([id])=>id);
+      metrics = new Set(choice.value==='all' ? ids : choice.value==='other' ? ids.slice(1) : ids.slice(0,1));
+      finishMovie();
+    } else {
+      filmStep += 1;
+      renderMovie(true);
+    }
+  };
+  slider.addEventListener('input',highlight);
+  slider.addEventListener('pointerup',advance);
+  slider.addEventListener('keydown',event=>{
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      if (marks.length===1) slider.value = 85;
+      advance();
+      return;
+    }
+    const direction = ['ArrowRight','ArrowUp','End'].includes(event.key) ? 1 :
+      ['ArrowLeft','ArrowDown','Home'].includes(event.key) ? -1 : 0;
+    if (!direction) return;
+    event.preventDefault();
+    const position = Number(slider.value);
+    const mark = direction>0 ? marks.find(item=>item.position>position+.75) : marks.findLast(item=>item.position<position-.75);
+    if (mark) slider.value = Math.round(mark.position);
+    highlight();
+  });
+  const markerRail = create('div',null,'instrument-markers');
+  markerRail.setAttribute('aria-hidden','true');
+  for (const mark of marks) {
+    const tick = create('i');
+    tick.style.left = mark.position + '%';
+    markerRail.append(tick);
+  }
+  dial.append(ticks,markerRail,slider);
+  instrument.replaceChildren(title,dial,help);
+  show('cinema-instrument',true);
+  if (focus) slider.focus({preventScroll:true});
+}
+
+function finishMovie() {
+  filmFinished = true;
+  compare = candidatesFor(story,key).includes(compare) ? compare : candidatesFor(story,key)[0];
+  const progress = el('film-progress');
+  progress.value = progress.max;
+  show('story',false);
+  show('results',true);
+  show('sources',true);
+  renderResults();
+  el('results-title').tabIndex = -1;
+  el('results-title').focus({preventScroll:true});
+  window.scrollTo(0,0);
 }
 
 function renderResults() {
@@ -414,20 +584,27 @@ function attach() {
   }
   el('next').addEventListener('click',()=>selectPanel((steps+1)%5,true));
   el('back').addEventListener('click',()=>selectPanel(steps-1,true));
+}
+function attachReport() {
   el('compare-case').addEventListener('change',()=>{compare=el('compare-case').value;clearCaseChat();renderResults();});
-  el('download').addEventListener('click',download);
-  for(const button of document.querySelectorAll('[data-ai]'))button.addEventListener('click',()=>ai(button.dataset.ai));
+  el('download').addEventListener('click',event=>{event.preventDefault();download();});
+  for(const button of document.querySelectorAll('[data-ai]'))button.addEventListener('click',event=>{event.preventDefault();ai(button.dataset.ai);});
   el('ask-form').addEventListener('submit',event=>{event.preventDefault();const question=el('question').value.trim();if(question)ai('chat',question);});
   el('login-form').addEventListener('submit',async event=>{
-    event.preventDefault(); const button=event.submitter; button.disabled=true;
+    event.preventDefault();
+    if (loginPending) return;
+    loginPending = true;
+    const button=event.submitter;
+    if (button) button.disabled=true;
     try {
-      localStorage.setItem('baaja_sign_in_case',JSON.stringify({savedAt:Date.now(),story,key,compare,project:project.id,metrics:[...metrics]}));
-      await api('login',{email:el('email').value.trim()});
+      localStorage.setItem('baaja_sign_in_case',JSON.stringify({savedAt:Date.now(),story,key,compare,project:project.id,metrics:[...metrics],...(movie&&{film:filmChoices})}));
+      await api('login',{email:el('email').value.trim(),movie});
       put('ai-status','Check your email for the sign-in link.');
     }catch(error){put('ai-status',error.message);}
-    finally{button.disabled=false;}
+    finally{loginPending=false;if(button)button.disabled=false;}
   });
-  el('approve').addEventListener('click',async()=>{
+  el('approve').addEventListener('click',async event=>{
+    event.preventDefault();
     if(!proposal||pending)return;
     pending=true;
     el('approve').disabled=true;
@@ -439,11 +616,11 @@ function attach() {
     }catch(error){put('ai-status',error.message);}
     finally {pending=false;el('approve').disabled=false;}
   });
-  el('reject').addEventListener('click',()=>{proposal=undefined;show('proposal',false);put('ai-status','Proposal rejected.');});
+  el('reject').addEventListener('click',event=>{event.preventDefault();proposal=undefined;show('proposal',false);put('ai-status','Proposal rejected.');});
 }
 
 async function start() {
-  setCover();
+  if (!movie) setCover();
   if (tokens.has('access_token')) {
     browserToken=tokens.get('access_token');
     sessionStorage.setItem('baaja_access',browserToken);
@@ -452,8 +629,13 @@ async function start() {
   const response=await fetch('/cases.json');
   if(!response.ok)throw Error('The model’s case files could not be loaded.');
   data=await response.json();
-  options();attach();render();put('load-status','');
-  if(tokens.has('access_token'))selectPanel(4,true);
+  attachReport();
+  if (movie) startMovie();
+  else {
+    options();attach();render();
+    if(tokens.has('access_token'))selectPanel(4,true);
+  }
+  put('load-status','');
   try {
     accessInfo = await api('configuration',{});
     if (accessInfo.enabled && !accessInfo.hostedModel) {
