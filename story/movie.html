@@ -13,7 +13,7 @@
   <script type="module" src="/app.mjs"></script>
 </head>
 <body class="movie">
-  <a class="skip" href="#cinema-instrument">Skip to the instrument</a>
+  <a class="skip" href="#film-objects">Skip to the story choices</a>
   <main>
     <header class="film-header">
       <div class="film-navigation">
@@ -27,16 +27,18 @@
       <div class="cinema-body" id="film-strip">
         <div class="film-panel">
           <div class="film-copy" id="film-copy" aria-live="polite">
-            <p class="film-previous" id="previous"></p>
-            <h1 id="cover-title"></h1>
+            <p class="film-location" id="film-location"></p>
+            <h1 id="cover-title" tabindex="-1"></h1>
             <p class="film-line" id="scene-line"></p>
             <dl class="film-figures" id="scene-figures"></dl>
             <p class="film-rule" id="rule-copy"></p>
           </div>
-          <div class="film-picture" aria-hidden="true"><div class="cinema-image"></div></div>
+          <div class="film-scene">
+            <div class="film-picture" id="film-picture" aria-hidden="true"><div class="cinema-image"></div></div>
+            <nav class="film-objects" id="film-objects" aria-label="Story choices" hidden></nav>
+          </div>
         </div>
         <p class="status film-status" id="load-status" role="status">Loading the model’s case files…</p>
-        <div class="instrument" id="cinema-instrument" hidden></div>
       </div>
     </section>
     <section id="results" class="results" hidden aria-labelledby="results-title">

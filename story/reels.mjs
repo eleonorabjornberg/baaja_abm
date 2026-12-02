@@ -1,11 +1,13 @@
-import { DEFAULT_PJM, SOURCES } from './evidence.mjs';
+import { DEFAULT_PJM } from './evidence.mjs';
 
-const binary = (left, right) => [left, right].map(([value, label, icon]) => ({value, label, icon}));
-const projectIcons = {Solar:'☼', 'Onshore wind':'✣', 'Offshore wind':'≋', Gas:'♨', Storage:'▥'};
+const prop = (value, label, kind, detail, mark) => ({value, label, kind, detail, mark});
+const projectMarks = {Solar:'☼', 'Onshore wind':'✣', 'Offshore wind':'≋', Gas:'♨', Storage:'▥'};
 
 export function reelOrder(choices) {
-  if (choices.design === 'baseline') return ['intro', 'project', 'evidence', 'design', 'report'];
-  return ['intro', 'project', 'evidence', 'design', 'disclose', 'sign', 'report'];
+  const opening = ['intro', 'project', 'evidence', 'design'];
+  return choices.design === 'baseline'
+    ? [...opening, 'collection', 'report']
+    : [...opening, 'disclose', 'sign', 'decision', 'report'];
 }
 
 export function reelCase(choices) {
@@ -18,74 +20,108 @@ export function reelShot(stage, context) {
   const {issue, config, choices, project, key, month, money, formatter} = context;
   const path = project.paths[key];
   const figures = items => items.filter(([,value]) => value != null && value !== 'Unavailable');
-  const chapter = 'Experiment 7 · PJM case';
-  if (stage === 'intro') {
-    return {
-      title:config.title, chapter, scene:'field',
-      line:'A wind or solar farm can only sell power once it connects to the grid. PJM, the regional grid operator, studies which upgrades are needed and gives the developer a cost estimate. That estimate can change as other projects leave the line.',
-      note:'Follow one project from application to its final outcome. You’ll decide which price the developer sees before committing to pay.',
-      instrument:'Start the reel', style:'reel',
-      choices:[{value:'begin',label:'Enter the queue',icon:'ϟ'}]
-    };
-  }
-  if (stage === 'project') {
-    return {
-      title:'Pick a project', line:'Three developers have filed projects. Choose whose application you want to follow.', note:config.rules[0], chapter, scene:'field',
-      instrument:'Project reel', style:'reel',
-      choices:issue.projects.map(p => ({value:p.id,label:p.tech,icon:projectIcons[p.tech] ?? '⌁'}))
-    };
-  }
-  if (stage === 'evidence') {
-    return {
-      title:'Two envelopes', line:'You’ve filed your request. Which records should the model use when it needs to redraw a grid-upgrade cost?',
-      note:'Choose whether cost revisions come from PJM’s pooled requests or from projects that survived long enough for a later estimate in SPP.',
-      scene:'control', instrument:'Cost evidence', style:'reel',
-      figures:[['Project',project.tech],['Region',project.region]],
-      choices:binary(['pjm',SOURCES.pjm,'▤'],['spp',SOURCES.spp,'▧'])
-    };
-  }
-  if (stage === 'design') {
-    return {
-      title:'One decision or two?', line:'The study team has sent its first estimate. Set the rule that tells the developer when their commitment becomes binding.',
-      note:config.rules[1], scene:'control', instrument:'Commitment rule', style:'stamp',
-      figures:figures([['First estimate',money(path.firstCost)],['Developer’s cost limit',money(path.value)]]),
-      choices:binary(['baseline','Current process','Ⅱ'],['scenario','Single decision','Ⅰ'])
-    };
-  }
-  if (stage === 'disclose') {
-    return {
-      title:'Open an estimate', line:'Other projects can leave the queue. Their exits can change what your developer is asked to pay.',
-      note:config.rules[2], scene:'face', instrument:'Cost shown at commitment', style:'reel',
-      figures:figures([['First estimate',money(path.firstCost)],['Developer’s cost limit',money(path.value)]]),
-      choices:binary(['first','First estimate','▤'],['revised','Revised cost','≋'])
-    };
-  }
-  if (stage === 'sign') {
+
+  if (stage === 'intro') return {
+    title:config.title, place:'At the site', scene:'field',
+    line:'You can build a wind or solar farm, but you need a way to send its power onto the grid. PJM, the grid operator, can ask you to pay for upgrades before it connects you.',
+    note:'You send in an application. So does everyone else. If some of those projects drop out, your bill can change.',
+    prompt:'Open the work order',
+    choices:[prop('begin','Enter the queue','folder','PJM interconnection application','ϟ')]
+  };
+
+  if (stage === 'project') return {
+    title:'Three files on the desk', place:'The intake office', scene:'control',
+    line:'Three applications arrive on the same desk. PJM will study what each project needs before it can connect.',
+    prompt:'Pick up a project folder',
+    choices:issue.projects.map(item => prop(item.id,item.tech,'folder',formatter(item.mw,'MW') + ' · ' + item.region,projectMarks[item.tech] ?? '⌁'))
+  };
+
+  if (stage === 'evidence') return {
+    title:'Two archive boxes', place:'The study office', scene:'control',
+    line:'The engineer pulls up a chair. “Bills have changed before. Which files should we use to see how?”',
+    note:'When a project leaves before the next study, the later bill can be missing from its folder.',
+    prompt:'Choose a set of past bills',
+    choices:[
+      prop('pjm','PJM project files','archive','Includes records for projects that left the queue. Later bills can be missing.','PJM'),
+      prop('spp','SPP projects that stayed','archive','Uses projects in another grid region that stayed long enough to get a later bill.','SPP'),
+    ]
+  };
+
+  if (stage === 'design') return {
+    title:'How many times do you decide?', place:'The study office', scene:'control',
+    line:'Your application reaches the study desk. The office can keep your file open while the engineers update the bill, or ask you to make one binding decision.',
+    prompt:'Follow the desks or pick up the signed sheet',
+    choices:[
+      prop('baseline','Ongoing collection','desks','The office keeps updating the bill. The developer can walk away at either decision.'),
+      prop('scenario','Single decision','check','One bill goes to the developer for one binding yes or no.'),
+    ]
+  };
+
+  if (stage === 'collection') return {
+    title:'The first bill arrives', place:'Ongoing collection', scene:'control',
+    line:path.stop === 'withdrawn_first'
+      ? 'The first estimate is above what the developer can pay. The folder stops here.'
+      : 'The first estimate goes in the folder. Projects that stay in the queue can receive a revised bill.',
+    note:'As other projects leave, the engineers can recalculate who pays for which upgrades.',
+    prompt:'Follow the file',
+    figures:figures([['First estimate',money(path.firstCost)],['Developer can pay up to',money(path.value)]]),
+    choices:[prop('read','Check the project record','folder','Find out where the application ends up','▤')]
+  };
+
+  if (stage === 'disclose') return {
+    title:'Two bills, one signature', place:'Single decision', scene:'face',
+    line:'Some developers have left. The engineers can now redraw the bill for the projects still in line. Which bill should be on the desk when your developer has to decide?',
+    prompt:'Open the envelope the developer will see',
+    choices:[
+      prop('first','First estimate','envelope','The first price PJM sends for this application.','1'),
+      prop('revised','Revised cost','envelope','The bill after the engineers rerun the numbers.','2'),
+    ]
+  };
+
+  if (stage === 'sign') return {
+    title:'A date for the signature', place:'The agreement desk', scene:'face',
+    line:'The envelope goes on the developer’s desk. The office needs a date on the agreement.',
+    note:'Waiting can change whether the project is still in the queue when it’s time to sign.',
+    prompt:'Put one date on the agreement',
+    choices:[
+      prop('now','Sign at the first result','calendar','Make the decision when the first study comes back.',path.queue == null ? 'FIRST' : month(path.queue).toUpperCase()),
+      prop('later','Sign on the usual date','calendar','Keep the usual time between the first result and the agreement.','LATER'),
+    ]
+  };
+
+  if (stage === 'decision') {
     const cost = choices.disclose === 'revised' ? path.revisedCost : path.firstCost;
-    const aboveLimit = cost != null && path.value != null && cost > path.value;
     return {
-      title:'The agreement', line: aboveLimit
-        ? 'The chosen estimate is above the developer’s modeled limit. Set when signing would take place.'
-        : 'Set when the agreement would be signed. Your timing determines how long this route stays in the queue.',
-      note:'The first-result date and the agreement date are separate from the cost the developer sees. This lets you test each change on its own.',
-      scene:'face', instrument:'Signing date', style:'clock',
-      figures:figures([['Cost disclosed',money(cost)],['Developer’s cost limit',money(path.value)],['First result',month(path.queue)]]),
-      choices:binary(['now','At the first result','◴'],['later','At the current date','◷'])
+      title:'The developer opens the bill', place:'The developer’s desk', scene:'face',
+      line:cost == null || path.value == null
+        ? 'The project file has no recorded price or spending limit at this point.'
+        : 'The bill says ' + money(cost) + '. The developer can pay up to ' + money(path.value) + '.',
+      prompt:'Find out what happens to the project',
+      choices:[prop('read','Read the project record','folder','Follow the decision to its outcome','▤')]
     };
   }
+
   const endings = {
     online:'The project comes online', withdrawn_first:'The project leaves the queue', withdrawn_agreement:'The agreement falls through',
-    withdrawn:'The sponsor walks away', stopped:'Work stops', after_horizon:'Still waiting in 2041'
+    withdrawn:'The developer walks away', stopped:'Work stops', after_horizon:'Still waiting in 2041'
   };
-  let line = path.online != null
-    ? project.tech + ' in ' + project.region + ' is online by ' + month(path.online).toLowerCase() + ' of the simulation.'
-    : project.tech + ' in ' + project.region + ' ends this modeled route before coming online.';
+  let line = {
+    online: project.tech + ' starts supplying power in ' + month(path.online).toLowerCase() + ' of this simulation.',
+    withdrawn_first:'The estimate was above the developer’s limit. They left at the first decision.',
+    withdrawn_agreement:'The project made it to the agreement stage. The developer left before signing.',
+    withdrawn:'The developer left before the project came online.',
+    stopped:'The simulation records this project stopping before it came online.',
+    after_horizon:'The simulation ends in 2041 with the project still in progress.',
+  }[path.stop];
   if (path.halted) line += ' The crew also hit a work stoppage along the way.';
   return {
-    title:endings[path.stop], line, note:config.rules[3], scene:'ending', instrument:'What goes in your report?', style:'report',
+    title:endings[path.stop], place:'The project record', line, scene:'ending',
+    prompt:'Open a report from the file',
     figures:figures([['Agreement signed',month(path.agreement)],['Withdrawal',month(path.gridWithdrawal)]]),
-    choices:config.metrics.length > 1
-      ? [...binary(['headline',config.metrics[0][1],'▥'],['all','All model figures','▤']), {value:'other',label:'Supporting figures',icon:'≋'}]
-      : [{value:'all',label:'Capacity hit by a halt',icon:'▤'}],
+    choices:[
+      prop('headline',config.metrics[0][1],'ledger','The headline result','▥'),
+      prop('all','All model figures','ledger','The full case file','▤'),
+      prop('other','Supporting figures','ledger','Signing, exits, and timing','≋')
+    ]
   };
 }

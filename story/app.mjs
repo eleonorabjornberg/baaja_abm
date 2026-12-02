@@ -45,7 +45,6 @@ let activeCaseVersion = 0;
 const filmChoices = {};
 let filmStep = 0;
 let filmFinished = false;
-let filmPrevious = '';
 let loginPending = false;
 
 function setCover() {
@@ -265,7 +264,6 @@ function rewindMovie() {
   }
   const order = reelOrder(filmChoices);
   for (const stage of order.slice(filmStep)) delete filmChoices[stage];
-  filmPrevious = '';
   clearCaseChat();
   renderMovie(true,-1);
 }
@@ -278,12 +276,13 @@ function renderMovie(focus = false, direction = 1) {
   const shot = reelShot(stage,{issue:data.pjm, config, choices:filmChoices, project, key, month, money, formatter});
   const screen = el('story');
   screen.dataset.scene = shot.scene;
-  screen.dataset.frame = String(filmStep);
-  put('previous',filmPrevious);
-  show('previous',Boolean(filmPrevious));
+  screen.dataset.frame = stage;
+  put('film-location',shot.place);
+  show('film-picture',stage !== 'design');
   put('cover-title',shot.title);
   put('scene-line',shot.line);
-  put('rule-copy',shot.note);
+  put('rule-copy',shot.note ?? '');
+  show('rule-copy',Boolean(shot.note));
   el('scene-figures').replaceChildren(...(shot.figures ?? []).map(([label,value])=>{
     const cell = create('div');
     cell.append(create('dt',label),create('dd',value));
@@ -300,80 +299,51 @@ function renderMovie(focus = false, direction = 1) {
       {transform:'translateX(0)'}
     ],{duration:360,easing:'cubic-bezier(.16,.85,.3,1)'});
   }
-  renderInstrument(shot, stage, focus);
+  renderObjects(shot, stage);
   window.scrollTo(0,0);
+  if (focus) el('cover-title').focus({preventScroll:true});
 }
 
-function renderInstrument(shot, stage, focus) {
-  const instrument = el('cinema-instrument');
-  instrument.dataset.instrument = shot.style;
-  const title = create('label',shot.instrument,'instrument-title');
-  title.htmlFor = 'film-choice';
-  const slider = Object.assign(create('input'),{id:'film-choice',type:'range',min:0,max:100,value:shot.choices.length===1?0:50});
-  slider.setAttribute('aria-describedby','film-instructions');
-  const help = create('p', shot.choices.length===1 ? 'Slide to the marker or press Enter.' : 'Slide to a marker and release. Keyboard: arrow keys, then Enter.', 'instrument-help');
-  help.id = 'film-instructions';
-  const dial = create('div',null,'instrument-dial');
-  const ticks = create('div',null,'instrument-ticks');
-  const marks = shot.choices.map((choice,i) => {
-    const mark = create('div',null,'instrument-mark');
-    const icon = create('b',choice.icon);
-    icon.setAttribute('aria-hidden','true');
-    mark.append(icon,create('span',choice.label));
-    ticks.append(mark);
-    return {...choice,element:mark,position:shot.choices.length === 1 ? 85 : (i+.5)*100/shot.choices.length};
-  });
-  const closest = () => marks.reduce((a,b)=>Math.abs(Number(slider.value)-a.position)<=Math.abs(Number(slider.value)-b.position)?a:b);
-  const highlight = () => {
-    const chosen = closest();
-    for (const mark of marks) mark.element.classList.toggle('is-near',mark===chosen);
-    slider.setAttribute('aria-valuetext', chosen.label);
-  };
-  const advance = () => {
-    if (!slider.isConnected) return;
-    const choice = closest();
-    if (marks.length === 1 && Number(slider.value) < 50) return;
-    filmChoices[stage] = choice.value;
-    filmPrevious = choice.label;
-    if (stage === 'report') {
-      const ids = config.metrics.map(([id])=>id);
-      metrics = new Set(choice.value==='all' ? ids : choice.value==='other' ? ids.slice(1) : ids.slice(0,1));
-      finishMovie();
-    } else {
-      filmStep += 1;
-      renderMovie(true);
-    }
-  };
-  slider.addEventListener('input',highlight);
-  slider.addEventListener('pointerup',advance);
-  slider.addEventListener('keydown',event=>{
-    if (event.key === 'Enter' || event.key === ' ') {
+function renderObjects(shot, stage) {
+  const objects = el('film-objects');
+  objects.setAttribute('aria-label', shot.prompt);
+  const prompt = create('p',shot.prompt,'film-object-prompt');
+  const props = create('div',null,'film-props');
+  props.dataset.count = String(shot.choices.length);
+
+  for (const choice of shot.choices) {
+    const link = create('a',null,'film-object');
+    link.href = '#cover-title';
+    link.dataset.prop = choice.kind;
+    const art = create('span',choice.mark,'film-object-art');
+    art.setAttribute('aria-hidden','true');
+    const label = create('strong',choice.label,'film-object-label');
+    const detail = create('span',choice.detail,'film-object-detail');
+    label.id = 'prop-label-' + choice.value;
+    detail.id = 'prop-detail-' + choice.value;
+    link.setAttribute('aria-labelledby',label.id);
+    if (choice.detail) link.setAttribute('aria-describedby',detail.id);
+    link.append(art, label, detail);
+    props.append(link);
+
+    link.addEventListener('click',event=>{
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      if (marks.length===1) slider.value = 85;
-      advance();
-      return;
-    }
-    const direction = ['ArrowRight','ArrowUp','End'].includes(event.key) ? 1 :
-      ['ArrowLeft','ArrowDown','Home'].includes(event.key) ? -1 : 0;
-    if (!direction) return;
-    event.preventDefault();
-    const position = Number(slider.value);
-    const mark = direction>0 ? marks.find(item=>item.position>position+.75) : marks.findLast(item=>item.position<position-.75);
-    if (mark) slider.value = Math.round(mark.position);
-    highlight();
-  });
-  const markerRail = create('div',null,'instrument-markers');
-  markerRail.setAttribute('aria-hidden','true');
-  for (const mark of marks) {
-    const tick = create('i');
-    tick.style.left = mark.position + '%';
-    markerRail.append(tick);
+      if (!link.isConnected) return;
+      filmChoices[stage] = choice.value;
+      if (stage === 'report') {
+        const ids = config.metrics.map(([id])=>id);
+        metrics = new Set(choice.value==='all' ? ids : choice.value==='other' ? ids.slice(1) : ids.slice(0,1));
+        finishMovie();
+      } else {
+        filmStep += 1;
+        renderMovie(true);
+      }
+    });
   }
-  dial.append(ticks,markerRail,slider);
-  instrument.replaceChildren(title,dial,help);
-  highlight();
-  show('cinema-instrument',true);
-  if (focus) slider.focus({preventScroll:true});
+
+  objects.replaceChildren(prompt,props);
+  show('film-objects',true);
 }
 
 function finishMovie() {
