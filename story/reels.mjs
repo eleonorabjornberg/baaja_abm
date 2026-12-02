@@ -4,8 +4,8 @@ const binary = (left, right) => [left, right].map(([value, label, icon]) => ({va
 const projectIcons = {Solar:'☼', 'Onshore wind':'✣', 'Offshore wind':'≋', Gas:'♨', Storage:'▥'};
 
 export function reelOrder(choices) {
-  if (choices.design === 'baseline') return ['project', 'evidence', 'design', 'report'];
-  return ['project', 'evidence', 'design', 'disclose', 'sign', 'report'];
+  if (choices.design === 'baseline') return ['intro', 'project', 'evidence', 'design', 'report'];
+  return ['intro', 'project', 'evidence', 'design', 'disclose', 'sign', 'report'];
 }
 
 export function reelCase(choices) {
@@ -19,10 +19,19 @@ export function reelShot(stage, context) {
   const path = project.paths[key];
   const figures = items => items.filter(([,value]) => value != null && value !== 'Unavailable');
   const chapter = 'Experiment 7 · PJM case';
+  if (stage === 'intro') {
+    return {
+      title:config.title, chapter, scene:'field',
+      line:'A wind or solar farm can only sell power once it connects to the grid. PJM, the regional grid operator, studies which upgrades are needed and gives the developer a cost estimate. That estimate can change as other projects leave the line.',
+      note:'Follow one project from application to its final outcome. You’ll decide which price the developer sees before committing to pay.',
+      instrument:'Start the reel', style:'reel',
+      choices:[{value:'begin',label:'Enter the queue',icon:'ϟ'}]
+    };
+  }
   if (stage === 'project') {
     return {
-      title:config.title, line:config.lede, note:config.rules[0], chapter, scene:'field',
-      instrument:'Pick a project file', style:'reel',
+      title:'Pick a project', line:'Three developers have filed projects. Choose whose application you want to follow.', note:config.rules[0], chapter, scene:'field',
+      instrument:'Project reel', style:'reel',
       choices:issue.projects.map(p => ({value:p.id,label:p.tech,icon:projectIcons[p.tech] ?? '⌁'}))
     };
   }

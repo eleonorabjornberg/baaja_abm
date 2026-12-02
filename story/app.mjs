@@ -267,10 +267,10 @@ function rewindMovie() {
   for (const stage of order.slice(filmStep)) delete filmChoices[stage];
   filmPrevious = '';
   clearCaseChat();
-  renderMovie(true);
+  renderMovie(true,-1);
 }
 
-function renderMovie(focus = false) {
+function renderMovie(focus = false, direction = 1) {
   key = reelCase(filmChoices);
   if (filmChoices.project) project = data.pjm.projects.find(item=>item.id===filmChoices.project);
   const order = reelOrder(filmChoices);
@@ -292,13 +292,13 @@ function renderMovie(focus = false) {
   const progress = el('film-progress');
   progress.max = order.length + 1;
   progress.value = filmStep + 1;
-  screen.getAnimations?.({subtree:true}).forEach(animation=>animation.cancel());
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    el('film-copy').animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out'});
-    document.querySelector('.cinema-image').animate([
-      {transform:filmStep % 2 ? 'scale(1.12) translateX(-1.2%)' : 'scale(1.06)'},
-      {transform:filmStep % 2 ? 'scale(1.04)' : 'scale(1.13) translateX(-1.1%)'}
-    ],{duration:9000,fill:'both',easing:'ease-out'});
+  const strip = el('film-strip');
+  strip.getAnimations?.().forEach(animation=>animation.cancel());
+  if (focus && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    strip.animate([
+      {transform:'translateX(' + direction * 3.1 + '%)'},
+      {transform:'translateX(0)'}
+    ],{duration:360,easing:'cubic-bezier(.16,.85,.3,1)'});
   }
   renderInstrument(shot, stage, focus);
   window.scrollTo(0,0);
@@ -311,7 +311,7 @@ function renderInstrument(shot, stage, focus) {
   title.htmlFor = 'film-choice';
   const slider = Object.assign(create('input'),{id:'film-choice',type:'range',min:0,max:100,value:shot.choices.length===1?0:50});
   slider.setAttribute('aria-describedby','film-instructions');
-  const help = create('p', 'Slide to a marker and release. Keyboard: arrow keys, then Enter.', 'instrument-help');
+  const help = create('p', shot.choices.length===1 ? 'Slide to the marker or press Enter.' : 'Slide to a marker and release. Keyboard: arrow keys, then Enter.', 'instrument-help');
   help.id = 'film-instructions';
   const dial = create('div',null,'instrument-dial');
   const ticks = create('div',null,'instrument-ticks');

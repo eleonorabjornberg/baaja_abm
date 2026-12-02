@@ -24,14 +24,16 @@
       <progress id="film-progress" max="6" value="1" aria-label="Story progress"></progress>
     </header>
     <section class="cinema" id="story" data-scene="field" aria-label="Interactive story">
-      <div class="cinema-image" aria-hidden="true"></div>
-      <div class="cinema-body">
-        <div class="film-copy" id="film-copy" aria-live="polite">
-          <p class="film-previous" id="previous"></p>
-          <h1 id="cover-title"></h1>
-          <p class="film-line" id="scene-line"></p>
-          <dl class="film-figures" id="scene-figures"></dl>
-          <p class="film-rule" id="rule-copy"></p>
+      <div class="cinema-body" id="film-strip">
+        <div class="film-panel">
+          <div class="film-copy" id="film-copy" aria-live="polite">
+            <p class="film-previous" id="previous"></p>
+            <h1 id="cover-title"></h1>
+            <p class="film-line" id="scene-line"></p>
+            <dl class="film-figures" id="scene-figures"></dl>
+            <p class="film-rule" id="rule-copy"></p>
+          </div>
+          <div class="film-picture" aria-hidden="true"><div class="cinema-image"></div></div>
         </div>
         <p class="status film-status" id="load-status" role="status">Loading the model’s case files…</p>
         <div class="instrument" id="cinema-instrument" hidden></div>
