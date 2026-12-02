@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5fbf8">
+  <title>The Queue · Baaja ABM</title>
+  <meta name="description" content="An interactive utility comic about how a power project gets to the grid.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#story">Skip to the story</a>
+  <header class="masthead">
+    <a href="/" class="brand"><span class="brand-icon" aria-hidden="true">ϟ</span> BAAJA <span>ABM</span></a>
+    <nav id="issues" aria-label="Choose a story">
+      <a href="/play?story=permit" data-issue="permit"><b aria-hidden="true">▤</b> Permitting</a>
+      <a href="/play?story=court" data-issue="court"><b aria-hidden="true">⚖</b> Litigation</a>
+      <a href="/play?story=grid" data-issue="grid"><b aria-hidden="true">⌁</b> Grid delays</a>
+      <a href="/play?story=certainty" data-issue="certainty"><b aria-hidden="true">⚑</b> Project halts</a>
+      <a href="/play?story=control" data-issue="control"><b aria-hidden="true">⇄</b> Who decides</a>
+      <a href="/play?story=supply" data-issue="supply"><b aria-hidden="true">▥</b> Power supply</a>
+      <a href="/play?story=pjm" data-issue="pjm"><b aria-hidden="true">ϟ</b> PJM queue</a>
+    </nav>
+    <a class="methods-link" href="#sources"><b aria-hidden="true">↳</b> Model notes</a>
+  </header>
+  <main>
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <p class="tag" id="cover-tag">PJM · INTERCONNECTION</p>
+        <h1 id="cover-title">The Queue<span>.</span></h1>
+        <p id="cover-lede">You’re developing a power project. Pick what you get to know before your decision binds, then follow the project through the model.</p>
+        <a class="button ink start" href="#story">Open the case file <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="cover-art" role="img" aria-label="A hard-hatted engineer with a project folder looks up at transmission lines in a vintage utility comic.">
+        <span class="art-caption" id="cover-caption">“How much to connect?”</span>
+      </div>
+    </section>
+    <section id="story" class="story" aria-label="Interactive case file">
+      <nav id="chapters" class="chapters" aria-label="Story chapters"></nav>
+      <div class="story-stage">
+        <div class="panel scene">
+          <div class="scene-head">
+            <div>
+              <p class="eyebrow" id="scene-number">PANEL 01</p>
+              <h2 id="scene-title">The request</h2>
+            </div>
+            <p class="case-tag" id="project-badge"></p>
+          </div>
+          <div id="scene-picture" class="scene-picture" aria-hidden="true"></div>
+          <p id="scene-line" class="scene-line" aria-live="polite"></p>
+          <dl id="scene-figures" class="scene-figures"></dl>
+          <aside class="assumption" aria-labelledby="rule-title"><b aria-hidden="true">⚙</b><div><h3 id="rule-title">How the model decides</h3><p id="rule-copy"></p></div></aside>
+        </div>
+        <aside id="briefing" class="panel briefing" aria-labelledby="choices-title">
+          <h2 id="choices-title">Your case file</h2>
+          <label class="input-label" for="project">Project to follow</label>
+          <select id="project"></select>
+          <div id="choices"></div>
+          <fieldset id="metrics">
+            <legend>What goes in your report?</legend>
+            <div id="metric-choices" class="metric-choices"></div>
+          </fieldset>
+          <div class="story-controls">
+            <button type="button" id="back" class="button outline">← Back</button>
+            <button type="button" id="next" class="button ink">Next panel →</button>
+          </div>
+        </aside>
+      </div>
+      <p class="status" id="load-status" role="status">Loading the model’s case files…</p>
+    </section>
+    <section id="results" class="results" hidden aria-labelledby="results-title">
+      <div class="result-top">
+        <div><p class="eyebrow">AFTER THE DECISION</p><h2 id="results-title">The evidence</h2></div>
+        <button class="button outline" id="download" type="button">↓ Download my report</button>
+      </div>
+      <div class="result-grid">
+        <article class="panel comparison">
+          <h3>Change one choice</h3>
+          <p id="comparison-lede"></p>
+          <div class="outcome-strip" id="outcome-strip" aria-label="Project outcomes"></div>
+          <label for="compare-case">Compare with</label><select id="compare-case"></select>
+          <div id="comparison-figure"></div>
+        </article>
+        <article class="panel ai-panel">
+          <div class="ai-title"><h3>Ask the investigator</h3><span id="quota" class="quota">5 AI requests per day</span></div>
+          <p id="guide"></p>
+          <div id="ai-tools" class="actions">
+            <button class="button outline" type="button" data-ai="explain">✦ Explain my result</button>
+            <button class="button outline" type="button" data-ai="suggest">⇄ Suggest another route</button>
+          </div>
+          <form id="ask-form" class="ask-form">
+            <label for="question">Ask about your project or its metrics</label>
+            <div class="input-row"><input id="question" maxlength="400" required placeholder="Why would this project withdraw?"><button class="button ink" type="submit">Ask</button></div>
+          </form>
+          <form id="login-form" hidden>
+            <label for="email">Sign in to use the AI investigator</label>
+            <div class="input-row"><input id="email" required type="email" autocomplete="email" placeholder="Email address"><button class="button ink" type="submit">Email a sign-in link</button></div>
+          </form>
+          <p class="status" id="ai-status" role="status"></p>
+          <ol id="conversation" class="conversation" aria-live="polite"></ol>
+          <div id="proposal" class="proposal" hidden>
+            <p id="proposal-text"></p>
+            <div class="actions"><button id="approve" class="button ink" type="button">Approve comparison</button><button id="reject" class="button outline" type="button">Reject</button></div>
+          </div>
+        </article>
+      </div>
+      <article class="panel observed" id="observed" hidden></article>
+    </section>
+    <footer id="sources">
+      <p id="source-note"></p>
+      <div><a href="https://github.com/eleonorabjornberg/baaja_abm/blob/pjm-life-story/docs/ODD.md" target="_blank" rel="noopener">Full ODD+D ↗</a><a href="https://github.com/eleonorabjornberg/baaja_abm/tree/pjm-life-story" target="_blank" rel="noopener">Model &amp; data ↗</a><a id="pjm-source" href="https://www.pjm.com/pjmfiles/pub/planning/project-queues/Cluster-Reports/TC1/TC1_FINAL_Executive_Summary.htm" target="_blank" rel="noopener">PJM postings ↗</a></div>
+    </footer>
+  </main>
+</body>
+</html>

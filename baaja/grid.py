@@ -343,6 +343,8 @@ def run_agents(states, p, seed, hostile_to):
     tx = _tx_counts(states, p, hostile_to, u_txreg, T_ext) if p["tx_hosting_gw"] > 0 else None
     out = dict(entered=F["seeded"].copy(), tIA=np.full(n, np.inf), gwd=np.full(n, np.inf), cost=np.full(n, np.nan),
                planned=np.zeros(n, bool), W=F["W"].copy(), stage=np.zeros(n, np.int8), tres=np.full(n, np.nan))
+    if p.get("story_trace"):
+        out.update({key: np.full(n, np.nan) for key in ("first_cost", "revised_cost", "value_at_result", "agreement_offer")})
     h_pre = (p.get("grid_cal") or {}).get("h_pre") or {}
     lag = (p.get("grid_cal") or {}).get("exit_lag") or {}
     backcast = p["arrivals"] is not None
@@ -388,6 +390,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     tIA = np.full(n, np.inf); gwd = np.full(n, np.inf); cost = np.full(n, np.nan); planned = np.zeros(n, bool)
     stage = np.zeros(n, np.int8); trs = np.full(n, np.nan)      # 1 left at first result, 2 at agreement stage, 3 signed
     fee = np.zeros(n)
+    trace = {key: out[key][idx] for key in ("first_cost", "revised_cost", "value_at_result", "agreement_offer")} if "first_cost" in out else {}
     C, serial, d, lam, sig = op["C"], op["serial"], op["d"], op["lam"], op["sig"]
     cst, val = COST[r], VALUE[r]
     cmed = np.exp(cst["mu"])
@@ -506,6 +509,10 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
         vm = v0 * np.exp(beta * (scar(tnow) - s0))
         alive1 = sel & (W >= t_res - t0)
         trs[alive1] = np.broadcast_to(t_res, (n,))[alive1]
+        if trace:
+            trace["first_cost"][alive1] = c[alive1]
+            trace["value_at_result"][alive1] = vm[alive1]
+            trace["agreement_offer"][alive1] = np.broadcast_to(t_sign, (n,))[alive1]
         tot = mw[(sel if pool is None else pool) & (W >= t_res - t0)].sum()
         if R == 0 or (single and not sdp_cost):
             stay1 = alive1 & ((c <= vm) | planned)
@@ -515,6 +522,8 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
         w0 = (mw[bad1].sum() + w_extra) / tot if tot > 0 else 0.0
         if single:                                                    # sdp_cost: one decision, re-studied cost
             c2 = restudied(c, w0)
+            if trace:
+                trace["revised_cost"][alive1] = c2[alive1]
             stay1 = alive1 & ((c2 <= vm) | planned)
             gwd[alive1 & ~stay1] = (t_res + lag)[alive1 & ~stay1]; stage[alive1 & ~stay1] = 1
             sign(stay1, t_sign); cost[alive1] = c2[alive1]; return mw[alive1 & ~stay1].sum()
@@ -527,6 +536,8 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
         if p.get("hazard_pause_ia", False):                          # no background withdrawal during the round
             W[rest] = W[rest] + np.maximum(t_sign - t_res, 0.0)[rest]
         alive2 = rest & (W >= t_sign - t0)
+        if trace:
+            trace["revised_cost"][alive2] = c2[alive2]
         stay2 = alive2 & ((c2 <= vm) | planned)
         gwd[alive2 & ~stay2] = (t_sign + lag)[alive2 & ~stay2]; stage[alive2 & ~stay2] = 2
         sign(stay2, t_sign); cost[alive1] = c2[alive1]
@@ -655,3 +666,5 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     out["entered"][idx] = entered; out["tIA"][idx] = tIA; out["gwd"][idx] = gwd
     out["cost"][idx] = cost; out["planned"][idx] = planned
     out["stage"][idx] = stage; out["tres"][idx] = trs
+    for key, series in trace.items():
+        out[key][idx] = series

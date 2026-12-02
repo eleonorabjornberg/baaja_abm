@@ -208,9 +208,13 @@ def _post(s, p, hostile_to):
                trunc=trunc, cut_months=s["cut_months"], halted=halted, killed=killed, done=done,
                tPermit=tPermit, tCOD=tCOD, wait=tCOD - t0, mw=ty["mw"], T=T, mkt=s["mkt"],
                review_start=s["review_start"], region=s["region"], W=W)
+    if p.get("story_trace"):
+        row.update(build_start=tStart, grid_ready=t0 + IX)
     if g is not None:
         row.update(entered=g["entered"], cost=g["cost"], planned=g["planned"], tIA=np.where(ia_done, 0.0, g["tIA"]),
                    gwd=gwd, cand=s["cand"], stage=g["stage"], tres=g["tres"])
+        if p.get("story_trace"):
+            row.update({key: g[key] for key in ("first_cost", "revised_cost", "value_at_result", "agreement_offer")})
     return row
 
 
