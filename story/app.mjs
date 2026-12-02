@@ -1,7 +1,8 @@
 import * as pjmReel from './reels.mjs';
 import * as permitReel from './permit-reel.mjs';
 import * as courtReel from './court-reel.mjs';
-import { STORIES, DEFAULT_PJM, PJM_CHOICES, SOURCES, POLICY, OUTCOME, candidatesFor, caseLabel, metricsFor, briefing } from './evidence.mjs';
+import * as gridReel from './grid-reel.mjs';
+import { STORIES, DEFAULT_PJM, PJM_CHOICES, SOURCES, POLICY, OUTCOME, candidatesFor, caseLabel, metricsFor, briefing, lastGridGate } from './evidence.mjs';
 
 const movie = document.body.classList.contains('movie');
 const el = id => document.getElementById(id);
@@ -9,7 +10,7 @@ const storyParam = new URLSearchParams(location.search).get('story');
 if (new URLSearchParams(location.hash.slice(1)).has('access_token')) {
   history.replaceState(null,'',location.pathname + location.search);
 }
-const movieReels = {pjm:pjmReel, permit:permitReel, court:courtReel};
+const movieReels = {pjm:pjmReel, permit:permitReel, court:courtReel, grid:gridReel};
 const availableStories = movie ? movieReels : STORIES;
 const story = Object.hasOwn(availableStories, storyParam) ? storyParam : 'pjm';
 const reel = movieReels[story];
@@ -219,7 +220,8 @@ function startMovie() {
   const sourceNotes = {
     pjm:'The pilot follows one project from a model draw. The report includes 100 paired runs for the PJM case and separate historical postings.',
     permit:'The story follows one simulated project. The report compares Experiment 1 under current law and the modeled BAAJA permitting package.',
-    court:'The story follows one paired model draw. The report compares Experiment 2 under current law and the modeled federal court provisions (Secs. 1110 and 2201).'
+    court:'The story follows one paired model draw. The report compares Experiment 2 under current law and the modeled federal court provisions (Secs. 1110 and 2201).',
+    grid:'The story follows one paired model draw. The report compares national Experiment 3 results. The 10% reduction in covered study time is a model assumption.'
   };
   put('source-note', sourceNotes[story]);
   show('pjm-source',story === 'pjm');
@@ -228,7 +230,8 @@ function startMovie() {
   const artwork = {
     pjm:['pjm-envelopes' + portrait, 'pjm-office' + portrait],
     permit:['permit-review' + portrait, 'permit-gates' + portrait],
-    court:['court-rulebooks' + portrait, 'court-chamber']
+    court:['court-rulebooks' + portrait, 'court-chamber'],
+    grid:['grid-levers' + portrait, 'grid-connections' + portrait]
   }[story];
   for (const asset of artwork) {
     const link = Object.assign(create('link'), {rel:'prefetch', as:'image',href:'/assets/' + asset + '.jpg'});
@@ -360,27 +363,30 @@ function renderResults() {
   put('comparison-lede', 'The same project under two sets of rules.');
   el('outcome-strip').replaceChildren(...[['Your choice', dossier.selected], ['Comparison', dossier.comparison]].map(([label, route]) => {
     const card = create('div', null, 'outcome-stamp' + (route.path.stop === 'online' ? ' online' : ''));
-    card.append(create('span',label),create('strong',route.outcome));
+    card.append(create('span',label));
+    if (story === 'grid') card.append(create('span',route.name));
+    card.append(create('strong',route.outcome));
     if (route.path.online != null) card.append(create('span',month(route.path.online)));
     return card;
   }));
   const result = create('div');
-  if (story === 'court') {
-    const docket = create('table',null,'court-docket');
-    docket.createCaption().textContent = 'This project’s docket';
-    const headings = docket.createTHead().insertRow();
+  const projectEvidence = compareProject(dossier);
+  if (projectEvidence) {
+    const timeline = create('table',null,'project-comparison');
+    timeline.createCaption().textContent = projectEvidence.title;
+    const headings = timeline.createTHead().insertRow();
     for (const label of ['Event','Your choice','Comparison']) {
       const cell = create('th',label);
       cell.scope = 'col';
       headings.append(cell);
     }
-    const events = docket.createTBody();
-    for (const [label,selected,comparison] of courtDocket(dossier)) {
+    const events = timeline.createTBody();
+    for (const [label,selected,comparison] of projectEvidence.rows) {
       const heading = create('th',label);
       heading.scope = 'row';
       events.insertRow().append(heading,create('td',selected),create('td',comparison));
     }
-    result.append(docket,create('h4','Across the simulation'));
+    result.append(timeline,create('h4','Across the simulation'));
   }
   const d = data[story], a = metricsFor(story,d.cases[key]), b = metricsFor(story,d.cases[compare]);
   const [headline,,unit] = config.metrics.find(([id]) => metrics.has(id));
@@ -414,9 +420,23 @@ function renderResults() {
   if (story === 'pjm') observed();
 }
 
-function courtDocket({selected,comparison}) {
-  return [['Federal lawsuit','sued'],['Court ordered a pause','paused'],['Approval set aside','vacated']]
-    .map(([label,event])=>[label,selected.path[event] ? 'Yes' : 'No',comparison.path[event] ? 'Yes' : 'No']);
+function compareProject({project,selected,comparison}) {
+  if (story === 'court') return {
+    title:'This project’s docket',
+    rows:[['Federal lawsuit','sued'],['Court ordered a pause','paused'],['Approval set aside','vacated']]
+      .map(([label,event])=>[label,selected.path[event] ? 'Yes' : 'No',comparison.path[event] ? 'Yes' : 'No'])
+  };
+  if (story !== 'grid') return null;
+  const duration = date => date == null ? 'Unavailable' : formatter(date - project.start,'months');
+  const gates = {grid:'Grid connection',permit:'Permit',both:'Both'};
+  return {
+    title:'This project’s timeline',
+    rows:[
+      ...[['Grid ready after request','gridReady'],['Permit clears after request','permitClear'],['Online after request','online']]
+        .map(([label,field])=>[label,duration(selected.path[field]),duration(comparison.path[field])]),
+      ['Last gate to clear',gates[lastGridGate(selected.path)] ?? 'Unavailable',gates[lastGridGate(comparison.path)] ?? 'Unavailable']
+    ]
+  };
 }
 
 function observed() {
@@ -448,11 +468,12 @@ function observed() {
 
 function download() {
   const dossier=briefing(data,story,project.id,key,compare,[...metrics]);
+  const projectEvidence=compareProject(dossier);
   const cell = content => '"' + String(content ?? '').replaceAll('"','""') + '"';
   const rows = [['Baaja ABM',dossier.story],['Project',project.tech,project.mw,project.region],['Your route',dossier.selected.name,dossier.selected.outcome],
     ['Comparison',dossier.comparison.name,dossier.comparison.outcome],['Metric','Unit','Your choice','Comparison'],
     ...dossier.metrics.map(item => [item.label,item.unit,item.selected,item.comparison]),
-    ...(story === 'court' ? [[],['This project’s docket','Your choice','Comparison'],...courtDocket(dossier)] : []),
+    ...(projectEvidence ? [[],[projectEvidence.title,'Your choice','Comparison'],...projectEvidence.rows] : []),
     [],['Model rules illustrated'],...dossier.assumptions.map(rule => [rule])];
   const url=URL.createObjectURL(new Blob([rows.map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n'],{type:'text/csv'}));
   const link=create('a');link.href=url;link.download='baaja-'+project.id+'-report.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -592,7 +613,7 @@ function attachReport() {
 }
 
 async function start() {
-  if (!movie && (storyParam === 'permit' || storyParam === 'court')) {
+  if (!movie && storyParam !== 'pjm' && Object.hasOwn(movieReels,storyParam)) {
     location.replace('/movie?story=' + storyParam);
     return;
   }

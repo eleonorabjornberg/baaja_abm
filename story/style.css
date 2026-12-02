@@ -274,9 +274,9 @@ footer{display:flex;justify-content:space-between;gap:1rem;align-items:center;pa
 .cinema[data-story=court][data-frame=rules] .film-object{--object-x:28%;--object-y:62%;--object-w:36%;--object-h:52%}
 .cinema[data-story=court][data-frame=rules] .film-object[data-prop=court-packet]{--object-x:72%}
 .cinema[data-story=court][data-frame=rules] .film-object-caption{top:74%}
-.court-docket{margin:1.2rem 0 1.5rem}
-.court-docket caption{text-align:left;font:900 1.45rem/1.1 var(--display)}
-.court-docket+h4{margin:1.2rem 0 .75rem;font:900 1.45rem/1.1 var(--display)}
+.project-comparison{margin:1.2rem 0 1.5rem}
+.project-comparison caption{text-align:left;font:900 1.45rem/1.1 var(--display)}
+.project-comparison+h4{margin:1.2rem 0 .75rem;font:900 1.45rem/1.1 var(--display)}
 @media(max-aspect-ratio:6/5){
   .cinema[data-story=court][data-scene=rulebooks] .cinema-image{background-image:url('/assets/court-rulebooks-portrait.jpg')}
   .cinema[data-story=court][data-frame=rules] .film-object{--object-x:31%;--object-y:46%;--object-w:56%;--object-h:28%}
@@ -284,4 +284,35 @@ footer{display:flex;justify-content:space-between;gap:1rem;align-items:center;pa
   .cinema[data-story=court][data-frame=rules] .film-object-caption{top:73%}
   .cinema[data-story=court] :is([data-prop=court-file],[data-prop=court-order]){--object-w:70%;--object-h:36%}
   .cinema[data-story=court] .film-object[data-prop=site-plan]{--object-x:70%;--object-y:87%;--object-w:53%}
+}
+
+.cinema[data-story=grid]:is([data-frame=intro],[data-frame=dispatch],[data-frame=gates],[data-frame=tracking]) .cinema-image{
+  inset:0;width:100%;height:100%;translate:none;background-position:center;background-size:100% 100%;
+}
+.cinema[data-story=grid][data-frame=intro] .cinema-image{background-image:url('/assets/grid-yard.jpg');background-size:cover;background-position:63% center}
+.cinema[data-story=grid][data-frame=dispatch] .cinema-image{background-image:url('/assets/grid-levers.jpg')}
+.cinema[data-story=grid]:is([data-frame=gates],[data-frame=tracking]) .cinema-image{background-image:url('/assets/grid-connections.jpg')}
+.cinema[data-story=grid] .film-object[data-prop=grid-order]{--object-x:63%;--object-y:65%;--object-w:32%;--object-h:44%}
+.cinema[data-story=grid][data-frame=dispatch] .film-object{--object-x:20%;--object-y:64%;--object-w:28%;--object-h:58%}
+.cinema[data-story=grid][data-frame=dispatch] .film-object:nth-child(2){--object-x:50%}
+.cinema[data-story=grid][data-frame=dispatch] .film-object:nth-child(3){--object-x:81%}
+.cinema[data-story=grid][data-frame=dispatch] .film-object-caption{top:82%}
+.cinema[data-story=grid] .film-object[data-prop=grid-permit]{--object-x:28%;--object-y:75%;--object-w:34%;--object-h:32%}
+.cinema[data-story=grid] .film-object[data-prop=grid-connector]{--object-x:84%;--object-y:62%;--object-w:27%;--object-h:49%}
+.cinema[data-story=grid][data-frame=gates] .film-object-caption{top:79%}
+.cinema[data-story=grid][data-frame=tracking] .cinema-image{transform:scale(1.16)}
+.cinema[data-story=grid][data-scene=permit-detail] .cinema-image{transform-origin:28% 75%}
+.cinema[data-story=grid][data-scene=grid-detail] .cinema-image{transform-origin:84% 62%}
+@media(max-aspect-ratio:6/5){
+  .cinema[data-story=grid][data-frame=dispatch] .cinema-image{background-image:url('/assets/grid-levers-portrait.jpg')}
+  .cinema[data-story=grid]:is([data-frame=gates],[data-frame=tracking]) .cinema-image{background-image:url('/assets/grid-connections-portrait.jpg')}
+  .cinema[data-story=grid] .film-object[data-prop=grid-order]{--object-w:62%}
+  .cinema[data-story=grid][data-frame=dispatch] .film-object{--object-x:29%;--object-y:41%;--object-w:55%;--object-h:26%}
+  .cinema[data-story=grid][data-frame=dispatch] .film-object:nth-child(2){--object-x:69%;--object-y:61%;--object-w:52%;--object-h:28%}
+  .cinema[data-story=grid][data-frame=dispatch] .film-object:nth-child(3){--object-x:29%;--object-y:79%;--object-w:55%;--object-h:31%}
+  .cinema[data-story=grid][data-frame=dispatch] .film-object-caption{top:76%}
+  .cinema[data-story=grid] .film-object[data-prop=grid-permit]{--object-x:27%;--object-y:50%;--object-w:50%;--object-h:27%}
+  .cinema[data-story=grid] .film-object[data-prop=grid-connector]{--object-x:64%;--object-y:76%;--object-w:64%;--object-h:35%}
+  .cinema[data-story=grid][data-scene=permit-detail] .cinema-image{transform-origin:27% 50%}
+  .cinema[data-story=grid][data-scene=grid-detail] .cinema-image{transform-origin:64% 76%}
 }

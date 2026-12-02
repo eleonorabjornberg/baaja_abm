@@ -48,19 +48,20 @@ export const STORIES = {
   },
   grid: {
     tag: 'EXPERIMENT 3 · INTERCONNECTION SPEED', title: 'The Slow Wire', caption: '“Permission to energize?”',
-    lede: 'Your permit and grid study are both running. Give covered grid operators a faster study clock and see which gate controls the build.',
+    lede: 'The crew needs a permit and a way to connect to the power grid. Choose a study schedule and see which one keeps the crew waiting.',
     chapters: [['▣', 'File a request'], ['⌁', 'Wait on the grid'], ['◷', 'Find the last gate'], ['⚡', 'Try to build'], ['▥', 'Compare outcomes']],
-    options: { baseline: 'Current law', reform: 'BAAJA + 10% faster RTO studies' },
-    metrics: [['online', 'Online by 2041', 'GW'], ['renew', 'New renewables online', 'GW'], ['build', 'Median renewable build time', 'months']],
+    options: { baseline: 'Current law', 'same-pace': 'BAAJA · same study pace', reform: 'BAAJA · 10% shorter studies' },
+    metrics: [['online', 'New capacity online by 2041', 'GW'], ['renew', 'New renewables online by 2041', 'GW'], ['build', 'Median time to operation for renewables', 'months']],
     splash: ['Request in!', 'Queue music', 'Two clocks', 'Send the crew!', 'Check the stopwatch'],
     rules: [
       'The early experiments draw a study time for each region. The projects do not form a shared queue until Experiment 7.',
-      'The 10% reduction is a scenario. It applies to the covered grid operators and sits within the study’s wider 0–42% sensitivity range.',
+      'The bill scenario tests a 10% cut to study months after the rule takes effect in the six covered grid regions. The wider experiment tests 0–42%.',
       'A project needs both permits and a grid connection. Work waits for whichever of those finishes last.',
       'Sponsors have a modeled withdrawal clock. Faster studies can get some projects into construction before that clock runs out.',
-      'The national scenario includes BAAJA’s other modeled provisions. The project timing tells you which gate changed on this particular route.'
+      'Both BAAJA routes keep the bill’s other modeled provisions. Comparing those two routes isolates the assumed change in study time.'
     ],
-    guide: 'Check which date changes and whether the second gate still delays construction.',
+    guide: 'Compare the two BAAJA routes to isolate the shorter study. Then check whether the permit still sets the build date.',
+    scope: 'One paired simulated project and separate national results for new capacity. The same-pace and reform scenarios differ only in the assumed grid study reduction. The baseline is current law. Path dates are month numbers on the simulation clock. The project start is its request month. waitMonths measures elapsed time from request to operation, and waitClock is the modeled limit on pre-build waiting. Null means unavailable.',
   },
   certainty: {
     tag: 'EXPERIMENT 4 · PERMIT CERTAINTY', title: 'The Stop-Work Stamp', caption: '“I thought we had a permit.”',
@@ -147,6 +148,7 @@ export function metricsFor(story, record) {
 }
 
 export function candidatesFor(story, key) {
+  if (story === 'grid') return ['same-pace', 'reform', 'baseline'].filter(candidate => candidate !== key);
   if (story !== 'pjm') return [key === 'baseline' ? 'reform' : 'baseline'];
   const [source, design] = key.split(':');
   const other = source === 'pjm' ? 'spp' : 'pjm';
@@ -155,6 +157,12 @@ export function candidatesFor(story, key) {
   return [source + ':' + (cost === 'first' ? 'revised' : 'first') + '-' + signing,
     source + ':' + cost + '-' + (signing === 'now' ? 'later' : 'now'),
     other + ':' + design, source + ':baseline'];
+}
+
+export function lastGridGate({gridReady, permitClear}) {
+  if (gridReady == null || permitClear == null) return null;
+  if (gridReady === permitClear) return 'both';
+  return gridReady > permitClear ? 'grid' : 'permit';
 }
 
 export function briefing(data, story, projectId, key, compare, metrics) {
@@ -167,16 +175,17 @@ export function briefing(data, story, projectId, key, compare, metrics) {
   const current = metricsFor(story, issue.cases[key]);
   const alternative = metricsFor(story, issue.cases[compare]);
   return {
-    story: config.title, project: { tech: project.tech, mw: project.mw, region: project.region, seed: project.seed },
+    story: config.title, project: { tech: project.tech, mw: project.mw, region: project.region, seed: project.seed,
+      ...(story === 'grid' && {start:project.start}) },
     selected: { id: key, name: caseLabel(story, key), path: project.paths[key], outcome: OUTCOME[project.paths[key].stop] },
     comparison: { id: compare, name: caseLabel(story, compare), path: project.paths[compare], outcome: OUTCOME[project.paths[compare].stop] },
     metrics: config.metrics.filter(([id]) => metrics.includes(id)).map(([id, label, unit]) =>
       ({ label, unit, selected: current[id], comparison: alternative[id] })),
     assumptions: config.rules,
     alternatives: candidatesFor(story, key).map(id => ({ id, label: caseLabel(story, id) })),
-    scope: story === 'court'
+    scope: config.scope ?? (story === 'court'
       ? 'One selected paired model draw and separate experiment-wide averages for federal cases only. The case-rate inputs are from 2001–22. Path dates such as online and gridReady are month numbers on the simulation clock. The waitClock and waitMonths fields are durations measured from the project request. Null means unavailable.'
-      : 'One selected modeled project and separate experiment-level model outputs. The optional PJM observed panel is historical evidence. Null means unavailable.',
+      : 'One selected modeled project and separate experiment-level model outputs. The optional PJM observed panel is historical evidence. Null means unavailable.'),
     ...(story === 'pjm' && { datedContext: 'PJM TC1, May 2024 to May 2026. Phase I cohort 306 requests and 62.6 GW. The SPP revisions were measured on survivors. Policies and producer value are model assumptions.',
       onlineDelta: issue.cases[key].diff_pjm_online, pairedRuns: issue.meta.n_runs, nationalComparison: issue.national })
   };

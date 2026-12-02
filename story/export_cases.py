@@ -119,6 +119,24 @@ def paths(cases, cal, kind):
             for i, (_, key, runs) in enumerate(choices)]
 
 
+def grid_story(cal, baseline):
+    results = read("results/sim3_grid.json")["results"]
+    overrides = {
+        "baseline": {},
+        "same-pace": {**BAAJA, "ix_cut_rto": 0.0},
+        "reform": {**BAAJA, "ix_cut_rto": 0.10},
+    }
+    totals = {"baseline": baseline, "same-pace": results["0.0"]["totals"], "reform": results["0.1"]["totals"]}
+    return {
+        "projects": paths(overrides, cal, "grid"),
+        "cases": {key: {"metrics": {
+            "online": values["GW_new"]["mean"],
+            "renew": values["GW Renewable (new)"]["mean"],
+            "build": values["median_months_to_COD | Renewable (new)"]["mean"],
+        }} for key, values in totals.items()},
+    }
+
+
 def main():
     cal = read("results/calibration.json")["calibration"]
     pjm_run = read("results/pjm_case.json")
@@ -149,7 +167,7 @@ def main():
                        "cases": {"baseline": {"totals": baseline}, "reform": {
                            "totals": result[label]["totals"], "delta": result[label]["diff_vs_baseline"]}}}
     base = read("results/sim1_permitting.json")["scenarios"]["Current law"]["totals"]
-    grid = read("results/sim3_grid.json")["results"]["0.1"]["totals"]
+    extras["grid"] = grid_story(cal, base)
     halt = read("results/sim4_certainty.json")["halted"]["random (default)"]
     certainty = {"baseline": {**BAAJA, "halt_mult": 1.0}, "reform": BAAJA}
     control = read("results/sim5_decision_control.json")
@@ -164,10 +182,6 @@ def main():
     national = {k: supply["national_law"][k][year]["mean"] for k in ("firm", "shortfall", "regions_below_rml")}
     effects = {k: supply["effects"]["BAAJA + Sec.2106 10% cut"][k]["2041"]["mean"] for k in national}
 
-    def grid_metrics(totals):
-        return {"online": totals["GW_new"]["mean"], "renew": totals["GW Renewable (new)"]["mean"],
-                "build": totals["median_months_to_COD | Renewable (new)"]["mean"]}
-
     def market_metrics(iso, other, utility):
         return {"online": iso + other, "iso": iso, "other": other, "utility": utility, "merchant": iso + other - utility}
 
@@ -175,7 +189,6 @@ def main():
         return {"firm": firm/1000, "shortfall": shortfall/1000, "below": below}
 
     for name, overrides, a, b in (
-        ("grid", {"baseline": {}, "reform": {**BAAJA,"ix_cut_rto":.10}}, grid_metrics(base), grid_metrics(grid)),
         ("certainty", certainty, {"halted":halt["no1401"]["mean"]}, {"halted":halt["baaja"]["mean"]}),
         ("control", {"baseline": {}, "reform": {**BAAJA,"ix_cut_rto":.15}}, market_metrics(market["ISO"], market["non-ISO"], utility),
          market_metrics(market["ISO"] + gain["ISO"], market["non-ISO"] + gain["non-ISO"], utility + utility_gain)),
