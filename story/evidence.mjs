@@ -84,8 +84,8 @@ export const STORIES = {
     tag: 'EXPERIMENT 5 · DECISION CONTROL', title: 'Who Holds the Switch?', caption: '“Whose project gets through?”',
     lede: 'Follow a project through approvals, then look at who owns the new capacity and which power markets see the gains.',
     chapters: [['▣', 'File a request'], ['⇄', 'Find the market'], ['⌁', 'Clear the grid'], ['⚡', 'Check the build'], ['▥', 'Compare outcomes']],
-    options: { baseline: 'Current law', reform: 'BAAJA + 15% faster RTO studies' },
-    metrics: [['online', 'Online by 2041', 'GW'], ['iso', 'Online in ISO markets', 'GW'], ['other', 'Online in non-ISO markets', 'GW'], ['utility', 'Estimated utility-owned', 'GW'], ['merchant', 'Estimated merchant or other', 'GW']],
+    options: { baseline: 'Current law', reform: 'BAAJA · 15% shorter studies' },
+    metrics: [['online', 'New capacity online by 2041', 'GW'], ['iso', 'New capacity in ISO/RTO markets', 'GW'], ['other', 'New capacity in non-ISO markets', 'GW'], ['utility', 'Estimated utility-owned', 'GW'], ['merchant', 'Estimated merchant or other', 'GW']],
     splash: ['Project on paper', 'Meet your market', 'The grid gate', 'Who gets through?', 'Follow the capacity'],
     rules: [
       'The model draws market and region using observed shares of grid requests for each technology.',
@@ -94,14 +94,15 @@ export const STORIES = {
       'Sponsors still face the withdrawal clock. A shorter modeled connection time can help some sponsors reach the build.',
       'Market totals classify the capacity by where it comes online. The ownership figures in the experiment use a separate utility-versus-merchant grouping.'
     ],
-    guide: 'The national gain can be unevenly distributed. Look at the ISO and non-ISO columns before deciding where the story changed.',
+    guide: 'Compare where capacity comes online with the separate estimate of who owns it. Ownership shares come from new capacity in EIA-860 and are applied by technology.',
+    scope: 'One paired simulated project and separate national results. Market means ISO/RTO or non-ISO, and studyCutCovered says whether the 15% shorter study applies to the project’s region under reform. Reform also includes the other modeled BAAJA provisions. No individual owner is assigned. technologyUtilityShare is a historical proportion of U.S. new MW owned by utilities in this technology. ISO and non-ISO total the same new capacity as the separately estimated utility-owned and merchant/other split. Path dates are simulation month numbers. Null means unavailable.',
   },
   supply: {
     tag: 'EXPERIMENT 6 · SUPPLY AND ADEQUACY', title: 'The Lights Are On. Enough?', caption: '“What happens at peak?”',
     lede: 'Get a project built, then zoom out and see how the model counts its contribution when the regional grid needs power most.',
     chapters: [['▣', 'File a request'], ['⌁', 'Connect to the grid'], ['☼', 'Check the peak'], ['⚡', 'Add to the fleet'], ['▥', 'Compare outcomes']],
-    options: { baseline: 'Current law', reform: 'BAAJA + 10% faster RTO studies' },
-    metrics: [['firm', 'Firm capacity in 2041', 'GW'], ['shortfall', 'Below reserve targets in 2041', 'GW'], ['below', 'Regions below target in 2041', 'count']],
+    options: { baseline: 'Current law', reform: 'BAAJA · 10% shorter studies' },
+    metrics: [['firm', 'Firm capacity in 2041', 'GW'], ['installed', 'Installed capacity in 2041', 'GW'], ['shortfall', 'Total regional reserve shortfall in 2041', 'GW'], ['below', 'Average regions below target in 2041', 'count']],
     splash: ['One more project', 'Hook it up', 'Peak hour!', 'Zoom out', 'Count the reserve'],
     rules: [
       'The experiment starts with an existing regional fleet, then adds new projects and removes plants as they retire.',
@@ -110,7 +111,8 @@ export const STORIES = {
       'Each region has a reserve target above forecast peak demand. The model compares that target with available capacity and firm transfers.',
       'National shortfall sums gaps in the regions below target. Surplus in one region does not automatically cover a gap in another.'
     ],
-    guide: 'Check firm capacity and reserve shortfall together. Online nameplate capacity and capacity credited at peak answer different questions.',
+    guide: 'A region with a surplus can appear beside one below its planning target. The national shortfall adds the gaps in the regions that fall short.',
+    scope: 'One selected paired project and separate 2041 regional and national averages. peakCreditMW is the project’s accredited contribution if online, including any regional adjustment for new capacity. Zero means this project contributes no operating supply at the cutoff. regionalReserveMargin and reserveTarget are fractions of peak demand, so 0.15 means 15%. National reserve shortfall sums shortages relative to each regional target. The number of regions below target is an average across runs. Reform includes the other modeled BAAJA provisions alongside the assumed study cut. Path dates are simulation month numbers. Null means unavailable.',
   }
 };
 
@@ -177,7 +179,9 @@ export function briefing(data, story, projectId, key, compare, metrics) {
   const alternative = metricsFor(story, issue.cases[compare]);
   return {
     story: config.title, project: { tech: project.tech, mw: project.mw, region: project.region, seed: project.seed,
-      ...(story === 'grid' && {start:project.start}) },
+      ...(['grid','control'].includes(story) && {start:project.start}),
+      ...(story === 'control' && {market:project.market,studyCutCovered:project.studyCutCovered,technologyUtilityShare:project.technologyUtilityShare}),
+      ...(story === 'supply' && {reserveTarget:project.reserveTarget}) },
     selected: { id: key, name: caseLabel(story, key), path: project.paths[key], outcome: OUTCOME[project.paths[key].stop] },
     comparison: { id: compare, name: caseLabel(story, compare), path: project.paths[compare], outcome: OUTCOME[project.paths[compare].stop] },
     metrics: config.metrics.filter(([id]) => metrics.includes(id)).map(([id, label, unit]) =>

@@ -8,8 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from baaja import experiments as ex
+from baaja import supply as sp
 from baaja.model import KIND, simulate
-from baaja.params import BAAJA, REGIONS, LEVERS, UTILITY_OWNED
+from baaja.params import BAAJA, REGIONS, LEVERS, NON_ISO_IDX, RTO_IDX, UTILITY_OWNED
 from baaja.sims import pjm_case
 
 
@@ -99,6 +100,9 @@ def paths(cases, cal, kind):
         elif kind in ("grid", "control", "supply"):
             times = {x["online"] for x in outcomes}
             score = 7 * (len({x["stop"] for x in outcomes}) > 1) + 4 * (len(times) > 1) + int(any(x["online"] for x in outcomes))
+            # Include a non-ISO onshore file that can reach operation in both routes.
+            if kind == "control" and key[0] == "Onshore wind" and key[1] in NON_ISO_IDX and all(x["stop"] == "online" for x in outcomes):
+                score += 13
         elif kind == "permit":
             score = 5 * any(x["reviewCut"] for x in outcomes) + len({x["stop"] for x in outcomes})
         else:
@@ -179,14 +183,15 @@ def main():
     gain = {m: sum(x[m]["mean"] for x in gains.values()) for m in market}
     supply = read("results/sim6_supply.json")
     year = supply["years"].index(2041)
-    national = {k: supply["national_law"][k][year]["mean"] for k in ("firm", "shortfall", "regions_below_rml")}
-    effects = {k: supply["effects"]["BAAJA + Sec.2106 10% cut"][k]["2041"]["mean"] for k in national}
+    national = {k: supply["national_law"][k][year]["mean"] for k in ("firm", "shortfall", "regions_below_rml", "installed")}
+    supply_effect = supply["effects"]["BAAJA + Sec.2106 10% cut"]
+    effects = {k: supply_effect[k]["2041"]["mean"] for k in national}
 
     def market_metrics(iso, other, utility):
         return {"online": iso + other, "iso": iso, "other": other, "utility": utility, "merchant": iso + other - utility}
 
-    def supply_metrics(firm, shortfall, below):
-        return {"firm": firm/1000, "shortfall": shortfall/1000, "below": below}
+    def supply_metrics(firm, shortfall, below, installed):
+        return {"firm": firm/1000, "shortfall": shortfall/1000, "below": below, "installed": installed/1000}
 
     for name, overrides, a, b in (
         ("certainty", certainty, {"halted":halt["no1401"]["mean"]}, {"halted":halt["baaja"]["mean"]}),
@@ -197,6 +202,19 @@ def main():
     ):
         extras[name] = {"projects": paths(overrides,cal,name),
                         "cases":{"baseline":{"metrics":a},"reform":{"metrics":b}}}
+    for project in extras["control"]["projects"]:
+        index = REGIONS.index(project["region"])
+        project.update(market="Non-ISO" if index in NON_ISO_IDX else "ISO/RTO",
+                       studyCutCovered=index in RTO_IDX, technologyUtilityShare=UTILITY_OWNED[project["tech"]])
+    for project in extras["supply"]["projects"]:
+        region, tech = project["region"], project["tech"]
+        # Match the regional adjustment applied to new units in the supply calculation.
+        credit = sp.onpeak(sp.MODEL_GROUP[tech], 2041, sp.SA, region) * min(supply["firm_scale"][region], 1.0)
+        project["reserveTarget"] = supply["law_rml"][region][year]
+        base_margin = supply["law_reserve_margin"][region][year]["mean"]
+        for case, path in project["paths"].items():
+            path["peakCreditMW"] = project["mw"] * credit if path["stop"] == "online" else 0.0
+            path["regionalReserveMargin"] = base_margin + (supply_effect[region]["rm"]["2041"]["mean"] if case == "reform" else 0.0)
     national_comparison = read("results/sec2106_decomposition.json")
     national = [{"label": label, **national_comparison[key]["diff_GW_new"]} for label, key in (
         ("First estimate at the single decision", "A|+ relative screen (central)"),

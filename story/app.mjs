@@ -3,6 +3,8 @@ import * as permitReel from './permit-reel.mjs';
 import * as courtReel from './court-reel.mjs';
 import * as gridReel from './grid-reel.mjs';
 import * as certaintyReel from './certainty-reel.mjs';
+import * as controlReel from './control-reel.mjs';
+import * as supplyReel from './supply-reel.mjs';
 import { STORIES, DEFAULT_PJM, PJM_CHOICES, SOURCES, POLICY, OUTCOME, candidatesFor, caseLabel, metricsFor, briefing, lastGridGate } from './evidence.mjs';
 
 const movie = document.body.classList.contains('movie');
@@ -11,7 +13,7 @@ const storyParam = new URLSearchParams(location.search).get('story');
 if (new URLSearchParams(location.hash.slice(1)).has('access_token')) {
   history.replaceState(null,'',location.pathname + location.search);
 }
-const movieReels = {pjm:pjmReel, permit:permitReel, court:courtReel, grid:gridReel, certainty:certaintyReel};
+const movieReels = {pjm:pjmReel, permit:permitReel, court:courtReel, grid:gridReel, certainty:certaintyReel, control:controlReel, supply:supplyReel};
 const availableStories = movie ? movieReels : STORIES;
 const story = Object.hasOwn(availableStories, storyParam) ? storyParam : 'pjm';
 const reel = movieReels[story];
@@ -223,7 +225,9 @@ function startMovie() {
     permit:'The story follows one simulated project. The report compares Experiment 1 under current law and the modeled BAAJA permitting package.',
     court:'The story follows one paired model draw. The report compares Experiment 2 under current law and the modeled federal court provisions (Secs. 1110 and 2201).',
     grid:'The story follows one paired model draw. The report compares national Experiment 3 results. The 10% reduction in covered study time is a model assumption.',
-    certainty:'The story follows one paired model draw. Experiment 4 compares BAAJA with and without the modeled protection in Sec. 1401 under the same simulated political paths.'
+    certainty:'The story follows one paired model draw. Experiment 4 compares BAAJA with and without the modeled protection in Sec. 1401 under the same simulated political paths.',
+    control:'The story follows one paired model draw. Experiment 5 reports capacity by market and separately estimates ownership using EIA-860 technology shares.',
+    supply:'The story follows one paired model draw. Experiment 6 adds new capacity to the fleet, subtracts retirements, and compares 2041 peak supply with each region’s reserve target.'
   };
   put('source-note', sourceNotes[story]);
   show('pjm-source',story === 'pjm');
@@ -234,7 +238,9 @@ function startMovie() {
     permit:['permit-review' + portrait, 'permit-gates' + portrait],
     court:['court-rulebooks' + portrait, 'court-chamber'],
     grid:['grid-levers' + portrait, 'grid-connections' + portrait],
-    certainty:['halt-stamps' + portrait]
+    certainty:['halt-stamps' + portrait],
+    control:['pjm-envelopes' + portrait, 'control-ledgers' + portrait],
+    supply:['pjm-envelopes' + portrait, 'supply-meters' + portrait]
   }[story];
   for (const asset of artwork) {
     const link = Object.assign(create('link'), {rel:'prefetch', as:'image',href:'/assets/' + asset + '.jpg'});
@@ -332,7 +338,7 @@ function renderObjects(shot, stage) {
       filmChoices[stage] = choice.value;
       if (stage === 'report') {
         const ids = config.metrics.map(([id])=>id);
-        metrics = new Set(choice.value==='all' ? ids : choice.value==='other' ? ids.slice(1) : ids.slice(0,1));
+        metrics = new Set(choice.metrics ?? (choice.value==='all' ? ids : choice.value==='other' ? ids.slice(1) : ids.slice(0,1)));
         finishMovie();
       } else {
         filmStep += 1;
@@ -437,8 +443,33 @@ function compareProject({project,selected,comparison}) {
       ['Starts supplying power',month(selected.path.online),month(comparison.path.online)]
     ]
   };
-  if (story !== 'grid') return null;
   const duration = date => date == null ? 'Unavailable' : formatter(date - project.start,'months');
+  if (story === 'control') {
+    const studyCut = route => route.id === 'reform' && project.studyCutCovered ? '15%' : '0%';
+    return {
+      title:'This project’s market record',
+      rows:[
+        ['Market group',project.market,project.market],
+        ['Assumed study-time cut',studyCut(selected),studyCut(comparison)],
+        ['Grid ready after request',duration(selected.path.gridReady),duration(comparison.path.gridReady)]
+      ]
+    };
+  }
+  if (story === 'supply') {
+    const percent = share => Number.isFinite(share) ? formatter(share * 100,'count') + '%' : 'Unavailable';
+    const capacity = formatter(project.mw,'MW');
+    const target = percent(project.reserveTarget);
+    return {
+      title:'This project and its region in 2041',
+      rows:[
+        ['Project rated capacity',capacity,capacity],
+        ['Project credited at peak',formatter(selected.path.peakCreditMW,'MW'),formatter(comparison.path.peakCreditMW,'MW')],
+        ['Average regional reserve margin',percent(selected.path.regionalReserveMargin),percent(comparison.path.regionalReserveMargin)],
+        ['Regional reserve target',target,target]
+      ]
+    };
+  }
+  if (story !== 'grid') return null;
   const gates = {grid:'Grid connection',permit:'Permit',both:'Both'};
   return {
     title:'This project’s timeline',
