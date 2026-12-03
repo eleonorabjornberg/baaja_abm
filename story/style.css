@@ -316,3 +316,28 @@ footer{display:flex;justify-content:space-between;gap:1rem;align-items:center;pa
   .cinema[data-story=grid][data-scene=permit-detail] .cinema-image{transform-origin:27% 50%}
   .cinema[data-story=grid][data-scene=grid-detail] .cinema-image{transform-origin:64% 76%}
 }
+
+.cinema[data-story=certainty]{
+  --case-site-art:url('/assets/halt-site.jpg');
+  --case-props-art:url('/assets/halt-stamps.jpg');
+}
+.cinema:is([data-scene=case-site],[data-scene=case-props]) .cinema-image{
+  inset:0;width:100%;height:100%;translate:none;background-position:center;background-size:100% 100%;
+}
+.cinema[data-scene=case-site] .cinema-image{
+  background-image:var(--case-site-art);background-size:cover;background-position:55% center;
+}
+.cinema[data-scene=case-props] .cinema-image{background-image:var(--case-props-art)}
+.cinema[data-scene=case-site] .film-object[data-prop=case-file]{--object-x:52%;--object-y:74%;--object-w:28%;--object-h:43%}
+.cinema[data-scene=case-props] .film-object[data-prop=case-left]{--object-x:27%;--object-y:61%;--object-w:44%;--object-h:51%}
+.cinema[data-scene=case-props] .film-object[data-prop=case-right]{--object-x:73%;--object-y:63%;--object-w:43%;--object-h:51%}
+.cinema[data-scene=case-props] .film-objects[data-count="2"] .film-object-caption{top:81%}
+.cinema[data-frame=report] .film-object[data-prop=case-archive]{--object-x:22%;--object-y:64.4%;--object-w:25%;--object-h:38%}
+@media(max-aspect-ratio:6/5){
+  .cinema[data-story=certainty]{--case-props-art:url('/assets/halt-stamps-portrait.jpg')}
+  .cinema[data-scene=case-site] .film-object[data-prop=case-file]{--object-w:66%}
+  .cinema[data-scene=case-props] .film-object[data-prop=case-left]{--object-x:27%;--object-y:43%;--object-w:53%;--object-h:29%}
+  .cinema[data-scene=case-props] .film-object[data-prop=case-right]{--object-x:63%;--object-y:75%;--object-w:65%;--object-h:36%}
+  .cinema[data-scene=case-props] .film-objects[data-count="2"] .film-object-caption{top:74%}
+  .cinema[data-frame=report] .film-object[data-prop=case-archive]{--object-x:28%;--object-y:44%;--object-w:53%;--object-h:21%}
+}

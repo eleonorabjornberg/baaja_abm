@@ -77,7 +77,8 @@ export const STORIES = {
       'A halt adds time and can trigger cancellation. The model also allows work to resume.',
       'The experiment compares the same bill provisions with and without Sec. 1401. Aggregate halted capacity can change even if your project is unaffected.'
     ],
-    guide: 'Try the offshore wind case to see what happens when the probability of a halt falls but a halt is still drawn.',
+    guide: 'Check the single project and the national totals. The modeled protection can lower overall halted capacity even when a specific project is halted in both runs.',
+    scope: 'One paired project draw under the same simulated political path and separate national averages under random politics. Both routes include the other modeled BAAJA provisions. Sec. 1401 halves the modeled chance of a halt in the central scenario and some projects still halt. The aggregate halted metric is GW of capacity that experienced a halt. It does not measure permanent losses. Path dates are month numbers on the simulation clock. Null means unavailable.',
   },
   control: {
     tag: 'EXPERIMENT 5 · DECISION CONTROL', title: 'Who Holds the Switch?', caption: '“Whose project gets through?”',

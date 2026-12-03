@@ -2,6 +2,7 @@ import * as pjmReel from './reels.mjs';
 import * as permitReel from './permit-reel.mjs';
 import * as courtReel from './court-reel.mjs';
 import * as gridReel from './grid-reel.mjs';
+import * as certaintyReel from './certainty-reel.mjs';
 import { STORIES, DEFAULT_PJM, PJM_CHOICES, SOURCES, POLICY, OUTCOME, candidatesFor, caseLabel, metricsFor, briefing, lastGridGate } from './evidence.mjs';
 
 const movie = document.body.classList.contains('movie');
@@ -10,7 +11,7 @@ const storyParam = new URLSearchParams(location.search).get('story');
 if (new URLSearchParams(location.hash.slice(1)).has('access_token')) {
   history.replaceState(null,'',location.pathname + location.search);
 }
-const movieReels = {pjm:pjmReel, permit:permitReel, court:courtReel, grid:gridReel};
+const movieReels = {pjm:pjmReel, permit:permitReel, court:courtReel, grid:gridReel, certainty:certaintyReel};
 const availableStories = movie ? movieReels : STORIES;
 const story = Object.hasOwn(availableStories, storyParam) ? storyParam : 'pjm';
 const reel = movieReels[story];
@@ -221,7 +222,8 @@ function startMovie() {
     pjm:'The pilot follows one project from a model draw. The report includes 100 paired runs for the PJM case and separate historical postings.',
     permit:'The story follows one simulated project. The report compares Experiment 1 under current law and the modeled BAAJA permitting package.',
     court:'The story follows one paired model draw. The report compares Experiment 2 under current law and the modeled federal court provisions (Secs. 1110 and 2201).',
-    grid:'The story follows one paired model draw. The report compares national Experiment 3 results. The 10% reduction in covered study time is a model assumption.'
+    grid:'The story follows one paired model draw. The report compares national Experiment 3 results. The 10% reduction in covered study time is a model assumption.',
+    certainty:'The story follows one paired model draw. Experiment 4 compares BAAJA with and without the modeled protection in Sec. 1401 under the same simulated political paths.'
   };
   put('source-note', sourceNotes[story]);
   show('pjm-source',story === 'pjm');
@@ -231,7 +233,8 @@ function startMovie() {
     pjm:['pjm-envelopes' + portrait, 'pjm-office' + portrait],
     permit:['permit-review' + portrait, 'permit-gates' + portrait],
     court:['court-rulebooks' + portrait, 'court-chamber'],
-    grid:['grid-levers' + portrait, 'grid-connections' + portrait]
+    grid:['grid-levers' + portrait, 'grid-connections' + portrait],
+    certainty:['halt-stamps' + portrait]
   }[story];
   for (const asset of artwork) {
     const link = Object.assign(create('link'), {rel:'prefetch', as:'image',href:'/assets/' + asset + '.jpg'});
@@ -360,17 +363,17 @@ function renderResults() {
   el('compare-case').replaceChildren(...candidatesFor(story, key).map(value => new Option(caseLabel(story, value), value)));
   el('compare-case').value = compare;
   const dossier = briefing(data, story, project.id, key, compare, [...metrics]);
+  const projectEvidence = compareProject(dossier);
   put('comparison-lede', 'The same project under two sets of rules.');
   el('outcome-strip').replaceChildren(...[['Your choice', dossier.selected], ['Comparison', dossier.comparison]].map(([label, route]) => {
     const card = create('div', null, 'outcome-stamp' + (route.path.stop === 'online' ? ' online' : ''));
     card.append(create('span',label));
-    if (story === 'grid') card.append(create('span',route.name));
+    if (projectEvidence && story !== 'court') card.append(create('span',route.name));
     card.append(create('strong',route.outcome));
     if (route.path.online != null) card.append(create('span',month(route.path.online)));
     return card;
   }));
   const result = create('div');
-  const projectEvidence = compareProject(dossier);
   if (projectEvidence) {
     const timeline = create('table',null,'project-comparison');
     timeline.createCaption().textContent = projectEvidence.title;
@@ -425,6 +428,14 @@ function compareProject({project,selected,comparison}) {
     title:'This project’s docket',
     rows:[['Federal lawsuit','sued'],['Court ordered a pause','paused'],['Approval set aside','vacated']]
       .map(([label,event])=>[label,selected.path[event] ? 'Yes' : 'No',comparison.path[event] ? 'Yes' : 'No'])
+  };
+  if (story === 'certainty') return {
+    title:'This project’s permit record',
+    rows:[
+      ['Federal permit clears',month(selected.path.permitClear),month(comparison.path.permitClear)],
+      ['Executive halt',selected.path.halted ? 'Yes' : 'No',comparison.path.halted ? 'Yes' : 'No'],
+      ['Starts supplying power',month(selected.path.online),month(comparison.path.online)]
+    ]
   };
   if (story !== 'grid') return null;
   const duration = date => date == null ? 'Unavailable' : formatter(date - project.start,'months');
