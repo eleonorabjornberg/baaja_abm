@@ -5,7 +5,7 @@
 
 ## The question
 
-BAAJA (H.R. 2347) passed the House on 1 December 2026 in the Senate's text and goes to the President. Its Sec.2106
+BAAJA (H.R. 2347) passed the House on 1 December 2026 in the Senate's text and was signed into law on 3 December. Its Sec.2106
 requires each RTO's interconnection process to have "(A) a single
 decision point; (B) meaningful and nonrefundable financial security; and (C) withdrawal penalties after the
 determination of total costs of interconnection and any limitations from contingencies are provided to the customer

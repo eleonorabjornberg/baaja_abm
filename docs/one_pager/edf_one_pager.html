@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BAAJA and US electricity supply: five takeaways</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#18221e;--paper:#f5fbf8;--white:#fff;--yellow:#ffdb48;--blue:#7cd6e5;--pink:#ff9c93;--dark:#14221d;--muted:#43524a;
+  --rule:#aeb8ae;--display:'Barlow Condensed','Arial Narrow',sans-serif;--text:'DM Sans',sans-serif;
+}
+@page{size:Letter;margin:0}
+.page+.page{break-before:page}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--white);color:var(--ink)}
+body{font:400 8.05pt/1.36 var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;padding:0 0.42in 0.26in;display:flex;flex-direction:column;overflow:hidden}
+p{margin:0}
+
+/* masthead */
+.mast{margin:0 -0.42in;background:var(--dark);color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:0 0.42in;height:0.34in;border-bottom:2px solid var(--ink)}
+.brand{font:800 11pt/1 var(--display);letter-spacing:.06em;text-transform:uppercase;display:flex;gap:.35em;align-items:center}
+.brand i{font-style:normal;color:var(--yellow);font-weight:900;font-size:13pt}
+.brand span{color:var(--blue)}
+.mast .meta{font:700 6.6pt/1 var(--text);letter-spacing:.12em;text-transform:uppercase}
+
+/* cover */
+.cover{display:grid;grid-template-columns:1fr 2.6in;margin:0 -0.42in;border-bottom:3px solid var(--ink)}
+.cover-copy{padding:0.11in 0.2in 0.1in 0.42in}
+.tag{display:inline-block;border:2px solid var(--ink);background:var(--blue);padding:1.5pt 5pt;font:800 6.4pt/1.2 var(--text);letter-spacing:.13em;text-transform:uppercase}
+h1{margin:4pt 0 5pt;font:900 22pt/.95 var(--display);text-transform:uppercase;letter-spacing:-.025em}
+h1 em{font-style:normal;color:#ba352b}
+.byline{font:600 7.6pt/1.3 var(--text);color:var(--muted)}
+.byline b{color:var(--ink);font-weight:800}
+.art{border-left:3px solid var(--ink);background:var(--yellow) url('cover.webp') 38% 30%/cover no-repeat;position:relative}
+.art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 4px,#0001 4px 5px)}
+
+/* question */
+.question{margin-top:0.12in;border:2px solid var(--ink);background:var(--yellow);background-image:radial-gradient(#9f72282e 1px,transparent 1.5px);background-size:7px 7px;box-shadow:4px 4px 0 var(--ink);padding:6pt 10pt 6pt;display:grid;grid-template-columns:0.82in 1fr;gap:8pt;align-items:start}
+.question h2{margin:0;font:900 15pt/.9 var(--display);text-transform:uppercase}
+.question p{font-size:8.1pt;line-height:1.38}
+.question p strong{font-weight:700}
+
+/* section heads */
+.eyebrow{font:800 6.1pt/1 var(--text);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0}
+h2.sec{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;margin:0 0 4pt;font:900 14.5pt/.9 var(--display);text-transform:uppercase;letter-spacing:-.005em;padding-bottom:3pt;border-bottom:2px solid var(--ink)}
+
+/* takeaways */
+.takeaways{margin-top:0.12in}
+.tk{list-style:none;margin:0;padding:0;columns:2;column-gap:0.24in}
+.tk li{break-inside:avoid;display:grid;grid-template-columns:19pt 1fr;gap:6pt;margin:0 0 5.5pt}
+.tk .n{display:grid;place-items:center;width:18pt;height:18pt;border:2px solid var(--ink);background:var(--paper);box-shadow:2px 2px 0 var(--ink);font:900 11pt/1 var(--display);margin-top:1pt}
+.tk li:nth-child(1) .n{background:var(--yellow)}
+.tk li:nth-child(2) .n{background:var(--blue)}
+.tk li:nth-child(4) .n{background:var(--pink)}
+.tk p{font-size:8pt}
+.tk .lead{font-weight:700}
+
+/* data grid */
+.data{display:grid;grid-template-columns:1fr;gap:0.13in;margin-top:0.05in}
+.pjm{display:grid;grid-template-columns:1.15fr 1fr;gap:0.2in;align-items:start}
+.pjm p.body{margin-top:0}
+.panel{border:2px solid var(--ink);background:var(--white);padding:6pt 9pt 6pt}
+table{width:100%;border-collapse:collapse;font-size:7.25pt}
+th,td{border-bottom:1px solid var(--rule);padding:1.7pt 3pt;text-align:left;vertical-align:middle}
+thead th{font-weight:800;font-size:6.4pt;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid var(--ink);vertical-align:bottom;line-height:1.2}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num b{font-weight:800}
+td .ci{color:var(--muted);font-size:6.5pt}
+tr.base td{background:var(--paper)}
+tr.central td{font-weight:600}
+.bar{width:1.9in;padding-left:4pt;padding-right:4pt}
+.track{position:relative;height:9pt}
+.track::before{content:"";position:absolute;left:var(--z);top:-2pt;bottom:-2pt;border-left:1px solid var(--ink)}
+.track i{position:absolute;top:1pt;height:7pt;border:1px solid var(--ink)}
+.track i.pos{background:var(--blue)}
+.track i.neg{background:var(--pink)}
+.note{font-size:6.7pt;color:var(--muted);margin-top:4pt;line-height:1.3}
+.panel p.body{font-size:7.6pt;margin-top:5pt}
+
+/* bottom */
+.bottom{margin-top:0.1in}
+.bottom p{font-size:7.6pt}
+.ask{margin-top:4pt;border-left:4px solid var(--ink);background:var(--paper);padding:4pt 7pt;font-size:7.75pt}
+.ask b{font-weight:800}
+
+.foot{margin-top:auto;padding-top:5pt;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:12pt;font-size:6.4pt;color:var(--muted);line-height:1.3}
+.foot b{color:var(--ink);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+
+/* page 2 */
+.p2-head{padding:0.13in 0 0}
+.p2-head h1{font-size:25pt;margin:4pt 0 4pt}
+.intro{font-size:8.2pt;line-height:1.38;max-width:7.2in}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:0.12in 0.18in;margin-top:0.11in}
+.card{border:2px solid var(--ink);background:var(--white);box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column}
+.card header{display:flex;gap:7pt;align-items:center;padding:4pt 9pt;border-bottom:2px solid var(--ink);background:var(--paper)}
+.card.c-yellow header{background:var(--yellow)}.card.c-blue header{background:var(--blue)}.card.c-pink header{background:var(--pink)}
+.card .ic{color:var(--ink);display:grid;place-items:center;width:19pt;height:19pt;border:2px solid var(--ink);background:var(--white);font:800 11pt/1 var(--text);flex:none;transform:rotate(-6deg)}
+.card h3{margin:1pt 0 0;font:900 15pt/.9 var(--display);text-transform:uppercase}
+.card .eyebrow{color:var(--ink);opacity:.75}
+.card .stat{display:flex;gap:8pt;align-items:baseline;padding:5pt 9pt 3pt;border-bottom:1px solid var(--rule);margin:0 9pt 0 0}
+.card .stat b{font:900 19pt/1 var(--display);white-space:nowrap}
+.card .stat span{font-size:7pt;color:var(--muted);line-height:1.25}
+.card > p{padding:4pt 9pt 6pt;font-size:7.55pt;line-height:1.38}
+.card.trust{background:var(--yellow);background-image:radial-gradient(#9f72282e 1px,transparent 1.5px);background-size:7px 7px}
+.card.trust header{background:var(--ink);color:var(--paper)}
+.card.trust header .eyebrow{color:var(--yellow);opacity:1}
+.card.trust > p{padding-bottom:4pt;font-size:7.35pt}
+.card.trust .ask{font-size:7.35pt}
+.card.trust .ask{margin:0 9pt 7pt;background:var(--white);padding:4pt 7pt}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="mast">
+  <div class="brand"><i>ϟ</i>BAAJA <span>Queue Model</span></div>
+  <div class="meta">Briefing for EDF · 9 December 2026</div>
+</header>
+
+<section class="cover">
+  <div class="cover-copy">
+    <span class="tag">Interconnection · Sec.2106</span>
+    <h1>BAAJA and US electricity supply:<br><em>five takeaways</em></h1>
+    <p class="byline"><b>Eleonora Björnberg</b> · Summary of my agent-based model of the US interconnection queues</p>
+  </div>
+  <div class="art" aria-hidden="true"></div>
+</section>
+
+<section class="question">
+  <h2>The question</h2>
+  <p>What cost and grid information should a developer have before its decision to stay in an interconnection queue becomes binding, and when should its financial commitment begin? BAAJA became law on 3 December, and its Sec.2106 makes that a question for every RTO: it requires "a single decision point" without saying which study result the decision follows, and FERC's rule, due 18 months after enactment, will settle it. I ran the enacted text against current law in an agent-based model of every US interconnection queue and tested the design question on PJM's own cluster postings.</p>
+</section>
+
+<section class="takeaways">
+  <h2 class="sec">Five takeaways</h2>
+  <ol class="tk">
+    <li><span class="n">1</span><p><span class="lead">Which cost the decision follows decides the sign.</span> With every RTO changing its process, the result by November 2041 runs from -20.9 GW to +44.0 GW depending on the reading. If requests decide once on their first study result, the bill brings 17.9 GW less online than current law, because requests that a re-study would have kept leave at the first result. If they still learn their re-studied cost, it adds capacity.</p></li>
+    <li><span class="n">2</span><p><span class="lead">When the developer signs matters as much as what it knows.</span> Deciding on the re-studied cost but signing when requests sign today takes the gain from 44.0 to 19.9 GW. The PJM case below shows the same pattern one choice at a time.</p></li>
+    <li><span class="n">3</span><p><span class="lead">There is a threshold.</span> Binding at the first estimate gains capacity only if today's wait from first result to agreement is long enough for the time saved to outweigh the requests lost. On SPP's revisions the break-even is about 14 months; on PJM's it does not lose capacity at any wait I tested, down to 7 months. PJM's first transition cycle took 24 months.</p></li>
+    <li><span class="n">4</span><p><span class="lead">What a re-study saves depends on who is counted.</span> PJM posted cost estimates for the same 62.6 GW of Transition Cycle 1 requests four times between May 2024 and May 2026; 19.9 GW left after Phase I, 18.7 GW after Phase II and 7.8 GW after Phase III. The requests that reached the final retool saw their estimates fall (wind project AE1-114 went from $63.5 million to $17.4 million), but the requests that left after a later posting had seen theirs rise, and pooled together the median estimate rose. So the survivor-only SPP changes in my model overstate what a re-study saves.</p></li>
+    <li><span class="n">5</span><p><span class="lead">The rest of the bill gives a small, fairly certain gain, and little changes before 2033.</span> If no RTO changes its process, the bill adds 6.9 GW [5.0, 9.1]: 4.0 GW from the permitting, court and permit-certainty provisions and 3.2 GW from Sec.2109's advanced transmission technologies. At Order No. 2023's pace a first compliance order would come 35 to 38 months after enactment, and the bill adds 0.0 GW by 2028.</p></li>
+  </ol>
+</section>
+
+<section class="data">
+  <div class="panel">
+    <h2 class="sec">Results by reading of Sec.2106<span class="eyebrow">All RTOs · GW by Nov 2041 vs current law</span></h2>
+    <table>
+      <thead><tr><th>Reading of the single decision point</th><th class="num">Every RTO changes [5th, 95th]</th><th class="bar"></th><th class="num">Each RTO, p = 0.5</th></tr></thead>
+      <tbody>
+        <tr class="base"><td>No RTO changes its process</td><td class="num"><b>+6.9</b> <span class="ci">[+5.0, +9.1]</span></td><td class="bar" data-v="6.9"></td><td class="num">+6.9</td></tr>
+        <tr class="central"><td>First-result cost, 17-month round (central)</td><td class="num"><b>-17.9</b> <span class="ci">[-24.2, -10.4]</span></td><td class="bar" data-v="-17.9"></td><td class="num">-7.0</td></tr>
+        <tr><td>First-result cost, 8-month round</td><td class="num"><b>-20.9</b> <span class="ci">[-27.1, -13.4]</span></td><td class="bar" data-v="-20.9"></td><td class="num">-8.6</td></tr>
+        <tr><td>Only requests at published locations skip the round</td><td class="num"><b>+13.3</b> <span class="ci">[+9.6, +18.3]</span></td><td class="bar" data-v="13.3"></td><td class="num">+9.6</td></tr>
+        <tr><td>Re-studied cost known, sign at the first result</td><td class="num"><b>+44.0</b> <span class="ci">[+38.4, +50.9]</span></td><td class="bar" data-v="44.0"></td><td class="num">+25.8</td></tr>
+        <tr><td>Re-studied cost known, sign at today's date</td><td class="num"><b>+19.9</b> <span class="ci">[+15.8, +24.1]</span></td><td class="bar" data-v="19.9"></td><td class="num">+13.2</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Changes against current law's 983 GW of new capacity, from 100 paired runs. The last column has each RTO change its process with probability one half.</p>
+  </div>
+
+  <div class="panel">
+    <h2 class="sec">The PJM case: one choice at a time<span class="eyebrow">Sec.2106 in PJM alone · 24-month wait today</span></h2>
+    <div class="pjm"><table>
+      <thead><tr><th>Design (GW in PJM by 2041)</th><th class="num">SPP revisions</th><th class="num">PJM revisions</th></tr></thead>
+      <tbody>
+        <tr class="base"><td>Current process (level)</td><td class="num">108.2</td><td class="num">97.8</td></tr>
+        <tr><td>Binding at the first estimate, sign at once</td><td class="num"><b>+7.8</b></td><td class="num"><b>+13.3</b></td></tr>
+        <tr><td>Binding at the first estimate, sign at today's date</td><td class="num"><b>-7.0</b></td><td class="num"><b>-1.8</b></td></tr>
+        <tr><td>Binding after the revised cost, sign at once</td><td class="num"><b>+20.8</b></td><td class="num"><b>+17.7</b></td></tr>
+        <tr><td>Binding after the revised cost, sign at today's date</td><td class="num"><b>+2.2</b></td><td class="num"><b>+1.1</b></td></tr>
+      </tbody>
+    </table>
+    <p class="body">Solar carries most of the effect: it is 90 of the 168 GW that leave at the first result under the current process (SPP revisions). For a rule, I read this as three things. Tie the agreement, and the commitment that comes with it, to the decision. Let the commitment start once the developer has the cost it decides on, including the contingencies the statute names. And expect a first-estimate decision point to be worth less in an RTO whose process is already fast.</p></div>
+  </div>
+</section>
+
+
+
+<footer class="foot">
+  <span><b>BAAJA</b> · Bipartisan American Affordability and Jobs Act (H.R. 2347), signed into law 3 December 2026</span>
+  <span>Seven experiments overleaf · 1/2</span>
+</footer>
+
+</div>
+
+<div class="page p2">
+
+<header class="mast">
+  <div class="brand"><i>ϟ</i>BAAJA <span>Queue Model</span></div>
+  <div class="meta">Briefing for EDF · 9 December 2026</div>
+</header>
+
+<section class="p2-head">
+  <span class="tag">Seven experiments</span>
+  <h1>One model, <em>seven cases</em></h1>
+  <p class="intro">Each experiment isolates one part of the bill and runs it against current law with the same random draws. Experiments 1 to 6 use a simpler version of the model that draws interconnection time from history; experiment 7 makes grid operators and developers agents and is the source of the Sec.2106 results overleaf. GW are new capacity online by November 2041.</p>
+</section>
+
+<section class="cards">
+  <article class="card c-yellow">
+    <header><span class="ic">▤</span><div><p class="eyebrow">Experiment 1 · Titles I-II, Sec.2213</p><h3>Permitting</h3></div></header>
+    <div class="stat"><b>8.0 → 6.7</b><span>median months to a federal permit, renewables requested 2026-31</span></div>
+    <p>The permitting provisions add 4.1 GW of renewables [2.8, 5.8], 4.9 GW of storage and 1.0 GW of gas, most of it from Sec.2213's deadlines for rights-of-way on federal land. The median time from request to operation for renewables hardly moves (60.9 to 60.8 months): for most projects the grid connection still sets the build date.</p>
+  </article>
+  <article class="card">
+    <header><span class="ic">⚖</span><div><p class="eyebrow">Experiment 2 · Sec.1110, 2201</p><h3>Litigation</h3></div></header>
+    <div class="stat"><b>53.8 → 15.9</b><span>lawsuits against new renewables, 2026-41</span></div>
+    <p>Suits are drawn from 1,821 NEPA cases (2001-22). The court provisions cut suits against renewables by about 70% and no permit is vacated in the model, yet they add only 0.6 GW of renewables [0.0, 1.8], because few suits would have stopped construction.</p>
+  </article>
+  <article class="card c-blue">
+    <header><span class="ic">⌁</span><div><p class="eyebrow">Experiment 3 · Sec.2106, 2110 study time</p><h3>Grid delays</h3></div></header>
+    <div class="stat"><b>+31.8 GW</b><span>added by a 10% cut in study months in the six RTOs</span></div>
+    <p>With study times unchanged, the permitting, court and certainty provisions together add 11.3 GW [9.1, 13.6]. A cut in study time adds far more: 199.8 GW at ERCOT's pace, a 42% cut. The bill sets no target and past queue reforms show no measured shortening, so I treat the cut as a range. With grid agents, a 25% Sec.2110 throughput gain moves the central case from -7.0 to +14.1 GW.</p>
+  </article>
+  <article class="card">
+    <header><span class="ic">⚑</span><div><p class="eyebrow">Experiment 4 · Sec.1401</p><h3>Project halts</h3></div></header>
+    <div class="stat"><b>6.2 → 3.2 GW</b><span>capacity hit by a federal halt, without and with Sec.1401</span></div>
+    <p>Sec.1401 halves the modeled chance of a halt after a hostile change of administration, anchored on 2025's offshore wind stop-work orders, and keeps 0.4 GW of renewables [0.0, 1.2] online. The enacted exception for action "taken pursuant to any applicable law or regulation" could cover orders like 2025's, so I run the remaining risk from 10% to 100%.</p>
+  </article>
+  <article class="card c-blue">
+    <header><span class="ic">⇄</span><div><p class="eyebrow">Experiment 5 · markets and ownership</p><h3>Who decides</h3></div></header>
+    <div class="stat"><b>84%</b><span>of the gain goes to merchant or other owners</span></div>
+    <p>Of the 11.3 GW the data-based provisions add, 9.5 GW is merchant or other and 1.8 GW utility-owned, applying EIA-860 ownership shares by technology. With a 15% study-time cut under Sec.2106 the gain is 61.9 GW, 50.6 GW of it merchant, and almost all of it in ISO/RTO markets, the only ones Sec.2106 reaches.</p>
+  </article>
+  <article class="card">
+    <header><span class="ic">▥</span><div><p class="eyebrow">Experiment 6 · NERC reference margins</p><h3>Power supply</h3></div></header>
+    <div class="stat"><b>70 GW</b><span>shortfall below NERC reference margins in 2035, current law</span></div>
+    <p>57 GW of it is in PJM, whose reference margin rises to 35.1% by 2034 in NERC's assessment, and the bill cuts the national shortfall by 1.7 to 3.1 GW. These are grid-agent figures; the simpler model of experiment 6, which has no entry response to scarcity, gives 58.8 GW, cut by 0.7 GW.</p>
+  </article>
+  <article class="card c-pink">
+    <header><span class="ic">ϟ</span><div><p class="eyebrow">Experiment 7 · grid agents, Sec.2106</p><h3>PJM queue</h3></div></header>
+    <div class="stat"><b>-17.9 to +44.0</b><span>GW with every RTO changing, across readings of the single decision point</span></div>
+    <p>On the first-result reading the mix moves toward gas: renewables fall 15.8 GW and storage 8.8 GW while gas rises 6.7 GW. The PJM case tests the design on the 62.6 GW of Transition Cycle 1 requests that PJM costed four times between May 2024 and May 2026.</p>
+  </article>
+  <article class="card trust">
+
+    <header><span class="ic">?</span><div><p class="eyebrow">Read before citing a loss</p><h3>How far to trust the losses</h3></div></header>
+    <p>The negative numbers are probably too negative. In the 2010-25 backcast, the model's completion falls more steeply with upgrade cost than LBNL's data show. SPP's measured re-study changes also lean toward cost falls; with those changes halved in log terms, the central case is +6.5 GW, though the SPP requests I can follow after they leave support a smaller correction than that, and PJM's pooled requests point to a larger one. Drawing all the ranges together gives a median of +4.2 GW [-31.0, +32.5], so I read the bill's net effect on supply as uncertain in sign, and the design of the decision point as the part worth getting right.</p>
+    <p class="ask">What would narrow it is one cluster studied under an Order No. 2023 compliance process, with request-level costs at successive postings and withdrawal dates.</p>
+    </article>
+</section>
+
+<footer class="foot">
+  <span><b>Data</b> · LBNL interconnection queues and cost studies; CEQ, BLM and Army Corps permitting records; NEPA litigation 2001-22; EIA-860; NERC 2025 LTRA; SPP and PJM cluster postings</span>
+  <span>Means of paired runs; brackets are 5th to 95th percentiles. Personal research, not peer reviewed · 2/2</span>
+</footer>
+
+</div>
+<script>
+// diverging bars around zero, shared scale for the results table
+const rows=[...document.querySelectorAll('td.bar[data-v]')];
+const lo=-25, hi=46, span=hi-lo, z=(0-lo)/span*100;
+rows.forEach(td=>{
+  const v=parseFloat(td.dataset.v), w=Math.abs(v)/span*100, left=v<0?z-w:z;
+  td.innerHTML=`<div class="track" style="--z:${z}%"><i class="${v<0?'neg':'pos'}" style="left:${left}%;width:${w}%"></i></div>`;
+});
+</script>
+</body>
+</html>
