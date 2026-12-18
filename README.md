@@ -1,7 +1,7 @@
 # baaja_abm
 
 Agent-based model of what the **Bipartisan American Affordability and Jobs Act of 2026 (BAAJA)**, introduced as S.5653 and
-passed by the Senate on 19 Nov 2026 as a substitute to H.R. 2347, would do to
+passed by the Senate on 19 Nov 2026 as a substitute to H.R. 2347 and by the House unchanged on 1 Dec 2026, and signed into law on 3 Dec 2026, would do to
 US electricity supply through Nov 2041: what gets built (**renewables vs gas**), and whether each region keeps enough
 firm capacity to meet peak demand. Personal experiment, not peer reviewed.
 Parameters come from data wherever data exist; the rest are listed below as assumptions with ranges, and each
@@ -27,146 +27,62 @@ Each one maps a research question to bill sections (`docs/bill_question_map.md`)
 
 ## Results
 
-Numbers updated 24 Nov 2026 for the Senate-passed text (see `docs/bill_question_map.md`) and Phases 0-3 in
-`HANDOFF.md`. Intervals in Sims 1-6 are seed noise at central assumption values; `results/uncertainty.md` draws every
-assumption range at once (below).
+Numbers from the full rerun of 1 Dec 2026 on the text signed into law on 3 Dec (the Senate-passed text; see
+`docs/bill_question_map.md`). The brief, [`docs/brief.md`](docs/brief.md), has the full account with figures and
+limits; every number below comes from the result file named with it. Intervals are the 5th-95th percentile across 100
+paired runs unless noted.
 
-**Current law.** About 1,090 GW of new capacity online by Nov 2041 in the simpler model (983 GW with the grid agents of
-Sim 7): renewables 657 GW, gas 178 GW, storage 255 GW (relicensed hydro excluded). Renewables are 64% of new-build generation.
+**Current law.** About 983 GW of new capacity comes online by Nov 2041 with the grid agents of Sim 7
+(`results/sim7_grid_agents.md`). The simpler model of Sims 1-6 brings about 1,090 GW: renewables 659 GW, gas 178 GW,
+storage 254 GW, with renewables 64% of new-build generation (`results/sim1_permitting.md`).
 
-**Everything in the bill that the data can size** (Sims 1, 2, 4 together, central values): **+8.0 GW of new
-capacity** [+6.1, +9.6] (+9.7 GW with relicensed hydro): renewables +6.6 GW, gas +1.0 GW, storage +0.3 GW. That is
-under 1% more capacity than current law, about 6:1 renewables to gas. Across all assumption ranges at once:
-**+8.0 GW [+4.6, +13.1]**. If 2025's request mix continues, renewables +4.5 GW and gas +2.3 GW (about 2:1).
+**Sec.2106 decides the sign** (`results/sec2106_decomposition.md`, brief section 2). The bill requires each RTO's study
+process to have "a single decision point" without saying what that point replaces. With every RTO changing its
+process:
 
-Change from the 20 Nov version (+15 GW, renewables +11.2): Sec.2213's deadlines are no longer assumed always met
-(-3.9 GW renewables), and the Senate-passed Sec.1401 protects permits less (-0.4 GW).
+| reading of the single decision point | GW by Nov 2041 vs current law |
+|---|---|
+| a request decides once, on its first-result cost (17-month current-law re-study) | -17.9 |
+| the same, with an 8-month re-study | -20.9 |
+| only requests at the published locations skip the re-study | +13.3 |
+| requests learn their re-studied cost and decide once, signing when they would under current law | +19.9 |
+| requests learn their re-studied cost but decide and sign at the first result | +44.0 |
 
-1. **Permitting (Sim 1)**: renewables +5.4 GW [+3.9, +7.1], gas +1.0 GW.
-   - The largest single provision is still **Sec.2213** (federal-land rights-of-way deadlines), all renewable (+3.9 GW). Its 30- and 90-day clocks have no enforcement (no sponsor petition or court order, unlike Sec.1106),
-     so the share of applications where they are met is a range, 25-100% (central 50%), giving +3.5 to +9.6 GW.
-     Current-law intake is measured from BLM MLRS filing dates: filing to NEPA notice takes a median 10.5 months
-     (n=60; 90% CI 8.3-16.0), with a long tail (a quarter take over two years).
-   - Check: 9.6% of resolved BLM solar applications were authorized (MLRS); the model has 8.9% of federal-nexus solar
-     projects reaching operation.
-   - Median months to a federal permit: **renewables 9.4 -> 7.2**, gas 9.6 -> 9.1. Months from request to operation
-     barely move (renewables 61 -> 61, gas 37 -> 37): interconnection is the binding gate.
-   - Gas has more federal exposure than wind or solar (~33% of new gas MW has a federal hook, mostly Army Corps
-     individual permits, vs ~5% wind and ~11% solar), but its reviews are short Corps EAs, so deadlines barely bind.
-2. **Litigation (Sim 2)**: the court provisions cut suits by about 70% (119 -> 35 over 15 years, all technologies), but
-   add only +0.9 GW (renewables +0.7), because only ~9.5% of energy suits ever win an injunction.
-   - **Courts after *Seven County* (May 2025)**, an assumption range because no case data after 2022 were available:
-     if challengers' NEPA remedies fall by 30-50% and suits by 20-40%, the court provisions are worth +0.2 to +0.5 GW
-     instead of +0.9, and all data-sized provisions +9.0 to +9.3 GW instead of +9.7 (same seeds; both runs on the same
-     court baseline). Current law itself gains only +0.4 to +0.7 GW from the more deferential courts.
-   - Suit rates for energy EAs and CEs come from district-court suits per BLM + DOE review, 2012-21.
-   - How challengers respond to the 150-day limit comes from a natural experiment: highway/transit approvals have had
-     a 150-180 day limit since 2005, and those suits bunch just inside it; ~39% of would-be late filers file in time
-     (range 26-100%).
-   - Renewables are sued mostly by **local groups and residents** (about 70% of renewable suits). They lose the most
-     under the 150-day limit and comment-exhaustion rule.
-   - Outside the bill's reach: ~80% of litigated renewable projects in the Sabin database were fought in state courts
-     or administrative venues.
-3. **Grid access (Sim 3)** still dominates everything else, but the bill fixes no size. In the Senate-passed text
-   **Sec.2106 applies only to RTOs/ISOs** ("Transmission Organizations"), so ERCOT (outside FERC's reach), the
-   Southeast and most of the West are outside it, and FERC may find existing processes already compliant (2106(d)).
-   At a 10% cut in RTO study time: +41 GW total (renewables +27, gas +4, storage +8).
-   - The data bracket the effect but can't point to a value. Floor: past queue reforms show no measured shortening.
-     Ceiling: ERCOT's pace, a 42% cut, worth **+209 GW** (renewables +135, gas +17, storage +55). Down from +303 GW
-     in Phase 0, because ERCOT's own projects no longer count as covered.
-4. **Permit certainty (Sec.1401, Sim 4)**: the passed text adds an exception for action "taken pursuant to any
-   applicable law or regulation", which could cover stop-work orders like 2025's. With a residual halt risk of 50%
-   (range 10-100%), halted GW fall from ~5 to ~3, worth +0.3 GW of renewables in a random political future and
-   +0.7 GW if every administration is hostile to renewables.
-5. **Decision control (Sim 5)**: about 80% of the gain goes to merchant-owned capacity. With Sec.2106 limited to
-   RTOs/ISOs, its gain falls almost entirely in ISO markets. Sim 5's current law matches Sims 1-4
-   (gas 178 GW, storage 255 GW; it was 158 GW of gas before).
+If no RTO changes its process, which FERC may allow under the new s.228(d), the permitting, court and permit-certainty
+provisions and Sec.2109 add **+6.9 GW [+5.0, +9.1]** (renewables +4.4, gas +0.6, storage +1.9). With each RTO changing
+with probability one half, on the first-result reading, the result is -7.0 GW [-18.6, +4.2]; the probability of one
+half is a convention and no forecast. With SPP's measured re-study changes halved in log terms, the central case
+becomes +6.5 GW (20 paired runs), and the brief (sections 2 and 6) gives the reasons the negative numbers are likely
+too negative.
 
-**Does the 2025-26 build-out have to continue? (regime comparison)** 2025 requests broke from 2021-25: gas x2.1 and
-geothermal x2.2 (firm power for data centers), solar x0.65, storage x0.69, offshore wind x0.10. That mixes data-center
-demand with federal policy changes, and the data can't separate them, so every simulation is also run with each
-technology at its 2025 request rate.
+**Timing and regions.** Little changes before 2033. On the first-result reading with every RTO changing, the gain
+peaks at 6.8 GW in 2034 and turns negative by 2037; of the new requests in RTO regions, 20.5 GW fewer are online by
+2041 but 53.7 GW fewer ever complete. PJM loses most (-8.9 GW); MISO gains +2.1 GW, mostly from Sec.2109 on its
+approved long-range lines, and takes 27.4 of the 44.0 GW on the reading that keeps the re-studied cost.
 
-| | 2021-25 requests (central) | 2025 requests continue |
-|---|---|---|
-| Current law, GW by 2041: renewables / gas / storage | 657 / 178 / 255 | 583 / 305 / 203 |
-| Renewable share of new generation | 64% | 49% |
-| BAAJA, data-sized provisions: renewables / gas / storage | +6.6 / +1.0 / +0.3 | +4.5 / +2.3 / +0.2 |
-| BAAJA + 10% Sec.2106 cut (FERC RTOs): renewables / gas / storage | +27 / +4 / +8 | +19 / +9 / +6 |
+**Adequacy** (brief section 4.6). Under current law the national shortfall below NERC's Reference Margin Levels is
+9 GW in 2027, 70 GW [66, 74] in 2035 and 115 GW in 2041; 57 GW of the 2035 shortfall is in PJM. The bill changes the
+2035 shortfall by -0.3 GW (no RTO changes) to -3.1 GW (every RTO, first-result reading) and raises the 2041 shortfall
+by 7.1 GW on that reading. It does not close the gap on any reading.
 
-**Bottom line for renewables vs gas.** The provisions the data can size favor renewables (about 6:1 in GW), mainly
-through federal-land rights-of-way and the court changes that hit local opposition, but they are small: +8 GW of new
-capacity on about 1,090. Sim 7's grid agents find that the sign of the bill's effect depends on what Sec.2106's
-"single decision point" removes: with every RTO changing its process, -19.1 GW by 2041 if requests decide once on
-their first-result cost, +12.2 GW if only published locations skip the re-study, +42.7 GW if the re-studied cost is
-known at the single decision; +6.2 GW if no RTO changes. Whether BAAJA matters for supply depends on what RTOs and
-FERC do under Sec.2106: the simpler model's dial brackets it between no change and ERCOT's pace (+209 GW), and nothing
-measured picks a point inside. Sim 7 replaces this dial
-with an agent-based queue that sizes the bill's actual mechanisms (below).
+**The simpler model (Sims 1-6).** These runs size each provision on its own, with Sec.2106 as a dial on RTO study
+time instead of the grid agents:
+1. Permitting (Sim 1, `results/sim1_permitting.md`): renewables +4.1 GW [+2.8, +5.8], gas +1.0, storage +4.9;
+   Sec.2213's federal-land right-of-way deadlines are the largest single provision.
+2. Litigation (Sim 2, `results/sim2_litigation.md`): the court provisions alone add renewables +0.6 GW; all
+   data-sized provisions together add renewables +5.2, gas +1.0, storage +5.0 GW.
+3. Grid access (Sim 3, `results/sim3_grid.md`): a 10% cut in RTO study time gives +44.9 GW in total, ERCOT's pace
+   (a 42% cut) +212.9 GW. Nothing measured picks a point between no change and ERCOT's pace; Sim 7 replaces this dial.
+4. Permit certainty (Sim 4, `results/sim4_certainty.md`): Sec.1401 cuts halted capacity from 5.5 to 3.2 GW in a
+   random political future, worth renewables +0.4 GW (+0.7 GW if every administration is hostile to renewables).
+5. Decision control (Sim 5, `results/sim5_decision_control.md`): who owns the capacity the bill adds, utility or
+   merchant, by region.
+6. Supply and adequacy (Sim 6, `results/sim6_supply.md`): the current-law shortfall is 9 GW in 2027, 59 GW in 2035
+   and 106 GW in 2041, almost all in PJM and later CAISO.
 
-6. **Supply and adequacy (Sim 6)**. The model's additions are placed in the nine LBNL regions and added to the EIA-860
-   fleet less retirements, against NERC's 2025 peak-demand forecast and Reference Margin Levels.
-   - **Current law: the national shortfall below planning reserve margins grows from 9 GW (2027) to 59 GW (2035) and
-     107 GW (2041).** Almost all of it is **PJM** (53 GW in 2035, below its reference margin from about 2028, because
-     PJM's installed-capacity margin rises to 35% as more of its supply is wind, solar and batteries) and later
-     **CAISO** (5 GW in 2035). MISO and ISO-NE first fall below their margins in 2027 (median across runs) and stay
-     close to them. ERCOT, the West, the Southeast and SPP stay well above their margins.
-   - **BAAJA's data-sized provisions cut the 2035 shortfall by 0.5 GW** (0.9 GW in 2041). A 10% Sec.2106 cut takes off
-     3.2 GW (8.0 in 2041); ERCOT's pace takes off 14.7 GW (39 in 2041), mostly in PJM, MISO and CAISO.
-   - What moves the shortfall most is outside the bill: demand growth (18-121 GW in 2035 across 0.5-1.5x NERC's
-     growth) and how far the capacity credit of wind, solar and batteries falls (53-78 GW).
-   - Check: with the fleet put on NERC's existing-certain basis for 2026 (a per-region factor, 0.77-1.13), the model's
-     margins follow NERC's anticipated margins where NERC counts the same resources; CAISO sits lower because NERC
-     counts its Tier 1 batteries and uses a wider California area.
-   - Without feedback from scarcity to new requests, surpluses are not self-correcting (ERCOT 66% in 2035) and
-     shortfalls are not filled by new entry; Sim 7 adds that feedback.
-
-7. **Grid access as interacting agents (Sim 7)**. Each region's grid operator studies requests in clusters (ERCOT one
-   by one) at a throughput fitted to LBNL request -> agreement times (2010-19 cohorts; 2020-24 held out); developers
-   enter on the published wait and their region's projected shortfall, and leave at study results when the allocated
-   upgrade cost exceeds their value. Sec.2106 is published locations with a fixed fee (set on the expected upgrade
-   cost) and a single decision point with non-refundable security, in RTOs that change their process (drawn per RTO,
-   2106(d)); Sec.2109 adds hosting room per transmission line; Sec.2110 is a throughput gain the bill does not size
-   (central 0). New capacity below excludes relicensed hydro (+1.8 GW in every BAAJA scenario).
-   - Current law includes MISO's approved Long Range Transmission Plan (Tranches 1 and 2.1) as hosting room in both
-     runs, from July of each in-service year (`data/planned_tx.json`; SPP's 2025 ITP and PJM's 2025 RTEP are a
-     sensitivity). In cluster regions it has one re-study round between the first result (no sooner than 150 days
-     after the cluster study starts) and the agreement: each request's cost changes by a draw from SPP's 325
-     request-level changes after Phase 2 (`data/spp_restudy.json`, median -15%), and a request decides on the
-     re-studied cost, so one whose cost falls can stay. The agreement comes 17 months after the first result (range
-     8-29). A fitted share of requests fails at any cost (`value_a`), so that zero-cost completion matches LBNL.
-     Sec.2109 reaches only the public-utility share of each region (`data/pu_share.json`), on lines (model and
-     approved MISO lines) reaching operation from the rule month on; worth +3.1 GW.
-   - Current law brings 983 GW online by Nov 2041. **The sign of Sec.2106 depends on what the single decision point
-     removes** (every RTO changing, 100 paired runs, `results/sec2106_decomposition.md`): deciding once on the
-     first-result cost, -19.1 GW (17-month round) and -22.1 GW (8-month round); only published locations skip the
-     round, +12.2 GW; re-studied cost known at the single decision, +42.7 GW. **No RTO changes: +6.2 GW [+4.5, +8.2].**
-     Each RTO with probability 0.5, first-result reading: -8.0 GW [-19.2, +3.4] (a convention, not a forecast).
-   - Timing (every RTO, first-result reading): the gain peaks at +6.5 GW in 2034 and turns negative by 2037; 21.3 GW
-     fewer new RTO requests are online by 2041 but 54.4 GW fewer ever complete. PJM -9.0 GW, MISO +1.8; on the
-     cost-kept reading MISO gains 26.9 of the 42.7.
-   - Adequacy: current-law shortfall below NERC's Reference Margin Levels about 70 GW in 2035 (PJM 57); BAAJA reduces
-     it by 1.7 GW (p = 0.5) to 3.0 GW (every RTO) in 2035 and raises it in 2041 on the first-result reading.
-   - Likely too negative: SPP's changes are measured on survivors (halving them in log terms gives +5.7 GW at p = 0.5;
-     requests that left after a later posting support a smaller correction, `data/spp_restudy.json` after_P2/survivors), and the
-     model's completion falls more steeply with upgrade cost than LBNL's (brief section 6).
-   - The screen in 2106(a)(3) keeps out the quarter of new requests least likely to complete within their technology
-     and region (range 10-50%), ranked by the chance of completing; it replaced an absolute threshold after results
-     were seen (brief section 4.4).
-   - Previous version: +36.5 GW (p = 0.5) and +65.0 GW (every RTO). The third review found three bugs and a re-study
-     round that could only push requests out (HANDOFF.md).
-   - Fit: see Validation and `results/backcast.md`. 26 of 28 completion cells within 35% (misses: ERCOT storage
-     0.159 vs 0.117, geothermal outside the West); eight value scales at a bound.
-
-**All assumption ranges at once (`results/uncertainty.md`).** 400 Latin-hypercube samples per row, each paired
-(including the post-*Seven County* court range). Data-sized provisions: **+8.0 GW of new capacity [+4.6, +13.1]**
-(median, 5th-95th percentile), 2035 shortfall -0.4 GW [-0.9, -0.1]; Sec.2213's compliance range explains about half
-of the variance. Drawing the two interconnection dials across their ranges as well: +33.5 GW [+6.5, +188.7], and
-Sec.2106's dial explains 76% of the variance. **With the grid agents and all their assumptions drawn (first-result reading): +3.0 GW [-32.9,
-+30.5]** (renewables +1.8, gas +4.0, storage -1.7), 2035 shortfall -1.1 GW [-5.2, +0.4]; Sec.2110 throughput
-explains 23% of the variance, realized RTO adoption 22% and the re-study cost scale 13%; nothing else above 4%. By
-adoption: +13.8 GW if no RTO adopts, +2.3 if some do, -7.9 if all do (medians). Current-law shortfall in 2035: 59-68 GW
-(medians) [21, 133] across the three samples, driven by demand growth.
+**All assumption ranges at once** (`results/uncertainty.md`, 400 Latin-hypercube samples, median [5th, 95th]):
+data-sized provisions +11.4 GW [+6.9, +19.6]; grid agents with their assumptions drawn, first-result reading,
++4.2 GW [-31.0, +32.5].
 
 ## Validation
 Backcast, current law, Jan 2010 to Dec 2025, with LBNL requests by year and each request's region drawn from LBNL's
@@ -321,10 +237,16 @@ python run.py --uncertainty 400   # all assumption ranges at once -> results/unc
 python run.py --backcast          # 2010-25 backcast, both grid models -> results/backcast.md
 python run.py --decomposition --runs 100   # where the Sec.2106 gain comes from -> results/sec2106_decomposition.md
 python run.py --brief-figures     # figures for docs/brief.md from results/*.json -> figures/brief_*.png
+python run.py --pjm-case --runs 100   # PJM case study (decision timing, cost information) -> results/pjm_case.md
+python -m baaja.pjm_figure        # PJM TC1 cost revisions and exits -> figures/pjm_tc1.png
+python3 -I data/extract_pjm_tc1.py raw/pjm_tc1   # rebuild data/pjm_tc1.json from the PJM postings
 python -m baaja.brief_numbers      # renders docs/brief.md from docs/brief_src.md and results/*.json
 python run.py --sim 3 --runs 50   # one simulation, reusing results/calibration.json
 python -m pytest -q
 ```
+
+`run.py` keeps its work in `main()` behind an `if __name__ == "__main__":` guard, so the worker processes that
+multiprocessing starts on macOS and Windows (which re-import the script) do not rerun it.
 
 ## Layout
 `baaja/params.py` parameters, data hooks, assumption register · `baaja/model.py` engine · `baaja/calibrate.py` ·
@@ -332,3 +254,9 @@ python -m pytest -q
 joint sampling · `baaja/grid.py` grid operators and developers (Phase 2) · `baaja/sims/` the seven simulations · `baaja/plots.py` ·
 `baaja/brief_figures.py` figures for the brief · `data/` extractors and JSON targets · `docs/bill_question_map.md` · `docs/ODD.md` ·
 `docs/brief.md` · `legacy/` v1 and the original v3.
+
+## License
+Code is under the MIT License ([`LICENSE`](LICENSE)). The brief, the other documents in `docs/`, the figures and the
+story site's text and images (`story/`) are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse
+them with credit to Eleonora Björnberg. The source data in `data/` stay under their publishers' terms, listed in
+[`data/SOURCES.md`](data/SOURCES.md).

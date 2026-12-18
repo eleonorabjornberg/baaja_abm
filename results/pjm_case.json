@@ -1,0 +1,3815 @@
+{
+ "SPP revisions (model central)|current process": {
+  "pjm_online": {
+   "mean": 108.15014,
+   "p5": 102.7552,
+   "p95": 113.9821
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.567200000000003,
+    "left_first": 3.11688,
+    "left_agreement": 0.12653999999999999,
+    "signed": 2.85714,
+    "other": 4.466640000000001,
+    "online": 2.84604,
+    "months_result_to_agreement": 23.985200292730013,
+    "months_request_to_agreement": 46.77438038766431
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.432000000000002,
+    "left_first": 11.503999999999998,
+    "left_agreement": 0.0,
+    "signed": 1.3119999999999998,
+    "other": 7.6160000000000005,
+    "online": 1.0719999999999998,
+    "months_result_to_agreement": 23.945462689775894,
+    "months_request_to_agreement": 46.82824402050795
+   },
+   "Onshore wind": {
+    "requests": 9.38912,
+    "left_first": 3.4694400000000005,
+    "left_agreement": 0.0728,
+    "signed": 1.99056,
+    "other": 3.85632,
+    "online": 1.7284800000000002,
+    "months_result_to_agreement": 24.057906503087157,
+    "months_request_to_agreement": 46.85600961786499
+   },
+   "Solar": {
+    "requests": 184.97848,
+    "left_first": 89.93888000000001,
+    "left_agreement": 0.5967800000000001,
+    "signed": 22.178380000000008,
+    "other": 72.26444,
+    "online": 19.74992,
+    "months_result_to_agreement": 24.00791068663943,
+    "months_request_to_agreement": 46.87105578691162
+   },
+   "Storage": {
+    "requests": 109.39759999999998,
+    "left_first": 59.53791999999999,
+    "left_agreement": 0.021840000000000002,
+    "signed": 8.13072,
+    "other": 41.707119999999996,
+    "online": 7.59096,
+    "months_result_to_agreement": 23.96590587842997,
+    "months_request_to_agreement": 46.83827072121478
+   }
+  },
+  "total": {
+   "requests": 334.76439999999997,
+   "left_first": 167.56712,
+   "left_agreement": 0.8179600000000001,
+   "signed": 36.46880000000001,
+   "other": 129.91052,
+   "online": 32.9874,
+   "months_result_to_agreement": 23.99724874523867,
+   "months_request_to_agreement": 46.85381089047008
+  }
+ },
+ "SPP revisions (model central)|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 115.99736000000003,
+   "p5": 111.03,
+   "p95": 122.23910000000001
+  },
+  "diff_pjm_online": {
+   "mean": 7.847220000000002,
+   "p5": 4.7003999999999975,
+   "p95": 11.060499999999992
+  },
+  "diff_GW_new": {
+   "mean": 7.84722,
+   "p5": 4.700400000000002,
+   "p95": 11.060499999999934
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.385159999999999,
+    "left_first": 3.58974,
+    "left_agreement": 0.0,
+    "signed": 3.0502799999999994,
+    "other": 3.74514,
+    "online": 3.0391800000000004,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.797615301610268
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.119999999999997,
+    "left_first": 11.551999999999998,
+    "left_agreement": 0.0,
+    "signed": 1.4240000000000002,
+    "other": 7.144,
+    "online": 1.256,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 23.02500507314968
+   },
+   "Onshore wind": {
+    "requests": 9.22272,
+    "left_first": 3.95824,
+    "left_agreement": 0.0,
+    "signed": 1.9447999999999999,
+    "other": 3.31968,
+    "online": 1.92816,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.786079858667634
+   },
+   "Solar": {
+    "requests": 182.22248000000002,
+    "left_first": 96.98258000000001,
+    "left_agreement": 0.0,
+    "signed": 19.258080000000003,
+    "other": 65.98182,
+    "online": 19.02276,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.886458389585652
+   },
+   "Storage": {
+    "requests": 107.73360000000004,
+    "left_first": 60.36264,
+    "left_agreement": 0.0,
+    "signed": 8.22016,
+    "other": 39.150800000000004,
+    "online": 8.06624,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.859779014670327
+   }
+  },
+  "total": {
+   "requests": 329.68396000000007,
+   "left_first": 176.4452,
+   "left_agreement": 0.0,
+   "signed": 33.89732,
+   "other": 119.34144,
+   "online": 33.312340000000006,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.87205516495233
+  }
+ },
+ "SPP revisions (model central)|binding at first estimate, sign at current-law date": {
+  "pjm_online": {
+   "mean": 101.15498,
+   "p5": 96.22909999999999,
+   "p95": 106.6511
+  },
+  "diff_pjm_online": {
+   "mean": -6.995159999999999,
+   "p5": -8.406099999999997,
+   "p95": -5.582499999999994
+  },
+  "diff_GW_new": {
+   "mean": -6.995159999999996,
+   "p5": -8.406099999999999,
+   "p95": -5.582499999999965
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.580520000000002,
+    "left_first": 3.51648,
+    "left_agreement": 0.0,
+    "signed": 2.66844,
+    "other": 4.395600000000001,
+    "online": 2.6595600000000004,
+    "months_result_to_agreement": 23.998708924395523,
+    "months_request_to_agreement": 46.70409925346797
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.456,
+    "left_first": 11.767999999999999,
+    "left_agreement": 0.0,
+    "signed": 1.1119999999999999,
+    "other": 7.575999999999999,
+    "online": 0.9039999999999999,
+    "months_result_to_agreement": 24.030053318466127,
+    "months_request_to_agreement": 46.916238371445864
+   },
+   "Onshore wind": {
+    "requests": 9.39744,
+    "left_first": 3.9436800000000005,
+    "left_agreement": 0.0,
+    "signed": 1.6639999999999995,
+    "other": 3.7897600000000007,
+    "online": 1.4497599999999995,
+    "months_result_to_agreement": 24.14675653581185,
+    "months_request_to_agreement": 46.90727501470178
+   },
+   "Solar": {
+    "requests": 185.15761999999998,
+    "left_first": 97.83588,
+    "left_agreement": 0.0,
+    "signed": 16.487239999999996,
+    "other": 70.83449999999999,
+    "online": 14.683119999999999,
+    "months_result_to_agreement": 24.031567448286054,
+    "months_request_to_agreement": 46.889999264051895
+   },
+   "Storage": {
+    "requests": 109.50576,
+    "left_first": 61.31839999999999,
+    "left_agreement": 0.0,
+    "signed": 6.76832,
+    "other": 41.41904,
+    "online": 6.318,
+    "months_result_to_agreement": 23.95894763960458,
+    "months_request_to_agreement": 46.80871947612095
+   }
+  },
+  "total": {
+   "requests": 335.09734,
+   "left_first": 178.38244,
+   "left_agreement": 0.0,
+   "signed": 28.699999999999996,
+   "other": 128.01489999999998,
+   "online": 26.014439999999997,
+   "months_result_to_agreement": 24.018006327251133,
+   "months_request_to_agreement": 46.85556491206626
+  }
+ },
+ "SPP revisions (model central)|binding after revised cost, sign at first result": {
+  "pjm_online": {
+   "mean": 128.94814,
+   "p5": 124.2144,
+   "p95": 134.9368
+  },
+  "diff_pjm_online": {
+   "mean": 20.798,
+   "p5": 18.557400000000005,
+   "p95": 23.953400000000023
+  },
+  "diff_GW_new": {
+   "mean": 20.798000000000002,
+   "p5": 18.55740000000007,
+   "p95": 23.953400000000027
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.31856,
+    "left_first": 3.1634999999999995,
+    "left_agreement": 0.0,
+    "signed": 3.4321199999999994,
+    "other": 3.7229400000000004,
+    "online": 3.421019999999999,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.840785729300652
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.903999999999996,
+    "left_first": 11.159999999999998,
+    "left_agreement": 0.0,
+    "signed": 1.712,
+    "other": 7.032000000000002,
+    "online": 1.496,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 23.007705202244335
+   },
+   "Onshore wind": {
+    "requests": 9.16864,
+    "left_first": 3.4923200000000003,
+    "left_agreement": 0.0,
+    "signed": 2.3774400000000004,
+    "other": 3.2988799999999996,
+    "online": 2.3566400000000005,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.83254244651262
+   },
+   "Solar": {
+    "requests": 181.00772,
+    "left_first": 87.87505999999999,
+    "left_agreement": 0.0,
+    "signed": 27.58438,
+    "other": 65.54828,
+    "online": 27.246240000000004,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.9111526329558
+   },
+   "Storage": {
+    "requests": 107.01080000000002,
+    "left_first": 58.090240000000016,
+    "left_agreement": 0.0,
+    "signed": 10.03392,
+    "other": 38.88664000000001,
+    "online": 9.84464,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.879729895738215
+   }
+  },
+  "total": {
+   "requests": 327.40972,
+   "left_first": 163.78112000000002,
+   "left_agreement": 0.0,
+   "signed": 45.13986,
+   "other": 118.48874,
+   "online": 44.364540000000005,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.898339259324807
+  }
+ },
+ "SPP revisions (model central)|binding after revised cost, sign at current-law date": {
+  "pjm_online": {
+   "mean": 110.30568000000001,
+   "p5": 104.3522,
+   "p95": 116.68889999999999
+  },
+  "diff_pjm_online": {
+   "mean": 2.1555400000000002,
+   "p5": 1.3720000000000128,
+   "p95": 3.0183000000000133
+  },
+  "diff_GW_new": {
+   "mean": 2.1555399999999962,
+   "p5": 1.3719999999999573,
+   "p95": 3.0183000000000275
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.558320000000002,
+    "left_first": 3.1213200000000008,
+    "left_agreement": 0.0,
+    "signed": 2.98146,
+    "other": 4.45554,
+    "online": 2.9703600000000008,
+    "months_result_to_agreement": 24.052388319561327,
+    "months_request_to_agreement": 46.85031504948416
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.416,
+    "left_first": 11.375999999999998,
+    "left_agreement": 0.0,
+    "signed": 1.4239999999999997,
+    "other": 7.616000000000001,
+    "online": 1.16,
+    "months_result_to_agreement": 23.923378209547707,
+    "months_request_to_agreement": 46.67979931750691
+   },
+   "Onshore wind": {
+    "requests": 9.384960000000001,
+    "left_first": 3.44656,
+    "left_agreement": 0.0,
+    "signed": 2.0862400000000005,
+    "other": 3.85216,
+    "online": 1.8096000000000003,
+    "months_result_to_agreement": 24.093303736313,
+    "months_request_to_agreement": 46.903344218942046
+   },
+   "Solar": {
+    "requests": 184.9117,
+    "left_first": 88.51530000000001,
+    "left_agreement": 0.0,
+    "signed": 23.897700000000004,
+    "other": 72.4987,
+    "online": 21.26784,
+    "months_result_to_agreement": 24.05006028193233,
+    "months_request_to_agreement": 46.92668088445871
+   },
+   "Storage": {
+    "requests": 109.35079999999999,
+    "left_first": 59.102160000000005,
+    "left_agreement": 0.0,
+    "signed": 8.48536,
+    "other": 41.763279999999995,
+    "online": 7.9196,
+    "months_result_to_agreement": 23.992347655736594,
+    "months_request_to_agreement": 46.85961530451089
+   }
+  },
+  "total": {
+   "requests": 334.62178,
+   "left_first": 165.56134,
+   "left_agreement": 0.0,
+   "signed": 38.87476,
+   "other": 130.18568,
+   "online": 35.1274,
+   "months_result_to_agreement": 24.03532191427281,
+   "months_request_to_agreement": 46.89588963306022
+  }
+ },
+ "PJM TC1 revisions|current process": {
+  "pjm_online": {
+   "mean": 97.78756000000001,
+   "p5": 92.7244,
+   "p95": 103.2706
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.7004,
+    "left_first": 3.2101200000000008,
+    "left_agreement": 0.29747999999999997,
+    "signed": 2.6751,
+    "other": 4.5177000000000005,
+    "online": 2.6662199999999996,
+    "months_result_to_agreement": 23.95198199466548,
+    "months_request_to_agreement": 46.77351527823124
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.823999999999998,
+    "left_first": 11.831999999999999,
+    "left_agreement": 0.024000000000000004,
+    "signed": 1.208,
+    "other": 7.760000000000002,
+    "online": 0.9999999999999999,
+    "months_result_to_agreement": 23.9935266952254,
+    "months_request_to_agreement": 46.90083336450077
+   },
+   "Onshore wind": {
+    "requests": 9.524320000000001,
+    "left_first": 3.6566400000000003,
+    "left_agreement": 0.21008,
+    "signed": 1.7763200000000001,
+    "other": 3.88128,
+    "online": 1.5433599999999998,
+    "months_result_to_agreement": 24.041190660036715,
+    "months_request_to_agreement": 46.7914799245244
+   },
+   "Solar": {
+    "requests": 187.46524000000002,
+    "left_first": 94.58697999999998,
+    "left_agreement": 1.51474,
+    "signed": 18.764120000000002,
+    "other": 72.5994,
+    "online": 16.66744,
+    "months_result_to_agreement": 24.012909499830048,
+    "months_request_to_agreement": 46.8804842431737
+   },
+   "Storage": {
+    "requests": 110.92743999999999,
+    "left_first": 61.50768000000001,
+    "left_agreement": 0.05824000000000001,
+    "signed": 7.296640000000001,
+    "other": 42.06488000000001,
+    "online": 6.8109600000000015,
+    "months_result_to_agreement": 23.97296080407778,
+    "months_request_to_agreement": 46.838067383616696
+   }
+  },
+  "total": {
+   "requests": 339.4414,
+   "left_first": 174.79342,
+   "left_agreement": 2.10454,
+   "signed": 31.720180000000003,
+   "other": 130.82326,
+   "online": 28.68798,
+   "months_result_to_agreement": 23.99942734248089,
+   "months_request_to_agreement": 46.85749661684322
+  }
+ },
+ "PJM TC1 revisions|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 111.08304000000003,
+   "p5": 105.8142,
+   "p95": 116.92670000000001
+  },
+  "diff_pjm_online": {
+   "mean": 13.295479999999998,
+   "p5": 10.607799999999996,
+   "p95": 16.540399999999984
+  },
+  "diff_GW_new": {
+   "mean": 13.295480000000005,
+   "p5": 10.607799999999997,
+   "p95": 16.540400000000005
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.525020000000001,
+    "left_first": 3.5653200000000003,
+    "left_agreement": 0.0,
+    "signed": 3.1523999999999996,
+    "other": 3.8073,
+    "online": 3.1390799999999994,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.777258628959444
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.432000000000002,
+    "left_first": 11.743999999999998,
+    "left_agreement": 0.0,
+    "signed": 1.432,
+    "other": 7.256,
+    "online": 1.264,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 23.036930298839913
+   },
+   "Onshore wind": {
+    "requests": 9.3392,
+    "left_first": 3.9561600000000006,
+    "left_agreement": 0.0,
+    "signed": 2.02592,
+    "other": 3.35712,
+    "online": 2.0092800000000004,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.787612747863065
+   },
+   "Solar": {
+    "requests": 184.50042000000002,
+    "left_first": 97.79242,
+    "left_agreement": 0.0,
+    "signed": 19.87712,
+    "other": 66.83088,
+    "online": 19.63862,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.887245557592255
+   },
+   "Storage": {
+    "requests": 109.11784,
+    "left_first": 61.123920000000005,
+    "left_agreement": 0.0,
+    "signed": 8.34392,
+    "other": 39.65,
+    "online": 8.187919999999998,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.861889344263226
+   }
+  },
+  "total": {
+   "requests": 333.91448,
+   "left_first": 178.18182000000002,
+   "left_agreement": 0.0,
+   "signed": 34.831360000000004,
+   "other": 120.90129999999999,
+   "online": 34.2389,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.87157598391605
+  }
+ },
+ "PJM TC1 revisions|binding at first estimate, sign at current-law date": {
+  "pjm_online": {
+   "mean": 95.95823999999999,
+   "p5": 91.1339,
+   "p95": 101.48949999999999
+  },
+  "diff_pjm_online": {
+   "mean": -1.829319999999999,
+   "p5": -2.982699999999995,
+   "p95": -0.18600000000000705
+  },
+  "diff_GW_new": {
+   "mean": -1.82932,
+   "p5": -2.98269999999996,
+   "p95": -0.18600000000003547
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.702620000000001,
+    "left_first": 3.4698600000000006,
+    "left_agreement": 0.0,
+    "signed": 2.7572399999999995,
+    "other": 4.47552,
+    "online": 2.74836,
+    "months_result_to_agreement": 23.978216950312557,
+    "months_request_to_agreement": 46.69536515727951
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.823999999999998,
+    "left_first": 11.92,
+    "left_agreement": 0.0,
+    "signed": 1.152,
+    "other": 7.752000000000002,
+    "online": 0.944,
+    "months_result_to_agreement": 23.987674417948128,
+    "months_request_to_agreement": 46.88691768170166
+   },
+   "Onshore wind": {
+    "requests": 9.53472,
+    "left_first": 3.937440000000001,
+    "left_agreement": 0.0,
+    "signed": 1.7471999999999994,
+    "other": 3.85008,
+    "online": 1.5225599999999995,
+    "months_result_to_agreement": 24.089444040560828,
+    "months_request_to_agreement": 46.83808194528952
+   },
+   "Solar": {
+    "requests": 187.52142000000003,
+    "left_first": 98.54608,
+    "left_agreement": 0.0,
+    "signed": 17.10734,
+    "other": 71.86800000000001,
+    "online": 15.229020000000002,
+    "months_result_to_agreement": 24.03041984476748,
+    "months_request_to_agreement": 46.88353716829478
+   },
+   "Storage": {
+    "requests": 110.94200000000002,
+    "left_first": 62.11815999999999,
+    "left_agreement": 0.0,
+    "signed": 6.87024,
+    "other": 41.953599999999994,
+    "online": 6.41472,
+    "months_result_to_agreement": 23.964732534201453,
+    "months_request_to_agreement": 46.81697337238442
+   }
+  },
+  "total": {
+   "requests": 339.5247600000001,
+   "left_first": 179.99154,
+   "left_agreement": 0.0,
+   "signed": 29.63402,
+   "other": 129.8992,
+   "online": 26.85866,
+   "months_result_to_agreement": 24.012152355103378,
+   "months_request_to_agreement": 46.848048575688814
+  }
+ },
+ "PJM TC1 revisions|binding after revised cost, sign at first result": {
+  "pjm_online": {
+   "mean": 115.45261999999997,
+   "p5": 110.6614,
+   "p95": 121.4892
+  },
+  "diff_pjm_online": {
+   "mean": 17.665059999999997,
+   "p5": 15.271499999999996,
+   "p95": 20.6213
+  },
+  "diff_GW_new": {
+   "mean": 17.665060000000008,
+   "p5": 15.271500000000065,
+   "p95": 20.621299999999977
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.509480000000002,
+    "left_first": 3.5209200000000003,
+    "left_agreement": 0.0,
+    "signed": 3.1857000000000006,
+    "other": 3.802860000000001,
+    "online": 3.1723800000000004,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.855126842686314
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.376,
+    "left_first": 11.583999999999996,
+    "left_agreement": 0.0,
+    "signed": 1.536,
+    "other": 7.256,
+    "online": 1.3519999999999999,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.897416598742627
+   },
+   "Onshore wind": {
+    "requests": 9.320480000000002,
+    "left_first": 3.85216,
+    "left_agreement": 0.0,
+    "signed": 2.1195200000000005,
+    "other": 3.3488000000000007,
+    "online": 2.0987200000000006,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.862397448625824
+   },
+   "Solar": {
+    "requests": 184.11458,
+    "left_first": 94.61242,
+    "left_agreement": 0.0,
+    "signed": 22.810139999999997,
+    "other": 66.69202,
+    "online": 22.528180000000003,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.90402127569757
+   },
+   "Storage": {
+    "requests": 108.84224,
+    "left_first": 60.375119999999995,
+    "left_agreement": 0.0,
+    "signed": 8.91904,
+    "other": 39.54808,
+    "online": 8.750560000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.868962934383788
+   }
+  },
+  "total": {
+   "requests": 333.16278,
+   "left_first": 173.94462,
+   "left_agreement": 0.0,
+   "signed": 38.5704,
+   "other": 120.64776,
+   "online": 37.90184000000001,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.889325626663254
+  }
+ },
+ "PJM TC1 revisions|binding after revised cost, sign at current-law date": {
+  "pjm_online": {
+   "mean": 98.84353999999998,
+   "p5": 93.9287,
+   "p95": 104.64569999999999
+  },
+  "diff_pjm_online": {
+   "mean": 1.0559799999999984,
+   "p5": 0.5300000000000011,
+   "p95": 1.597800000000003
+  },
+  "diff_GW_new": {
+   "mean": 1.0559800000000008,
+   "p5": 0.5300000000000807,
+   "p95": 1.5978000000000065
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.7004,
+    "left_first": 3.4831800000000004,
+    "left_agreement": 0.0,
+    "signed": 2.75058,
+    "other": 4.466640000000001,
+    "online": 2.7417000000000002,
+    "months_result_to_agreement": 23.9974088796899,
+    "months_request_to_agreement": 46.79640769856406
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.815999999999995,
+    "left_first": 11.799999999999997,
+    "left_agreement": 0.0,
+    "signed": 1.2639999999999998,
+    "other": 7.752000000000001,
+    "online": 1.04,
+    "months_result_to_agreement": 23.96706035253738,
+    "months_request_to_agreement": 46.81794972676333
+   },
+   "Onshore wind": {
+    "requests": 9.52224,
+    "left_first": 3.860480000000001,
+    "left_agreement": 0.0,
+    "signed": 1.8220800000000006,
+    "other": 3.83968,
+    "online": 1.58288,
+    "months_result_to_agreement": 24.0743345794148,
+    "months_request_to_agreement": 46.82326283454982
+   },
+   "Solar": {
+    "requests": 187.43556,
+    "left_first": 95.3523,
+    "left_agreement": 0.0,
+    "signed": 19.6365,
+    "other": 72.44676,
+    "online": 17.44972,
+    "months_result_to_agreement": 24.02811460190614,
+    "months_request_to_agreement": 46.900139375780164
+   },
+   "Storage": {
+    "requests": 110.90664000000001,
+    "left_first": 61.41824,
+    "left_agreement": 0.0,
+    "signed": 7.422479999999999,
+    "other": 42.065920000000006,
+    "online": 6.927439999999999,
+    "months_result_to_agreement": 23.985081059929566,
+    "months_request_to_agreement": 46.84605627360522
+   }
+  },
+  "total": {
+   "requests": 339.38084000000003,
+   "left_first": 175.9142,
+   "left_agreement": 0.0,
+   "signed": 32.89564,
+   "other": 130.571,
+   "online": 29.74174,
+   "months_result_to_agreement": 24.01605129428705,
+   "months_request_to_agreement": 46.871846387847704
+  }
+ },
+ "sweep X=0 SPP revisions (model central)|current process": {
+  "pjm_online": {
+   "mean": 124.9252,
+   "p5": 118.81700000000001,
+   "p95": 131.5969
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.025519999999998,
+    "left_first": 3.02364,
+    "left_agreement": 0.11988000000000001,
+    "signed": 3.0636,
+    "other": 3.8184000000000005,
+    "online": 3.0636,
+    "months_result_to_agreement": 6.9914979527072045,
+    "months_request_to_agreement": 29.91935225203631
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.008,
+    "left_first": 10.464,
+    "left_agreement": 0.0,
+    "signed": 1.6,
+    "other": 6.943999999999999,
+    "online": 1.328,
+    "months_result_to_agreement": 6.733739637914138,
+    "months_request_to_agreement": 29.710195977259414
+   },
+   "Onshore wind": {
+    "requests": 8.906559999999999,
+    "left_first": 3.27808,
+    "left_agreement": 0.07904,
+    "signed": 2.1632000000000002,
+    "other": 3.3862400000000004,
+    "online": 2.1424000000000003,
+    "months_result_to_agreement": 7.1670572923269456,
+    "months_request_to_agreement": 29.951087384424774
+   },
+   "Solar": {
+    "requests": 180.10248000000004,
+    "left_first": 87.19136,
+    "left_agreement": 0.5596800000000001,
+    "signed": 24.926959999999998,
+    "other": 67.42448000000002,
+    "online": 24.63228,
+    "months_result_to_agreement": 7.072120437139073,
+    "months_request_to_agreement": 29.96180297222363
+   },
+   "Storage": {
+    "requests": 106.53135999999999,
+    "left_first": 57.9592,
+    "left_agreement": 0.01664,
+    "signed": 9.25184,
+    "other": 39.30368000000001,
+    "online": 9.07712,
+    "months_result_to_agreement": 7.059711443501959,
+    "months_request_to_agreement": 29.930855975982972
+   }
+  },
+  "total": {
+   "requests": 324.57392000000004,
+   "left_first": 161.91628,
+   "left_agreement": 0.77524,
+   "signed": 41.0056,
+   "other": 120.87680000000002,
+   "online": 40.2434,
+   "months_result_to_agreement": 7.055102202053753,
+   "months_request_to_agreement": 29.94126626905298
+  }
+ },
+ "sweep X=0 SPP revisions (model central)|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 118.1134,
+   "p5": 112.7094,
+   "p95": 123.4005
+  },
+  "diff_pjm_online": {
+   "mean": -6.8118,
+   "p5": -9.674399999999995,
+   "p95": -4.238000000000002
+  },
+  "diff_GW_new": {
+   "mean": -6.811800000000005,
+   "p5": -9.674400000000059,
+   "p95": -4.238000000000011
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.007760000000001,
+    "left_first": 3.54312,
+    "left_agreement": 0.0,
+    "signed": 2.85048,
+    "other": 3.6141600000000005,
+    "online": 2.84604,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.831870458290272
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 18.992,
+    "left_first": 10.704,
+    "left_agreement": 0.0,
+    "signed": 1.3760000000000003,
+    "other": 6.911999999999999,
+    "online": 1.1840000000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.846354919863053
+   },
+   "Onshore wind": {
+    "requests": 8.87744,
+    "left_first": 3.8064000000000004,
+    "left_agreement": 0.0,
+    "signed": 1.81376,
+    "other": 3.25728,
+    "online": 1.7929599999999999,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.810914863060237
+   },
+   "Solar": {
+    "requests": 179.74844000000002,
+    "left_first": 95.63743999999998,
+    "left_agreement": 0.0,
+    "signed": 18.480040000000002,
+    "other": 65.63096,
+    "online": 18.26168,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.87209795641008
+   },
+   "Storage": {
+    "requests": 106.28800000000001,
+    "left_first": 59.56496000000001,
+    "left_agreement": 0.0,
+    "signed": 8.03712,
+    "other": 38.68592,
+    "online": 7.87904,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.836903483189477
+   }
+  },
+  "total": {
+   "requests": 323.91364000000004,
+   "left_first": 173.25592,
+   "left_agreement": 0.0,
+   "signed": 32.5574,
+   "other": 118.10032000000001,
+   "online": 31.96372,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.855391347493697
+  }
+ },
+ "sweep X=0 PJM TC1 revisions|current process": {
+  "pjm_online": {
+   "mean": 112.15171999999998,
+   "p5": 106.8895,
+   "p95": 118.40199999999999
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.26528,
+    "left_first": 3.1612799999999996,
+    "left_agreement": 0.35519999999999996,
+    "signed": 2.8593600000000006,
+    "other": 3.88944,
+    "online": 2.8593600000000006,
+    "months_result_to_agreement": 7.057369012559896,
+    "months_request_to_agreement": 30.00384205320417
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.311999999999998,
+    "left_first": 10.72,
+    "left_agreement": 0.016,
+    "signed": 1.5039999999999998,
+    "other": 7.071999999999999,
+    "online": 1.264,
+    "months_result_to_agreement": 6.668652049774601,
+    "months_request_to_agreement": 29.48659971108627
+   },
+   "Onshore wind": {
+    "requests": 9.056320000000001,
+    "left_first": 3.4569599999999996,
+    "left_agreement": 0.2288,
+    "signed": 1.92608,
+    "other": 3.44448,
+    "online": 1.9052800000000003,
+    "months_result_to_agreement": 7.069698018902179,
+    "months_request_to_agreement": 29.874047570826068
+   },
+   "Solar": {
+    "requests": 183.39059999999998,
+    "left_first": 92.77331999999998,
+    "left_agreement": 1.4882399999999998,
+    "signed": 20.80568,
+    "other": 68.32336000000001,
+    "online": 20.561880000000002,
+    "months_result_to_agreement": 7.061939873874601,
+    "months_request_to_agreement": 29.951722843538015
+   },
+   "Storage": {
+    "requests": 108.37632000000002,
+    "left_first": 60.08496,
+    "left_agreement": 0.0416,
+    "signed": 8.30544,
+    "other": 39.944320000000005,
+    "online": 8.14528,
+    "months_result_to_agreement": 7.052293467023307,
+    "months_request_to_agreement": 29.90288569239055
+   }
+  },
+  "total": {
+   "requests": 330.40052,
+   "left_first": 170.19652,
+   "left_agreement": 2.1298399999999997,
+   "signed": 35.40056,
+   "other": 122.67360000000001,
+   "online": 34.735800000000005,
+   "months_result_to_agreement": 7.043020696584764,
+   "months_request_to_agreement": 29.920487732405658
+  }
+ },
+ "sweep X=0 PJM TC1 revisions|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 112.82168,
+   "p5": 107.40150000000001,
+   "p95": 118.62789999999998
+  },
+  "diff_pjm_online": {
+   "mean": 0.6699599999999987,
+   "p5": -1.710099999999997,
+   "p95": 3.0922999999999883
+  },
+  "diff_GW_new": {
+   "mean": 0.6699599999999987,
+   "p5": -1.7100999999999884,
+   "p95": 3.092300000000033
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.180919999999999,
+    "left_first": 3.5120400000000007,
+    "left_agreement": 0.0,
+    "signed": 3.0014400000000006,
+    "other": 3.6674400000000005,
+    "online": 2.9970000000000003,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.810121373679397
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.232,
+    "left_first": 10.816,
+    "left_agreement": 0.0,
+    "signed": 1.4240000000000002,
+    "other": 6.991999999999999,
+    "online": 1.216,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.895560202565555
+   },
+   "Onshore wind": {
+    "requests": 9.0064,
+    "left_first": 3.8271999999999995,
+    "left_agreement": 0.0,
+    "signed": 1.8844800000000002,
+    "other": 3.2947200000000003,
+    "online": 1.8636800000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.835898222453103
+   },
+   "Solar": {
+    "requests": 182.45568,
+    "left_first": 96.65292,
+    "left_agreement": 0.0,
+    "signed": 19.21144,
+    "other": 66.59132,
+    "online": 18.986720000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.867471744720742
+   },
+   "Storage": {
+    "requests": 107.90832,
+    "left_first": 60.409440000000004,
+    "left_agreement": 0.0,
+    "signed": 8.1952,
+    "other": 39.30368,
+    "online": 8.03712,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.832688219395425
+   }
+  },
+  "total": {
+   "requests": 328.78332,
+   "left_first": 175.2176,
+   "left_agreement": 0.0,
+   "signed": 33.71656,
+   "other": 119.84916,
+   "online": 33.10052,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.853333488870316
+  }
+ },
+ "sweep X=3 SPP revisions (model central)|current process": {
+  "pjm_online": {
+   "mean": 121.95495999999999,
+   "p5": 114.97779999999999,
+   "p95": 128.7141
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.09212,
+    "left_first": 3.0502800000000003,
+    "left_agreement": 0.12876000000000004,
+    "signed": 3.0103200000000006,
+    "other": 3.9027600000000002,
+    "online": 3.0103200000000006,
+    "months_result_to_agreement": 9.959883149498387,
+    "months_request_to_agreement": 32.917646198741224
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.119999999999997,
+    "left_first": 10.512,
+    "left_agreement": 0.0,
+    "signed": 1.5200000000000002,
+    "other": 7.087999999999999,
+    "online": 1.296,
+    "months_result_to_agreement": 9.706598534108723,
+    "months_request_to_agreement": 32.735998244166055
+   },
+   "Onshore wind": {
+    "requests": 8.96896,
+    "left_first": 3.29472,
+    "left_agreement": 0.07072,
+    "signed": 2.1632,
+    "other": 3.44032,
+    "online": 2.14656,
+    "months_result_to_agreement": 10.1459943908286,
+    "months_request_to_agreement": 32.98318095966963
+   },
+   "Solar": {
+    "requests": 181.17732,
+    "left_first": 87.7362,
+    "left_agreement": 0.5575600000000001,
+    "signed": 24.405440000000002,
+    "other": 68.47812,
+    "online": 24.10228,
+    "months_result_to_agreement": 10.075120884912554,
+    "months_request_to_agreement": 32.96940466195621
+   },
+   "Storage": {
+    "requests": 107.13664,
+    "left_first": 58.28159999999999,
+    "left_agreement": 0.01664,
+    "signed": 9.07088,
+    "other": 39.76752,
+    "online": 8.900319999999999,
+    "months_result_to_agreement": 10.073326446698744,
+    "months_request_to_agreement": 32.955172651526524
+   }
+  },
+  "total": {
+   "requests": 326.49504,
+   "left_first": 162.8748,
+   "left_agreement": 0.7736800000000001,
+   "signed": 40.16984,
+   "other": 122.67672,
+   "online": 39.45548,
+   "months_result_to_agreement": 10.05595177697981,
+   "months_request_to_agreement": 32.95422204575513
+  }
+ },
+ "sweep X=3 SPP revisions (model central)|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 117.70132,
+   "p5": 112.3306,
+   "p95": 123.01780000000001
+  },
+  "diff_pjm_online": {
+   "mean": -4.253639999999997,
+   "p5": -6.995700000000014,
+   "p95": -1.0038000000000011
+  },
+  "diff_GW_new": {
+   "mean": -4.253639999999994,
+   "p5": -6.995700000000011,
+   "p95": -1.0037999999999672
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.04328,
+    "left_first": 3.5342400000000005,
+    "left_agreement": 0.0,
+    "signed": 2.8771199999999997,
+    "other": 3.63192,
+    "online": 2.8726800000000003,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.82543576537424
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.008,
+    "left_first": 10.72,
+    "left_agreement": 0.0,
+    "signed": 1.3760000000000003,
+    "other": 6.911999999999999,
+    "online": 1.1840000000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.846354919863053
+   },
+   "Onshore wind": {
+    "requests": 8.91072,
+    "left_first": 3.8105599999999997,
+    "left_agreement": 0.0,
+    "signed": 1.8345600000000002,
+    "other": 3.2656,
+    "online": 1.81376,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.82037953878365
+   },
+   "Solar": {
+    "requests": 180.28691999999995,
+    "left_first": 95.87488000000002,
+    "left_agreement": 0.0,
+    "signed": 18.59664,
+    "other": 65.8154,
+    "online": 18.376160000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.86687424966
+   },
+   "Storage": {
+    "requests": 106.57504,
+    "left_first": 59.73551999999999,
+    "left_agreement": 0.0,
+    "signed": 8.05376,
+    "other": 38.78576,
+    "online": 7.895680000000001,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.834454284517378
+   }
+  },
+  "total": {
+   "requests": 324.82395999999994,
+   "left_first": 173.67520000000002,
+   "left_agreement": 0.0,
+   "signed": 32.738080000000004,
+   "other": 118.41068,
+   "online": 32.14228000000001,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.85178912417429
+  }
+ },
+ "sweep X=3 PJM TC1 revisions|current process": {
+  "pjm_online": {
+   "mean": 109.64291999999999,
+   "p5": 103.4753,
+   "p95": 115.57589999999999
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.349639999999999,
+    "left_first": 3.1834800000000003,
+    "left_agreement": 0.32856,
+    "signed": 2.8327200000000006,
+    "other": 4.004880000000001,
+    "online": 2.8327200000000006,
+    "months_result_to_agreement": 10.026351806665895,
+    "months_request_to_agreement": 32.994614298467006
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.408,
+    "left_first": 10.767999999999999,
+    "left_agreement": 0.016,
+    "signed": 1.4239999999999997,
+    "other": 7.199999999999999,
+    "online": 1.232,
+    "months_result_to_agreement": 9.64620613132427,
+    "months_request_to_agreement": 32.44112222932289
+   },
+   "Onshore wind": {
+    "requests": 9.1104,
+    "left_first": 3.4819199999999997,
+    "left_agreement": 0.20800000000000002,
+    "signed": 1.9094400000000002,
+    "other": 3.5110400000000004,
+    "online": 1.8928000000000003,
+    "months_result_to_agreement": 10.026556380878416,
+    "months_request_to_agreement": 32.82833339529239
+   },
+   "Solar": {
+    "requests": 184.31704,
+    "left_first": 93.09980000000002,
+    "left_agreement": 1.5157999999999998,
+    "signed": 20.43468,
+    "other": 69.26675999999999,
+    "online": 20.17392,
+    "months_result_to_agreement": 10.058457369181426,
+    "months_request_to_agreement": 32.95563464602299
+   },
+   "Storage": {
+    "requests": 108.90672,
+    "left_first": 60.36784000000001,
+    "left_agreement": 0.043680000000000004,
+    "signed": 8.13904,
+    "other": 40.35616,
+    "online": 7.98928,
+    "months_result_to_agreement": 10.066543305799017,
+    "months_request_to_agreement": 32.911472567873076
+   }
+  },
+  "total": {
+   "requests": 332.0918,
+   "left_first": 170.90104000000002,
+   "left_agreement": 2.11204,
+   "signed": 34.73988,
+   "other": 124.33883999999999,
+   "online": 34.12072,
+   "months_result_to_agreement": 10.039082141250448,
+   "months_request_to_agreement": 32.920379536878976
+  }
+ },
+ "sweep X=3 PJM TC1 revisions|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 112.53396000000001,
+   "p5": 107.1445,
+   "p95": 118.4127
+  },
+  "diff_pjm_online": {
+   "mean": 2.8910400000000025,
+   "p5": 0.6128,
+   "p95": 5.424099999999985
+  },
+  "diff_GW_new": {
+   "mean": 2.8910400000000163,
+   "p5": 0.6128000000000441,
+   "p95": 5.42409999999997
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.234199999999998,
+    "left_first": 3.51648,
+    "left_agreement": 0.0,
+    "signed": 3.03696,
+    "other": 3.6807600000000003,
+    "online": 3.03252,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.83069556448851
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.264,
+    "left_first": 10.847999999999999,
+    "left_agreement": 0.0,
+    "signed": 1.4240000000000002,
+    "other": 6.991999999999999,
+    "online": 1.216,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.895560202565555
+   },
+   "Onshore wind": {
+    "requests": 9.03552,
+    "left_first": 3.8313599999999997,
+    "left_agreement": 0.0,
+    "signed": 1.8928,
+    "other": 3.31136,
+    "online": 1.872,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.845126269441465
+   },
+   "Solar": {
+    "requests": 182.90511999999998,
+    "left_first": 96.80344,
+    "left_agreement": 0.0,
+    "signed": 19.32168,
+    "other": 66.77999999999999,
+    "online": 19.09484,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.86814490594023
+   },
+   "Storage": {
+    "requests": 108.15791999999999,
+    "left_first": 60.53008,
+    "left_agreement": 0.0,
+    "signed": 8.22016,
+    "other": 39.40768,
+    "online": 8.06,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.824892073945307
+   }
+  },
+  "total": {
+   "requests": 329.59675999999996,
+   "left_first": 175.52936,
+   "left_agreement": 0.0,
+   "signed": 33.8956,
+   "other": 120.17179999999999,
+   "online": 33.27536,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.854166464955647
+  }
+ },
+ "sweep X=6 SPP revisions (model central)|current process": {
+  "pjm_online": {
+   "mean": 118.49748,
+   "p5": 111.8439,
+   "p95": 124.74249999999999
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.172039999999999,
+    "left_first": 3.0502800000000003,
+    "left_agreement": 0.14651999999999998,
+    "signed": 2.9614800000000003,
+    "other": 4.0137599999999996,
+    "online": 2.9614800000000003,
+    "months_result_to_agreement": 13.007106777880146,
+    "months_request_to_agreement": 35.926157512383284
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.183999999999997,
+    "left_first": 10.576,
+    "left_agreement": 0.0,
+    "signed": 1.4560000000000002,
+    "other": 7.151999999999999,
+    "online": 1.264,
+    "months_result_to_agreement": 12.64276688702417,
+    "months_request_to_agreement": 35.63653071687428
+   },
+   "Onshore wind": {
+    "requests": 9.0064,
+    "left_first": 3.2905599999999997,
+    "left_agreement": 0.07904,
+    "signed": 2.08416,
+    "other": 3.5526400000000007,
+    "online": 2.0633600000000003,
+    "months_result_to_agreement": 13.158274004032146,
+    "months_request_to_agreement": 35.96478446491917
+   },
+   "Solar": {
+    "requests": 182.22459999999998,
+    "left_first": 88.26831999999999,
+    "left_agreement": 0.5724,
+    "signed": 23.888160000000006,
+    "other": 69.49572,
+    "online": 23.53836,
+    "months_result_to_agreement": 13.07125228969893,
+    "months_request_to_agreement": 35.961205948700155
+   },
+   "Storage": {
+    "requests": 107.67744,
+    "left_first": 58.564479999999996,
+    "left_agreement": 0.0208,
+    "signed": 8.85664,
+    "other": 40.23552000000001,
+    "online": 8.6944,
+    "months_result_to_agreement": 13.072933790977604,
+    "months_request_to_agreement": 35.97727505650671
+   }
+  },
+  "total": {
+   "requests": 328.26448,
+   "left_first": 163.74964,
+   "left_agreement": 0.81876,
+   "signed": 39.24644000000001,
+   "other": 124.44964000000002,
+   "online": 38.5216,
+   "months_result_to_agreement": 13.055516320551,
+   "months_request_to_agreement": 35.95033245603699
+  }
+ },
+ "sweep X=6 SPP revisions (model central)|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 117.28684,
+   "p5": 111.82,
+   "p95": 122.5335
+  },
+  "diff_pjm_online": {
+   "mean": -1.2106400000000022,
+   "p5": -3.7463000000000015,
+   "p95": 1.9092999999999944
+  },
+  "diff_GW_new": {
+   "mean": -1.2106400000000077,
+   "p5": -3.7463000000000535,
+   "p95": 1.9093000000000415
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.08324,
+    "left_first": 3.54312,
+    "left_agreement": 0.0,
+    "signed": 2.8993200000000003,
+    "other": 3.6408000000000005,
+    "online": 2.8948800000000006,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.833075492839466
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.055999999999997,
+    "left_first": 10.752,
+    "left_agreement": 0.0,
+    "signed": 1.3760000000000003,
+    "other": 6.928,
+    "online": 1.1840000000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.846354919863053
+   },
+   "Onshore wind": {
+    "requests": 8.93568,
+    "left_first": 3.8230399999999998,
+    "left_agreement": 0.0,
+    "signed": 1.8387200000000001,
+    "other": 3.27392,
+    "online": 1.81792,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.813952803031658
+   },
+   "Solar": {
+    "requests": 180.83175999999995,
+    "left_first": 96.09960000000001,
+    "left_agreement": 0.0,
+    "signed": 18.71112,
+    "other": 66.02104,
+    "online": 18.4864,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.870374452011657
+   },
+   "Storage": {
+    "requests": 106.90367999999998,
+    "left_first": 59.90192,
+    "left_agreement": 0.0,
+    "signed": 8.078719999999999,
+    "other": 38.92304,
+    "online": 7.920640000000001,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.832009836817914
+   }
+  },
+  "total": {
+   "requests": 325.81035999999995,
+   "left_first": 174.11968000000002,
+   "left_agreement": 0.0,
+   "signed": 32.90388,
+   "other": 118.7868,
+   "online": 32.30384,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.853510997215015
+  }
+ },
+ "sweep X=6 PJM TC1 revisions|current process": {
+  "pjm_online": {
+   "mean": 106.62312,
+   "p5": 100.7174,
+   "p95": 112.34009999999999
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.425119999999998,
+    "left_first": 3.19236,
+    "left_agreement": 0.33744,
+    "signed": 2.78388,
+    "other": 4.11144,
+    "online": 2.78388,
+    "months_result_to_agreement": 13.040251081313409,
+    "months_request_to_agreement": 35.946840878746215
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.504,
+    "left_first": 10.832,
+    "left_agreement": 0.016,
+    "signed": 1.328,
+    "other": 7.328,
+    "online": 1.1680000000000001,
+    "months_result_to_agreement": 12.590047671708332,
+    "months_request_to_agreement": 35.33826574398983
+   },
+   "Onshore wind": {
+    "requests": 9.152,
+    "left_first": 3.4735999999999994,
+    "left_agreement": 0.21216000000000002,
+    "signed": 1.84704,
+    "other": 3.6191999999999998,
+    "online": 1.8262400000000003,
+    "months_result_to_agreement": 13.030045398625752,
+    "months_request_to_agreement": 35.76265087953041
+   },
+   "Solar": {
+    "requests": 185.23288,
+    "left_first": 93.5662,
+    "left_agreement": 1.4924800000000003,
+    "signed": 19.97464,
+    "other": 70.19955999999999,
+    "online": 19.67996,
+    "months_result_to_agreement": 13.060770298622217,
+    "months_request_to_agreement": 35.95442880865928
+   },
+   "Storage": {
+    "requests": 109.48496000000002,
+    "left_first": 60.665279999999996,
+    "left_agreement": 0.04576,
+    "signed": 7.96432,
+    "other": 40.8096,
+    "online": 7.81872,
+    "months_result_to_agreement": 13.07270222639835,
+    "months_request_to_agreement": 35.944728132014454
+   }
+  },
+  "total": {
+   "requests": 333.79896,
+   "left_first": 171.72943999999998,
+   "left_agreement": 2.1038400000000004,
+   "signed": 33.89788,
+   "other": 126.06779999999999,
+   "online": 33.2768,
+   "months_result_to_agreement": 13.041773148491094,
+   "months_request_to_agreement": 35.9169376960752
+  }
+ },
+ "sweep X=6 PJM TC1 revisions|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 112.23428,
+   "p5": 106.72590000000001,
+   "p95": 117.8364
+  },
+  "diff_pjm_online": {
+   "mean": 5.61116,
+   "p5": 3.063700000000007,
+   "p95": 8.053400000000003
+  },
+  "diff_GW_new": {
+   "mean": 5.611159999999988,
+   "p5": 3.063699999999983,
+   "p95": 8.053400000000005
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.2786,
+    "left_first": 3.5386800000000007,
+    "left_agreement": 0.0,
+    "signed": 3.0458400000000005,
+    "other": 3.69408,
+    "online": 3.0414000000000003,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.840779165675276
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.296,
+    "left_first": 10.847999999999999,
+    "left_agreement": 0.0,
+    "signed": 1.44,
+    "other": 7.007999999999999,
+    "online": 1.232,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.93381818191052
+   },
+   "Onshore wind": {
+    "requests": 9.060480000000002,
+    "left_first": 3.8313599999999997,
+    "left_agreement": 0.0,
+    "signed": 1.9052800000000003,
+    "other": 3.32384,
+    "online": 1.8844800000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.847246011660282
+   },
+   "Solar": {
+    "requests": 183.3588,
+    "left_first": 96.98788,
+    "left_agreement": 0.0,
+    "signed": 19.41284,
+    "other": 66.95808000000001,
+    "online": 19.183880000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.869347503582976
+   },
+   "Storage": {
+    "requests": 108.39504,
+    "left_first": 60.66736,
+    "left_agreement": 0.0,
+    "signed": 8.23472,
+    "other": 39.49296,
+    "online": 8.074559999999998,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.82760321704028
+   }
+  },
+  "total": {
+   "requests": 330.38892,
+   "left_first": 175.87328,
+   "left_agreement": 0.0,
+   "signed": 34.03868,
+   "other": 120.47696,
+   "online": 33.41632,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.858182592036744
+  }
+ },
+ "sweep X=9 SPP revisions (model central)|current process": {
+  "pjm_online": {
+   "mean": 115.38916,
+   "p5": 109.435,
+   "p95": 120.9788
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.251959999999999,
+    "left_first": 3.0813599999999997,
+    "left_agreement": 0.14208,
+    "signed": 2.9215199999999997,
+    "other": 4.107,
+    "online": 2.9215199999999997,
+    "months_result_to_agreement": 16.01333712492084,
+    "months_request_to_agreement": 38.94263869429285
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.296,
+    "left_first": 10.592000000000002,
+    "left_agreement": 0.016,
+    "signed": 1.4240000000000004,
+    "other": 7.263999999999999,
+    "online": 1.216,
+    "months_result_to_agreement": 15.725745088057028,
+    "months_request_to_agreement": 38.60556846914623
+   },
+   "Onshore wind": {
+    "requests": 9.03968,
+    "left_first": 3.3072000000000004,
+    "left_agreement": 0.07904,
+    "signed": 2.02592,
+    "other": 3.62752,
+    "online": 2.00096,
+    "months_result_to_agreement": 16.075736887723007,
+    "months_request_to_agreement": 38.818509982551575
+   },
+   "Solar": {
+    "requests": 183.14468,
+    "left_first": 88.74320000000002,
+    "left_agreement": 0.5808800000000001,
+    "signed": 23.32636,
+    "other": 70.49423999999999,
+    "online": 22.85996,
+    "months_result_to_agreement": 16.06987991246002,
+    "months_request_to_agreement": 38.95759709770858
+   },
+   "Storage": {
+    "requests": 108.24736000000001,
+    "left_first": 58.88896,
+    "left_agreement": 0.027039999999999998,
+    "signed": 8.67568,
+    "other": 40.655680000000004,
+    "online": 8.503039999999999,
+    "months_result_to_agreement": 16.064115198575056,
+    "months_request_to_agreement": 38.962374088429875
+   }
+  },
+  "total": {
+   "requests": 329.97968000000003,
+   "left_first": 164.61272000000002,
+   "left_agreement": 0.8450400000000001,
+   "signed": 38.37348,
+   "other": 126.14844,
+   "online": 37.50148,
+   "months_result_to_agreement": 16.05181050816742,
+   "months_request_to_agreement": 38.93713177198629
+  }
+ },
+ "sweep X=9 SPP revisions (model central)|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 116.98476,
+   "p5": 111.4389,
+   "p95": 122.4488
+  },
+  "diff_pjm_online": {
+   "mean": 1.5955999999999997,
+   "p5": -1.0598000000000005,
+   "p95": 4.702999999999992
+  },
+  "diff_GW_new": {
+   "mean": 1.5956000000000086,
+   "p5": -1.0597999999999672,
+   "p95": 4.703000000000059
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.14096,
+    "left_first": 3.5298000000000003,
+    "left_agreement": 0.0,
+    "signed": 2.9614800000000003,
+    "other": 3.64968,
+    "online": 2.95704,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.841287389102018
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.088,
+    "left_first": 10.752,
+    "left_agreement": 0.0,
+    "signed": 1.392,
+    "other": 6.943999999999999,
+    "online": 1.2,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.87222052336093
+   },
+   "Onshore wind": {
+    "requests": 8.94816,
+    "left_first": 3.8313599999999997,
+    "left_agreement": 0.0,
+    "signed": 1.8387200000000001,
+    "other": 3.27808,
+    "online": 1.81792,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.813952803031658
+   },
+   "Solar": {
+    "requests": 181.35116000000002,
+    "left_first": 96.30948000000001,
+    "left_agreement": 0.0,
+    "signed": 18.8362,
+    "other": 66.20548000000001,
+    "online": 18.61148,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.8692891308274
+   },
+   "Storage": {
+    "requests": 107.25103999999999,
+    "left_first": 60.080799999999996,
+    "left_agreement": 0.0,
+    "signed": 8.12864,
+    "other": 39.0416,
+    "online": 7.968480000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.828767727148183
+   }
+  },
+  "total": {
+   "requests": 326.77932,
+   "left_first": 174.50344,
+   "left_agreement": 0.0,
+   "signed": 33.15704,
+   "other": 119.11884,
+   "online": 32.55492,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.853908445002435
+  }
+ },
+ "sweep X=9 PJM TC1 revisions|current process": {
+  "pjm_online": {
+   "mean": 103.96127999999999,
+   "p5": 98.20750000000001,
+   "p95": 109.0884
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.473959999999998,
+    "left_first": 3.1968,
+    "left_agreement": 0.31524,
+    "signed": 2.7705599999999997,
+    "other": 4.19136,
+    "online": 2.7705599999999997,
+    "months_result_to_agreement": 16.047349841412128,
+    "months_request_to_agreement": 38.945572597092884
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.552,
+    "left_first": 10.863999999999999,
+    "left_agreement": 0.016,
+    "signed": 1.264,
+    "other": 7.407999999999999,
+    "online": 1.104,
+    "months_result_to_agreement": 15.591174028912876,
+    "months_request_to_agreement": 38.34504363744444
+   },
+   "Onshore wind": {
+    "requests": 9.18944,
+    "left_first": 3.4777599999999995,
+    "left_agreement": 0.21632,
+    "signed": 1.8012800000000004,
+    "other": 3.6940799999999996,
+    "online": 1.7763200000000001,
+    "months_result_to_agreement": 15.97716732567165,
+    "months_request_to_agreement": 38.62275734857983
+   },
+   "Solar": {
+    "requests": 186.00455999999997,
+    "left_first": 93.87359999999998,
+    "left_agreement": 1.50096,
+    "signed": 19.563360000000003,
+    "other": 71.06664,
+    "online": 19.16056,
+    "months_result_to_agreement": 16.065243840179686,
+    "months_request_to_agreement": 38.95008225844128
+   },
+   "Storage": {
+    "requests": 110.0008,
+    "left_first": 60.97104,
+    "left_agreement": 0.04576,
+    "signed": 7.79792,
+    "other": 41.186080000000004,
+    "online": 7.644,
+    "months_result_to_agreement": 16.07073127615639,
+    "months_request_to_agreement": 38.93053403138103
+   }
+  },
+  "total": {
+   "requests": 335.22076,
+   "left_first": 172.3832,
+   "left_agreement": 2.09428,
+   "signed": 33.197120000000005,
+   "other": 127.54616000000001,
+   "online": 32.45544,
+   "months_result_to_agreement": 16.042209898802597,
+   "months_request_to_agreement": 38.90431616702496
+  }
+ },
+ "sweep X=9 PJM TC1 revisions|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 111.98100000000001,
+   "p5": 106.4929,
+   "p95": 117.46009999999998
+  },
+  "diff_pjm_online": {
+   "mean": 8.01972,
+   "p5": 5.487799999999995,
+   "p95": 10.599300000000001
+  },
+  "diff_GW_new": {
+   "mean": 8.019719999999998,
+   "p5": 5.487799999999919,
+   "p95": 10.599299999999925
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.31412,
+    "left_first": 3.5475600000000003,
+    "left_agreement": 0.0,
+    "signed": 3.0591600000000003,
+    "other": 3.7074000000000003,
+    "online": 3.0547200000000005,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.839875976829
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.344,
+    "left_first": 10.847999999999999,
+    "left_agreement": 0.0,
+    "signed": 1.4560000000000002,
+    "other": 7.039999999999999,
+    "online": 1.248,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.801860573268392
+   },
+   "Onshore wind": {
+    "requests": 9.07296,
+    "left_first": 3.8313599999999997,
+    "left_agreement": 0.0,
+    "signed": 1.9094400000000002,
+    "other": 3.33216,
+    "online": 1.8886400000000003,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.854965519927237
+   },
+   "Solar": {
+    "requests": 183.78704,
+    "left_first": 97.15324000000001,
+    "left_agreement": 0.0,
+    "signed": 19.51884,
+    "other": 67.11496,
+    "online": 19.289880000000004,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.867809337078388
+   },
+   "Storage": {
+    "requests": 108.63007999999999,
+    "left_first": 60.81503999999999,
+    "left_agreement": 0.0,
+    "signed": 8.24928,
+    "other": 39.56576,
+    "online": 8.08704,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.82513258903839
+   }
+  },
+  "total": {
+   "requests": 331.1482,
+   "left_first": 176.1952,
+   "left_agreement": 0.0,
+   "signed": 34.19272,
+   "other": 120.76028,
+   "online": 33.56828,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.85148858339923
+  }
+ },
+ "sweep X=12 SPP revisions (model central)|current process": {
+  "pjm_online": {
+   "mean": 112.70767999999998,
+   "p5": 106.75350000000002,
+   "p95": 117.96969999999999
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.323,
+    "left_first": 3.11244,
+    "left_agreement": 0.14208,
+    "signed": 2.8638,
+    "other": 4.204680000000001,
+    "online": 2.8638,
+    "months_result_to_agreement": 19.025687422204136,
+    "months_request_to_agreement": 41.98496224713581
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.375999999999998,
+    "left_first": 10.608000000000002,
+    "left_agreement": 0.0,
+    "signed": 1.4239999999999997,
+    "other": 7.343999999999999,
+    "online": 1.152,
+    "months_result_to_agreement": 18.722806171072683,
+    "months_request_to_agreement": 41.67861295077411
+   },
+   "Onshore wind": {
+    "requests": 9.102079999999999,
+    "left_first": 3.3279999999999994,
+    "left_agreement": 0.07072,
+    "signed": 1.9801600000000001,
+    "other": 3.7232,
+    "online": 1.9011200000000001,
+    "months_result_to_agreement": 19.06048083694902,
+    "months_request_to_agreement": 41.780665404288605
+   },
+   "Solar": {
+    "requests": 184.08808000000002,
+    "left_first": 89.146,
+    "left_agreement": 0.60844,
+    "signed": 22.819679999999995,
+    "other": 71.51395999999998,
+    "online": 21.971680000000003,
+    "months_result_to_agreement": 19.087078093088238,
+    "months_request_to_agreement": 41.97781546013593
+   },
+   "Storage": {
+    "requests": 108.80064,
+    "left_first": 59.18639999999999,
+    "left_agreement": 0.022879999999999998,
+    "signed": 8.50304,
+    "other": 41.08832,
+    "online": 8.292959999999999,
+    "months_result_to_agreement": 19.068589829165674,
+    "months_request_to_agreement": 41.972261493538625
+   }
+  },
+  "total": {
+   "requests": 331.6898,
+   "left_first": 165.38084,
+   "left_agreement": 0.84412,
+   "signed": 37.59067999999999,
+   "other": 127.87415999999999,
+   "online": 36.181560000000005,
+   "months_result_to_agreement": 19.06301874937302,
+   "months_request_to_agreement": 41.95538405800532
+  }
+ },
+ "sweep X=12 SPP revisions (model central)|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 116.64563999999999,
+   "p5": 111.1741,
+   "p95": 122.133
+  },
+  "diff_pjm_online": {
+   "mean": 3.937959999999998,
+   "p5": 1.2787000000000042,
+   "p95": 7.083899999999994
+  },
+  "diff_GW_new": {
+   "mean": 3.9379600000000075,
+   "p5": 1.2786999999999977,
+   "p95": 7.083900000000073
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.18536,
+    "left_first": 3.54312,
+    "left_agreement": 0.0,
+    "signed": 2.97924,
+    "other": 3.6630000000000007,
+    "online": 2.9748,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.853620886210148
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.168,
+    "left_first": 10.784,
+    "left_agreement": 0.0,
+    "signed": 1.4080000000000001,
+    "other": 6.975999999999999,
+    "online": 1.2,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.87170975118508
+   },
+   "Onshore wind": {
+    "requests": 8.97312,
+    "left_first": 3.83136,
+    "left_agreement": 0.0,
+    "signed": 1.8553600000000001,
+    "other": 3.2864,
+    "online": 1.8345600000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.819444503369713
+   },
+   "Solar": {
+    "requests": 181.85783999999995,
+    "left_first": 96.48544,
+    "left_agreement": 0.0,
+    "signed": 18.97612,
+    "other": 66.39627999999999,
+    "online": 18.7514,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.860963603028203
+   },
+   "Storage": {
+    "requests": 107.56512,
+    "left_first": 60.26592000000001,
+    "left_agreement": 0.0,
+    "signed": 8.161920000000002,
+    "other": 39.137280000000004,
+    "online": 8.00176,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.83337905285287
+   }
+  },
+  "total": {
+   "requests": 327.74943999999994,
+   "left_first": 174.90984,
+   "left_agreement": 0.0,
+   "signed": 33.38064000000001,
+   "other": 119.45895999999999,
+   "online": 32.76252,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.851709109778295
+  }
+ },
+ "sweep X=12 PJM TC1 revisions|current process": {
+  "pjm_online": {
+   "mean": 101.70504,
+   "p5": 96.57079999999999,
+   "p95": 106.75110000000001
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.500599999999997,
+    "left_first": 3.18792,
+    "left_agreement": 0.3108,
+    "signed": 2.7261599999999997,
+    "other": 4.275720000000001,
+    "online": 2.7261599999999997,
+    "months_result_to_agreement": 19.077075934838046,
+    "months_request_to_agreement": 41.96875017220993
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.68,
+    "left_first": 10.959999999999997,
+    "left_agreement": 0.016,
+    "signed": 1.264,
+    "other": 7.44,
+    "online": 1.04,
+    "months_result_to_agreement": 18.6252708040054,
+    "months_request_to_agreement": 41.44300241487163
+   },
+   "Onshore wind": {
+    "requests": 9.218559999999998,
+    "left_first": 3.4944,
+    "left_agreement": 0.21632,
+    "signed": 1.7472000000000003,
+    "other": 3.7606399999999995,
+    "online": 1.67232,
+    "months_result_to_agreement": 19.016321000347133,
+    "months_request_to_agreement": 41.64738176379255
+   },
+   "Solar": {
+    "requests": 186.71051999999997,
+    "left_first": 94.15768000000001,
+    "left_agreement": 1.49672,
+    "signed": 19.15844,
+    "other": 71.89768000000001,
+    "online": 18.429159999999996,
+    "months_result_to_agreement": 19.07042946867853,
+    "months_request_to_agreement": 41.947279738319494
+   },
+   "Storage": {
+    "requests": 110.49792,
+    "left_first": 61.266400000000004,
+    "left_agreement": 0.04784000000000001,
+    "signed": 7.641919999999999,
+    "other": 41.54176,
+    "online": 7.45264,
+    "months_result_to_agreement": 19.08723767542542,
+    "months_request_to_agreement": 41.946789731035196
+   }
+  },
+  "total": {
+   "requests": 336.60759999999993,
+   "left_first": 173.06640000000002,
+   "left_agreement": 2.08768,
+   "signed": 32.53772,
+   "other": 128.91580000000002,
+   "online": 31.320279999999997,
+   "months_result_to_agreement": 19.054735296913364,
+   "months_request_to_agreement": 41.91326994794872
+  }
+ },
+ "sweep X=12 PJM TC1 revisions|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 111.77083999999999,
+   "p5": 106.1281,
+   "p95": 117.0902
+  },
+  "diff_pjm_online": {
+   "mean": 10.065800000000001,
+   "p5": 7.240900000000005,
+   "p95": 12.8102
+  },
+  "diff_GW_new": {
+   "mean": 10.065800000000008,
+   "p5": 7.2409000000000905,
+   "p95": 12.810199999999957
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.33632,
+    "left_first": 3.5342400000000005,
+    "left_agreement": 0.0,
+    "signed": 3.0858000000000003,
+    "other": 3.7162800000000002,
+    "online": 3.08136,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.83728519245634
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.456000000000003,
+    "left_first": 10.912,
+    "left_agreement": 0.0,
+    "signed": 1.4560000000000002,
+    "other": 7.087999999999998,
+    "online": 1.248,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.801860573268392
+   },
+   "Onshore wind": {
+    "requests": 9.08544,
+    "left_first": 3.8271999999999995,
+    "left_agreement": 0.0,
+    "signed": 1.92608,
+    "other": 3.33216,
+    "online": 1.9052800000000003,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.812562086056886
+   },
+   "Solar": {
+    "requests": 184.16652000000002,
+    "left_first": 97.27195999999999,
+    "left_agreement": 0.0,
+    "signed": 19.63332,
+    "other": 67.26124,
+    "online": 19.40436,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.86752538304839
+   },
+   "Storage": {
+    "requests": 108.90256,
+    "left_first": 60.98976,
+    "left_agreement": 0.0,
+    "signed": 8.267999999999999,
+    "other": 39.644800000000004,
+    "online": 8.105759999999998,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.824698978523028
+   }
+  },
+  "total": {
+   "requests": 331.94684,
+   "left_first": 176.53516,
+   "left_agreement": 0.0,
+   "signed": 34.3692,
+   "other": 121.04248,
+   "online": 33.74476,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.8486458175405
+  }
+ },
+ "sweep X=17 SPP revisions (model central)|current process": {
+  "pjm_online": {
+   "mean": 107.93068,
+   "p5": 101.7117,
+   "p95": 112.68780000000001
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.429559999999999,
+    "left_first": 3.0946799999999994,
+    "left_agreement": 0.15096,
+    "signed": 2.83272,
+    "other": 4.3512,
+    "online": 2.82828,
+    "months_result_to_agreement": 24.009952276898012,
+    "months_request_to_agreement": 46.94017474170071
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.504,
+    "left_first": 10.672,
+    "left_agreement": 0.0,
+    "signed": 1.3119999999999998,
+    "other": 7.52,
+    "online": 1.024,
+    "months_result_to_agreement": 23.747350512971135,
+    "months_request_to_agreement": 46.56453496003599
+   },
+   "Onshore wind": {
+    "requests": 9.14784,
+    "left_first": 3.33216,
+    "left_agreement": 0.07072,
+    "signed": 1.9011200000000001,
+    "other": 3.8438399999999997,
+    "online": 1.6390400000000003,
+    "months_result_to_agreement": 24.11715075636563,
+    "months_request_to_agreement": 46.827674737721246
+   },
+   "Solar": {
+    "requests": 185.4258,
+    "left_first": 89.77564000000002,
+    "left_agreement": 0.58724,
+    "signed": 22.077679999999997,
+    "other": 72.98523999999999,
+    "online": 19.61,
+    "months_result_to_agreement": 24.08135713733676,
+    "months_request_to_agreement": 46.95414952817343
+   },
+   "Storage": {
+    "requests": 109.65344,
+    "left_first": 59.654399999999995,
+    "left_agreement": 0.02496,
+    "signed": 8.174399999999999,
+    "other": 41.799679999999995,
+    "online": 7.6024,
+    "months_result_to_agreement": 24.063255645637778,
+    "months_request_to_agreement": 46.9472578667255
+   }
+  },
+  "total": {
+   "requests": 334.16064,
+   "left_first": 166.52888000000002,
+   "left_agreement": 0.83388,
+   "signed": 36.29792,
+   "other": 130.49996,
+   "online": 32.70372,
+   "months_result_to_agreement": 24.06151006245848,
+   "months_request_to_agreement": 46.93079998303427
+  }
+ },
+ "sweep X=17 SPP revisions (model central)|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 116.10132,
+   "p5": 110.5626,
+   "p95": 121.4288
+  },
+  "diff_pjm_online": {
+   "mean": 8.170640000000002,
+   "p5": 4.485900000000001,
+   "p95": 11.814199999999998
+  },
+  "diff_GW_new": {
+   "mean": 8.170640000000006,
+   "p5": 4.485899999999987,
+   "p95": 11.814200000000021
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.2342,
+    "left_first": 3.5342400000000005,
+    "left_agreement": 0.0,
+    "signed": 3.0147600000000008,
+    "other": 3.6852000000000005,
+    "online": 3.0103199999999997,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.861009387631153
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.28,
+    "left_first": 10.800000000000002,
+    "left_agreement": 0.0,
+    "signed": 1.44,
+    "other": 7.039999999999999,
+    "online": 1.232,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.778591840214272
+   },
+   "Onshore wind": {
+    "requests": 9.01056,
+    "left_first": 3.83136,
+    "left_agreement": 0.0,
+    "signed": 1.87616,
+    "other": 3.30304,
+    "online": 1.8553600000000003,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.812672636112403
+   },
+   "Solar": {
+    "requests": 182.65284,
+    "left_first": 96.76952,
+    "left_agreement": 0.0,
+    "signed": 19.19872,
+    "other": 66.68459999999999,
+    "online": 18.97188,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.862601729103844
+   },
+   "Storage": {
+    "requests": 108.00191999999998,
+    "left_first": 60.490559999999995,
+    "left_agreement": 0.0,
+    "signed": 8.205599999999999,
+    "other": 39.30576,
+    "online": 8.045440000000001,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.824276329396266
+   }
+  },
+  "total": {
+   "requests": 329.17951999999997,
+   "left_first": 175.42568,
+   "left_agreement": 0.0,
+   "signed": 33.735240000000005,
+   "other": 120.01859999999999,
+   "online": 33.115,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.846774581162208
+  }
+ },
+ "sweep X=17 PJM TC1 revisions|current process": {
+  "pjm_online": {
+   "mean": 97.72579999999999,
+   "p5": 91.4374,
+   "p95": 102.97109999999999
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.57164,
+    "left_first": 3.1612800000000005,
+    "left_agreement": 0.31968,
+    "signed": 2.6817599999999997,
+    "other": 4.40892,
+    "online": 2.67732,
+    "months_result_to_agreement": 24.061084703395046,
+    "months_request_to_agreement": 47.003787183041325
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.855999999999998,
+    "left_first": 11.056,
+    "left_agreement": 0.016,
+    "signed": 1.216,
+    "other": 7.568,
+    "online": 0.976,
+    "months_result_to_agreement": 23.644849125615288,
+    "months_request_to_agreement": 46.3993412990738
+   },
+   "Onshore wind": {
+    "requests": 9.2976,
+    "left_first": 3.5235199999999995,
+    "left_agreement": 0.22880000000000003,
+    "signed": 1.6681600000000003,
+    "other": 3.8771199999999997,
+    "online": 1.4435200000000001,
+    "months_result_to_agreement": 24.07416444810414,
+    "months_request_to_agreement": 46.65378721001534
+   },
+   "Solar": {
+    "requests": 187.82139999999995,
+    "left_first": 94.49264,
+    "left_agreement": 1.50096,
+    "signed": 18.58816,
+    "other": 73.23964,
+    "online": 16.491479999999996,
+    "months_result_to_agreement": 24.08202569968998,
+    "months_request_to_agreement": 46.95317303652746
+   },
+   "Storage": {
+    "requests": 111.23423999999999,
+    "left_first": 61.67616,
+    "left_agreement": 0.056159999999999995,
+    "signed": 7.34656,
+    "other": 42.15536,
+    "online": 6.830719999999999,
+    "months_result_to_agreement": 24.083374515353427,
+    "months_request_to_agreement": 46.92799390132981
+   }
+  },
+  "total": {
+   "requests": 338.7808799999999,
+   "left_first": 173.90959999999998,
+   "left_agreement": 2.1216,
+   "signed": 31.500639999999997,
+   "other": 131.24904,
+   "online": 28.419039999999995,
+   "months_result_to_agreement": 24.063265124966936,
+   "months_request_to_agreement": 46.914376114083325
+  }
+ },
+ "sweep X=17 PJM TC1 revisions|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 111.28684,
+   "p5": 105.8803,
+   "p95": 116.52289999999999
+  },
+  "diff_pjm_online": {
+   "mean": 13.561040000000002,
+   "p5": 10.592300000000009,
+   "p95": 16.782200000000007
+  },
+  "diff_GW_new": {
+   "mean": 13.561039999999998,
+   "p5": 10.592299999999938,
+   "p95": 16.782199999999936
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.376280000000001,
+    "left_first": 3.52536,
+    "left_agreement": 0.0,
+    "signed": 3.12132,
+    "other": 3.7296000000000005,
+    "online": 3.11688,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.82264879758957
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.552,
+    "left_first": 10.959999999999997,
+    "left_agreement": 0.0,
+    "signed": 1.4560000000000002,
+    "other": 7.136,
+    "online": 1.248,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.801860573268392
+   },
+   "Onshore wind": {
+    "requests": 9.10624,
+    "left_first": 3.8230399999999998,
+    "left_agreement": 0.0,
+    "signed": 1.9385599999999998,
+    "other": 3.34464,
+    "online": 1.9177600000000001,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.812933545013887
+   },
+   "Solar": {
+    "requests": 184.86399999999998,
+    "left_first": 97.54968,
+    "left_agreement": 0.0,
+    "signed": 19.78808,
+    "other": 67.52624,
+    "online": 19.55912,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.870544569891646
+   },
+   "Storage": {
+    "requests": 109.34559999999998,
+    "left_first": 61.235200000000006,
+    "left_agreement": 0.0,
+    "signed": 8.30336,
+    "other": 39.80704,
+    "online": 8.141119999999999,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.826153594479347
+   }
+  },
+  "total": {
+   "requests": 333.24411999999995,
+   "left_first": 177.09328,
+   "left_agreement": 0.0,
+   "signed": 34.60732,
+   "other": 121.54352,
+   "online": 33.98288,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.84945716384368
+  }
+ },
+ "sweep X=24 SPP revisions (model central)|current process": {
+  "pjm_online": {
+   "mean": 101.82748000000001,
+   "p5": 96.1391,
+   "p95": 107.01599999999999
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.518359999999998,
+    "left_first": 3.108,
+    "left_agreement": 0.12876,
+    "signed": 2.6906400000000006,
+    "other": 4.59096,
+    "online": 2.6684400000000004,
+    "months_result_to_agreement": 31.031154006381676,
+    "months_request_to_agreement": 54.01696128484505
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.712000000000003,
+    "left_first": 10.783999999999999,
+    "left_agreement": 0.0,
+    "signed": 1.28,
+    "other": 7.648,
+    "online": 0.8960000000000001,
+    "months_result_to_agreement": 30.843854692528865,
+    "months_request_to_agreement": 53.74181540896051
+   },
+   "Onshore wind": {
+    "requests": 9.256,
+    "left_first": 3.3820799999999998,
+    "left_agreement": 0.07488,
+    "signed": 1.8220800000000004,
+    "other": 3.97696,
+    "online": 1.4060799999999998,
+    "months_result_to_agreement": 31.12051310986239,
+    "months_request_to_agreement": 53.81519857406676
+   },
+   "Solar": {
+    "requests": 186.96703999999997,
+    "left_first": 90.51552,
+    "left_agreement": 0.5830000000000001,
+    "signed": 20.924400000000002,
+    "other": 74.94412,
+    "online": 16.8434,
+    "months_result_to_agreement": 31.097997127551757,
+    "months_request_to_agreement": 53.963004839257835
+   },
+   "Storage": {
+    "requests": 110.71008,
+    "left_first": 60.313759999999995,
+    "left_agreement": 0.0208,
+    "signed": 7.75008,
+    "other": 42.625440000000005,
+    "online": 6.35232,
+    "months_result_to_agreement": 31.068870430614908,
+    "months_request_to_agreement": 53.94702351645706
+   }
+  },
+  "total": {
+   "requests": 337.16348,
+   "left_first": 168.10335999999998,
+   "left_agreement": 0.80744,
+   "signed": 34.467200000000005,
+   "other": 133.78548,
+   "online": 28.16624,
+   "months_result_to_agreement": 31.077982116099648,
+   "months_request_to_agreement": 53.947595508940395
+  }
+ },
+ "sweep X=24 SPP revisions (model central)|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 115.33516,
+   "p5": 109.9192,
+   "p95": 120.9388
+  },
+  "diff_pjm_online": {
+   "mean": 13.507679999999999,
+   "p5": 10.085399999999998,
+   "p95": 17.529800000000005
+  },
+  "diff_GW_new": {
+   "mean": 13.507679999999993,
+   "p5": 10.085399999999993,
+   "p95": 17.529799999999994
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.305240000000001,
+    "left_first": 3.5386800000000007,
+    "left_agreement": 0.0,
+    "signed": 3.0680400000000003,
+    "other": 3.6985200000000003,
+    "online": 3.0636,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.85820201127639
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.424,
+    "left_first": 10.88,
+    "left_agreement": 0.0,
+    "signed": 1.44,
+    "other": 7.104,
+    "online": 1.232,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.778591840214272
+   },
+   "Onshore wind": {
+    "requests": 9.06048,
+    "left_first": 3.8188799999999996,
+    "left_agreement": 0.0,
+    "signed": 1.9136000000000002,
+    "other": 3.3280000000000003,
+    "online": 1.8928,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.81651007546633
+   },
+   "Solar": {
+    "requests": 183.64500000000004,
+    "left_first": 97.12144,
+    "left_agreement": 0.0,
+    "signed": 19.46796,
+    "other": 67.0556,
+    "online": 19.24112,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.86814631383457
+   },
+   "Storage": {
+    "requests": 108.5864,
+    "left_first": 60.819199999999995,
+    "left_agreement": 0.0,
+    "signed": 8.25136,
+    "other": 39.51584,
+    "online": 8.0912,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.82799762525458
+   }
+  },
+  "total": {
+   "requests": 331.02112000000005,
+   "left_first": 176.1782,
+   "left_agreement": 0.0,
+   "signed": 34.14096,
+   "other": 120.70196,
+   "online": 33.52072,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.850877896403524
+  }
+ },
+ "sweep X=24 PJM TC1 revisions|current process": {
+  "pjm_online": {
+   "mean": 92.50695999999999,
+   "p5": 86.4281,
+   "p95": 97.55640000000001
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.669320000000003,
+    "left_first": 3.2012400000000008,
+    "left_agreement": 0.30192,
+    "signed": 2.54856,
+    "other": 4.6176,
+    "online": 2.5263599999999995,
+    "months_result_to_agreement": 31.03151632829305,
+    "months_request_to_agreement": 53.99603350897054
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.016000000000002,
+    "left_first": 11.136,
+    "left_agreement": 0.016,
+    "signed": 1.2,
+    "other": 7.664,
+    "online": 0.8639999999999999,
+    "months_result_to_agreement": 30.820782538771144,
+    "months_request_to_agreement": 53.65880867808898
+   },
+   "Onshore wind": {
+    "requests": 9.42656,
+    "left_first": 3.5734400000000006,
+    "left_agreement": 0.21632,
+    "signed": 1.6140800000000002,
+    "other": 4.02272,
+    "online": 1.26048,
+    "months_result_to_agreement": 31.169294897629474,
+    "months_request_to_agreement": 53.778998535950876
+   },
+   "Solar": {
+    "requests": 189.16124,
+    "left_first": 95.0184,
+    "left_agreement": 1.47764,
+    "signed": 17.589640000000003,
+    "other": 75.07556000000001,
+    "online": 14.163720000000001,
+    "months_result_to_agreement": 31.089916126306694,
+    "months_request_to_agreement": 53.967298035884205
+   },
+   "Storage": {
+    "requests": 112.02256,
+    "left_first": 62.11296,
+    "left_agreement": 0.06032,
+    "signed": 6.951359999999999,
+    "other": 42.897920000000006,
+    "online": 5.6784,
+    "months_result_to_agreement": 31.098504270044764,
+    "months_request_to_agreement": 53.950359758018834
+   }
+  },
+  "total": {
+   "requests": 341.29568,
+   "left_first": 175.04204000000001,
+   "left_agreement": 2.0722,
+   "signed": 29.903640000000003,
+   "other": 134.2778,
+   "online": 24.49296,
+   "months_result_to_agreement": 31.080419866714326,
+   "months_request_to_agreement": 53.94326659101194
+  }
+ },
+ "sweep X=24 PJM TC1 revisions|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 110.69468,
+   "p5": 105.4579,
+   "p95": 115.8987
+  },
+  "diff_pjm_online": {
+   "mean": 18.18772,
+   "p5": 15.117199999999993,
+   "p95": 21.515400000000007
+  },
+  "diff_GW_new": {
+   "mean": 18.187720000000002,
+   "p5": 15.117199999999997,
+   "p95": 21.515399999999925
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.420679999999999,
+    "left_first": 3.5298000000000007,
+    "left_agreement": 0.0,
+    "signed": 3.14796,
+    "other": 3.74292,
+    "online": 3.1435199999999996,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.844730676327966
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.616,
+    "left_first": 11.007999999999997,
+    "left_agreement": 0.0,
+    "signed": 1.4720000000000004,
+    "other": 7.136,
+    "online": 1.248,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.810590305871205
+   },
+   "Onshore wind": {
+    "requests": 9.18112,
+    "left_first": 3.8313599999999997,
+    "left_agreement": 0.0,
+    "signed": 1.9760000000000002,
+    "other": 3.3737600000000003,
+    "online": 1.9552000000000005,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.796471300186308
+   },
+   "Solar": {
+    "requests": 185.78619999999998,
+    "left_first": 97.88887999999999,
+    "left_agreement": 0.0,
+    "signed": 20.017039999999998,
+    "other": 67.88028,
+    "online": 19.78384,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.86654783884421
+   },
+   "Storage": {
+    "requests": 109.86352000000001,
+    "left_first": 61.49728,
+    "left_agreement": 0.0,
+    "signed": 8.33872,
+    "other": 40.027519999999996,
+    "online": 8.17648,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.82274600728337
+   }
+  },
+  "total": {
+   "requests": 334.86752,
+   "left_first": 177.75531999999998,
+   "left_agreement": 0.0,
+   "signed": 34.95172,
+   "other": 122.16047999999999,
+   "online": 34.30704,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.847814240248432
+  }
+ },
+ "sweep X=30 SPP revisions (model central)|current process": {
+  "pjm_online": {
+   "mean": 96.44888,
+   "p5": 90.7541,
+   "p95": 101.7517
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.58052,
+    "left_first": 3.1213200000000008,
+    "left_agreement": 0.11988000000000001,
+    "signed": 2.54856,
+    "other": 4.790760000000001,
+    "online": 2.3620799999999997,
+    "months_result_to_agreement": 37.02867565341152,
+    "months_request_to_agreement": 60.080887575301766
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.888,
+    "left_first": 10.943999999999999,
+    "left_agreement": 0.0,
+    "signed": 1.232,
+    "other": 7.712000000000001,
+    "online": 0.736,
+    "months_result_to_agreement": 36.76345404619657,
+    "months_request_to_agreement": 59.399342885426506
+   },
+   "Onshore wind": {
+    "requests": 9.335040000000001,
+    "left_first": 3.4153599999999993,
+    "left_agreement": 0.07072,
+    "signed": 1.75136,
+    "other": 4.0976,
+    "online": 1.19808,
+    "months_result_to_agreement": 37.08646137238114,
+    "months_request_to_agreement": 59.751719092452646
+   },
+   "Solar": {
+    "requests": 188.05672,
+    "left_first": 91.07943999999999,
+    "left_agreement": 0.59572,
+    "signed": 19.980999999999998,
+    "other": 76.40056,
+    "online": 14.076799999999999,
+    "months_result_to_agreement": 37.09688872051359,
+    "months_request_to_agreement": 59.96326382496697
+   },
+   "Storage": {
+    "requests": 111.30704,
+    "left_first": 60.63616,
+    "left_agreement": 0.0208,
+    "signed": 7.33408,
+    "other": 43.315999999999995,
+    "online": 5.44336,
+    "months_result_to_agreement": 37.0831623064486,
+    "months_request_to_agreement": 59.954072590030236
+   }
+  },
+  "total": {
+   "requests": 339.16732,
+   "left_first": 169.19627999999997,
+   "left_agreement": 0.8071200000000001,
+   "signed": 32.847,
+   "other": 136.31691999999998,
+   "online": 23.816319999999997,
+   "months_result_to_agreement": 37.075469130525356,
+   "months_request_to_agreement": 59.937907486567056
+  }
+ },
+ "sweep X=30 SPP revisions (model central)|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 114.65916000000001,
+   "p5": 109.0351,
+   "p95": 120.5658
+  },
+  "diff_pjm_online": {
+   "mean": 18.210279999999997,
+   "p5": 14.8016,
+   "p95": 21.640899999999995
+  },
+  "diff_GW_new": {
+   "mean": 18.210280000000004,
+   "p5": 14.801600000000054,
+   "p95": 21.640900000000006
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.331880000000002,
+    "left_first": 3.5298,
+    "left_agreement": 0.0,
+    "signed": 3.0946799999999994,
+    "other": 3.7074000000000003,
+    "online": 3.09024,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.834883506237308
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.504,
+    "left_first": 10.927999999999999,
+    "left_agreement": 0.0,
+    "signed": 1.4560000000000002,
+    "other": 7.119999999999999,
+    "online": 1.248,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.801860573268392
+   },
+   "Onshore wind": {
+    "requests": 9.1104,
+    "left_first": 3.8188799999999996,
+    "left_agreement": 0.0,
+    "signed": 1.94688,
+    "other": 3.34464,
+    "online": 1.92608,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.787083248725345
+   },
+   "Solar": {
+    "requests": 184.52692,
+    "left_first": 97.49032,
+    "left_agreement": 0.0,
+    "signed": 19.660880000000002,
+    "other": 67.37571999999999,
+    "online": 19.434039999999996,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.864894478799226
+   },
+   "Storage": {
+    "requests": 109.05648,
+    "left_first": 61.05008,
+    "left_agreement": 0.0,
+    "signed": 8.284640000000001,
+    "other": 39.721759999999996,
+    "online": 8.12448,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.831184800518145
+   }
+  },
+  "total": {
+   "requests": 332.52968,
+   "left_first": 176.81708,
+   "left_agreement": 0.0,
+   "signed": 34.44308,
+   "other": 121.26951999999999,
+   "online": 33.82284,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.84702693037726
+  }
+ },
+ "sweep X=30 PJM TC1 revisions|current process": {
+  "pjm_online": {
+   "mean": 88.00491999999998,
+   "p5": 81.8195,
+   "p95": 93.9273
+  },
+  "diff_pjm_online": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "diff_GW_new": {
+   "mean": 0.0,
+   "p5": 0.0,
+   "p95": 0.0
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.709280000000001,
+    "left_first": 3.2012400000000008,
+    "left_agreement": 0.2664,
+    "signed": 2.43312,
+    "other": 4.808520000000001,
+    "online": 2.25108,
+    "months_result_to_agreement": 37.018537319325226,
+    "months_request_to_agreement": 60.02300853363532
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 20.144000000000002,
+    "left_first": 11.184,
+    "left_agreement": 0.016,
+    "signed": 1.168,
+    "other": 7.775999999999999,
+    "online": 0.72,
+    "months_result_to_agreement": 36.64176311365778,
+    "months_request_to_agreement": 59.380197410152086
+   },
+   "Onshore wind": {
+    "requests": 9.468160000000001,
+    "left_first": 3.5692800000000005,
+    "left_agreement": 0.20800000000000002,
+    "signed": 1.56416,
+    "other": 4.126720000000001,
+    "online": 1.06912,
+    "months_result_to_agreement": 37.167774659773556,
+    "months_request_to_agreement": 59.682055581754774
+   },
+   "Solar": {
+    "requests": 190.21487999999997,
+    "left_first": 95.3682,
+    "left_agreement": 1.46492,
+    "signed": 16.92608,
+    "other": 76.45568,
+    "online": 11.9038,
+    "months_result_to_agreement": 37.09515586896016,
+    "months_request_to_agreement": 59.966229359369414
+   },
+   "Storage": {
+    "requests": 112.58832000000001,
+    "left_first": 62.4312,
+    "left_agreement": 0.06032,
+    "signed": 6.566559999999999,
+    "other": 43.53023999999999,
+    "online": 4.85264,
+    "months_result_to_agreement": 37.11842089584862,
+    "months_request_to_agreement": 59.97054611727039
+   }
+  },
+  "total": {
+   "requests": 343.12464,
+   "left_first": 175.75392,
+   "left_agreement": 2.01564,
+   "signed": 28.657919999999997,
+   "other": 136.69716,
+   "online": 20.79664,
+   "months_result_to_agreement": 37.079466444854106,
+   "months_request_to_agreement": 59.93264416622116
+  }
+ },
+ "sweep X=30 PJM TC1 revisions|binding at first estimate, sign at first result": {
+  "pjm_online": {
+   "mean": 110.20291999999999,
+   "p5": 104.9528,
+   "p95": 115.47779999999999
+  },
+  "diff_pjm_online": {
+   "mean": 22.198,
+   "p5": 18.992799999999995,
+   "p95": 25.486799999999995
+  },
+  "diff_GW_new": {
+   "mean": 22.19800000000002,
+   "p5": 18.992800000000006,
+   "p95": 25.48679999999996
+  },
+  "by_type": {
+   "Gas": {
+    "requests": 10.456199999999999,
+    "left_first": 3.5209200000000003,
+    "left_agreement": 0.0,
+    "signed": 3.1834799999999994,
+    "other": 3.7518000000000002,
+    "online": 3.17904,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.840085515476535
+   },
+   "Geothermal": {
+    "requests": 0.0,
+    "left_first": 0.0,
+    "left_agreement": 0.0,
+    "signed": 0.0,
+    "other": 0.0,
+    "online": 0.0,
+    "months_result_to_agreement": NaN,
+    "months_request_to_agreement": NaN
+   },
+   "Offshore wind": {
+    "requests": 19.680000000000003,
+    "left_first": 11.024,
+    "left_agreement": 0.0,
+    "signed": 1.4720000000000004,
+    "other": 7.184,
+    "online": 1.248,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.810590305871205
+   },
+   "Onshore wind": {
+    "requests": 9.2144,
+    "left_first": 3.83136,
+    "left_agreement": 0.0,
+    "signed": 1.9968000000000001,
+    "other": 3.3862399999999995,
+    "online": 1.9760000000000002,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.82273341664063
+   },
+   "Solar": {
+    "requests": 186.55363999999997,
+    "left_first": 98.20263999999999,
+    "left_agreement": 0.0,
+    "signed": 20.203599999999998,
+    "other": 68.1474,
+    "online": 19.96192,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.861172352427847
+   },
+   "Storage": {
+    "requests": 110.24832,
+    "left_first": 61.709439999999994,
+    "left_agreement": 0.0,
+    "signed": 8.39696,
+    "other": 40.14192,
+    "online": 8.23472,
+    "months_result_to_agreement": 0.0,
+    "months_request_to_agreement": 22.82408436348468
+   }
+  },
+  "total": {
+   "requests": 336.15256,
+   "left_first": 178.28835999999998,
+   "left_agreement": 0.0,
+   "signed": 35.25284,
+   "other": 122.61136,
+   "online": 34.59968,
+   "months_result_to_agreement": 0.0,
+   "months_request_to_agreement": 22.84614469727027
+  }
+ },
+ "_meta": {
+  "n_runs": 100,
+  "sweep_runs": 50,
+  "restudy_months_pjm": 23.9,
+  "extra_months_tc1": 16.9,
+  "tc1_restudy": {
+   "stayed": {
+    "n": 76,
+    "median": -0.5059547159847191,
+    "q10": -1.9944023507144863,
+    "q90": 0.4933149084909313,
+    "share_down": 0.75
+   },
+   "left_after_a_later_posting": {
+    "n": 121,
+    "median": 0.36548113237410984,
+    "q10": -0.5764588395024628,
+    "q90": 1.1927407440789344,
+    "share_down": 0.2727272727272727
+   },
+   "pooled": {
+    "n": 197,
+    "median": 0.12335113408649052,
+    "q10": -1.5249354290212933,
+    "q90": 1.1015185614697993,
+    "share_down": 0.45685279187817257
+   }
+  },
+  "sweep_X": [
+   0,
+   3,
+   6,
+   9,
+   12,
+   17,
+   24,
+   30
+  ],
+  "designs": [
+   "binding at first estimate, sign at first result",
+   "binding at first estimate, sign at current-law date",
+   "binding after revised cost, sign at first result",
+   "binding after revised cost, sign at current-law date"
+  ],
+  "sources": [
+   "SPP revisions (model central)",
+   "PJM TC1 revisions"
+  ],
+  "sweep_gap": {
+   "SPP revisions (model central)": [
+    7.055102202053753,
+    10.05595177697981,
+    13.055516320551,
+    16.05181050816742,
+    19.06301874937302,
+    24.06151006245848,
+    31.077982116099648,
+    37.075469130525356
+   ],
+   "PJM TC1 revisions": [
+    7.043020696584764,
+    10.039082141250448,
+    13.041773148491094,
+    16.042209898802597,
+    19.054735296913364,
+    24.063265124966936,
+    31.080419866714326,
+    37.079466444854106
+   ]
+  },
+  "break_even": {
+   "SPP revisions (model central)": 14.348147597738963,
+   "PJM TC1 revisions": 7.043020696584764
+  }
+ }
+}
