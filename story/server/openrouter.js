@@ -1,11 +1,13 @@
 const { createPrivateKey, sign } = require('node:crypto');
+const { askClaude } = require('./claude.js');
 
 const audience = 'baaja-investigator-openrouter.v1\n';
 const relayUrl = 'https://ie-nyc-data-lab.vercel.app/api/baaja-openrouter';
 let relayKey;
 
 function hostedModelAvailable() {
-  return Boolean(process.env.OPENROUTER_API_KEY?.trim() || process.env.BAAJA_OPENROUTER_RELAY_KEY?.trim());
+  return Boolean(process.env.ANTHROPIC_API_KEY?.trim() || process.env.OPENROUTER_API_KEY?.trim() ||
+    process.env.BAAJA_OPENROUTER_RELAY_KEY?.trim());
 }
 
 function unavailable(message, status=502) {
@@ -13,10 +15,13 @@ function unavailable(message, status=502) {
 }
 
 async function askHostedModel(instruction,context,comparisons=[]) {
+  // Claude when ANTHROPIC_API_KEY is set; otherwise the earlier OpenRouter routes.
   const directKey = process.env.OPENROUTER_API_KEY?.trim();
-  const result = directKey
-    ? await askDirectly(directKey,instruction,context,comparisons)
-    : await askThroughRelay(instruction,context,comparisons);
+  const result = process.env.ANTHROPIC_API_KEY?.trim()
+    ? await askClaude(instruction,context,comparisons)
+    : directKey
+      ? await askDirectly(directKey,instruction,context,comparisons)
+      : await askThroughRelay(instruction,context,comparisons);
   if (typeof result.text !== 'string' || !result.text.trim() || result.text.length > 1800) {
     unavailable('The model returned an unreadable answer.');
   }
