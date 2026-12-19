@@ -20,6 +20,7 @@ Federal review applies only to projects with a federal nexus (data: land, federa
 | Sec.2213 broad reading, storage eligible | +2.8 [+1.9, +3.9] | +3.7 [+2.2, +5.6] | +4.0 [+2.9, +5.2] | -0.08 pts |
 | Sec.2213 literal, storage eligible | +1.0 [+0.5, +1.8] | +3.7 [+2.2, +5.6] | +0.2 [+0.0, +0.4] | -0.16 pts |
 | Sec.2213 low case (agency share 0.3, compliance 0.25) | +0.8 [+0.3, +1.7] | +3.5 [+2.0, +5.3] | +0.1 [-0.1, +0.4] | -0.16 pts |
+| Sec.1105 functional equivalence: half of EA/EIS projects under a state review statute skip NEPA | +1.5 [+0.7, +2.4] | +3.9 [+2.4, +5.6] | +0.2 [-0.1, +0.5] | -0.14 pts |
 
 ## Same comparison if the 2021-25 request mix and tax credits had continued (regime "2021-25")
 

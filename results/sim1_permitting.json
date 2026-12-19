@@ -25683,6 +25683,1678 @@
      }
     }
    }
+  },
+  "Sec.1105 functional equivalence: half of EA/EIS projects under a state review statute skip NEPA": {
+   "by_type": {
+    "Gas": {
+     "completion_rate": {
+      "mean": 0.3721912012906601,
+      "p5": 0.3563612751210841,
+      "p95": 0.39063966185276505
+     },
+     "completion_rate_nexus": {
+      "mean": 0.33015779241439847,
+      "p5": 0.30139967046877825,
+      "p95": 0.3586133945841392
+     },
+     "GW_online": {
+      "mean": 369.3813600000001,
+      "p5": 356.3211,
+      "p95": 381.0519
+     },
+     "projects_online": {
+      "mean": 1663.88,
+      "p5": 1605.05,
+      "p95": 1716.45
+     },
+     "median_months_to_COD": {
+      "mean": 37.34931597257323,
+      "p5": 36.79359077499025,
+      "p95": 37.854932757553634
+     },
+     "decisions_per_year": {
+      "mean": 51.46533333333333,
+      "p5": 49.06,
+      "p95": 53.34666666666667
+     },
+     "EIS_per_year": {
+      "mean": 0.0006666666666666666,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "EA_per_year": {
+      "mean": 29.070000000000004,
+      "p5": 26.996666666666666,
+      "p95": 31.003333333333334
+     },
+     "suits": {
+      "mean": 1.79,
+      "p5": 0.0,
+      "p95": 4.0
+     },
+     "suits_per_year": {
+      "mean": 0.1193333333333333,
+      "p5": 0.0,
+      "p95": 0.26666666666666666
+     },
+     "vacated": {
+      "mean": 0.22,
+      "p5": 0.0,
+      "p95": 1.0
+     },
+     "halted": {
+      "mean": 3.33,
+      "p5": 0.0,
+      "p95": 8.049999999999997
+     },
+     "halted_GW": {
+      "mean": 0.7392599999999999,
+      "p5": 0.0,
+      "p95": 1.7870999999999995
+     },
+     "killed_by_courts_or_halts": {
+      "mean": 0.9,
+      "p5": 0.0,
+      "p95": 3.0
+     },
+     "permitted_share": {
+      "mean": 0.9990037400872351,
+      "p5": 0.9961282801270266,
+      "p95": 1.0
+     },
+     "median_months_to_permit": {
+      "mean": 8.546614620301856,
+      "p5": 8.062928286392033,
+      "p95": 9.077809106668127
+     },
+     "truncated_share": {
+      "mean": 0.023443460692933602,
+      "p5": 0.013883667502088554,
+      "p95": 0.03277620626813336
+     },
+     "harm": {
+      "mean": 4.787209362943062,
+      "p5": 1.8165269411767064,
+      "p95": 8.40635310311865
+     }
+    },
+    "Geothermal": {
+     "completion_rate": {
+      "mean": 0.17412336670248385,
+      "p5": 0.1196379061772208,
+      "p95": 0.22492952783650458
+     },
+     "completion_rate_nexus": {
+      "mean": 0.15519344254138198,
+      "p5": 0.09441031941031941,
+      "p95": 0.2290083410565338
+     },
+     "GW_online": {
+      "mean": 2.914399999999999,
+      "p5": 2.438,
+      "p95": 3.52
+     },
+     "projects_online": {
+      "mean": 72.86,
+      "p5": 60.95,
+      "p95": 88.0
+     },
+     "median_months_to_COD": {
+      "mean": 54.329424468644284,
+      "p5": 48.423900424738754,
+      "p95": 60.83298613037251
+     },
+     "decisions_per_year": {
+      "mean": 6.618000000000002,
+      "p5": 5.596666666666667,
+      "p95": 7.6
+     },
+     "EIS_per_year": {
+      "mean": 0.30133333333333334,
+      "p5": 0.13333333333333333,
+      "p95": 0.5333333333333333
+     },
+     "EA_per_year": {
+      "mean": 1.2493333333333332,
+      "p5": 0.8,
+      "p95": 1.8
+     },
+     "suits": {
+      "mean": 2.57,
+      "p5": 0.0,
+      "p95": 6.0
+     },
+     "suits_per_year": {
+      "mean": 0.17133333333333328,
+      "p5": 0.0,
+      "p95": 0.4
+     },
+     "vacated": {
+      "mean": 0.33,
+      "p5": 0.0,
+      "p95": 1.0
+     },
+     "halted": {
+      "mean": 0.0,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "halted_GW": {
+      "mean": 0.0,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "killed_by_courts_or_halts": {
+      "mean": 0.03,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "permitted_share": {
+      "mean": 0.9997086112606821,
+      "p5": 1.0,
+      "p95": 1.0
+     },
+     "median_months_to_permit": {
+      "mean": 9.43578009308011,
+      "p5": 7.016088821109407,
+      "p95": 12.56113105070543
+     },
+     "truncated_share": {
+      "mean": 0.035368144890141257,
+      "p5": 0.009067398119122256,
+      "p95": 0.0645310633213859
+     },
+     "harm": {
+      "mean": 1.7242937670383185,
+      "p5": 0.0,
+      "p95": 6.175259007081692
+     }
+    },
+    "Offshore wind": {
+     "completion_rate": {
+      "mean": 0.016971611721611723,
+      "p5": 0.0,
+      "p95": 0.16666666666666666
+     },
+     "completion_rate_nexus": {
+      "mean": 0.016971611721611723,
+      "p5": 0.0,
+      "p95": 0.16666666666666666
+     },
+     "GW_online": {
+      "mean": 7.776,
+      "p5": 3.96,
+      "p95": 12.0
+     },
+     "projects_online": {
+      "mean": 9.72,
+      "p5": 4.95,
+      "p95": 15.0
+     },
+     "median_months_to_COD": {
+      "mean": 48.75461717649623,
+      "p5": 42.62330036522145,
+      "p95": 53.17857743459618
+     },
+     "decisions_per_year": {
+      "mean": 0.5806666666666667,
+      "p5": 0.3333333333333333,
+      "p95": 0.9333333333333333
+     },
+     "EIS_per_year": {
+      "mean": 0.08066666666666666,
+      "p5": 0.0,
+      "p95": 0.2
+     },
+     "EA_per_year": {
+      "mean": 0.05333333333333334,
+      "p5": 0.0,
+      "p95": 0.13333333333333333
+     },
+     "suits": {
+      "mean": 0.74,
+      "p5": 0.0,
+      "p95": 2.0
+     },
+     "suits_per_year": {
+      "mean": 0.049333333333333326,
+      "p5": 0.0,
+      "p95": 0.13333333333333333
+     },
+     "vacated": {
+      "mean": 0.05,
+      "p5": 0.0,
+      "p95": 0.04999999999999716
+     },
+     "halted": {
+      "mean": 11.64,
+      "p5": 6.95,
+      "p95": 19.0
+     },
+     "halted_GW": {
+      "mean": 9.312,
+      "p5": 5.56,
+      "p95": 15.2
+     },
+     "killed_by_courts_or_halts": {
+      "mean": 3.39,
+      "p5": 1.0,
+      "p95": 7.0
+     },
+     "permitted_share": {
+      "mean": 0.8962367273249626,
+      "p5": 0.6666666666666666,
+      "p95": 1.0
+     },
+     "median_months_to_permit": {
+      "mean": 9.400231547836972,
+      "p5": 4.326757543204465,
+      "p95": 18.0175670879472
+     },
+     "truncated_share": {
+      "mean": 0.024411435786435787,
+      "p5": 0.0,
+      "p95": 0.16666666666666666
+     },
+     "harm": {
+      "mean": 0.9925141921090979,
+      "p5": 0.0,
+      "p95": 0.0
+     }
+    },
+    "Onshore wind": {
+     "completion_rate": {
+      "mean": 0.1599395844964196,
+      "p5": 0.14044684684684686,
+      "p95": 0.18148525205871233
+     },
+     "completion_rate_nexus": {
+      "mean": 0.11585001777637081,
+      "p5": 0.05440438871473354,
+      "p95": 0.2048444976076555
+     },
+     "GW_online": {
+      "mean": 113.66368,
+      "p5": 107.2552,
+      "p95": 120.016
+     },
+     "projects_online": {
+      "mean": 546.46,
+      "p5": 515.65,
+      "p95": 577.0
+     },
+     "median_months_to_COD": {
+      "mean": 50.55330435156757,
+      "p5": 49.149217237857364,
+      "p95": 52.16279446656839
+     },
+     "decisions_per_year": {
+      "mean": 3.8366666666666664,
+      "p5": 3.066666666666667,
+      "p95": 4.603333333333333
+     },
+     "EIS_per_year": {
+      "mean": 0.894,
+      "p5": 0.53,
+      "p95": 1.2666666666666666
+     },
+     "EA_per_year": {
+      "mean": 0.9433333333333331,
+      "p5": 0.6,
+      "p95": 1.3366666666666664
+     },
+     "suits": {
+      "mean": 5.54,
+      "p5": 1.9500000000000002,
+      "p95": 9.0
+     },
+     "suits_per_year": {
+      "mean": 0.36933333333333335,
+      "p5": 0.13,
+      "p95": 0.6
+     },
+     "vacated": {
+      "mean": 0.38,
+      "p5": 0.0,
+      "p95": 2.0
+     },
+     "halted": {
+      "mean": 3.22,
+      "p5": 1.0,
+      "p95": 7.0
+     },
+     "halted_GW": {
+      "mean": 0.66976,
+      "p5": 0.208,
+      "p95": 1.456
+     },
+     "killed_by_courts_or_halts": {
+      "mean": 1.1,
+      "p5": 0.0,
+      "p95": 3.0
+     },
+     "permitted_share": {
+      "mean": 0.9911160465401497,
+      "p5": 0.966638418079096,
+      "p95": 1.0
+     },
+     "median_months_to_permit": {
+      "mean": 10.845333431643406,
+      "p5": 6.794320164484843,
+      "p95": 16.4445843080946
+     },
+     "truncated_share": {
+      "mean": 0.05811957447308774,
+      "p5": 0.01746031746031746,
+      "p95": 0.10661938534278959
+     },
+     "harm": {
+      "mean": 6.0267084303713325,
+      "p5": 0.0,
+      "p95": 23.037549525671047
+     }
+    },
+    "Solar": {
+     "completion_rate": {
+      "mean": 0.15449130300974873,
+      "p5": 0.14499007759294408,
+      "p95": 0.1628391280357546
+     },
+     "completion_rate_nexus": {
+      "mean": 0.11269423003947543,
+      "p5": 0.09007366335226011,
+      "p95": 0.135581901489118
+     },
+     "GW_online": {
+      "mean": 379.8457,
+      "p5": 369.198,
+      "p95": 390.1065
+     },
+     "projects_online": {
+      "mean": 3583.45,
+      "p5": 3483.0,
+      "p95": 3680.25
+     },
+     "median_months_to_COD": {
+      "mean": 61.139108077752645,
+      "p5": 60.42040839479496,
+      "p95": 61.89441727745484
+     },
+     "decisions_per_year": {
+      "mean": 31.748,
+      "p5": 29.720000000000002,
+      "p95": 34.0
+     },
+     "EIS_per_year": {
+      "mean": 1.2913333333333332,
+      "p5": 0.8633333333333334,
+      "p95": 1.7366666666666666
+     },
+     "EA_per_year": {
+      "mean": 10.641333333333332,
+      "p5": 9.453333333333333,
+      "p95": 12.0
+     },
+     "suits": {
+      "mean": 15.37,
+      "p5": 10.0,
+      "p95": 23.049999999999997
+     },
+     "suits_per_year": {
+      "mean": 1.0246666666666666,
+      "p5": 0.6666666666666666,
+      "p95": 1.5366666666666666
+     },
+     "vacated": {
+      "mean": 1.44,
+      "p5": 0.0,
+      "p95": 3.0
+     },
+     "halted": {
+      "mean": 3.38,
+      "p5": 1.0,
+      "p95": 6.049999999999997
+     },
+     "halted_GW": {
+      "mean": 0.35827999999999993,
+      "p5": 0.106,
+      "p95": 0.6412999999999998
+     },
+     "killed_by_courts_or_halts": {
+      "mean": 1.27,
+      "p5": 0.0,
+      "p95": 3.0
+     },
+     "permitted_share": {
+      "mean": 0.998478714196479,
+      "p5": 0.9955339321357285,
+      "p95": 1.0
+     },
+     "median_months_to_permit": {
+      "mean": 9.271660009525112,
+      "p5": 8.186907594020692,
+      "p95": 10.288838828451883
+     },
+     "truncated_share": {
+      "mean": 0.02161619412710043,
+      "p5": 0.011363523818956127,
+      "p95": 0.03278867883918643
+     },
+     "harm": {
+      "mean": 2.581781415263606,
+      "p5": 0.1748311686750362,
+      "p95": 6.762313888776463
+     }
+    },
+    "Storage": {
+     "completion_rate": {
+      "mean": 0.10125066695384742,
+      "p5": 0.09393490484429065,
+      "p95": 0.10739109813138728
+     },
+     "completion_rate_nexus": {
+      "mean": 0.06893843792341399,
+      "p5": 0.055796990952526174,
+      "p95": 0.08146527537339271
+     },
+     "GW_online": {
+      "mean": 227.91288,
+      "p5": 220.5788,
+      "p95": 235.17000000000002
+     },
+     "projects_online": {
+      "mean": 2191.47,
+      "p5": 2120.95,
+      "p95": 2261.25
+     },
+     "median_months_to_COD": {
+      "mean": 40.92317362512129,
+      "p5": 40.38567008593103,
+      "p95": 41.34964523038459
+     },
+     "decisions_per_year": {
+      "mean": 55.95733333333334,
+      "p5": 52.730000000000004,
+      "p95": 59.20666666666667
+     },
+     "EIS_per_year": {
+      "mean": 0.0,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "EA_per_year": {
+      "mean": 22.158,
+      "p5": 20.259999999999998,
+      "p95": 24.47
+     },
+     "suits": {
+      "mean": 15.56,
+      "p5": 10.0,
+      "p95": 22.0
+     },
+     "suits_per_year": {
+      "mean": 1.0373333333333332,
+      "p5": 0.6666666666666666,
+      "p95": 1.4666666666666666
+     },
+     "vacated": {
+      "mean": 1.2,
+      "p5": 0.0,
+      "p95": 3.0
+     },
+     "halted": {
+      "mean": 0.0,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "halted_GW": {
+      "mean": 0.0,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "killed_by_courts_or_halts": {
+      "mean": 0.24,
+      "p5": 0.0,
+      "p95": 1.0
+     },
+     "permitted_share": {
+      "mean": 0.999715928062924,
+      "p5": 0.998752489054442,
+      "p95": 1.0
+     },
+     "median_months_to_permit": {
+      "mean": 6.429744753178987,
+      "p5": 5.840594698795728,
+      "p95": 7.027956579565512
+     },
+     "truncated_share": {
+      "mean": 0.0015952818001833597,
+      "p5": 0.0,
+      "p95": 0.0036162166915838538
+     },
+     "harm": {
+      "mean": 0.04746615697134406,
+      "p5": 0.0,
+      "p95": 0.2015349210398584
+     }
+    },
+    "Transmission": {
+     "completion_rate": {
+      "mean": 0.9985797120117277,
+      "p5": 0.9913755622188906,
+      "p95": 1.0
+     },
+     "completion_rate_nexus": {
+      "mean": 0.9976413936769079,
+      "p5": 0.9856932773109244,
+      "p95": 1.0
+     },
+     "GW_online": {
+      "mean": 0.0,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "projects_online": {
+      "mean": 269.72,
+      "p5": 242.8,
+      "p95": 297.1
+     },
+     "median_months_to_COD": {
+      "mean": 40.026885086062634,
+      "p5": 39.36658929194731,
+      "p95": 40.85216604731167
+     },
+     "decisions_per_year": {
+      "mean": 13.20133333333333,
+      "p5": 11.793333333333335,
+      "p95": 14.816666666666666
+     },
+     "EIS_per_year": {
+      "mean": 3.1253333333333337,
+      "p5": 2.533333333333333,
+      "p95": 3.8666666666666667
+     },
+     "EA_per_year": {
+      "mean": 3.4233333333333333,
+      "p5": 2.8,
+      "p95": 4.069999999999999
+     },
+     "suits": {
+      "mean": 16.17,
+      "p5": 10.95,
+      "p95": 23.0
+     },
+     "suits_per_year": {
+      "mean": 1.078,
+      "p5": 0.73,
+      "p95": 1.5333333333333334
+     },
+     "vacated": {
+      "mean": 2.53,
+      "p5": 0.0,
+      "p95": 6.0
+     },
+     "halted": {
+      "mean": 1.74,
+      "p5": 0.0,
+      "p95": 4.0
+     },
+     "halted_GW": {
+      "mean": 0.0,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "killed_by_courts_or_halts": {
+      "mean": 0.39,
+      "p5": 0.0,
+      "p95": 2.0
+     },
+     "permitted_share": {
+      "mean": 0.9980097368061209,
+      "p5": 0.9898804801946164,
+      "p95": 1.0
+     },
+     "median_months_to_permit": {
+      "mean": 7.394662154081101,
+      "p5": 6.087281055419987,
+      "p95": 9.07959190923584
+     },
+     "truncated_share": {
+      "mean": 0.06844266497487216,
+      "p5": 0.0393431855500821,
+      "p95": 0.09744215134459037
+     },
+     "harm": {
+      "mean": 108.04032454593931,
+      "p5": 37.48682677792545,
+      "p95": 200.5386212007185
+     }
+    },
+    "Hydro relicense": {
+     "completion_rate": {
+      "mean": 0.9995901411203237,
+      "p5": 0.9937087015365019,
+      "p95": 1.0
+     },
+     "completion_rate_nexus": {
+      "mean": 0.9995901411203237,
+      "p5": 0.9937087015365019,
+      "p95": 1.0
+     },
+     "GW_online": {
+      "mean": 16.379,
+      "p5": 14.98,
+      "p95": 17.802500000000002
+     },
+     "projects_online": {
+      "mean": 327.58,
+      "p5": 299.6,
+      "p95": 356.05
+     },
+     "median_months_to_COD": {
+      "mean": 47.65746002312198,
+      "p5": 45.90289866685709,
+      "p95": 49.091204460150585
+     },
+     "decisions_per_year": {
+      "mean": 21.850666666666665,
+      "p5": 19.973333333333333,
+      "p95": 23.8
+     },
+     "EIS_per_year": {
+      "mean": 1.2966666666666666,
+      "p5": 0.8,
+      "p95": 1.8666666666666667
+     },
+     "EA_per_year": {
+      "mean": 9.539999999999997,
+      "p5": 8.2,
+      "p95": 11.2
+     },
+     "suits": {
+      "mean": 4.01,
+      "p5": 1.0,
+      "p95": 8.0
+     },
+     "suits_per_year": {
+      "mean": 0.26733333333333337,
+      "p5": 0.06666666666666667,
+      "p95": 0.5333333333333333
+     },
+     "vacated": {
+      "mean": 0.48,
+      "p5": 0.0,
+      "p95": 2.0
+     },
+     "halted": {
+      "mean": 0.0,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "halted_GW": {
+      "mean": 0.0,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "killed_by_courts_or_halts": {
+      "mean": 0.12,
+      "p5": 0.0,
+      "p95": 1.0
+     },
+     "permitted_share": {
+      "mean": 0.999633774373794,
+      "p5": 0.9968822705942664,
+      "p95": 1.0
+     },
+     "median_months_to_permit": {
+      "mean": 47.65874224920915,
+      "p5": 45.90289866685709,
+      "p95": 49.091204460150585
+     },
+     "truncated_share": {
+      "mean": 0.07885300788962234,
+      "p5": 0.05575727444002512,
+      "p95": 0.10385709105483137
+     },
+     "harm": {
+      "mean": 6.035693029179,
+      "p5": 2.6948249565275857,
+      "p95": 12.713030839413463
+     }
+    }
+   },
+   "totals": {
+    "GW_total": {
+     "mean": 1117.87302,
+     "p5": 1097.1745,
+     "p95": 1137.2706
+    },
+    "GW_new": {
+     "mean": 1101.4940199999999,
+     "p5": 1079.6779000000001,
+     "p95": 1121.161
+    },
+    "harm_total": {
+     "mean": 130.23599089981505,
+     "p5": 54.17503444303605,
+     "p95": 229.65361250048088
+    },
+    "suits_total": {
+     "mean": 61.75,
+     "p5": 46.9,
+     "p95": 77.0
+    },
+    "EIS_per_year_total": {
+     "mean": 6.99,
+     "p5": 6.0,
+     "p95": 8.07
+    },
+    "halted_GW_total": {
+     "mean": 11.0793,
+     "p5": 6.747199999999999,
+     "p95": 16.701999999999998
+    },
+    "GW Renewable (new)": {
+     "mean": 504.19978000000003,
+     "p5": 491.4171,
+     "p95": 518.0913
+    },
+    "TWh Renewable (new)": {
+     "mean": 1184.4147519071998,
+     "p5": 1150.512744816,
+     "p95": 1215.412632288
+    },
+    "GW Renewable (retained hydro)": {
+     "mean": 16.379,
+     "p5": 14.98,
+     "p95": 17.802500000000002
+    },
+    "TWh Renewable (retained hydro)": {
+     "mean": 51.68819304000001,
+     "p5": 47.2732848,
+     "p95": 56.180417399999996
+    },
+    "GW Fossil (gas)": {
+     "mean": 369.3813600000001,
+     "p5": 356.3211,
+     "p95": 381.0519
+    },
+    "TWh Fossil (gas)": {
+     "mean": 1813.2783209856,
+     "p5": 1749.1660270560003,
+     "p95": 1870.568535024
+    },
+    "GW Storage": {
+     "mean": 227.91288,
+     "p5": 220.5788,
+     "p95": 235.17000000000002
+    },
+    "TWh Storage": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "renewable share of new TWh": {
+     "mean": 0.39515011291232305,
+     "p5": 0.38529936608180737,
+     "p95": 0.4064639359479805
+    },
+    "median_months_to_COD | Renewable (new)": {
+     "mean": 59.79108324073124,
+     "p5": 59.14634982544244,
+     "p95": 60.38248739348894
+    },
+    "median_months_to_permit | Renewable (new)": {
+     "mean": 9.355929634863333,
+     "p5": 8.502409915359692,
+     "p95": 10.42872524973798
+    },
+    "permitted_share | Renewable (new)": {
+     "mean": 0.9967166375921032,
+     "p5": 0.9910465896563294,
+     "p95": 1.0
+    },
+    "sued_share_of_decided | Renewable (new)": {
+     "mean": 0.03775437350404643,
+     "p5": 0.02482902389461145,
+     "p95": 0.05171518489378442
+    },
+    "decisions | Renewable (new)": {
+     "mean": 641.75,
+     "p5": 604.9,
+     "p95": 680.1
+    },
+    "suits | Renewable (new)": {
+     "mean": 24.22,
+     "p5": 15.95,
+     "p95": 33.0
+    },
+    "suits: National NGO | Renewable (new)": {
+     "mean": 1.0,
+     "p5": 0.0,
+     "p95": 3.0
+    },
+    "challenger wins: National NGO | Renewable (new)": {
+     "mean": 0.2,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "suits: Local group / residents | Renewable (new)": {
+     "mean": 17.19,
+     "p5": 10.0,
+     "p95": 24.0
+    },
+    "challenger wins: Local group / residents | Renewable (new)": {
+     "mean": 2.86,
+     "p5": 1.0,
+     "p95": 5.049999999999997
+    },
+    "suits: Tribe | Renewable (new)": {
+     "mean": 2.83,
+     "p5": 0.0,
+     "p95": 6.0
+    },
+    "challenger wins: Tribe | Renewable (new)": {
+     "mean": 0.5,
+     "p5": 0.0,
+     "p95": 2.0
+    },
+    "suits: State / local government | Renewable (new)": {
+     "mean": 0.57,
+     "p5": 0.0,
+     "p95": 2.0
+    },
+    "challenger wins: State / local government | Renewable (new)": {
+     "mean": 0.12,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "suits: Business | Renewable (new)": {
+     "mean": 2.63,
+     "p5": 0.0,
+     "p95": 6.0
+    },
+    "challenger wins: Business | Renewable (new)": {
+     "mean": 0.3,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "median_months_to_COD | Renewable (retained hydro)": {
+     "mean": 47.65746002312198,
+     "p5": 45.90289866685709,
+     "p95": 49.091204460150585
+    },
+    "median_months_to_permit | Renewable (retained hydro)": {
+     "mean": 47.65874224920915,
+     "p5": 45.90289866685709,
+     "p95": 49.091204460150585
+    },
+    "permitted_share | Renewable (retained hydro)": {
+     "mean": 0.999633774373794,
+     "p5": 0.9968822705942664,
+     "p95": 1.0
+    },
+    "sued_share_of_decided | Renewable (retained hydro)": {
+     "mean": 0.012312089744230491,
+     "p5": 0.0029585798816568047,
+     "p95": 0.024020313802774196
+    },
+    "decisions | Renewable (retained hydro)": {
+     "mean": 327.76,
+     "p5": 299.6,
+     "p95": 357.0
+    },
+    "suits | Renewable (retained hydro)": {
+     "mean": 4.01,
+     "p5": 1.0,
+     "p95": 8.0
+    },
+    "suits: National NGO | Renewable (retained hydro)": {
+     "mean": 1.98,
+     "p5": 0.0,
+     "p95": 5.0
+    },
+    "challenger wins: National NGO | Renewable (retained hydro)": {
+     "mean": 0.58,
+     "p5": 0.0,
+     "p95": 2.0
+    },
+    "suits: Local group / residents | Renewable (retained hydro)": {
+     "mean": 1.5,
+     "p5": 0.0,
+     "p95": 4.049999999999997
+    },
+    "challenger wins: Local group / residents | Renewable (retained hydro)": {
+     "mean": 0.44,
+     "p5": 0.0,
+     "p95": 2.0
+    },
+    "suits: Tribe | Renewable (retained hydro)": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "challenger wins: Tribe | Renewable (retained hydro)": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: State / local government | Renewable (retained hydro)": {
+     "mean": 0.53,
+     "p5": 0.0,
+     "p95": 2.0
+    },
+    "challenger wins: State / local government | Renewable (retained hydro)": {
+     "mean": 0.13,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "suits: Business | Renewable (retained hydro)": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "challenger wins: Business | Renewable (retained hydro)": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "median_months_to_COD | Fossil (gas)": {
+     "mean": 37.34931597257323,
+     "p5": 36.79359077499025,
+     "p95": 37.854932757553634
+    },
+    "median_months_to_permit | Fossil (gas)": {
+     "mean": 8.546614620301856,
+     "p5": 8.062928286392033,
+     "p95": 9.077809106668127
+    },
+    "permitted_share | Fossil (gas)": {
+     "mean": 0.9990037400872351,
+     "p5": 0.9961282801270266,
+     "p95": 1.0
+    },
+    "sued_share_of_decided | Fossil (gas)": {
+     "mean": 0.0023113230007782253,
+     "p5": 0.0,
+     "p95": 0.004863539654202636
+    },
+    "decisions | Fossil (gas)": {
+     "mean": 771.98,
+     "p5": 735.9,
+     "p95": 800.2
+    },
+    "suits | Fossil (gas)": {
+     "mean": 1.79,
+     "p5": 0.0,
+     "p95": 4.0
+    },
+    "suits: National NGO | Fossil (gas)": {
+     "mean": 0.5,
+     "p5": 0.0,
+     "p95": 2.0
+    },
+    "challenger wins: National NGO | Fossil (gas)": {
+     "mean": 0.12,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "suits: Local group / residents | Fossil (gas)": {
+     "mean": 0.64,
+     "p5": 0.0,
+     "p95": 2.0
+    },
+    "challenger wins: Local group / residents | Fossil (gas)": {
+     "mean": 0.13,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "suits: Tribe | Fossil (gas)": {
+     "mean": 0.33,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "challenger wins: Tribe | Fossil (gas)": {
+     "mean": 0.03,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: State / local government | Fossil (gas)": {
+     "mean": 0.13,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "challenger wins: State / local government | Fossil (gas)": {
+     "mean": 0.05,
+     "p5": 0.0,
+     "p95": 0.04999999999999716
+    },
+    "suits: Business | Fossil (gas)": {
+     "mean": 0.19,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "challenger wins: Business | Fossil (gas)": {
+     "mean": 0.03,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "median_months_to_COD | Storage": {
+     "mean": 40.92317362512129,
+     "p5": 40.38567008593103,
+     "p95": 41.34964523038459
+    },
+    "median_months_to_permit | Storage": {
+     "mean": 6.429744753178987,
+     "p5": 5.840594698795728,
+     "p95": 7.027956579565512
+    },
+    "permitted_share | Storage": {
+     "mean": 0.999715928062924,
+     "p5": 0.998752489054442,
+     "p95": 1.0
+    },
+    "sued_share_of_decided | Storage": {
+     "mean": 0.018541713872593794,
+     "p5": 0.01230425218767333,
+     "p95": 0.025940714254182668
+    },
+    "decisions | Storage": {
+     "mean": 839.36,
+     "p5": 790.95,
+     "p95": 888.1
+    },
+    "suits | Storage": {
+     "mean": 15.56,
+     "p5": 10.0,
+     "p95": 22.0
+    },
+    "suits: National NGO | Storage": {
+     "mean": 0.68,
+     "p5": 0.0,
+     "p95": 2.0
+    },
+    "challenger wins: National NGO | Storage": {
+     "mean": 0.13,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "suits: Local group / residents | Storage": {
+     "mean": 11.1,
+     "p5": 6.95,
+     "p95": 17.049999999999997
+    },
+    "challenger wins: Local group / residents | Storage": {
+     "mean": 1.55,
+     "p5": 0.0,
+     "p95": 4.0
+    },
+    "suits: Tribe | Storage": {
+     "mean": 1.68,
+     "p5": 0.0,
+     "p95": 5.0
+    },
+    "challenger wins: Tribe | Storage": {
+     "mean": 0.17,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "suits: State / local government | Storage": {
+     "mean": 0.39,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "challenger wins: State / local government | Storage": {
+     "mean": 0.07,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "suits: Business | Storage": {
+     "mean": 1.71,
+     "p5": 0.0,
+     "p95": 4.0
+    },
+    "challenger wins: Business | Storage": {
+     "mean": 0.22,
+     "p5": 0.0,
+     "p95": 1.0
+    }
+   },
+   "diff_vs_baseline": {
+    "GW_total": {
+     "mean": 6.217639999999983,
+     "p5": 4.490999999999917,
+     "p95": 8.080999999999971
+    },
+    "GW_new": {
+     "mean": 5.516639999999998,
+     "p5": 3.882800000000009,
+     "p95": 7.338899999999967
+    },
+    "harm_total": {
+     "mean": 104.29688349583523,
+     "p5": 45.82806958285001,
+     "p95": 185.25635876831265
+    },
+    "suits_total": {
+     "mean": -5.12,
+     "p5": -12.0,
+     "p95": 0.0
+    },
+    "EIS_per_year_total": {
+     "mean": -0.07666666666666666,
+     "p5": -0.5333333333333332,
+     "p95": 0.40333333333333343
+    },
+    "halted_GW_total": {
+     "mean": 0.8033399999999997,
+     "p5": 0.0,
+     "p95": 2.4000000000000012
+    },
+    "GW Renewable (new)": {
+     "mean": 1.4657399999999923,
+     "p5": 0.7128999999999991,
+     "p95": 2.3864999999999155
+    },
+    "TWh Renewable (new)": {
+     "mean": 5.276444745599999,
+     "p5": 2.5097408639998777,
+     "p95": 8.629180271999994
+    },
+    "GW Renewable (retained hydro)": {
+     "mean": 0.7010000000000001,
+     "p5": 0.44749999999999934,
+     "p95": 1.0025
+    },
+    "TWh Renewable (retained hydro)": {
+     "mean": 2.2121877600000004,
+     "p5": 1.4122026000000039,
+     "p95": 3.1636493999999935
+    },
+    "GW Fossil (gas)": {
+     "mean": 3.860579999999999,
+     "p5": 2.4420000000000073,
+     "p95": 5.5611000000000095
+    },
+    "TWh Fossil (gas)": {
+     "mean": 18.951432796799995,
+     "p5": 11.987680319999981,
+     "p95": 27.299217456000108
+    },
+    "GW Storage": {
+     "mean": 0.19031999999999927,
+     "p5": -0.10399999999998641,
+     "p95": 0.5200000000000102
+    },
+    "TWh Storage": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "renewable share of new TWh": {
+     "mean": -0.0014450098206031075,
+     "p5": -0.0027252954806990305,
+     "p95": -0.0003688906153822391
+    },
+    "median_months_to_COD | Renewable (new)": {
+     "mean": -0.036915494421559246,
+     "p5": -0.15037385882168017,
+     "p95": 0.0321036288596602
+    },
+    "median_months_to_permit | Renewable (new)": {
+     "mean": -0.6928721685182253,
+     "p5": -1.3019158007702498,
+     "p95": -0.13854816713469634
+    },
+    "permitted_share | Renewable (new)": {
+     "mean": -0.00029293921613679497,
+     "p5": -0.002477642527408175,
+     "p95": 0.0010419828689401667
+    },
+    "sued_share_of_decided | Renewable (new)": {
+     "mean": -0.008274204919626445,
+     "p5": -0.015479562395772577,
+     "p95": -0.002305896718541662
+    },
+    "decisions | Renewable (new)": {
+     "mean": 73.91,
+     "p5": 60.95,
+     "p95": 87.0
+    },
+    "suits | Renewable (new)": {
+     "mean": -1.91,
+     "p5": -6.0,
+     "p95": 2.0
+    },
+    "suits: National NGO | Renewable (new)": {
+     "mean": -0.11,
+     "p5": -1.0,
+     "p95": 1.0
+    },
+    "challenger wins: National NGO | Renewable (new)": {
+     "mean": 0.02,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: Local group / residents | Renewable (new)": {
+     "mean": -1.35,
+     "p5": -4.0,
+     "p95": 2.0
+    },
+    "challenger wins: Local group / residents | Renewable (new)": {
+     "mean": -0.02,
+     "p5": -2.0,
+     "p95": 2.0
+    },
+    "suits: Tribe | Renewable (new)": {
+     "mean": -0.25,
+     "p5": -2.0,
+     "p95": 1.0
+    },
+    "challenger wins: Tribe | Renewable (new)": {
+     "mean": -0.01,
+     "p5": -1.0,
+     "p95": 1.0
+    },
+    "suits: State / local government | Renewable (new)": {
+     "mean": -0.05,
+     "p5": -1.0,
+     "p95": 0.0
+    },
+    "challenger wins: State / local government | Renewable (new)": {
+     "mean": 0.01,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: Business | Renewable (new)": {
+     "mean": -0.15,
+     "p5": -1.0,
+     "p95": 1.0
+    },
+    "challenger wins: Business | Renewable (new)": {
+     "mean": 0.05,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "median_months_to_COD | Renewable (retained hydro)": {
+     "mean": -4.725826429793523,
+     "p5": -5.240835409670184,
+     "p95": -4.1938295163674875
+    },
+    "median_months_to_permit | Renewable (retained hydro)": {
+     "mean": -4.709668037427787,
+     "p5": -5.240835409670184,
+     "p95": -4.14577487529457
+    },
+    "permitted_share | Renewable (retained hydro)": {
+     "mean": -7.877897424660274e-05,
+     "p5": 0.0,
+     "p95": 0.0001508198686040407
+    },
+    "sued_share_of_decided | Renewable (retained hydro)": {
+     "mean": -3.4675468245758514e-06,
+     "p5": -0.0033371513440354677,
+     "p95": 0.002773318092467028
+    },
+    "decisions | Renewable (retained hydro)": {
+     "mean": 14.05,
+     "p5": 8.95,
+     "p95": 19.099999999999994
+    },
+    "suits | Renewable (retained hydro)": {
+     "mean": 0.16,
+     "p5": -1.0,
+     "p95": 1.0
+    },
+    "suits: National NGO | Renewable (retained hydro)": {
+     "mean": 0.11,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "challenger wins: National NGO | Renewable (retained hydro)": {
+     "mean": 0.08,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "suits: Local group / residents | Renewable (retained hydro)": {
+     "mean": 0.07,
+     "p5": 0.0,
+     "p95": 1.0
+    },
+    "challenger wins: Local group / residents | Renewable (retained hydro)": {
+     "mean": 0.03,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: Tribe | Renewable (retained hydro)": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "challenger wins: Tribe | Renewable (retained hydro)": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: State / local government | Renewable (retained hydro)": {
+     "mean": -0.02,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "challenger wins: State / local government | Renewable (retained hydro)": {
+     "mean": 0.01,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: Business | Renewable (retained hydro)": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "challenger wins: Business | Renewable (retained hydro)": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "median_months_to_COD | Fossil (gas)": {
+     "mean": -0.1858988725441533,
+     "p5": -0.3776112177943517,
+     "p95": -0.0414832650948249
+    },
+    "median_months_to_permit | Fossil (gas)": {
+     "mean": -1.1160919843955714,
+     "p5": -1.5376229977942328,
+     "p95": -0.7133982506637668
+    },
+    "permitted_share | Fossil (gas)": {
+     "mean": 5.7422996168049464e-05,
+     "p5": 0.0,
+     "p95": 0.000274001024406689
+    },
+    "sued_share_of_decided | Fossil (gas)": {
+     "mean": -0.0010974349497462677,
+     "p5": -0.0030608613749494805,
+     "p95": 0.0
+    },
+    "decisions | Fossil (gas)": {
+     "mean": 60.65,
+     "p5": 46.95,
+     "p95": 77.0
+    },
+    "suits | Fossil (gas)": {
+     "mean": -0.64,
+     "p5": -2.0,
+     "p95": 0.0
+    },
+    "suits: National NGO | Fossil (gas)": {
+     "mean": -0.13,
+     "p5": -1.0,
+     "p95": 0.0
+    },
+    "challenger wins: National NGO | Fossil (gas)": {
+     "mean": -0.04,
+     "p5": -0.04999999999999982,
+     "p95": 0.0
+    },
+    "suits: Local group / residents | Fossil (gas)": {
+     "mean": -0.23,
+     "p5": -1.0,
+     "p95": 0.0
+    },
+    "challenger wins: Local group / residents | Fossil (gas)": {
+     "mean": -0.01,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: Tribe | Fossil (gas)": {
+     "mean": -0.08,
+     "p5": -1.0,
+     "p95": 0.0
+    },
+    "challenger wins: Tribe | Fossil (gas)": {
+     "mean": -0.02,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: State / local government | Fossil (gas)": {
+     "mean": -0.06,
+     "p5": -1.0,
+     "p95": 0.0
+    },
+    "challenger wins: State / local government | Fossil (gas)": {
+     "mean": -0.03,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: Business | Fossil (gas)": {
+     "mean": -0.14,
+     "p5": -1.0,
+     "p95": 0.0
+    },
+    "challenger wins: Business | Fossil (gas)": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "median_months_to_COD | Storage": {
+     "mean": -0.0005598560007379661,
+     "p5": -0.032165520080525666,
+     "p95": 0.03452678780770845
+    },
+    "median_months_to_permit | Storage": {
+     "mean": -0.21903487547597714,
+     "p5": -0.50891196123206,
+     "p95": 0.03262509811817596
+    },
+    "permitted_share | Storage": {
+     "mean": 4.259408427831568e-05,
+     "p5": 0.0,
+     "p95": 4.516026782768189e-05
+    },
+    "sued_share_of_decided | Storage": {
+     "mean": -0.0027829086896355537,
+     "p5": -0.006220750081403553,
+     "p95": -0.0003017938150975826
+    },
+    "decisions | Storage": {
+     "mean": 17.09,
+     "p5": 9.0,
+     "p95": 25.049999999999997
+    },
+    "suits | Storage": {
+     "mean": -1.97,
+     "p5": -5.0,
+     "p95": 0.0
+    },
+    "suits: National NGO | Storage": {
+     "mean": -0.06,
+     "p5": -1.0,
+     "p95": 0.0
+    },
+    "challenger wins: National NGO | Storage": {
+     "mean": 0.0,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: Local group / residents | Storage": {
+     "mean": -1.43,
+     "p5": -3.05,
+     "p95": 0.0
+    },
+    "challenger wins: Local group / residents | Storage": {
+     "mean": -0.21,
+     "p5": -1.0,
+     "p95": 0.0
+    },
+    "suits: Tribe | Storage": {
+     "mean": -0.28,
+     "p5": -1.0,
+     "p95": 0.0
+    },
+    "challenger wins: Tribe | Storage": {
+     "mean": -0.05,
+     "p5": -1.0,
+     "p95": 0.0
+    },
+    "suits: State / local government | Storage": {
+     "mean": -0.01,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "challenger wins: State / local government | Storage": {
+     "mean": -0.01,
+     "p5": 0.0,
+     "p95": 0.0
+    },
+    "suits: Business | Storage": {
+     "mean": -0.19,
+     "p5": -1.0,
+     "p95": 1.0
+    },
+    "challenger wins: Business | Storage": {
+     "mean": 0.01,
+     "p5": 0.0,
+     "p95": 0.0
+    }
+   },
+   "diff_by_type": {
+    "Gas": {
+     "GW_online": {
+      "mean": 3.860579999999999,
+      "p5": 2.4420000000000073,
+      "p95": 5.5611000000000095
+     },
+     "suits": {
+      "mean": -0.64,
+      "p5": -2.0,
+      "p95": 0.0
+     },
+     "median_months_to_permit": {
+      "mean": -1.1160919843955714,
+      "p5": -1.5376229977942328,
+      "p95": -0.7133982506637668
+     }
+    },
+    "Geothermal": {
+     "GW_online": {
+      "mean": 0.4008,
+      "p5": 0.19799999999999976,
+      "p95": 0.602
+     },
+     "suits": {
+      "mean": -1.81,
+      "p5": -4.0,
+      "p95": 0.0
+     },
+     "median_months_to_permit": {
+      "mean": -3.485464972044255,
+      "p5": -8.61678342122725,
+      "p95": 0.04617248360614865
+     }
+    },
+    "Offshore wind": {
+     "GW_online": {
+      "mean": 0.184,
+      "p5": 0.0,
+      "p95": 0.8000000000000007
+     },
+     "suits": {
+      "mean": -0.25,
+      "p5": -2.0,
+      "p95": 0.04999999999999716
+     },
+     "median_months_to_permit": {
+      "mean": -2.582496926501455,
+      "p5": -9.79534318857506,
+      "p95": 1.7046182587444987
+     }
+    },
+    "Onshore wind": {
+     "GW_online": {
+      "mean": 0.3265600000000008,
+      "p5": 0.0,
+      "p95": 0.8320000000000078
+     },
+     "suits": {
+      "mean": 0.29,
+      "p5": -1.0499999999999998,
+      "p95": 2.0
+     },
+     "median_months_to_permit": {
+      "mean": -0.6884839250264635,
+      "p5": -3.4509587537513022,
+      "p95": 1.453692184191234
+     }
+    },
+    "Solar": {
+     "GW_online": {
+      "mean": 0.5543799999999999,
+      "p5": 0.21199999999998909,
+      "p95": 1.0600000000000023
+     },
+     "suits": {
+      "mean": -0.14,
+      "p5": -3.0,
+      "p95": 2.0
+     },
+     "median_months_to_permit": {
+      "mean": -0.4099414754633514,
+      "p5": -0.9551110445180763,
+      "p95": 0.0
+     }
+    },
+    "Storage": {
+     "GW_online": {
+      "mean": 0.19031999999999927,
+      "p5": -0.10399999999998641,
+      "p95": 0.5200000000000102
+     },
+     "suits": {
+      "mean": -1.97,
+      "p5": -5.0,
+      "p95": 0.0
+     },
+     "median_months_to_permit": {
+      "mean": -0.21903487547597714,
+      "p5": -0.50891196123206,
+      "p95": 0.03262509811817596
+     }
+    },
+    "Transmission": {
+     "GW_online": {
+      "mean": 0.0,
+      "p5": 0.0,
+      "p95": 0.0
+     },
+     "suits": {
+      "mean": -0.76,
+      "p5": -3.0,
+      "p95": 2.0
+     },
+     "median_months_to_permit": {
+      "mean": -0.8143915484680199,
+      "p5": -1.5930639422687918,
+      "p95": -0.16168802748884079
+     }
+    },
+    "Hydro relicense": {
+     "GW_online": {
+      "mean": 0.7010000000000001,
+      "p5": 0.44749999999999934,
+      "p95": 1.0025
+     },
+     "suits": {
+      "mean": 0.16,
+      "p5": -1.0,
+      "p95": 1.0
+     },
+     "median_months_to_permit": {
+      "mean": -4.709668037427787,
+      "p5": -5.240835409670184,
+      "p95": -4.14577487529457
+     }
+    }
+   }
   }
  },
  "sweep": {

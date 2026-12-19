@@ -4537,7 +4537,7 @@
  },
  "sweep": {
   "halt_mult_1401": {
-   "note": "Sec.1401 before construction: residual halt rate relative to current law [split by stage in the Dec 2026 review: was one multiplier, 0.1/0.35/1.0; earlier lowered from 0.5 (R1): 1401 blocks stop-work orders on fully permitted projects and (E) voids new actions against the five enjoined offshore projects; revocations may use exception (F) and agency-requested remands exception (A)]. The enacted text adds exception (F), action 'taken pursuant to any applicable law or regulation', which could cover stop-work orders like 2025's (issued under existing regulations); high = the exception swallows the rule, low = courts read it narrowly",
+   "note": "Sec.1401 before construction: residual halt rate (monthly hazard, not yearly probability) relative to current law [split by stage in the Dec 2026 review: was one multiplier, 0.1/0.35/1.0; earlier lowered from 0.5 (R1): 1401 blocks stop-work orders on fully permitted projects and (E) voids new actions against the five enjoined offshore projects; revocations may use exception (F) and agency-requested remands exception (A)]. The enacted text adds exception (F), action 'taken pursuant to any applicable law or regulation', which could cover stop-work orders like 2025's (issued under existing regulations); high = the exception swallows the rule, low = courts read it narrowly",
    "current_law_assumption": false,
    "low": {
     "value": 0.3,
@@ -12626,6 +12626,42 @@
    "median_age": 7.0,
    "mw_weighted_mean_age": 4.7219135056777,
    "retired_since_2015_GW": 0.3989
+  }
+ },
+ "faa_reading": {
+  "central": {
+   "Renewable (new)": {
+    "mean": 3.201359999999998,
+    "p5": 2.0409000000000477,
+    "p95": 4.762699999999936
+   },
+   "Fossil (gas)": {
+    "mean": 3.7717799999999992,
+    "p5": 2.4309000000000083,
+    "p95": 5.5611000000000095
+   },
+   "Storage": {
+    "mean": 0.3307200000000003,
+    "p5": 0.0,
+    "p95": 0.6240000000000236
+   }
+  },
+  "not_necessary": {
+   "Renewable (new)": {
+    "mean": 1.6351200000000023,
+    "p5": 0.7570999999999799,
+    "p95": 3.0766000000000133
+   },
+   "Fossil (gas)": {
+    "mean": 3.7717799999999992,
+    "p5": 2.4309000000000083,
+    "p95": 5.5611000000000095
+   },
+   "Storage": {
+    "mean": 0.3307200000000003,
+    "p5": 0.0,
+    "p95": 0.6240000000000236
+   }
   }
  }
 }

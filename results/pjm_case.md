@@ -6,43 +6,43 @@ Mean [5th, 95th percentile] across 100 paired runs. Each design applies in PJM o
 
 | design | cohort requests, GW | leave at first result | leave at agreement stage | sign | months first result to agreement | PJM GW online Nov 2041 | vs current process |
 |---|---|---|---|---|---|---|---|
-| current process | 334.8 | 167.6 | 0.8 | 36.5 | 24.0 | 108.2 |  |
-| binding at first estimate, sign at first result | 329.7 | 176.4 | 0.0 | 33.9 | 0.0 | 116.0 | +7.8 [+4.7, +11.1] |
-| binding at first estimate, sign at current-law date | 335.1 | 178.4 | 0.0 | 28.7 | 24.0 | 101.2 | -7.0 [-8.4, -5.6] |
-| binding after revised cost, sign at first result | 327.4 | 163.8 | 0.0 | 45.1 | 0.0 | 128.9 | +20.8 [+18.6, +24.0] |
-| binding after revised cost, sign at current-law date | 334.6 | 165.6 | 0.0 | 38.9 | 24.0 | 110.3 | +2.2 [+1.4, +3.0] |
+| current process | 168.1 | 77.6 | 0.6 | 24.2 | 24.0 | 90.6 |  |
+| binding at first estimate, sign at first result | 167.4 | 84.2 | 0.0 | 22.1 | 6.0 | 94.3 | +3.7 [+1.4, +5.7] |
+| binding at first estimate, sign at current-law date | 168.1 | 84.1 | 0.0 | 19.4 | 24.1 | 86.5 | -4.1 [-5.5, -2.9] |
+| binding after revised cost, sign at first result | 167.2 | 76.8 | 0.0 | 29.1 | 6.0 | 101.9 | +11.3 [+9.2, +13.8] |
+| binding after revised cost, sign at current-law date | 168.1 | 76.5 | 0.0 | 25.7 | 24.0 | 91.9 | +1.4 [+0.7, +2.1] |
 
 By technology: GW signing and months from first result to agreement under the current process, then each design's change.
 
 | technology | current: GW sign | current: months | binding at first estimate, sign at first result | binding at first estimate, sign at current-law date | binding after revised cost, sign at first result | binding after revised cost, sign at current-law date |
 |---|---|---|---|---|---|---|
-| Gas | 2.9 | 24.0 | +0.2 GW, -24.0 mo | -0.2 GW, +0.0 mo | +0.6 GW, -24.0 mo | +0.1 GW, +0.1 mo |
+| Gas | 6.0 | 24.1 | +0.3 GW, -18.1 mo | -0.4 GW, +0.0 mo | +1.0 GW, -18.1 mo | +0.2 GW, +0.0 mo |
 | Geothermal | 0.0 | nan | +0.0 GW, +nan mo | +0.0 GW, +nan mo | +0.0 GW, +nan mo | +0.0 GW, +nan mo |
-| Offshore wind | 1.3 | 23.9 | +0.1 GW, -23.9 mo | -0.2 GW, +0.1 mo | +0.4 GW, -23.9 mo | +0.1 GW, -0.0 mo |
-| Onshore wind | 2.0 | 24.1 | -0.0 GW, -24.1 mo | -0.3 GW, +0.1 mo | +0.4 GW, -24.1 mo | +0.1 GW, +0.0 mo |
-| Solar | 22.2 | 24.0 | -2.9 GW, -24.0 mo | -5.7 GW, +0.0 mo | +5.4 GW, -24.0 mo | +1.7 GW, +0.0 mo |
-| Storage | 8.1 | 24.0 | +0.1 GW, -24.0 mo | -1.4 GW, -0.0 mo | +1.9 GW, -24.0 mo | +0.4 GW, +0.0 mo |
+| Offshore wind | 0.2 | 23.8 | +0.0 GW, -17.8 mo | -0.0 GW, -0.1 mo | +0.0 GW, -17.8 mo | +0.0 GW, +0.1 mo |
+| Onshore wind | 0.8 | 24.0 | -0.1 GW, -18.0 mo | -0.2 GW, +0.2 mo | +0.2 GW, -18.0 mo | +0.1 GW, +0.1 mo |
+| Solar | 11.6 | 24.0 | -2.0 GW, -18.0 mo | -3.1 GW, +0.0 mo | +2.5 GW, -18.0 mo | +1.0 GW, +0.0 mo |
+| Storage | 5.7 | 24.0 | -0.2 GW, -18.0 mo | -1.0 GW, +0.0 mo | +1.2 GW, -18.0 mo | +0.3 GW, +0.0 mo |
 
 ## PJM TC1 revisions
 
 | design | cohort requests, GW | leave at first result | leave at agreement stage | sign | months first result to agreement | PJM GW online Nov 2041 | vs current process |
 |---|---|---|---|---|---|---|---|
-| current process | 339.4 | 174.8 | 2.1 | 31.7 | 24.0 | 97.8 |  |
-| binding at first estimate, sign at first result | 333.9 | 178.2 | 0.0 | 34.8 | 0.0 | 111.1 | +13.3 [+10.6, +16.5] |
-| binding at first estimate, sign at current-law date | 339.5 | 180.0 | 0.0 | 29.6 | 24.0 | 96.0 | -1.8 [-3.0, -0.2] |
-| binding after revised cost, sign at first result | 333.2 | 173.9 | 0.0 | 38.6 | 0.0 | 115.5 | +17.7 [+15.3, +20.6] |
-| binding after revised cost, sign at current-law date | 339.4 | 175.9 | 0.0 | 32.9 | 24.0 | 98.8 | +1.1 [+0.5, +1.6] |
+| current process | 168.9 | 81.0 | 1.4 | 21.0 | 24.0 | 82.4 |  |
+| binding at first estimate, sign at first result | 168.2 | 84.3 | 0.0 | 22.5 | 6.0 | 89.4 | +7.0 [+4.8, +9.2] |
+| binding at first estimate, sign at current-law date | 168.9 | 84.2 | 0.0 | 19.8 | 24.1 | 81.5 | -1.0 [-2.1, +0.2] |
+| binding after revised cost, sign at first result | 168.2 | 82.1 | 0.0 | 24.6 | 6.0 | 91.6 | +9.1 [+7.2, +11.1] |
+| binding after revised cost, sign at current-law date | 168.9 | 81.9 | 0.0 | 21.7 | 24.0 | 83.1 | +0.7 [+0.2, +1.2] |
 
 By technology: GW signing and months from first result to agreement under the current process, then each design's change.
 
 | technology | current: GW sign | current: months | binding at first estimate, sign at first result | binding at first estimate, sign at current-law date | binding after revised cost, sign at first result | binding after revised cost, sign at current-law date |
 |---|---|---|---|---|---|---|
-| Gas | 2.7 | 24.0 | +0.5 GW, -24.0 mo | +0.1 GW, +0.0 mo | +0.5 GW, -24.0 mo | +0.1 GW, +0.0 mo |
+| Gas | 5.5 | 24.1 | +0.9 GW, -18.1 mo | +0.1 GW, +0.0 mo | +0.8 GW, -18.1 mo | +0.1 GW, +0.0 mo |
 | Geothermal | 0.0 | nan | +0.0 GW, +nan mo | +0.0 GW, +nan mo | +0.0 GW, +nan mo | +0.0 GW, +nan mo |
-| Offshore wind | 1.2 | 24.0 | +0.2 GW, -24.0 mo | -0.1 GW, -0.0 mo | +0.3 GW, -24.0 mo | +0.1 GW, -0.0 mo |
-| Onshore wind | 1.8 | 24.0 | +0.2 GW, -24.0 mo | -0.0 GW, +0.0 mo | +0.3 GW, -24.0 mo | +0.0 GW, +0.0 mo |
-| Solar | 18.8 | 24.0 | +1.1 GW, -24.0 mo | -1.7 GW, +0.0 mo | +4.0 GW, -24.0 mo | +0.9 GW, +0.0 mo |
-| Storage | 7.3 | 24.0 | +1.0 GW, -24.0 mo | -0.4 GW, -0.0 mo | +1.6 GW, -24.0 mo | +0.1 GW, +0.0 mo |
+| Offshore wind | 0.1 | 23.7 | +0.0 GW, -17.7 mo | +0.0 GW, +0.0 mo | +0.0 GW, -17.7 mo | +0.0 GW, +0.0 mo |
+| Onshore wind | 0.7 | 24.0 | -0.0 GW, -18.0 mo | -0.1 GW, +0.1 mo | +0.1 GW, -18.0 mo | +0.0 GW, +0.0 mo |
+| Solar | 9.6 | 24.0 | +0.2 GW, -18.0 mo | -1.0 GW, +0.0 mo | +1.7 GW, -18.0 mo | +0.5 GW, +0.0 mo |
+| Storage | 5.0 | 24.0 | +0.5 GW, -18.0 mo | -0.3 GW, +0.0 mo | +0.9 GW, -18.0 mo | +0.1 GW, -0.0 mo |
 
 ## Break-even: months from first result to agreement
 
@@ -50,16 +50,16 @@ Binding at the first estimate and signing at once, minus PJM's current process, 
 
 | months added | gap, SPP revisions (model central) | gap, PJM TC1 revisions | GW, SPP revisions (model central) | GW, PJM TC1 revisions |
 |---|---|---|---|---|
-| 0 | 7 | 7 | -6.8 | +0.7 |
-| 3 | 10 | 10 | -4.3 | +2.9 |
-| 6 | 13 | 13 | -1.2 | +5.6 |
-| 9 | 16 | 16 | +1.6 | +8.0 |
-| 12 | 19 | 19 | +3.9 | +10.1 |
-| 17 | 24 | 24 | +8.2 | +13.6 |
-| 24 | 31 | 31 | +13.5 | +18.2 |
-| 30 | 37 | 37 | +18.2 | +22.2 |
+| 0 | 7 | 7 | -6.1 | -1.0 |
+| 3 | 10 | 10 | -4.6 | +0.2 |
+| 6 | 13 | 13 | -2.6 | +1.9 |
+| 9 | 16 | 16 | -0.5 | +3.5 |
+| 12 | 19 | 19 | +1.1 | +4.9 |
+| 17 | 24 | 24 | +3.8 | +7.1 |
+| 24 | 31 | 31 | +7.5 | +10.4 |
+| 30 | 37 | 37 | +10.4 | +12.8 |
 
-Break-even gap (months): SPP revisions (model central): 14; PJM TC1 revisions: 7
+Break-even gap (months): SPP revisions (model central): 17; PJM TC1 revisions: 10
 
 ## PJM TC1 cost revisions (data/pjm_tc1.json)
 
