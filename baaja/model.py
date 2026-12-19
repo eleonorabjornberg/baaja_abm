@@ -8,7 +8,7 @@ from statistics import NormalDist
 
 import numpy as np
 
-from .params import (REGIMES, REGIONS, REGION_SHARE, REGION_BY_YEAR, NON_ISO_IDX, RTO_IDX, SINCE_IA, IA_TO_COD, CHALLENGER_MIX, CHALLENGERS, COURT_GROUP, ENGINE, GROUPS, HALT, INJ, LATE_SHARE,
+from .params import (IX_LAW, IX_LAW_SIGMA, CREDIT_COMPL, CREDIT_LOSS, CREDIT_REGIMES, REGIMES, REGIONS, REGION_SHARE, REGION_BY_YEAR, NON_ISO_IDX, RTO_IDX, SINCE_IA, IA_TO_COD, CHALLENGER_MIX, CHALLENGERS, COURT_GROUP, ADMIN_HOLD, ENGINE, GROUPS, HALT_YR, TERM, INJ, LATE_SHARE,
                      RENEWABLE_SIDE, TRUNC_LOSS, TYPES, VAC, WIN, WIN_REL)
 
 KIND = np.array(["CE", "EA", "EIS"])
@@ -26,6 +26,21 @@ def ix_cut(IX, t0, cut, rule_month):
         return IX
     after = np.clip(np.minimum(IX, t0 + IX - rule_month), 0, None)
     return IX - after * cut
+
+
+def credit_value(name, p, t0, seeded, ia_done, u):
+    """Value multiplier per project for losing the wind/solar tax credit (OBBBA), 1 where the credit is kept:
+    seeded projects with a signed agreement are safe-harbored with probability `safe`; others requested from
+    `from_month` on lose it. Only in the post-OBBBA regimes and forward runs."""
+    out = np.ones(len(t0))
+    c = CREDIT_LOSS.get(name)
+    if c is None or p.get("regime") not in CREDIT_REGIMES or p.get("arrivals") is not None:
+        return out
+    v = p.get("credit_value", {}).get(name, c["value"][1])
+    lose = np.where(seeded, ~ia_done | (u >= c["safe"]), t0 >= c["from_month"])
+    if c["from_month"] > 0:
+        lose = ~seeded & (t0 >= c["from_month"])
+    return np.where(lose, v, 1.0)
 
 
 def seeded_queue(name, rng, n_scale):
@@ -78,6 +93,8 @@ def _pre(name, ty, p, rng, side, side_reg):
     z_in = rng.normal(0, 1, n)                              # federal-land intake draw [D: MLRS spread]
     u_2213 = side.random(n)                                 # Sec.2213 deadline met for this application?
     u_adm, u_admk, u_admt, u_admd = side.random(n), side.random(n), side.random(n), side.random(n)   # 2026-29 actions
+    u_cred, u_credc = side.random(n), side.random(n)        # tax credit: safe-harbored? completes without it?
+    u_cl = side.random(n)                                   # suit carries a non-NEPA claim (BAAJA filters)
     who = rng.choice(len(CHALLENGERS), n, p=CHALLENGER_MIX[name])
     u_sue, u_late, u_ex, z_L, u_inj, u_lose, u_vac, u_kill = (rng.random(n) for _ in range(8))
     u_ix, u_w, u_mkt = rng.random(n), rng.random(n), rng.random(n)
@@ -97,44 +114,63 @@ def _pre(name, ty, p, rng, side, side_reg):
     kind = np.where(u_kind < p_eis, 2, np.where(u_kind < p_eis + max(p_ea, 0), 1, 0))
     if name == "Geothermal" and p["geo_ce"] > 0:            # Sec.2229: lease activities not a major federal action
         kind = np.where(u_kind < p["geo_ce"], 0, kind)
+    if name == "Gas" and p.get("gas_404", 0) > 0 and p_ea > 0:   # Sec.1204: s.404(e)(3)-(4), a share of the gas
+        kind = np.where((kind == 1) & ((u_kind - p_eis) / p_ea < p["gas_404"]), 0, kind)   # Corps reviews at NWP level
     med = np.where(kind == 0, ty["ce_med"], np.where(kind == 1, ty["ea_med"], ty["eis_med"]))
     sig = np.where(kind == 0, 1.0, np.where(kind == 1, .6, .74))
     D = med * np.exp(sig * z_D)
     D = D + np.where((kind > 0) & (u_esa < p["esa_share"]), p["esa_months"], 0)
     intake = np.full(n, float(p["intake_oth"]))
+    land = np.zeros(n, bool)
     if ty["pub"]:                                           # federal-land right-of-way (a subset of the nexus draws):
         land = u_nex < min(1.0, ty["nex"] * p["nex_mult"]) * ty["land_frac"]   # filing -> NEPA notice, lognormal
         row = p["intake_pub"] * np.exp(p["intake_pub_logsd"] * z_in)            # around the MLRS median
+        if p.get("intake_pub_eis"):                         # EIS projects: filing -> NOI [R3: BLM Federal Register
+            row = np.where(kind == 2, p["intake_pub_eis"] * np.exp(0.6 * z_in), row)   # sample, median ~26 months]
         if p["intake_pub_2213"] is not None and (name != "Storage" or p["storage_2213"]):
             met = (t0 >= 0) & (u_2213 < p["comply_2213"])  # Sec.2213 deadlines cap new applications, where the
-            # agency meets them (no enforcement). Reading "eis": the 90-day NOI deadline (2213(b)(1)(B)) binds only
-            # projects needing an EIS; others get `intake_2213_other` (None = no cap: the 30-day step may defer)
+            # agency meets them (no enforcement). Reading "eis" (the text): the 30-day completeness plus 90-day NOI
+            # deadline (2213(b)(1)(B)) binds only projects needing an EIS, and only the agency's part of intake
+            # (applicant time is not capped); EA and CE projects get no 2213 cap (`intake_2213_other` None: the
+            # 30-day notice may defer). Reading "all": every eligible project, all of intake.
             if p.get("read_2213", "all") == "eis":
+                a_sh = p.get("intake_agency_share", 1.0)
                 capm = np.where(kind == 2, p["intake_pub_2213"],
                                 np.inf if p.get("intake_2213_other") is None else p["intake_2213_other"])
+                capped = (1 - a_sh) * row + np.minimum(a_sh * row, capm)
             else:
-                capm = np.full(n, float(p["intake_pub_2213"]))
-            row = np.where(met, np.minimum(row, capm), row)
+                capped = np.minimum(row, p["intake_pub_2213"])
+            row = np.where(met, capped, row)
         intake = np.where(land, row, intake)
     review_start = t0 + intake
-    cap = np.where(kind == 1, 12 + 4, np.where(kind == 2, 24 + 4, np.inf))
+    # FRA 2023 deadlines (current law, `deadline_bind_law` with `deadline_slack_law`) and Sec.1106's enforcement
+    # (`deadline_bind`, `deadline_slack`); the bill applies where it binds more often than current law
+    bill_dl = p["deadline_bind"] > p.get("deadline_bind_law", 0.0)
+    bind = max(p["deadline_bind"], p.get("deadline_bind_law", 0.0))
+    sl = p["deadline_slack"] if bill_dl else p.get("deadline_slack_law", 4.0)
+    cap = np.where(kind == 1, 12 + sl, np.where(kind == 2, 24 + sl, np.inf))
     if p["ce_cap"]:
         cap = np.where(kind == 0, p["ce_cap"], cap)          # Sec.1403(b): 1 year for permits needing no EA/EIS
-    applies = nexus & (review_start >= 0) & (u_trunc < p["deadline_bind"])   # prospective only
+    if p.get("clock_from_complete"):                        # BAAJA (1106, 1109, 2213(b)(1)(A), 1403): the clocks start
+        # at the completeness notice, so the agency's part of intake counts against them
+        cap = cap - p.get("intake_agency_share", 0.5) * intake
+        cap = np.maximum(cap, 1.0)
+    applies = nexus & (review_start >= 0) & (u_trunc < bind)   # prospective only
     trunc = applies & (D > cap) & (kind > 0)
     cut_months = np.where(applies & (D > cap), D - cap, 0.0)
     D = np.where(applies, np.minimum(D, cap), D)
     nonnepa = (p["nonnepa_hydro_1202"] if p["nonnepa_hydro_1202"] is not None else p["nonnepa_hydro"]) if ty["nonnepa"] else 0.0
     tDec = t0 + intake + D + nonnepa                         # permit decision, absent litigation
-    # ---- current administration, Nov 2026 to its end (`admin_until`): federal decisions on wind, solar and storage
-    # that fall in that window are held back (Secretary sign-off, consultation closures): each is delayed by
-    # `admin_delay` months, and a share `admin_hold` waits until the window ends. Sec.1402 (claims for
-    # disparate treatment) scales both by `admin_1402` under BAAJA. Forward runs only.
-    au = p.get("admin_until", 0) if p.get("start_year", 2026) >= 2026 else 0
+    # ---- current administration, Nov 2026 to its end (`admin_until`, Jan 2029): federal decisions on wind, solar and
+    # storage that fall in that window are held back (Secretary sign-off, consultation and eagle-permit pauses): each
+    # is delayed by `admin_delay` months, and a share ADMIN_HOLD x `admin_hold_mult` waits until the window ends
+    # [R1]. Under BAAJA, Sec.1402 claims scale both by `admin_1402` for EA/EIS decisions and Sec.1403(b)'s 1-year
+    # clock by `admin_1403` for permits needing neither. Forward runs only.
+    au = p.get("admin_until", 0) if (p.get("start_year", 2026) >= 2026 and p.get("arrivals") is None) else 0
     if au > 0 and name in p.get("admin_types", ()):
         inwin = nexus & (tDec >= 0) & (tDec < au)
-        sc = p.get("admin_1402", 1.0)
-        hold = inwin & (u_admd < p.get("admin_hold", 0.0) * sc)
+        sc = np.where(kind == 0, p.get("admin_1403", 1.0), p.get("admin_1402", 1.0))
+        hold = inwin & (u_admd < min(ADMIN_HOLD.get(name, 0.0) * p.get("admin_hold_mult", 1.0), 1.0) * sc)
         tDec = np.where(hold, np.maximum(tDec, au), np.where(inwin, tDec + p.get("admin_delay", 0.0) * sc, tDec))
     # ---- sponsor withdrawal clock (drawn now; seeded projects are alive at month 0, memoryless) ----
     hz = p["hazard"] or {}
@@ -149,6 +185,12 @@ def _pre(name, ty, p, rng, side, side_reg):
         lo = _erf((np.log(np.maximum(age0, 1e-9)) - mu) / s)   # seeded, IA not yet signed: study longer than age
         u = np.where(seeded & ~ia_done, lo + u_ix * (1 - lo), u_ix)
         IX = np.exp(mu + s * _inv(u))
+        lv = p.get("ix_law_level")
+        if lv is not None and p.get("arrivals") is None:   # current law from Nov 2026, by region (IX_LAW) [R4]
+            mult = np.array([np.interp(lv, (0, 0.5, 1), IX_LAW[r]) for r in REGIONS])
+            sg = np.array([np.interp(lv, (0, 0.5, 1), IX_LAW_SIGMA) if k in RTO_IDX else s for k in range(len(REGIONS))])
+            k = np.maximum(reg, 0)
+            IX = np.where(t0 >= 0, np.exp(mu + np.log(mult[k]) + sg[k] * _inv(u_ix)), IX)
         IX = np.where(ia_done, age0, IX)
     else:
         IX = np.zeros(n)
@@ -169,7 +211,7 @@ def _pre(name, ty, p, rng, side, side_reg):
                 u_late=u_late, u_ex=u_ex, z_L=z_L, u_inj=u_inj, u_lose=u_lose, u_vac=u_vac, u_kill=u_kill, mkt=mkt,
                 region=reg, nexus=nexus, kind=kind, trunc=trunc, cut_months=cut_months, review_start=review_start,
                 tDec=tDec, W=W, Ew=-np.log1p(-u_w), hz=np.broadcast_to(h, (n,)).astype(float), IX=IX, build=build,
-                halt_u=halt_u, u_adm=u_adm, u_admk=u_admk, u_admt=u_admt, grid=None)
+                halt_u=halt_u, cvm=credit_value(name, p, t0, seeded, ia_done, u_cred), u_credc=u_credc, u_cl=u_cl, u_adm=u_adm, u_admk=u_admk, u_admt=u_admt, grid=None)
 
 
 def _post(s, p, hostile_to):
@@ -185,24 +227,33 @@ def _post(s, p, hostile_to):
     l_ea = ty["lit_ea_data"] * p["lit_data_mult"] if "lit_ea_data" in ty else p["lit_ea"]
     l_ce = ty["lit_ce_data"] * p["lit_data_mult"] if "lit_ce_data" in ty else p["lit_ce"]
     lit_p = np.where(kind == 2, ty["lit_eis"], np.where(kind == 1, l_ea, l_ce))
+    # Remedies split by ground [research note R2, 19 Dec 2026]. A share r_v of past energy vacaturs (r_i of injunctions)
+    # rests on statutes BAAJA leaves intact (ESA, FLPMA, OCSLA, CWA s.401, eagle and migratory-bird law); the rest on
+    # NEPA, NHPA s.106 or CWA s.404, whose vacatur and injunctions BAAJA removes (1110(c)(5), 2301, 1205). Seven County
+    # (2025) scales only the NEPA part: challengers' NEPA wins (nepa_win_mult), vacatur given a NEPA loss
+    # (nepa_vac_mult) and injunctions (nepa_inj_mult). 1110(d) codifies Seven County, so the scaling holds under BAAJA.
+    r_v, r_i = p.get("vac_nonNEPA", 0.0), p.get("inj_nonNEPA", 0.0)
+    wm, vm, im = p.get("nepa_win_mult", 1.0), p.get("nepa_vac_mult", 1.0), p.get("nepa_inj_mult", 1.0)
+    wmix = r_v + (1 - r_v) * wm                             # challenger wins on any ground, relative to 2001-22
     if p["court"] == "baaja":
-        timely = s["u_late"] >= np.array(LATE_SHARE)[who] * (1 - p["late_adapt"])
-        passes = timely & (s["u_ex"] < p["exhaust_injury"])
+        timely = s["u_late"] >= np.array(LATE_SHARE)[who] * (1 - p["late_adapt"])   # 2201(b): every federal claim
+        # 1110's exhaustion and direct-injury rules bind NEPA claims only: suits with another claim still go ahead
+        passes = timely & ((s["u_ex"] < p["exhaust_injury"]) | (s["u_cl"] < p.get("claim_nonNEPA", 0.0)))
         sued = decided & (s["u_sue"] < lit_p * p["suit_payoff"] * p.get("nepa_suit_mult", 1.0)) & passes
-        # Sec.1110(c)(5)(A) bars vacatur only for NEPA defects: suits won on other statutes (ESA, NHPA, CWA)
-        # keep current law's remedies
-        inj = INJ * p["inj_nonNEPA"]
-        vac_share = VAC * p.get("nepa_vac_mult", 1.0) * p.get("nonnepa_remedy_share", 0.0)
+        inj = INJ * r_i
+        vac_given = VAC * r_v / max(wmix, 1e-9)
+        pause_cap, remand = p.get("inj_months_baaja", np.inf), p.get("remand_months_baaja", p["remand_months"])
     else:
-        dm = p.get("nepa_win_mult", 1.0)                    # court baseline after Seven County (2025): NEPA remedies
         sued = decided & (s["u_sue"] < lit_p * p.get("nepa_suit_mult", 1.0))
-        inj = INJ * p.get("nepa_inj_mult", dm); vac_share = VAC * p.get("nepa_vac_mult", 1.0)
+        inj = INJ * (r_i + (1 - r_i) * im)
+        vac_given = VAC * (r_v + (1 - r_v) * wm * vm) / max(wmix, 1e-9)
+        pause_cap, remand = np.inf, p["remand_months"]
     L = p["lit_months"] * np.exp(.5 * s["z_L"])
     paused = sued & (s["u_inj"] < inj)
-    p_win = WIN[name] * np.array(WIN_REL)[who] * np.where(trunc, TRUNC_LOSS, 1.0) * p.get("nepa_win_mult", 1.0)
+    p_win = WIN[name] * np.array(WIN_REL)[who] * np.where(trunc, TRUNC_LOSS, 1.0) * wmix
     lost = sued & (s["u_lose"] < np.minimum(p_win, 1))
-    vacated = lost & (s["u_vac"] < vac_share)
-    delay = np.where(paused, L, 0.0) + np.where(vacated, p["remand_months"], 0.0)
+    vacated = lost & (s["u_vac"] < vac_given)
+    delay = np.where(paused, np.minimum(L, pause_cap), 0.0) + np.where(vacated, remand, 0.0)
     killed = vacated & (s["u_kill"] < p["p_kill_vac"])
     tPermit = np.where(nexus, tDec + delay, t0)
     # ---- interconnection (parallel gate) ----
@@ -221,33 +272,44 @@ def _post(s, p, hostile_to):
         IX = s["IX"]
     tStart = np.maximum(tPermit, t0 + IX)
     tCOD = tStart + s["build"]
-    # ---- executive halts after hostile turnovers (permitted, not yet online) ----
+    # ---- DoD/FAA radar review for onshore wind (all projects, not only the federal nexus), Nov 2026 - Jan 2029 ----
+    au = p.get("admin_until", 0) if (p.get("start_year", 2026) >= 2026 and p.get("arrivals") is None) else 0
+    if au > 0 and name == "Onshore wind" and p.get("admin_faa_delay", 0) > 0:
+        inw = (tStart >= 0) & (tStart < au)
+        fd = p["admin_faa_delay"] * p.get("admin_1403", 1.0)
+        tStart = np.where(inw, tStart + fd, tStart)            # wait (tStart - t0) already includes it
+    tCOD = tStart + s["build"]
+    # ---- executive halts (permitted with a federal nexus, not yet online) ----
+    # A yearly hazard HALT_YR while an administration hostile to the technology holds office: the sitting one (to
+    # `admin_until`, forward runs) and each later hostile term (TERM months from its turnover) [R1: 2025-26 actions
+    # were spread over the term and hit projects repeatedly]. Length and cancellation depend on the stage: a halt
+    # during construction (stop-work order) or a revocation / agency remand before construction.
     halted = np.zeros(n, bool)
-    # current administration (to `admin_until`): halts at a yearly rate on permitted projects not yet online, the
-    # per-turnover HALT probability times `admin_halt_rate` per year live in the window [2025-26 record]
-    au = p.get("admin_until", 0) if p.get("start_year", 2026) >= 2026 else 0
-    if au > 0 and name in RENEWABLE_SIDE and p.get("admin_halt_rate", 0) > 0:
-        ph = HALT[name] * (1.0 if name == "Offshore wind" else p["halt_mult_other"]) * p["halt_mult"] * p["admin_halt_rate"]
-        a0 = np.maximum(tPermit, 0); a1 = np.minimum(np.minimum(tCOD, au), t0 + W)
-        span = np.clip(a1 - a0, 0, None) / 12
-        live = nexus & ~killed & (span > 0) & (gwd > a0)
-        hh = live & (s["u_adm"] < 1 - np.exp(-np.minimum(ph, 0.999) * span)) if ph < 1 else live
-        halted |= hh
-        killed |= hh & (s["u_admk"] < p["p_kill_halt"])
-        tCOD = np.where(hh, tCOD + p["halt_len"], tCOD); delay = delay + np.where(hh, p["halt_len"], 0)
+    hy = HALT_YR[name] * (p["halt_mult_off"] if name == "Offshore wind" else p["halt_mult_other"]) * p["halt_mult"]
+    wins = []                                                # (start, end, uniform for the time, uniform for the kill)
+    if au > 0 and name in RENEWABLE_SIDE:
+        wins.append((0.0, float(au), s["u_adm"], s["u_admk"]))
     for k, tt in enumerate(p["turnovers"]):
-        u_h, u_hk = s["halt_u"][k]
-        hostile = (hostile_to[k] == "renew") == (name in RENEWABLE_SIDE)
-        ph = HALT[name] * (1.0 if name == "Offshore wind" else p["halt_mult_other"]) * p["halt_mult"]
-        if not hostile or ph == 0:
-            continue
-        live = (tPermit <= tt) & (tCOD > tt) & nexus & ~killed & (W >= tt - t0) & (gwd > tt)
-        hh = live & (u_h < ph)
-        halted |= hh
-        killed |= hh & (u_hk < p["p_kill_halt"])
-        tCOD = np.where(hh, tCOD + p["halt_len"], tCOD); delay = delay + np.where(hh, p["halt_len"], 0)
+        if (hostile_to[k] == "renew") == (name in RENEWABLE_SIDE):
+            wins.append((float(tt), float(tt + TERM), s["halt_u"][k][0], s["halt_u"][k][1]))
+    if hy > 0:
+        lam = -np.log1p(-min(hy, 0.999)) / 12                 # monthly rate
+        for w0, w1, u_t, u_k in wins:
+            a0 = np.maximum(tPermit, w0); a1 = np.minimum(np.minimum(tCOD, w1), t0 + W)
+            th = a0 - np.log1p(-u_t) / lam                    # month of the halt, if it comes before a1
+            hh = nexus & ~killed & (th < a1) & (a1 > a0) & (gwd > th)
+            build_stage = th >= tStart
+            ln = np.where(build_stage, p["halt_len_build"], p["halt_len_pre"])
+            pk = np.where(build_stage, p["p_kill_build"], p["p_kill_pre"])
+            halted |= hh
+            killed |= hh & (u_k < pk)
+            tCOD = np.where(hh, tCOD + ln, tCOD); delay = delay + np.where(hh, ln, 0.0)
     wait = (tStart - t0) + p["delay_weight"] * delay
     withdrawn = (W < wait) | np.isfinite(gwd)
+    if g is None and (s["cvm"] < 1).any():                  # dial: lost tax credit lowers completion (agents: value)
+        cm = np.where(s["mkt"] == 1, np.interp(s["cvm"], CREDIT_COMPL["x"], CREDIT_COMPL["non-ISO"]),
+                      np.interp(s["cvm"], CREDIT_COMPL["x"], CREDIT_COMPL["ISO"]))
+        withdrawn |= s["u_credc"] >= cm
     done = ~withdrawn & ~killed
     row = dict(type=name, t0=t0, seeded=seeded, nexus=nexus, kind=kind, decided=decided, tDec=tDec,
                sued=sued, who=np.where(sued, who, -1), lost=lost, vacated=vacated, paused=paused,

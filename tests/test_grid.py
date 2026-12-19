@@ -8,7 +8,7 @@ import pytest
 from baaja import experiments as ex
 from baaja import grid as gr
 from baaja.model import simulate, summarize
-from baaja.params import BAAJA, REGIONS, TYPES
+from baaja.params import BAAJA, CAL_ERA, REGIONS, TYPES
 
 POL = ["renew", "fossil", "renew", "fossil"]
 CAL = os.path.join(os.path.dirname(__file__), "..", "results", "calibration.json")
@@ -118,8 +118,8 @@ def test_withdrawal_curve_data_shape():
 
 def test_zero_cost_requests_pay_nothing_and_leave_only_for_cost_independent_reasons(cal):
     c = cal["calibration"]
-    for va in (False, True):
-        G = _gen(simulate(ex.params(dict(grid="agents", value_a=va), c), 4, POL))
+    for va in (False, True):   # the fitted era's settings: under current law the Order 2023 screen (q_min_law) and the
+        G = _gen(simulate(ex.params(dict(CAL_ERA, grid="agents", value_a=va), c), 4, POL))   # credit loss add exits
         cost = np.concatenate([r["cost"] for r in G.values()]); gwd = np.concatenate([r["gwd"] for r in G.values()])
         reg = np.concatenate([r["region"] for r in G.values()])
         pjm = (reg == REGIONS.index("PJM")) & np.isfinite(cost)

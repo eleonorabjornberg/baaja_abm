@@ -65,8 +65,8 @@ def main():
     for k in (sorted(SIMS) if a.all else (a.sim or [])):
         md, _ = SIMS[k].run(a.runs, cal, "results", "figures")
         print(md.split("\n\n## ")[0] + "\n... written to results/")
-        if k == 6:                                   # supply under the 2025 request mix as well
-            SIMS[k].run(a.runs, cal, "results", "figures", regime="2025")
+        if k == 6:                                   # supply under the 2021-25 request mix and credits as well
+            SIMS[k].run(a.runs, cal, "results", "figures", regime="2021-25")
 
     if a.uncertainty:
         from baaja.uncertainty import report

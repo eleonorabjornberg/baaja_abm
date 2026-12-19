@@ -56,6 +56,6 @@ def run(n_runs, cal, res_dir, fig_dir):
     ])
     plots.sweep([100 * c for c in CUTS], lines, os.path.join(fig_dir, "sim3_grid_sweep.png"),
                 "Sim 3: GW gained vs interconnection study-time cut (all other provisions on)", "study-time cut (%)", "GW vs current law")
-    data = dict(regime_2025=reg_res, cuts=CUTS, results={str(c): a for c, a in out}, rule_timing={str(k): v for k, v in rule.items()})
+    data = dict(regime_2021_25=reg_res, cuts=CUTS, results={str(c): a for c, a in out}, rule_timing={str(k): v for k, v in rule.items()})
     save("sim3_grid", data, md, res_dir)
     return md, data

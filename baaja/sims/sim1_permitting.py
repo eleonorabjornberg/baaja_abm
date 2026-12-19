@@ -11,21 +11,34 @@ from . import regime_block, G3, fmt, headline, save, sweep_table, table
 
 P = LEVERS["permitting"]
 ALONE = {
-    "Sec.1106 deadlines": dict(deadline_bind=P["deadline_bind"]),
-    "Sec.1105/1108 CE expansion + 1403(b) CE deadline": dict(ce_shift=P["ce_shift"], ce_cap=P["ce_cap"], deadline_bind=P["deadline_bind"]),
-    "Sec.2213 renewable rights-of-way": dict(intake_pub_2213=P["intake_pub_2213"]),
+    "Sec.1106 deadlines (clocks from the completeness notice)": dict(deadline_bind=P["deadline_bind"],
+                                                                    deadline_slack=P["deadline_slack"],
+                                                                    clock_from_complete=True),
+    "Sec.1105/1108 CE expansion + 1403(b) CE deadline": dict(ce_shift=P["ce_shift"], ce_cap=P["ce_cap"], deadline_bind=P["deadline_bind"],
+                                                             deadline_slack=P["deadline_slack"]),
+    "Sec.2213 renewable rights-of-way (EIS projects, agency time)": dict(intake_pub_2213=P["intake_pub_2213"]),
     "Sec.1202 s.401 clock (hydro)": dict(nonnepa_hydro_1202=P["nonnepa_hydro_1202"]),
+    "Sec.1204 s.404 (gas Corps reviews at NWP level)": dict(gas_404=P["gas_404"]),
     "Sec.1302 ESA s.7 60 days": dict(esa_months=P["esa_months"]),
     "Sec.2102 reconductoring CE": dict(recond_ce=P["recond_ce"]),
     "Sec.2229 geothermal": dict(geo_ce=P["geo_ce"]),
 }
-SWEEP = ["deadline_bind", "ce_shift", "comply_2213", "intake_pub_baaja", "intake_pub", "ea_share_nonEIS", "geo_ce", "delay_weight"]
+# readings of Sec.2213 (rows): the text read literally (central), every eligible project capped (the previous
+# reading), storage eligible, and the low case (agency time a small share, compliance low)
+READ_2213 = {
+    "Sec.2213 broad reading: every eligible project, all of intake (previous central)": dict(P, read_2213="all"),
+    "Sec.2213 broad reading, storage eligible": dict(P, read_2213="all", storage_2213=True),
+    "Sec.2213 literal, storage eligible": dict(P, storage_2213=True),
+    "Sec.2213 low case (agency share 0.3, compliance 0.25)": dict(P, intake_agency_share=0.3, comply_2213=0.25),
+}
+SWEEP = ["deadline_bind", "deadline_bind_law", "ce_shift", "comply_2213", "intake_agency_share", "intake_pub_eis",
+         "intake_pub", "ea_share_nonEIS", "gas_404", "geo_ce", "delay_weight", "admin_delay", "admin_hold_mult"]
 
 
 def run(n_runs, cal, res_dir, fig_dir):
     scen = {"Current law": {}, "Permitting provisions (central)": P}
     scen.update({f"only {k}": v for k, v in ALONE.items()})
-    scen["Sec.2213 renewable rights-of-way, storage not eligible"] = dict(intake_pub_2213=P["intake_pub_2213"], storage_2213=False)
+    scen.update(READ_2213)
     raw = {k: ex.run_scenario(o, n_runs, cal) for k, o in scen.items()}
     base = raw["Current law"]
     res = {k: ex.aggregate(r, None if k == "Current law" else base) for k, r in raw.items()}
@@ -69,6 +82,6 @@ def run(n_runs, cal, res_dir, fig_dir):
     c = res["Permitting provisions (central)"]["diff_vs_baseline"]["GW Renewable (new)"]["mean"]
     plots.tornado([(k, sw[k]["low"]["diff"]["GW Renewable (new)"]["mean"], sw[k]["high"]["diff"]["GW Renewable (new)"]["mean"]) for k in SWEEP],
                   c, os.path.join(fig_dir, "sim1_tornado_renewable_GW.png"), "Sim 1: renewable GW gain vs assumption", "GW gained vs current law")
-    data = dict(regime_2025=reg_res, scenarios=res, sweep=sw)
+    data = dict(regime_2021_25=reg_res, scenarios=res, sweep=sw)
     save("sim1_permitting", data, md, res_dir)
     return md, data

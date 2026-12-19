@@ -72,7 +72,7 @@ def run(n_runs, cal, res_dir, fig_dir):
     plots.grouped_bars(cats, {f"{k}: {m}": [res[k][t][m] for t in cats] for k in scen for m in MK},
                        os.path.join(fig_dir, "sim5_gain_by_market.png"), "Sim 5: GW gained by market type", "GW vs current law",
                        colors=["#9ec5f0", "#2a78d6", "#f5b79c", "#eb6834"], fmt="{:.1f}")
-    data = dict(regime_2025=reg_res, market_targets=targets, hazard_by_market={k: v for k, v in calm["hazard"].items() if "|" in k},
+    data = dict(regime_2021_25=reg_res, market_targets=targets, hazard_by_market={k: v for k, v in calm["hazard"].items() if "|" in k},
                 gain_by_market=res, level_by_market=lvl)
     save("sim5_decision_control", data, md, res_dir)
     return md, data

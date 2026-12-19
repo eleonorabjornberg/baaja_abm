@@ -8,7 +8,7 @@ technologies are fitted at once: each uses its own uniforms, so they do not inte
 import numpy as np
 
 from .model import simulate, summarize
-from .params import BASE, ENGINE, GEN, TYPES
+from .params import CAL_BASE as BASE, ENGINE, GEN, TYPES   # historical-era settings
 
 POL = ["renew", "fossil", "renew", "fossil"]
 

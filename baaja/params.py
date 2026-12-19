@@ -67,16 +67,63 @@ ASSUMPTIONS = {
     "p_kill_vac":        (0.1, 0.2, 0.4, "P(project cancelled | permit vacated)"),
     "remand_months":     (6, 12, 18, "delay after vacatur, current law"),
     "delay_weight":      (0.0, 1.0, 1.0, "weight of litigation/halt delay in the sponsor's withdrawal clock"),
-    "halt_len":          (4, 8, 12, "months a halted project is stopped"),
-    "p_kill_halt":       (0.1, 0.25, 0.5, "P(cancelled | halted)"),
-    "halt_mult_other":   (0.5, 1.0, 2.0, "multiplier on halt probabilities for technologies other than offshore wind"),
+    # executive halts, by stage [F: 2025-26 record, research note R1 (19 Dec 2026): seven stop-work orders on the five
+    # offshore projects under construction lasted 21-42 days (median 31), six enjoined, none cancelled; approvals of
+    # permitted projects not yet built were revoked (Lava Ridge, killed) or sent back on the agency's motion
+    # (SouthCoast, open 13+ months)]
+    "halt_len_build":    (1, 2, 4, "months of delay from a halt during construction [F: median stoppage 1.0 month; J: +1 "
+                          "month for vessel and installation-window knock-ons]"),
+    "halt_len_pre":      (12, 18, 26, "months of delay from a revocation or agency remand of a permitted project not yet "
+                          "under construction [F: SouthCoast remand open 13+ months; J: outlasts the term]"),
+    "p_kill_build":      (0.0, 0.03, 0.10, "P(cancelled | halted during construction) [F: 0 of 5 after 7 events]"),
+    "p_kill_pre":        (0.3, 0.5, 0.8, "P(cancelled | approval revoked or remanded before construction) [F: Lava Ridge "
+                          "killed; 4 remanded approvals, none built]"),
+    "halt_mult_off":     (0.5, 1.0, 1.6, "multiplier on the yearly halt hazard for offshore wind (HALT_YR, central 0.5/yr; "
+                          "range 0.25-0.8)"),
+    "halt_mult_other":   (0.33, 1.0, 3.3, "multiplier on the yearly halt hazard for other technologies (onshore wind "
+                          "0.01-0.10/yr; solar 0-0.03; zero events for solar and storage in 2025-26)"),
+    # the current administration, Nov 2026 - Jan 2029 (research note R1): decisions before a permit
+    "admin_delay":       (3, 6, 12, "months added to each federal decision on wind, solar and storage due Nov 2026 - Jan "
+                          "2029 [F: BLM solar freeze Jul-Dec 2025 ~5 months; eagle permits paused ~12 months; IPaC 6-9 "
+                          "months; J: Renew Northeast v. DOI (D. Mass., 21 Apr 2026) injunction covers members only]"),
+    "admin_hold_mult":   (0.45, 1.0, 1.5, "scale on the share of in-window federal decisions not made before Jan 2029 "
+                          "(ADMIN_HOLD: solar 0.35, onshore wind 0.7, offshore wind 1.0, storage 0.15) [J on F: about 3-4 "
+                          "BLM solar decisions in 2026 vs ~11 renewable approvals a year 2021-24; no BLM wind decisions "
+                          "since Jan 2025]"),
+    "admin_faa_delay":   (3, 9, 15, "months added for onshore wind (all projects) needing DoD/FAA radar sign-off before "
+                          "Jan 2029 [F: Siting Clearinghouse frozen 7 May 2026, enjoined 6 Aug 2026; ~400 queued, ~30 "
+                          "agreements/yr; 2012-25 mean 491 days]"),
+    "admin_1402":        (0.5, 0.85, 1.0, "BAAJA: scale on admin_delay and admin_hold for EA/EIS decisions. Sec.1402 "
+                          "disparate-treatment claims cannot be filed before Sep 2027 (EA/EIS) and merits relief lands "
+                          "about late 2028, so before Jan 2029 it works mostly by deterrence [J on R1]"),
+    "admin_1403":        (0.5, 0.8, 1.0, "BAAJA: scale for permits needing no EA/EIS, including DoD/FAA "
+                          "'determinations' (Sec.1403(a)(2)). The 1-year clock runs from the latest complete application; "
+                          "a court must decide within 120 days and order a decision within 60, so relief reaches only "
+                          "delays beyond about 18 months [J; R1 proposed 0.25-0.8]"),
     # BAAJA levers whose size the text does not fix
-    "deadline_bind":     (0.25, 0.5, 1.0, "Sec.1106: share of over-deadline EA/EIS reviews actually cut to deadline + 4 months"),
+    # FRA 2023 deadlines (NEPA s.107(g): EA 1 year, EIS 2 years) under current law [R3: CEQ reports 153 EAs and 2 EISs
+    # missed Jun 2023-Jun 2025 and 164 EAs and 4 EISs Jun 2025-Jun 2026; agencies extend unilaterally; no sponsor
+    # petitions found; no significant post-FRA effect on EIS times in CEQ data]
+    "deadline_bind_law": (0.0, 0.10, 0.25, "current law: share of over-deadline EA/EIS reviews cut to deadline + slack"),
+    "deadline_slack_law": (6, 8, 12, "current law: months past the deadline at which a binding review ends"),
+    "deadline_bind":     (0.30, 0.55, 0.85, "Sec.1106: share of over-deadline EA/EIS reviews cut to deadline + slack "
+                          "(extensions need the sponsor's consent; courts 'shall' give injunctive relief, rule within 120 "
+                          "days and order a decision within 60; narrow exceptions) [J, R3]"),
+    "deadline_slack":    (2, 4, 7, "Sec.1106: months past the deadline at which a binding review ends"),
+    "intake_pub_eis":    (18, 26, 35, "current law: months from right-of-way filing to the NOI for EIS projects on federal "
+                          "land [R3: BLM Federal Register sample of 8 (2015-21 filings) median ~26; Columbia median 35 "
+                          "(n=5)]; EA/CE projects keep the MLRS intake"),
+    "intake_agency_share": (0.3, 0.5, 0.7, "share of federal-land intake that is agency time (screening, cost recovery, "
+                            "contractor procurement, staff queue) rather than applicant time [J, R3: no dataset splits them]"),
+    "gas_404":           (0.10, 0.30, 0.50, "Sec.1204 (s.404(e)(3)-(4)): share of gas Corps individual-permit reviews that "
+                          "move to nationwide-permit level (Corps FY2024: 55 vs 253 days); 404(e)(4)'s mandated NWPs cover "
+                          "linear work, not plant sites [J, R3]"),
     "ce_shift":          (0.0, 0.10, 0.25, "Sec.1105/1108: share of EAs that become CEs"),
     "recond_ce":         (0.10, 0.25, 0.50, "Sec.2102: extra share of transmission EAs that become CEs"),
     "geo_ce":            (0.5, 0.85, 1.0, "Sec.2229: share of geothermal reviews that become non-major actions"),
-    "intake_pub_baaja":  (3, 4, 6, "Sec.2213: months to start of review on federal land (30-day completeness, 90-day NOI)"),
-    "comply_2213":       (0.25, 0.5, 1.0, "Sec.2213: share of new federal-land applications whose intake deadlines are met. "
+    "intake_pub_baaja":  (4, 4, 6, "Sec.2213: cap on the agency's months from filing to the NOI for EIS projects on "
+                          "federal land (30-day completeness + 90-day NOI)"),
+    "comply_2213":       (0.25, 0.5, 0.8, "Sec.2213: share of new federal-land applications whose intake deadlines are met. "
                           "Same range as Sec.1106 (deadline_bind); 2213 has no sponsor petition or court order to enforce it, "
                           "so its compliance is not assumed higher than 1106's"),
     "nonnepa_hydro_baaja": (30, 36, 42, "Sec.1202: hydro months outside NEPA with the s.401 clock"),
@@ -86,31 +133,67 @@ ASSUMPTIONS = {
                           "suits lacked a notice]"),
     "exhaust_injury":    (0.6, 0.8, 0.95, "Sec.1110: share of timely suits that pass comment exhaustion + direct injury"),
     "suit_payoff":       (0.4, 0.6, 1.0, "Sec.1110: suits filed relative to current law when the only remedy is remand"),
-    "inj_nonNEPA":       (0.0, 0.3, 0.5, "Sec.1110: share of injunctions that rest on non-NEPA laws (still allowed)"),
-    "nepa_win_mult":     (0.5, 1.0, 1.0, "court baseline after Seven County Infrastructure Coalition v. Eagle County (U.S., May "
-                          "2025), which told courts to defer to agencies on NEPA scope and said a flawed review need not "
-                          "void the project approval: challengers' NEPA win, injunction and vacatur rates relative to the "
-                          "2001-22 cases [central = data; low = halved; no 2023-26 case data, so an assumption range]. "
-                          "Applies under current law and BAAJA alike (BAAJA's injunctions rest on non-NEPA laws, unscaled)"),
-    "nepa_suit_mult":    (0.6, 1.0, 1.0, "court baseline after Seven County: NEPA suits filed relative to 2001-22 rates, "
-                          "law and BAAJA alike [A; low = filing falls with challengers' odds]"),
+    "inj_nonNEPA":       (0.10, 0.25, 0.45, "share of injunctions that rest on statutes BAAJA leaves intact (not NEPA, NHPA "
+                          "s.106 or CWA s.404) [J, R2]; under current law the rest scales with nepa_inj_mult"),
+    # court baseline after Seven County Infrastructure Coalition v. Eagle County (U.S., May 2025), which told courts to
+    # defer to agencies on NEPA scope and said a flawed review need not void the approval [research note R2, 19 Dec
+    # 2026: agencies won over 80% of 44 decisions (WilmerHale, Jun 2026); appellate wins 54% of 16 before vs 92% of 13
+    # after (NAEP 2025), 13 of 15 in 2026; all 6 energy appellate decisions found for the agency; "only three"
+    # vacaturs by Mar 2026 (Bloomberg Law); no NEPA preliminary injunction on an energy project found in 2025-26].
+    # Multipliers on the 2001-22 case rates (challengers win 29%, 69% of energy remands vacated, injunctions in 9.5%
+    # of energy cases), NEPA part only; [J] from partial tallies.
+    "nepa_win_mult":     (0.3, 0.5, 0.75, "challengers' NEPA win rate after Seven County relative to 2001-22"),
+    "nepa_vac_mult":     (0.35, 0.5, 0.7, "share of NEPA losses vacated (remand with vacatur) relative to 2001-22's 69%"),
+    "nepa_inj_mult":     (0.2, 0.4, 0.7, "NEPA injunction rate relative to 2001-22"),
+    "nepa_suit_mult":    (0.65, 0.9, 1.0, "NEPA suits filed relative to 2001-22 rates [F: environmental suits against "
+                          "the US flat, 141 in FY2026 vs 138 in FY2020-23; weak proxy]"),
+    "vac_nonNEPA":       (0.15, 0.30, 0.50, "share of past energy vacaturs resting on statutes BAAJA leaves intact (ESA, "
+                          "FLPMA, OCSLA, CWA s.401, MBTA, Eagle Act); BAAJA bars vacatur and injunctions for NEPA "
+                          "(1110), NHPA s.106 (2301) and CWA s.404 (1205) [J, R2]"),
+    "claim_nonNEPA":     (0.30, 0.45, 0.65, "BAAJA: share of suits carrying a claim outside 1110's exhaustion and "
+                          "direct-injury rules [J, R2: 30-65% of energy suits]"),
+    "remand_months_baaja": (4, 6, 9, "BAAJA: months of delay after a surviving (non-NEPA) vacatur, with 2201(e)'s 180-day "
+                            "remand schedule"),
+    "inj_months_baaja":  (3, 6, 9, "BAAJA: cap on months an injunction pauses a project (1110(c)(5)(B): limited to the "
+                          "time needed to correct the violation)"),
     "lit_months_baaja":  (8, 12, 16.4, "Sec.1110/2201: months in litigation with appeals-court original jurisdiction + expedited review"),
-    "halt_mult_1401":    (0.1, 0.5, 1.0, "Sec.1401: residual halt probability relative to current law. The enacted "
+    "halt_mult_1401":    (0.1, 0.35, 1.0, "Sec.1401: residual halt probability relative to current law [central "
+                          "lowered from 0.5 (R1): 1401 blocks stop-work orders on fully permitted projects and (E) voids new "
+                          "actions against the five enjoined offshore projects; revocations may use exception (F) and "
+                          "agency-requested remands exception (A)]. The enacted "
                           "text adds exception (F), action 'taken pursuant to any applicable law or regulation', which "
                           "could cover stop-work orders like 2025's (issued under existing regulations); high = the "
                           "exception swallows the rule, low = courts read it narrowly"),
+    "ix_law_level":      (0.0, 0.5, 1.0, "current-law request-to-agreement time for requests from Nov 2026, position "
+                          "between the low (0), central (0.5) and high (1) columns of IX_LAW (FERC RTOs after Order No. "
+                          "2023 compliance, PJM Cycle 1, MISO ER26-3813, CAISO C15, SPP's CPP) [J on F: research note R4]"),
     "ix_2110":           (0.0, 0.0, 0.05, "Sec.2110: interconnection study time cut (text sets no target)"),
-    "ix_2106":           (0.0, 0.0, round(IXB["ercot_gap_cut"], 2),
-                          "Sec.2106: interconnection study time cut from consolidated planning, Transmission Organizations "
-                          "(RTO/ISO markets) only [floor: no measured effect of past reforms, and FERC may find existing "
-                          "processes compliant (2106(d)); ceiling: ERCOT's pace, data/interconnection_benchmark.json]"),
-    "ix_rule_month":     (24, 36, 48, "months until Sec.2106/2110 rules affect studies [A; check: Order No. 2023 (28 Jul "
+    "ix_2106":           (0.0, 0.0, 0.25,
+                          "Sec.2106: study-time cut from consolidated planning, Transmission Organizations except SPP "
+                          "(already a consolidated process, s.228(d)) [J, R4: ERCOT 23 months against current-law RTO "
+                          "times of about 28 (mean of PJM, MISO, CAISO, NYISO, ISO-NE centrals) leaves a gap of 0.19; "
+                          "central 0: no measured effect of past reforms and s.228(d) (R4's 0.10 = adoption 0.5 x 0.19 "
+                          "is a row in Sim 3); high rounds 0.19 up for the extra decision points current law "
+                          "keeps. The previous ceiling 0.42 compared ERCOT with 2015-19 CAISO/MISO requests, not current "
+                          "law]"),
+    "ix_rule_month":     (30, 40, 54, "months until Sec.2106/2110 rules affect studies [A; R4: FERC rule within 18 months, "
+                          "RTO filings within 24, then review; check: Order No. 2023 (28 Jul "
                           "2023) took 20-24 months to the first compliance orders for CAISO, ISO-NE, NYISO, PJM and SPP, "
                           "each accepted in part with further filings; filings at 24 months under s.228 plus 11-14 months "
                           "to an order gives 35-38]"),
     "build_months":      (None, None, None, "post-IA months to operation: calibrated to LBNL time to COD, not assumed"),
 }
 A = {k: v[1] for k, v in ASSUMPTIONS.items()}   # central values
+# current-law request-to-agreement time for requests from Nov 2026, as a multiplier on the technology median (LBNL,
+# 2015+ requests pooled over all regions, 32.9 months for solar) [R4, 19 Dec 2026]: FERC RTOs low / central / high
+# (central request -> agreement months over 32.9: PJM 28, MISO 30, CAISO 30, NYISO 30, ISO-NE 24, SPP 14, the CPP's
+# 180-day study and one decision point) [J on tariff schedules; no post-Order 2023 cohort has yet signed]; other
+# regions from their own 2015+ solar medians over the pooled median [D: region_targets.json]
+_RS = RGN["types"]["Solar"]["ia_months_median"]; _PS = LBNL["types"]["Solar"]["ix_median"]
+IX_LAW = {"PJM": (0.67, 0.85, 1.20), "MISO": (0.67, 0.91, 1.28), "CAISO": (0.67, 0.91, 1.34), "NYISO": (0.73, 0.91, 1.22),
+          "ISO-NE": (0.55, 0.73, 1.09), "SPP": (0.27, 0.43, 0.67),
+          **{r: (round(_RS[r] / _PS, 2),) * 3 for r in ("ERCOT", "Southeast", "West")}}
+IX_LAW_SIGMA = (0.30, 0.40, 0.55)   # log-sd in cluster RTOs (one restudy caps, one decision point) [J, R4]
 
 # ---- technologies ---------------------------------------------------------------------------------------------
 _eis_all = CEQ["meta"]["all_eis_median_months"]
@@ -156,6 +239,31 @@ _hy = ENGINE["lbnl"]["hybrid_storage"]["arrivals_by_year"]
 _st = ENGINE["lbnl"]["arrivals_by_year"]["Storage"]
 REGIMES = {"2021-25": {}, "2025": {t: _ratio2025(t) for t in ("Gas", "Geothermal", "Offshore wind", "Onshore wind", "Solar")}}
 REGIMES["2025"]["Storage"] = (_st["2025"] + _hy["2025"]) / (sum(_st[str(y)] + _hy[str(y)] for y in range(2021, 2026)) / 5)
+# "post-OBBBA" (central from Dec 2026): the One Big Beautiful Bill Act (P.L. 119-21, 4 Jul 2025) ends 45Y/48E for
+# wind and solar that began construction after 4 Jul 2026 and are placed in service after 2027; storage and geothermal
+# keep full credits for construction starting through 2033. Request rates per technology, months 0-26 (to Jan 2029)
+# and after, relative to the 2021-25 mean [J on F: LBNL 2025 rates, PJM Cycle 1, MISO DPP-2026, ERCOT 60-day
+# application counts 2026, post-OBBBA build forecasts (BNEF, WoodMac/SEIA, REPEAT, CEEPR, Rhodium); research note
+# R5, 19 Dec 2026]. "2021-25" (credits as before) and "2025" stay as sensitivities.
+def _pw(a, b):
+    return [(0, a), (26, b)]
+_OBBBA = {   # technology: ((2027-28, 2029+) low, central, high)
+    "Solar": ((0.40, 0.35), (0.55, 0.55), (0.70, 0.85)), "Onshore wind": ((0.50, 0.35), (0.75, 0.60), (0.95, 0.90)),
+    "Offshore wind": ((0.0, 0.0), (0.05, 0.10), (0.10, 0.50)), "Storage": ((0.60, 0.55), (0.80, 0.75), (1.0, 1.0)),
+    "Gas": ((1.8, 1.2), (2.5, 2.0), (3.5, 3.0)), "Geothermal": ((1.0, 1.0), (2.0, 2.0), (3.0, 3.0))}
+for _k, _lab in enumerate(("post-OBBBA-low", "post-OBBBA", "post-OBBBA-high")):
+    REGIMES[_lab] = {t: _pw(*v[_k]) for t, v in _OBBBA.items()}
+# value of a request that will not get the credit, relative to calibration (2000-20 cohorts mostly had PTC/ITC)
+# [J: R5; low/central/high], with the share of seeded projects holding a signed agreement that are safe-harbored
+# (begun construction by 4 Jul 2026: about 170-190 GWac solar of 256 GW with an IA; wind 16-23 of 76 GW) [F-2/J]
+CREDIT_LOSS = {"Solar": dict(value=(0.6, 0.85, 1.0), safe=0.70, from_month=0),
+               "Onshore wind": dict(value=(0.15, 0.35, 0.7), safe=0.25, from_month=0),
+               "Offshore wind": dict(value=(0.15, 0.35, 0.7), safe=0.25, from_month=0),
+               "Storage": dict(value=(0.8, 0.9, 1.0), safe=1.0, from_month=50)}   # phase-down for 2034+ starts
+CREDIT_REGIMES = ("post-OBBBA-low", "post-OBBBA", "post-OBBBA-high")
+# completion with the dial (no value structure): from a value multiplier, using the grid agents' value-cost fit
+# [J: R5's approximation from data/grid_targets.json]: value x (0.3, 0.5, 0.8, 1) -> completion x
+CREDIT_COMPL = {"x": [0.0, 0.3, 0.5, 0.8, 1.0], "ISO": [0.0, 0.65, 0.80, 0.94, 1.0], "non-ISO": [0.0, 0.49, 0.68, 0.89, 1.0]}
 TYPES["Transmission"] = dict(arr=2.0, mw=0, ix=False, completion_target=None, cod_target=None, ix_med=0, ix_sigma=.5)  # [A] arrivals
 TYPES["Hydro relicense"] = dict(arr=2.5, mw=50, ix=False, completion_target=None, cod_target=None, ix_med=0, ix_sigma=.5)  # [A]
 
@@ -213,6 +321,14 @@ LIT_MONTHS = ENGINE["cases"]["months_in_litigation"]["district_energy"]["median_
 TRUNC_LOSS = 1.6   # [A] relative odds that a truncated review loses in court (no data)
 
 # ---- executive halts: P(halted | hostile turnover, permitted, not online) -------------------------------------
+# yearly halt hazard on permitted projects not yet online with a federal nexus, while an administration hostile to
+# the technology holds office [F/J: 2025-26 record over ~1.9 years, R1: offshore all ~10 permitted projects hit (13
+# events); onshore wind 1 revocation of ~15-30; solar and storage 0 of 40+ (rule of three <= 0.04/yr)]. Gas: the old
+# per-term 0.03 as a yearly hazard. Applied over the sitting administration (to Jan 2029) and each later hostile term.
+HALT_YR = {"Offshore wind": 0.5, "Onshore wind": 0.03, "Solar": 0.005, "Storage": 0.0, "Transmission": 0.005,
+           "Gas": 0.0076, "Geothermal": 0.0, "Hydro relicense": 0.0}
+ADMIN_HOLD = {"Solar": 0.35, "Onshore wind": 0.7, "Offshore wind": 1.0, "Storage": 0.15}   # [J, R1]
+TERM = 48
 HALT = {"Offshore wind": .8,   # [D] 2025: stop-work orders on all five projects under construction
         "Solar": .05, "Onshore wind": .10, "Storage": .01, "Gas": .03, "Transmission": .03, "Geothermal": 0, "Hydro relicense": 0}  # [A]
 RENEWABLE_SIDE = ("Solar", "Onshore wind", "Offshore wind", "Storage", "Transmission")
@@ -256,6 +372,10 @@ GRID_LAW = {
                          "under the current process [D: SPP, Phase 2 to the latest restudy posting, censored, median of "
                          "8 clusters 16.8, high 28.7 (SPP's active-queue file gives no agreement dates); low 8 = Order "
                          "No. 2023's pro forma 150-day cluster restudy plus 90-day facilities study]"),
+    "q_min_law":        (0.10, 0.25, 0.40, "Order No. 2023 readiness deposits and withdrawal penalties: share of "
+                         "would-be requests kept out (least likely to complete), FERC-jurisdictional providers, current "
+                         "law [J on F, R4: exits before the first study PJM Cycle 1 ~12-22%, MISO DPP-2023 ~50%, CAISO "
+                         "C15 -53%, discounted for exits already counted as dated withdrawals]"),
     "tx_hosting_gw":    (0.5, 1.5, 3.0, "GW of interconnection room added by one transmission project"),
 }
 GRID_BILL = {
@@ -264,8 +384,8 @@ GRID_BILL = {
                            "RTO filings only in part and required further filings, so outcomes were alike across "
                            "RTOs; independence per RTO understates that]"),
     "planned_share_2106": (0.25, 0.5, 0.9, "Sec.2106(a)(2): share of requests able to use a published location"),
-    "screen_2106":        (0.1, 0.25, 0.5, "Sec.2106(a)(3): share of requests that non-refundable security and withdrawal "
-                           "penalties keep out, those least likely to complete within their technology and region [A; check: "
+    "screen_2106":        (0.25, 0.30, 0.50, "Sec.2106(a)(3): share of requests that non-refundable security and withdrawal "
+                           "penalties keep out, inclusive of current law's q_min_law (increment 0 / 0.05 / 0.25) [R4], those least likely to complete within their technology and region [A; check: "
                            "LBNL 12-month withdrawal shares of 2015-19 requests in FERC RTOs run 0.14 (SPP) to 0.58 "
                            "(CAISO), median about 0.3; Johnston, Liu and Yang find deposits deter mainly such quick "
                            "leavers]"),
@@ -283,7 +403,8 @@ GRID_BASE = dict(grid="exogenous", grid_cal=None, region_by_year=False, entry_ma
                                     # P(complete | cost) = a x P(value >= cost); ISO 0.77, non-ISO 0.49]
                  planned_tx=1.0,    # current-law regional transmission portfolios approved by 2025, as hosting room in
                                     # both runs [D: data/planned_tx.json]; 0 = left out (Sim 7 sensitivity)
-                 q_min_law=0.0,     # current-law entry screen, share screened out (relative): 0 central; 0.1 in Sim 7's sensitivity (Order 2023 deposits)
+                 # current-law entry screen (Order No. 2023 deposits and withdrawal penalties) is a GRID_LAW
+                 # assumption, q_min_law
                  q_abs_2106=0.0,    # previous absolute Sec.2106 screen (min P(cost <= value) to enter): sensitivity only
                  planned_tx_scope="miso",   # approved transmission counted as hosting room: "miso" (LRTP, central) or
                                             # "all" (with SPP's 2025 ITP and PJM's 2025 RTEP; sensitivity)
@@ -321,33 +442,49 @@ BASE = dict(T=T, turnovers=TURNOVERS, n_scale=1.0, seed_queue=True, arrivals=Non
             hazard=None, build=None, p_eis=None, nex_mult=1.0,
             ea_share_nonEIS=A["ea_share_nonEIS"], intake_pub=A["intake_pub"], intake_oth=A["intake_oth"],
             intake_pub_logsd=MLRSF["log_sd"],
-            nonnepa_hydro=A["nonnepa_hydro"], esa_months=3.0, esa_share=0.25, regime="2021-25",
+            nonnepa_hydro=A["nonnepa_hydro"], esa_months=3.0, esa_share=0.25, regime="post-OBBBA",
+            credit_value={t: v["value"][1] for t, v in CREDIT_LOSS.items()},   # used only in CREDIT_REGIMES
             intake_pub_2213=None, nonnepa_hydro_1202=None,    # BAAJA overrides (None = current-law value applies)
             comply_2213=A["comply_2213"],                     # only matters when intake_pub_2213 is set
-            storage_2213=True,                                # Sec.2213(d) "or store": storage on federal land gets the clocks
+            storage_2213=False,       # Sec.2213(d) "or store": standalone batteries arguably do not "use wind, solar,
+                                      # or geothermal energy to store energy" [R3]; True = high case
             lit_ea=A["lit_ea"], lit_ce=A["lit_ce"], lit_data_mult=A["lit_data_mult"], p_kill_vac=A["p_kill_vac"], remand_months=A["remand_months"],
-            delay_weight=A["delay_weight"], halt_len=A["halt_len"], p_kill_halt=A["p_kill_halt"],
+            delay_weight=A["delay_weight"], halt_len_build=A["halt_len_build"], halt_len_pre=A["halt_len_pre"],
+            p_kill_build=A["p_kill_build"], p_kill_pre=A["p_kill_pre"], halt_mult_off=A["halt_mult_off"],
             halt_mult_other=A["halt_mult_other"],
             # current law: no BAAJA levers
-            deadline_bind=0.0, ce_shift=0.0, recond_ce=0.0, geo_ce=0.0, ce_cap=None,
+            deadline_bind_law=A["deadline_bind_law"], deadline_slack_law=A["deadline_slack_law"],   # FRA 2023, current law
+            deadline_bind=0.0, deadline_slack=A["deadline_slack"], clock_from_complete=False,       # Sec.1106 (BAAJA)
+            intake_pub_eis=A["intake_pub_eis"], intake_agency_share=A["intake_agency_share"], gas_404=0.0,
+            ce_shift=0.0, recond_ce=0.0, geo_ce=0.0, ce_cap=None,
             court="current", late_adapt=A["late_adapt"], exhaust_injury=A["exhaust_injury"], suit_payoff=1.0,
             inj_nonNEPA=A["inj_nonNEPA"], lit_months=LIT_MONTHS, halt_mult=1.0,
             nepa_win_mult=A["nepa_win_mult"], nepa_suit_mult=A["nepa_suit_mult"],   # court baseline (Seven County)
-            nepa_vac_mult=A["nepa_win_mult"], nepa_inj_mult=A["nepa_win_mult"],     # remedies (vacatur, injunction)
-            nonnepa_remedy_share=0.0,   # BAAJA: share of vacaturs resting on non-NEPA statutes (1110(c)(5)(A) is NEPA only)
-            read_2213="all", intake_2213_other=None,   # Sec.2213 reading: "all" eligible projects or "eis" only
+            nepa_vac_mult=A["nepa_vac_mult"], nepa_inj_mult=A["nepa_inj_mult"],     # remedies (vacatur, injunction)
+            vac_nonNEPA=A["vac_nonNEPA"], claim_nonNEPA=A["claim_nonNEPA"],          # remedies BAAJA leaves intact
+            remand_months_baaja=A["remand_months_baaja"], inj_months_baaja=A["inj_months_baaja"],
+            read_2213="eis", intake_2213_other=None,   # Sec.2213 reading: "eis" (the text, central) or "all" (high case)
             # current administration to Jan 2029 (forward runs): delays and halts on wind, solar and storage
             admin_until=26, admin_types=("Solar", "Onshore wind", "Offshore wind", "Storage"),
-            admin_delay=0.0, admin_hold=0.0, admin_1402=1.0, admin_halt_rate=0.0,
+            admin_delay=A["admin_delay"], admin_hold_mult=A["admin_hold_mult"], admin_faa_delay=A["admin_faa_delay"],
+            admin_1402=1.0, admin_1403=1.0,          # BAAJA levers (Sim 4); current law 1
             overdue_months=12.0, overdue=None,          # overdue: calibrated per technology
             ix_cut=0.0, ix_cut_rto=0.0, ix_rule_month=A["ix_rule_month"],   # all providers / RTO-ISO only
+            ix_law_level=A["ix_law_level"],    # current-law study time from Nov 2026 by region (IX_LAW); None = 2015+
             harm_w={"CE": 0.0, "EA": 0.3, "EIS": 1.0}, harm_mw_transmission=300, **GRID_BASE)
 
+# calibration targets come from 2000-25 data (LBNL cohorts, CEQ EISs, EIA additions): fit under that era's conditions,
+# not the Dec 2026 current law (credits as before, no 2026-29 administration window, 2001-22 court rates, 2015+
+# study times, no Order No. 2023 screen)
+CAL_ERA = dict(regime="2021-25", admin_until=0, deadline_bind_law=0.0, ix_law_level=None, nepa_win_mult=1.0, nepa_vac_mult=1.0,
+               nepa_inj_mult=1.0, nepa_suit_mult=1.0, q_min_law=0.0)
 LEVERS = {   # BAAJA, central values, grouped by simulation
-    "permitting": dict(deadline_bind=A["deadline_bind"], ce_shift=A["ce_shift"], recond_ce=A["recond_ce"], geo_ce=A["geo_ce"],
+    "permitting": dict(deadline_bind=A["deadline_bind"], deadline_slack=A["deadline_slack"], clock_from_complete=True,
+                       gas_404=A["gas_404"], ce_shift=A["ce_shift"], recond_ce=A["recond_ce"], geo_ce=A["geo_ce"],
                        intake_pub_2213=A["intake_pub_baaja"], nonnepa_hydro_1202=A["nonnepa_hydro_baaja"], esa_months=2.0, ce_cap=12),
     "litigation": dict(court="baaja", suit_payoff=A["suit_payoff"], lit_months=A["lit_months_baaja"]),
     "grid": dict(ix_cut=A["ix_2110"], ix_cut_rto=A["ix_2106"], **GRID_LEVERS),   # dials (exogenous) / structure (agents)
-    "certainty": dict(halt_mult=A["halt_mult_1401"]),
+    "certainty": dict(halt_mult=A["halt_mult_1401"], admin_1402=A["admin_1402"], admin_1403=A["admin_1403"]),
 }
 BAAJA = {k: v for d in LEVERS.values() for k, v in d.items()}
+CAL_BASE = dict(BASE, **CAL_ERA)

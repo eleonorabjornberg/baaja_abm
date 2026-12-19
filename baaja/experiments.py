@@ -72,7 +72,10 @@ def compare(scenarios, n_runs, cal, politics=None, base_key=None):
 
 
 LAW_KEYS = {"ea_share_nonEIS", "intake_pub", "intake_oth", "nonnepa_hydro", "lit_ea", "lit_ce", "lit_data_mult", "p_kill_vac", "remand_months",
-            "delay_weight", "halt_len", "p_kill_halt", "halt_mult_other", "nepa_win_mult", "nepa_suit_mult"}   # describe current law: vary in both runs
+            "delay_weight", "halt_len_build", "halt_len_pre", "p_kill_build", "p_kill_pre", "halt_mult_off", "halt_mult_other",
+            "nepa_win_mult", "nepa_vac_mult", "nepa_inj_mult", "nepa_suit_mult", "vac_nonNEPA", "inj_nonNEPA",
+            "admin_delay", "admin_hold_mult", "admin_faa_delay", "ix_law_level", "deadline_bind_law", "deadline_slack_law",
+            "intake_pub_eis", "intake_agency_share"}   # describe current law: vary in both runs
 
 
 def assumption_sweep(levers, keys, n_runs, cal, base_runs, base=None):

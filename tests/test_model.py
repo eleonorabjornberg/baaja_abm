@@ -75,7 +75,8 @@ def test_deadlines_apply_only_to_reviews_starting_after_enactment(cal):
 
 
 def test_no_vacatur_or_halts_when_turned_off(cal):
-    p = P(cal, BAAJA, halt_mult=0.0)
+    # BAAJA bars NEPA vacatur (Sec.2301); a non-NEPA claim can still vacate unless vac_nonNEPA is 0
+    p = P(cal, BAAJA, halt_mult=0.0, vac_nonNEPA=0.0)
     rows = simulate(p, 6, ["renew"] * 4)
     assert sum(r["vacated"].sum() for r in rows) == 0
     assert sum(r["halted"].sum() for r in rows) == 0
@@ -110,8 +111,9 @@ def test_backcast_within_tolerance_of_eia(cal):
         assert 0.6 < m / x < 1.4, t
 
 
-def test_harm_zero_under_current_law(cal):
-    p = P(cal); s = summarize(simulate(p, 9, POL), p)
+def test_harm_zero_under_current_law_without_fra_deadlines(cal):
+    # under current law only the FRA 2023 deadlines (deadline_bind_law) cut reviews short
+    p = P(cal, deadline_bind_law=0.0); s = summarize(simulate(p, 9, POL), p)
     assert sum(s[t]["harm"] for t in TYPES) == 0
 
 
@@ -148,10 +150,10 @@ def test_regimes_match_lbnl_2025_request_rates(cal):
     from baaja.params import REGIMES
     a = ENGINE["lbnl"]["arrivals_by_year"]["Gas"]
     assert REGIMES["2025"]["Gas"] == pytest.approx(a["2025"] / (sum(a[str(y)] for y in range(2021, 2026)) / 5))
-    p = P(cal); q = P(cal, regime="2021-25")
-    assert summarize(simulate(p, 11, POL), p)["Solar"] == summarize(simulate(q, 11, POL), q)["Solar"]
-    r = P(cal, regime="2025")
-    assert summarize(simulate(r, 11, POL), r)["Gas"]["n"] > 1.5 * summarize(simulate(p, 11, POL), p)["Gas"]["n"]
+    q = P(cal, regime="2021-25"); r = P(cal, regime="2025"); o = P(cal)      # central: "post-OBBBA"
+    n = lambda x, t: summarize(simulate(x, 11, POL), x)[t]["n"]
+    assert n(r, "Gas") > 1.5 * n(q, "Gas")
+    assert n(o, "Solar") < 0.75 * n(q, "Solar") and n(o, "Gas") > 1.5 * n(q, "Gas")
 
 
 def test_federal_land_intake_from_mlrs_and_2213_cap_only_for_new_filings(cal):
@@ -173,9 +175,15 @@ def test_2213_compliance_zero_equals_no_2213_and_full_compliance_caps_all_new_fi
     b = {r["type"]: r for r in simulate(P(cal, dict(perm, intake_pub_2213=None)), 13, POL)}
     for t in a:
         assert np.array_equal(a[t]["done"], b[t]["done"]) and np.array_equal(a[t]["tDec"], b[t]["tDec"]), t
-    full = {r["type"]: r for r in simulate(P(cal, dict(perm, comply_2213=1.0)), 13, POL)}
+    # broad reading ("all"): full compliance caps all intake of every new filing
+    full = {r["type"]: r for r in simulate(P(cal, dict(perm, comply_2213=1.0, read_2213="all")), 13, POL)}
     s = full["Solar"]; new = s["t0"] >= 0
     assert ((s["review_start"] - s["t0"])[new] <= perm["intake_pub_2213"] + 1e-9).all()
+    # the text ("eis", central): only EIS projects change; EA and CE projects keep current-law intake
+    lit = {r["type"]: r for r in simulate(P(cal, dict(perm, comply_2213=1.0, read_2213="eis")), 13, POL)}
+    s, z = lit["Solar"], a["Solar"]
+    assert np.array_equal(s["review_start"][s["kind"] != 2], z["review_start"][z["kind"] != 2])
+    assert (s["review_start"] <= z["review_start"] + 1e-9).all()
 
 
 def test_side_stream_leaves_current_law_draws_unchanged(cal):

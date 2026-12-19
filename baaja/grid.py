@@ -332,12 +332,13 @@ def run_agents(states, p, seed, hostile_to):
     u_txreg = g.random(100000)
     # ---- flatten generation requests ----
     F = {k: np.concatenate([states[i][k] for i in gen_idx]) for k in
-         ("t0", "seeded", "ia_done", "W", "Ew", "age0", "region", "tDec", "build", "IX", "cand")}
+         ("t0", "seeded", "ia_done", "W", "Ew", "age0", "region", "tDec", "build", "IX", "cand", "cvm")}
     F["typ"] = np.concatenate([np.full(states[i]["n"], i) for i in gen_idx])
     F["mw"] = np.concatenate([np.full(states[i]["n"], float(states[i]["ty"]["mw"])) for i in gen_idx])
     vm = (p.get("grid_cal") or {}).get("value_mult") or {}
     F["vmult"] = np.concatenate([np.array([vm.get(f"{states[i]['name']}|{rn}", vm.get(states[i]["name"], 1.0))
                                            for rn in REGIONS])[np.maximum(states[i]["region"], 0)] for i in gen_idx])
+    F["vmult"] = F["vmult"] * F["cvm"]                              # lost tax credit (OBBBA), post-OBBBA regimes
     n = len(F["t0"])
     Zv, Zc, Uc0, Zs, Uloc, Uacc = (g.normal(0, 1, n), g.normal(0, 1, n), g.random(n), g.normal(0, 1, n),
                                    g.random(n), g.random(n))

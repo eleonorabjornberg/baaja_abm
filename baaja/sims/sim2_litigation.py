@@ -107,6 +107,6 @@ def run(n_runs, cal, res_dir, fig_dir):
                        | {g + ", BAAJA courts": [c[f"suits: {ch} | {g}"] for ch in CHALLENGERS] for g in ("Renewable (new)", "Fossil (gas)")},
                        os.path.join(fig_dir, "sim2_who_sues.png"), "Sim 2: suits 2026-41 by lead challenger", "suits",
                        colors=["#9ddcc4", "#f5b79c", "#1baf7a", "#eb6834"], fmt="{:.0f}")
-    data = dict(regime_2025=reg_res, scenarios=res, sweep=sw, sabin=s, court_era=era)
+    data = dict(regime_2021_25=reg_res, scenarios=res, sweep=sw, sabin=s, court_era=era)
     save("sim2_litigation", data, md, res_dir)
     return md, data

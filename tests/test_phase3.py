@@ -56,21 +56,19 @@ def test_region_by_year_follows_that_years_shares():
 
 
 # ---- court baseline after Seven County ----------------------------------------------------------------------------
-def test_court_baseline_central_is_unchanged_and_scales_both_runs(cal):
-    p0 = ex.params({}, cal)
-    p1 = ex.params(dict(nepa_win_mult=1.0, nepa_suit_mult=1.0), cal)
+def test_court_baseline_after_seven_county_scales_both_runs(cal):
+    # central = post-Seven County (nepa_* < 1); setting every multiplier to 1 gives the 2001-22 courts
+    pre = dict(nepa_win_mult=1.0, nepa_suit_mult=1.0, nepa_vac_mult=1.0, nepa_inj_mult=1.0)
+    p0, p1 = ex.params({}, cal), ex.params(pre, cal)
     a, b = simulate(p0, 4, POL), simulate(p1, 4, POL)
-    for x, y in zip(a, b):
-        assert np.array_equal(x["sued"], y["sued"]) and np.array_equal(x["lost"], y["lost"])
-    low = ex.params(dict(nepa_win_mult=0.5, nepa_suit_mult=0.6), cal)
-    sl = sum(r["sued"].sum() for r in simulate(low, 4, POL))
-    assert sl < sum(r["sued"].sum() for r in a)
-    lw = sum(r["lost"].sum() for r in simulate(low, 4, POL))
-    assert lw <= sum(r["lost"].sum() for r in a)
+    assert sum(r["sued"].sum() for r in a) < sum(r["sued"].sum() for r in b)
+    assert sum(r["lost"].sum() for r in a) <= sum(r["lost"].sum() for r in b)
+    low = ex.params(dict(nepa_win_mult=0.3, nepa_suit_mult=0.65), cal)
+    assert sum(r["sued"].sum() for r in simulate(low, 4, POL)) <= sum(r["sued"].sum() for r in a)
     # BAAJA's court provisions are worth less against a more deferential baseline (paired, same seeds)
     gain = lambda o: np.mean([_gw(ex.params({**o, **LEVERS["litigation"]}, cal), s) - _gw(ex.params(o, cal), s)
                               for s in range(6)])
-    assert gain(dict(nepa_win_mult=0.5, nepa_suit_mult=0.6)) <= gain({}) + 1e-9
+    assert gain({}) <= gain(pre) + 1e-9
 
 
 # ---- backcast ----------------------------------------------------------------------------------------------------

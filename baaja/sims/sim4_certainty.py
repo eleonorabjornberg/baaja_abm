@@ -12,7 +12,8 @@ from .. import plots
 from ..params import BAAJA, ENGINE, POLITICS
 from . import regime_block, G3, fmt, save, sweep_table, table
 
-SWEEP = ["halt_mult_1401", "halt_mult_other", "p_kill_halt", "halt_len"]
+SWEEP = ["halt_mult_1401", "admin_1402", "admin_1403", "halt_mult_off", "halt_mult_other", "p_kill_pre", "halt_len_pre",
+         "admin_hold_mult", "admin_faa_delay"]
 
 
 def run(n_runs, cal, res_dir, fig_dir):
@@ -59,6 +60,6 @@ def run(n_runs, cal, res_dir, fig_dir):
                                         "BAAJA without 1401": [halted[p]["no1401"] for p in POLITICS],
                                         "BAAJA": [halted[p]["baaja"] for p in POLITICS]},
                        os.path.join(fig_dir, "sim4_halted_GW.png"), "Sim 4: GW halted after hostile turnovers", "GW halted", fmt="{:.1f}")
-    data = dict(regime_2025=reg_res, halted=halted, sweep=sw, lifetimes=ra)
+    data = dict(regime_2021_25=reg_res, halted=halted, sweep=sw, lifetimes=ra)
     save("sim4_certainty", data, md, res_dir)
     return md, data
