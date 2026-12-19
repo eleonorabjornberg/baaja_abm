@@ -262,3 +262,48 @@ def test_sec2109_covers_only_lines_finished_from_the_rule_month():
     assert gr.covered_2109(60, 3, plan, scn) == (2.0, 4.0)  # past the end of the count: last value
     assert gr.covered_2109(6, 0, plan, None) == (3.5, 0.0)
     assert gr.covered_2109(3, 2.4, plan, scn) == gr.covered_2109(3, 3, plan, scn)   # fractional rule month
+
+
+def test_cpp_reading_fixes_cost_and_skips_the_restudy(cal):
+    """sdp_scope_2106='cpp': every request under the design pays the fixed network charge plus its own POI share of
+    cost, known at the single decision: its recorded cost is its first cost and it is never re-studied."""
+    c = cal["calibration"]
+    o = dict(BAAJA, grid="agents", adopt_2106=1.0, sdp_scope_2106="cpp", kappa=0.0, restudy_scale=1.5, story_trace=True)
+    G = _gen(simulate(ex.params(o, c), 2, POL))
+    m = REGIONS.index("MISO"); cs = gr.COST[m]
+    fee = gr.CPP_NET * np.exp(cs["mu"])
+    n = at_fee = 0
+    for r in G.values():
+        ok = r["cpp"] & (r["region"] == m) & np.isfinite(r["cost"])
+        assert np.allclose(r["cost"][ok], r["first_cost"][ok])
+        assert np.all(np.isnan(r["revised_cost"][ok]))
+        assert np.all(r["cost"][ok] >= fee - 1e-9)
+        n += int(ok.sum()); at_fee += int(np.isclose(r["cost"][ok], fee).sum())   # zero-cost draws pay the fee only
+    assert n > 20 and at_fee > 0
+
+
+def test_spp_cpp_current_law_changes_only_spp(cal):
+    c = cal["calibration"]
+    a = _gen(simulate(ex.params(dict(grid="agents"), c), 3, POL))
+    b = _gen(simulate(ex.params(dict(grid="agents", cpp_law=()), c), 3, POL))
+    s = REGIONS.index("SPP")
+    diff_spp = False
+    for t in a:
+        ka, kb = a[t]["region"] != s, b[t]["region"] != s
+        assert np.array_equal(a[t]["done"][ka], b[t]["done"][kb]), t
+        diff_spp |= not np.array_equal(a[t]["done"][~ka], b[t]["done"][~kb])
+    assert diff_spp
+
+
+def test_sec2106_leaves_a_compliant_cpp_region_alone(cal):
+    """s.228(d): with SPP's consolidated planning process as current law, Sec.2106 (no Sec.2109/2110) changes nothing
+    in SPP, whatever the reading."""
+    c = cal["calibration"]
+    s = REGIONS.index("SPP")
+    law = _gen(simulate(ex.params(dict(grid="agents"), c), 3, POL))
+    for sc in ("all", "cpp"):
+        bill = _gen(simulate(ex.params(dict(BAAJA, grid="agents", adopt_2106=1.0, sdp_scope_2106=sc,
+                                            grid_2109=0.0, grid_2110=0.0), c), 3, POL))
+        for t in law:
+            ml, mb = law[t]["region"] == s, bill[t]["region"] == s
+            assert np.array_equal(law[t]["done"][ml], bill[t]["done"][mb]), (sc, t)

@@ -124,8 +124,20 @@ def _cases(cal):
                     ("p=0.5: re-study cost known, sign at current-law date",
                      dict(B, sdp_cost_2106=True, sdp_sign_2106="agreement")),
                     ("screen ranked by value", dict(EV, screen_rank="value")),
-                    ("p=0.5: screen ranked by value", dict(B, screen_rank="value"))):
+                    ("p=0.5: screen ranked by value", dict(B, screen_rank="value")),
+                    ("SPP-style: fixed network charge for every request", dict(EV, sdp_scope_2106="cpp")),
+                    ("p=0.5: SPP-style: fixed network charge for every request", dict(B, sdp_scope_2106="cpp")),
+                    ("SPP-style, charge at the mean allocated cost", dict(EV, sdp_scope_2106="cpp", cpp_fee_base="mean")),
+                    ("p=0.5: SPP-style, charge at the mean allocated cost", dict(B, sdp_scope_2106="cpp", cpp_fee_base="mean")),
+                    ("SPP-style, no screen", dict(EV, sdp_scope_2106="cpp", screen_2106=0.0))):
         bill("A", name, o)
+    # S. SPP's current law before its consolidated planning process (the model before Dec 2026): DISIS re-study round
+    law("S SPP pre-2026 process", dict(cpp_law=()))
+    for name, o in (("+ relative screen (central)", EV), ("p=0.5", B),
+                    ("SPP-style: fixed network charge for every request", dict(EV, sdp_scope_2106="cpp")),
+                    ("only published locations skip the round", dict(EV, sdp_scope_2106="planned")),
+                    ("re-study cost change kept", dict(EV, sdp_cost_2106=True))):
+        bill("S SPP pre-2026 process", name, dict(o, cpp_law=()))
     # H. background withdrawal hazard (law and bill)
     for tag, x, ck in (("H no background withdrawal during the round", dict(hazard_pause_ia=True), "now"),
                        ("H MISO later hazard = PJM's", None, "miso_hz")):
@@ -222,10 +234,22 @@ def report(res):
     rows_g = [[name, _f(A(name)["diff_GW_new"]), _f(A(name)["diff_RTO"])]
               for name in ("+ relative screen (central)", "only published locations skip the round", "re-study cost change kept",
                            "re-study cost known, sign at current-law date",
+                           "SPP-style: fixed network charge for every request", "SPP-style, charge at the mean allocated cost",
+                           "SPP-style, no screen",
                            "screen ranked by value", "p=0.5: relative screen (central)",
                            "p=0.5: only published locations skip the round", "p=0.5: re-study cost change kept",
                            "p=0.5: re-study cost known, sign at current-law date",
+                           "p=0.5: SPP-style: fixed network charge for every request",
+                           "p=0.5: SPP-style, charge at the mean allocated cost",
                            "p=0.5: screen ranked by value")]
+    S = lambda nm: res[f"S SPP pre-2026 process|{nm}"]
+    rows_s = [[nm, _f(S(nm)["diff_GW_new"]), f"{S(nm)['diff_region']['SPP']:+.1f}",
+               f"{A(nm)['diff_GW_new']['mean']:+.1f}" if f"A|{nm}" in res else "",
+               f"{A(nm)['diff_region']['SPP']:+.1f}" if f"A|{nm}" in res else ""]
+              for nm in ("+ relative screen (central)", "SPP-style: fixed network charge for every request",
+                         "only published locations skip the round", "re-study cost change kept")]
+    t_s = table(["reading (every RTO adopts)", "SPP pre-2026 law: new GW", "of which SPP",
+                 "SPP CPP law (central): new GW", "of which SPP"], rows_s)
     t_g = table(["reading of Sec.2106 (every RTO adopts unless p=0.5)", "BAAJA minus current law, new GW", "RTO regions, GW"],
                 rows_g)
     t_b = table(["current-law re-study round or hazard (law and bill)", "current law new GW", "without Sec.2106",
@@ -275,8 +299,17 @@ def report(res):
         "as limited to requests at studied sites, where 'any limitations from contingencies' can be known in advance; "
         "'re-study cost change kept' keeps current law's cost changes but takes the decision at the first result; "
         "'screen ranked by value' ranks requests for the entry screen by private value alone, not by the chance of "
-        "completing.",
+        "completing. 'SPP-style' reads Sec.2106 on SPP's consolidated planning process (FERC ER26-414): every new "
+        "request in an adopting RTO pays a fixed per-MW charge for network upgrades, known before it enters (the "
+        "region's median network cost, which in SPP equals its preliminary GRID-C rate of $72/kW; or the mean "
+        "allocated cost, a sensitivity), plus its own point-of-interconnection cost, known "
+        "at the single decision; nothing is re-studied.",
         t_g,
+        "## S. SPP's current law",
+        "Central: SPP's current law is its consolidated planning process from 1 Mar 2026, which FERC finds compliant "
+        "(s.228(d)), so Sec.2106 changes SPP only through Secs. 2109-2110. Below, SPP keeps its pre-2026 re-study round "
+        "under current law instead, as in the model before this change.",
+        t_s,
         "## By region: the entry screen",
         t_r,
         "## C. PJM and MISO counterfactuals",

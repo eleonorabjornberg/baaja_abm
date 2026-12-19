@@ -289,7 +289,18 @@ GRID_BASE = dict(grid="exogenous", grid_cal=None, region_by_year=False, entry_ma
                                             # "all" (with SPP's 2025 ITP and PJM's 2025 RTEP; sensitivity)
                  screen_rank="completion",  # Sec.2106 screen ranks by chance of completing; "value" = value only
                  sdp_scope_2106="all",      # requests that skip the re-study round: "all" new requests in an adopting
-                                            # RTO, or "planned" (published locations only)
+                                            # RTO, or "planned" (published locations only), or "cpp" (SPP's model:
+                                            # every new request pays a fixed per-MW network charge known before entry,
+                                            # its own POI cost is known at the single decision, no re-study)
+                 cpp_gen_share=1.0,         # "cpp" reading: fixed charge as a multiple of the region's median network
+                                            # cost (times fee_mult_2106); 1 = SPP's GRID-C level (below)
+                 cpp_fee_base="median",     # "median" network cost (central) or "mean" allocated network cost
+                 cpp_law=("SPP",),          # regions whose current law is a consolidated planning process (SPP since
+                                            # 1 Mar 2026, FERC ER26-414) [D]; () = the pre-2026 process (sensitivity)
+                 cpp_law_gen_share=1.0,     # SPP current law: preliminary GRID-C (ERIS, mean of 5 subregions, $72/kW,
+                                            # SPP ICS overview Nov 2026) over the model's median SPP network cost,
+                                            # 0.824 x $87/kW = $72/kW: 1.00 [D]
+                 cpp_law_2106="compliant",  # FERC finds a CPP region compliant under s.228(d): Sec.2106 changes nothing
                  sdp_cost_2106=False,       # True: the re-study cost change still applies under the single decision
                  sdp_sign_2106="first",     # single decision point: sign at the first result ("first") or at the
                                             # current-law agreement date, after the re-study ("agreement")

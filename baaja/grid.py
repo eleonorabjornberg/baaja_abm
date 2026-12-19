@@ -51,6 +51,12 @@ ERCOT = REGIONS.index("ERCOT")
 NON_ISO = [REGIONS.index(r) for r in ("Southeast", "West")]
 FLEET_GW = np.array([sum(FLEET["capacity"].get(r, {}).values()) / 1000 for r in REGIONS])
 COST = [GT["cost"][r] for r in REGIONS]
+# share of expected interconnection cost that is network upgrades (the part a fixed per-MW charge such as SPP's GRID-C
+# covers): 1 - mean point-of-interconnection-only cost / mean total cost, both from LBNL's pooled ISO cost data
+# (ERCOT's file holds the POI-only fit, CAISO's the pooled total) [D]
+def _mean_cost(c):
+    return (1 - c["zero_share"]) * np.exp(c["mu"] + c["sigma"] ** 2 / 2)
+CPP_NET = 1 - _mean_cost(GT["cost"]["ERCOT"]) / _mean_cost(GT["cost"]["CAISO"])
 VALUE = [GT["value"]["non-ISO" if i in NON_ISO else "ISO"] for i in range(len(REGIONS))]
 # current-law transmission portfolios approved by 2025 (MISO LRTP, SPP ITP, PJM RTEP), project-equivalents in service
 # by year [D: data/planned_tx.json]
@@ -342,7 +348,7 @@ def run_agents(states, p, seed, hostile_to):
     onpk = np.array([ctx["onpeak"][states[i]["name"]] for i in gen_idx])[np.searchsorted(gen_idx, F["typ"])]
     tx = _tx_counts(states, p, hostile_to, u_txreg, T_ext) if p["tx_hosting_gw"] > 0 else None
     out = dict(entered=F["seeded"].copy(), tIA=np.full(n, np.inf), gwd=np.full(n, np.inf), cost=np.full(n, np.nan),
-               planned=np.zeros(n, bool), W=F["W"].copy(), stage=np.zeros(n, np.int8), tres=np.full(n, np.nan))
+               planned=np.zeros(n, bool), cpp=np.zeros(n, bool), W=F["W"].copy(), stage=np.zeros(n, np.int8), tres=np.full(n, np.nan))
     if p.get("story_trace"):
         out.update({key: np.full(n, np.nan) for key in ("first_cost", "revised_cost", "value_at_result", "agreement_offer")})
     h_pre = (p.get("grid_cal") or {}).get("h_pre") or {}
@@ -389,7 +395,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     entered = seeded.copy(); started = seeded & ia_done
     tIA = np.full(n, np.inf); gwd = np.full(n, np.inf); cost = np.full(n, np.nan); planned = np.zeros(n, bool)
     stage = np.zeros(n, np.int8); trs = np.full(n, np.nan)      # 1 left at first result, 2 at agreement stage, 3 signed
-    fee = np.zeros(n)
+    fee = np.zeros(n); cppm = np.zeros(n, bool)                     # fixed network charge; requests under a CPP design
     trace = {key: out[key][idx] for key in ("first_cost", "revised_cost", "value_at_result", "agreement_offer")} if "first_cost" in out else {}
     C, serial, d, lam, sig = op["C"], op["serial"], op["d"], op["lam"], op["sig"]
     cst, val = COST[r], VALUE[r]
@@ -418,6 +424,15 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     adopt = p["grid_2106"] and in_rto and (u_adopt < p["adopt_2106"])
     if p.get("adopt_only"):                                         # case studies: the design in named regions only
         adopt = adopt and REGIONS[r] in p["adopt_only"]
+    # current law in regions that already run a consolidated planning process (SPP since 1 Mar 2026, FERC ER26-414):
+    # new requests pay an upfront, fixed per-MW charge for network upgrades (GRID-C), post higher security, decide once
+    # after one cluster study and are not re-studied for network cost; the legacy queue keeps the current process.
+    # Under Sec.2106 FERC finds the process compliant (new FPA s.228(d)), so the bill's design does not apply there
+    cpp_l = (not backcast) and REGIONS[r] in p.get("cpp_law", ())
+    if cpp_l and p.get("cpp_law_2106", "compliant") == "compliant":
+        adopt = False
+    # Sec.2106 read on SPP's model ("cpp"): every new request in an adopting RTO pays the fixed charge
+    cpp_b = adopt and p.get("sdp_scope_2106", "all") == "cpp"
     # a developer whose study result makes it unprofitable holds its queue position for a while before withdrawing
     # (mean exit_lag months, fitted by region to LBNL's 60-month withdrawal share); under Sec.2106(a)(3)'s single
     # decision point and withdrawal penalties the hold shrinks by lag_2106, for requests made from the rule month
@@ -582,7 +597,8 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
                 mult = min(max(mult, 0.2), p["entry_max"])
                 ok = np.where(cand[ii], uacc[ii] < (mult - 1) / max(p["entry_max"] - 1, 1e-9), uacc[ii] < min(mult, 1.0))
                 b2106 = adopt and t >= rule
-                if b2106 or q_law > 0:
+                bcpp = (cpp_b and t >= rule) or cpp_l
+                if b2106 or q_law > 0 or bcpp:
                     # entry screen (security and withdrawal penalties): within a technology and region the chance that
                     # the upgrade cost comes in below value rises with the private-value draw, so the requests least
                     # likely to complete are the lowest value ranks; a share of them is kept out
@@ -592,7 +608,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
                         rank = ndtr(zv[ii])
                     else:
                         rank = np.where(ua[ii] >= a_eff, ua[ii] - a_eff, (1 - a_eff) + a_eff * ndtr(zv[ii]))
-                    if b2106:
+                    if b2106 or bcpp:
                         cg = cong(t)
                         vm = v0[ii] * np.exp(beta * sc)
                         screen = rank >= max(p["screen_2106"], q_law)
@@ -601,10 +617,23 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
                             qv = cst["zero_share"] + (1 - cst["zero_share"]) * ndtr(
                                 (np.log(np.maximum(vm, 1e-9)) - np.log(cmed * cg)) / cst["sigma"])
                             screen &= qv >= q_abs
-                        fe = p["fee_mult_2106"] * cmean * cg             # fixed fee: a multiple of the expected cost
-                        pl = (uloc[ii] < p["planned_share_2106"]) & (vm >= fe)
-                        ok &= pl | screen
-                        planned[ii] = ok & pl; fee[ii] = fe
+                        if bcpp:
+                            # fixed network charge known before entry, times the share generators pay (the rest is
+                            # paid by load); a request enters if it posts the security
+                            # (screen) and its value covers the charge. Its own POI cost is known at the decision
+                            # base: the median network cost (SPP's preliminary GRID-C, $72/kW, equals the model's
+                            # median SPP network cost); "mean" charges the mean allocated cost (sensitivity)
+                            gs = (p.get("cpp_law_gen_share", 1.0) if cpp_l
+                                  else p["fee_mult_2106"] * p.get("cpp_gen_share", 1.0))
+                            base = cmean if p.get("cpp_fee_base", "median") == "mean" else cmed
+                            fi = gs * CPP_NET * base * cg
+                            ok &= screen & (vm >= fi)
+                            cppm[ii] = ok; fee[ii] = fi
+                        else:
+                            fe = p["fee_mult_2106"] * cmean * cg         # fixed fee: a multiple of the expected cost
+                            pl = (uloc[ii] < p["planned_share_2106"]) & (vm >= fe)
+                            ok &= pl | screen
+                            planned[ii] = ok & pl; fee[ii] = fe
                     else:
                         ok &= rank >= q_law
                 entered[ii] = ok
@@ -646,16 +675,18 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
             single = adopt & (t0 >= rule)                            # Sec.2106: single decision point
             if p.get("sdp_scope_2106", "all") == "planned":         # only published-location requests skip the round
                 single = single & planned
+            single = single | cppm                                   # CPP designs: one decision, no network re-study
             # first study result: R months before the agreement, and no sooner than 5 months (150 days) after the
             # cluster study starts
             tres = np.maximum(Ti - R, t + 5) if serial else Ti
             tsig = np.maximum(Ti, tres) + (xtra if serial else 0.0)   # case studies: extra re-study months
-            c = np.where(planned, fee, cmed * cong(t) * craw)
-            if serial and adopt:
+            c = np.where(planned, fee, np.where(cppm, fee + (1 - CPP_NET) * cmed * cong(t) * craw, cmed * cong(t) * craw))
+            if serial and (adopt or cpp_l):
                 # requests from the rule month: one decision at the first result; earlier ones: current process
                 s1 = mem & single
-                sc = p.get("sdp_cost_2106", False)
-                t1 = tsig if p.get("sdp_sign_2106", "first") == "agreement" else tres   # sign at the current-law date
+                sc = p.get("sdp_cost_2106", False) and not cpp_l
+                t1 = (tsig if p.get("sdp_sign_2106", "first") == "agreement" and not cpp_l
+                      else tres)                                     # sign at the current-law date
                 w1 = decide(s1, tres, t1, c, True, t, sc, pool=mem)
                 decide(mem & ~single, tres, tsig, c, False, t, pool=mem, w_extra=w1)
             else:
@@ -664,7 +695,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
                 break
     out["W"][idx] = W
     out["entered"][idx] = entered; out["tIA"][idx] = tIA; out["gwd"][idx] = gwd
-    out["cost"][idx] = cost; out["planned"][idx] = planned
+    out["cost"][idx] = cost; out["planned"][idx] = planned; out["cpp"][idx] = cppm
     out["stage"][idx] = stage; out["tres"][idx] = trs
     for key, series in trace.items():
         out[key][idx] = series
