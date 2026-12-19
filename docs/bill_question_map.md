@@ -1,8 +1,8 @@
 # Seven simulations: BAAJA sections -> model -> data
 
-**Bill version.** The model follows the **Senate-passed text**: the amendment in the nature of a substitute to H.R. 2347
+**Bill version.** The model follows the **enacted text** (identical to the Senate-passed text): the amendment in the nature of a substitute to H.R. 2347
 offered by Sens. Capito, Lee, Whitehouse and Heinrich (Senate file KAT26804 V62), which carries BAAJA as Divisions A and
-B (S.Amdt. 6883). The Senate passed H.R. 2347 with this amendment on 19 Nov 2026, 62-33; it now goes to the House.
+B (S.Amdt. 6883). The Senate passed H.R. 2347 with this amendment on 19 Nov 2026, 62-33; the House passed it unchanged and it was signed into law on 3 Dec 2026.
 The engrossed Senate amendment (GovInfo, BILLS-119hr2347eas) was checked against the floor copy: every modelled
 section is identical word for word.
 The introduced bill was S.5653 (30 Sep 2026); section numbers below are the same in both unless noted. Scope: US
@@ -29,7 +29,7 @@ electricity, renewables vs gas. Model code: `baaja/sims/simN_*.py`; results: `re
 |---|---|---|---|
 | 1106 | lead agency, joint schedule, CEQ resolves interagency disputes (30 + 14 days, then orders agencies); no waiting for new research after the NOI; alternatives limited to the sponsor's goals | modelled: share of over-deadline EA/EIS cut to deadline + 4 months (`deadline_bind`, range 0.25-1) | CEQ EIS durations by technology |
 | 1105, 1108 | combine CEs; adopt other agencies' CEs; CE for actions reviewed under a state process | modelled: share of EAs -> CE (`ce_shift`, 0-0.25) | no national EA/CE count (DOE EAs only) |
-| 1402(c), 1403 | 1-year deadline for permits needing no EA/EIS; applicant can sue | modelled: CE-level reviews capped at 12 months | |
+| 1403(b) | 1-year deadline for permits needing no EA/EIS; applicant can sue | modelled: CE-level reviews capped at 12 months | |
 | 1202 | CWA s.401 certification timeline | modelled for hydro relicensing (48 -> 36 months, ranges) | |
 | 1204 | s.404: EPA veto window limited; nationwide permits 5 -> 10 years | listed: gas plants' Corps permits are in the federal nexus and EA durations (Corps 5.7-month median), but the veto-window change has no measurable delay effect | Corps individual permits x EIA-860 |
 | 1302 | ESA s.7 consultation 90 -> 60 days | modelled (statute) | |
@@ -80,9 +80,9 @@ electricity, renewables vs gas. Model code: `baaja/sims/simN_*.py`; results: `re
 | Section | What it does | Model | Data |
 |---|---|---|---|
 | 2106 | consolidated interconnection and planning in each Transmission Organization (RTO/ISO) | modelled through Sim 3's range, by market | LBNL completion by ISO vs non-ISO |
-| 2105 | no federal right of first refusal for regional transmission | listed: changes who builds transmission; no measured link to generator completion | |
+| 2105 | no federal right of first refusal for regional transmission, except as provided by FERC rules or orders in effect at enactment | listed: largely codifies Order No. 1000 and its accepted exceptions; state ROFR laws untouched; no measured link to generator completion | |
 | 2104 | FERC oversight of local transmission planning on state referral | listed | |
-| 2107, 2108 | transmission costs for computational loads, and 2107(b): states may condition retail service to a computational load on new generation it procures; 2108: RTOs may not block behind-the-meter aggregations (5 kW-5 MW, storage, fuel cells, generators) from wholesale markets | listed: 2107(b) acts on the demand behind the adequacy gap; 2108 is capacity outside the interconnection queue | |
+| 2107, 2108 | transmission costs for computational loads, and 2107(b): states may condition retail service to a computational load on new generation it procures (s.229(c)(1)(D)) or on a service category that limits its withdrawals (s.229(c)(1)(E)), and 2107(a) gives a lower rate for non-firm transmission service; 2108: RTOs may not block behind-the-meter aggregations (5 kW-5 MW, storage, fuel cells, generators) from wholesale markets | listed: 2107(b) acts on the demand behind the adequacy gap; 2108 is capacity outside the interconnection queue | |
 | (ownership) | | gain split utility-owned vs merchant by EIA-860 ownership shares | EIA-860: 51% of new gas MW utility-owned vs 16-21% solar/wind |
 
 ## Simulation 6: supply and resource adequacy (`sim6_supply.py`, Phase 1)
@@ -140,7 +140,7 @@ course-forward plan (Nov 2026) picks it up.
 | 2102 | (a) Reconductoring in existing rights-of-way; (b) gas pipeline looping, compression and capacity enhancement in existing corridors not a major Federal action | M (a); L (b) | `recond_ce`; hosting room in Sim 7. (b) is upstream gas transport, not generation |
 | 2103 | Mandatory regional and joint interregional transmission planning with cost allocation (new FPA s.225); DOE congestion study | L | the bill's main transmission-building mechanism; not modelled because transmission is not planned endogenously (lines already in the queue only) |
 | 2104 | Local transmission planning oversight | L | no measured link to generation |
-| 2105 | No federal ROFR | L | no measured link to generation |
+| 2105 | No federal ROFR (FERC rules in effect at enactment kept) | L | largely codifies Order No. 1000; no measured link to generation |
 | 2106 | Consolidated interconnection + planning: rule in 18 months, filings in 2 years; fixed subregional per-MW fee; single decision point; non-refundable security; withdrawal penalties | M | dial in Sims 3 and 6; structural in Sim 7 (`grid_2106`, `adopt_2106`, `planned_share_2106`, `screen_2106`, `lag_2106`, `fee_mult_2106`) |
 | 2107 | Ratepayer protection: computational loads pay transmission costs | L | demand side; Phase 1 demand scenarios |
 | 2108 | Behind-the-meter dispatchable resources: market access | L | outside the interconnection queue |

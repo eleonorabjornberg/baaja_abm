@@ -1,6 +1,6 @@
 """Simulation 1: permitting and build-out time.
 Bill: Sec.1105-1109 (level of review, deadlines, CEs), 1202 (s.401), 1204 (s.404), 1302 (ESA s.7 60 days),
-1402(c) (1-year deadline for permits needing no EA/EIS), 2102 (reconductoring CE), 2213 (renewable rights-of-way),
+1403(b) (1-year deadline for permits needing no EA/EIS), 2102 (reconductoring CE), 2213 (renewable rights-of-way),
 2229 (geothermal not a major federal action)."""
 import os
 
@@ -12,7 +12,7 @@ from . import regime_block, G3, fmt, headline, save, sweep_table, table
 P = LEVERS["permitting"]
 ALONE = {
     "Sec.1106 deadlines": dict(deadline_bind=P["deadline_bind"]),
-    "Sec.1105/1108 CE expansion + 1402(c) CE deadline": dict(ce_shift=P["ce_shift"], ce_cap=P["ce_cap"], deadline_bind=P["deadline_bind"]),
+    "Sec.1105/1108 CE expansion + 1403(b) CE deadline": dict(ce_shift=P["ce_shift"], ce_cap=P["ce_cap"], deadline_bind=P["deadline_bind"]),
     "Sec.2213 renewable rights-of-way": dict(intake_pub_2213=P["intake_pub_2213"]),
     "Sec.1202 s.401 clock (hydro)": dict(nonnepa_hydro_1202=P["nonnepa_hydro_1202"]),
     "Sec.1302 ESA s.7 60 days": dict(esa_months=P["esa_months"]),

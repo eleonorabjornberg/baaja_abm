@@ -1,8 +1,10 @@
 """Simulation 5: utility vs merchant decision control.
-Bill: Sec.2105 (no federal right of first refusal for regional/interregional transmission selected for cost allocation),
-Sec.2104 (FERC oversight of local transmission planning on state referral), Sec.2106 (consolidated planning in every
-transmission planning region), Sec.2107 (transmission costs for computational loads), Sec.2108 (market access for
-dispatchable behind-the-meter resources).
+Bill: Sec.2105 (new FPA s.227: no federal right of first refusal for regional/interregional transmission selected for
+cost allocation, "except as otherwise provided by any rule or order" of FERC in effect at enactment, so Order No. 1000
+and its accepted exceptions stand), Sec.2104 (FERC oversight of local transmission planning on state referral),
+Sec.2106 (new FPA s.228: consolidated planning in each Transmission Organization, i.e. the RTO/ISO markets),
+Sec.2107 (transmission costs for computational loads, a lower rate for non-firm service, state conditions that limit
+withdrawals), Sec.2108 (market access for dispatchable behind-the-meter resources).
 What the data support: projects split by market (ISO/RTO, mostly merchant vs non-ISO West/Southeast, where vertically
 integrated utilities plan), with completion by market from LBNL; ownership shares by technology from EIA-860.
 What they do not: any measured effect of ROFR removal or consolidated planning on generation; those enter only through
@@ -57,10 +59,13 @@ def run(n_runs, cal, res_dir, fig_dir):
         "## Who gets the gain: utility-owned vs merchant (EIA-860 ownership shares applied to each technology's gain)",
         table(["scenario", "total GW gain", "utility-owned", "merchant / other"], own),
         "## Not modelled with data",
-        "Sec.2105 (no ROFR) and Sec.2104 change who builds transmission, not when generation connects; the model has no "
-        "measured link from transmission sponsorship to generator completion. Sec.2108 concerns behind-the-meter resources, "
-        "outside the interconnection queue. Sec.2107 assigns transmission costs to computational loads (data centers) and "
-        "Sec.2114 requires data collection on them: they change who pays and what is reported, not generator timing. "
+        "Sec.2105 bans a federal right of first refusal but keeps any FERC rule or order in effect at enactment, so it "
+        "largely writes Order No. 1000 into the statute; state ROFR laws are untouched. Sec.2104 changes oversight of "
+        "local transmission planning. Neither has a measured link to when generation connects. Sec.2108 concerns "
+        "behind-the-meter resources, outside the interconnection queue. Sec.2107 assigns transmission costs to "
+        "computational loads (data centers), with a lower rate for non-firm service and state conditions that can limit "
+        "their withdrawals; it could lower firm peak demand, which Sim 6 does not credit (no data on take-up). "
+        "Sec.2114 requires data collection on those loads. "
         "These are listed, not simulated; the data-center build-out enters only through the 2025 request regime.",
     ])
     cats = [t for t in GEN if t != "Geothermal"]

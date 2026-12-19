@@ -42,8 +42,17 @@ def seeded_queue(name, rng, n_scale):
 
 def arrival_times(name, ty, p, rng):
     if p["arrivals"] is None:
-        n = rng.poisson(ty["arr"] * REGIMES[p["regime"]].get(name, 1.0) * p["T"] * p["n_scale"])
-        return rng.uniform(0, p["T"], n)
+        m = REGIMES[p["regime"]].get(name, 1.0)
+        if np.isscalar(m):
+            n = rng.poisson(ty["arr"] * m * p["T"] * p["n_scale"])
+            return rng.uniform(0, p["T"], n)
+        # piecewise request rate: [(from_month, multiplier), ...] from month 0 (tax-credit periods)
+        edges = np.array([a for a, _ in m] + [p["T"]], float).clip(0, p["T"]); mult = np.array([b for _, b in m], float)
+        mass = np.diff(edges) * mult; cum = np.concatenate([[0], np.cumsum(mass)])
+        n = rng.poisson(ty["arr"] * cum[-1] * p["n_scale"])
+        u = rng.uniform(0, cum[-1], n)                     # inverse CDF of the piecewise-constant rate
+        k = np.minimum(np.searchsorted(cum, u, side="right") - 1, len(mult) - 1)
+        return edges[k] + (u - cum[k]) / np.where(mult[k] > 0, mult[k], 1)
     per_year = p["arrivals"].get(name, {})                     # backcast: requests by calendar year
     out = []
     for k in range(int(np.ceil(p["T"] / 12))):
@@ -68,6 +77,7 @@ def _pre(name, ty, p, rng, side, side_reg):
     u_nex, u_kind, z_D, u_esa, u_trunc = (rng.random(n), rng.random(n), rng.normal(0, 1, n), rng.random(n), rng.random(n))
     z_in = rng.normal(0, 1, n)                              # federal-land intake draw [D: MLRS spread]
     u_2213 = side.random(n)                                 # Sec.2213 deadline met for this application?
+    u_adm, u_admk, u_admt, u_admd = side.random(n), side.random(n), side.random(n), side.random(n)   # 2026-29 actions
     who = rng.choice(len(CHALLENGERS), n, p=CHALLENGER_MIX[name])
     u_sue, u_late, u_ex, z_L, u_inj, u_lose, u_vac, u_kill = (rng.random(n) for _ in range(8))
     u_ix, u_w, u_mkt = rng.random(n), rng.random(n), rng.random(n)
@@ -97,18 +107,35 @@ def _pre(name, ty, p, rng, side, side_reg):
         row = p["intake_pub"] * np.exp(p["intake_pub_logsd"] * z_in)            # around the MLRS median
         if p["intake_pub_2213"] is not None and (name != "Storage" or p["storage_2213"]):
             met = (t0 >= 0) & (u_2213 < p["comply_2213"])  # Sec.2213 deadlines cap new applications, where the
-            row = np.where(met, np.minimum(row, p["intake_pub_2213"]), row)     # agency meets them (no enforcement)
+            # agency meets them (no enforcement). Reading "eis": the 90-day NOI deadline (2213(b)(1)(B)) binds only
+            # projects needing an EIS; others get `intake_2213_other` (None = no cap: the 30-day step may defer)
+            if p.get("read_2213", "all") == "eis":
+                capm = np.where(kind == 2, p["intake_pub_2213"],
+                                np.inf if p.get("intake_2213_other") is None else p["intake_2213_other"])
+            else:
+                capm = np.full(n, float(p["intake_pub_2213"]))
+            row = np.where(met, np.minimum(row, capm), row)
         intake = np.where(land, row, intake)
     review_start = t0 + intake
     cap = np.where(kind == 1, 12 + 4, np.where(kind == 2, 24 + 4, np.inf))
     if p["ce_cap"]:
-        cap = np.where(kind == 0, p["ce_cap"], cap)          # Sec.1402(c): 1 year for permits needing no EA/EIS
+        cap = np.where(kind == 0, p["ce_cap"], cap)          # Sec.1403(b): 1 year for permits needing no EA/EIS
     applies = nexus & (review_start >= 0) & (u_trunc < p["deadline_bind"])   # prospective only
     trunc = applies & (D > cap) & (kind > 0)
     cut_months = np.where(applies & (D > cap), D - cap, 0.0)
     D = np.where(applies, np.minimum(D, cap), D)
     nonnepa = (p["nonnepa_hydro_1202"] if p["nonnepa_hydro_1202"] is not None else p["nonnepa_hydro"]) if ty["nonnepa"] else 0.0
     tDec = t0 + intake + D + nonnepa                         # permit decision, absent litigation
+    # ---- current administration, Nov 2026 to its end (`admin_until`): federal decisions on wind, solar and storage
+    # that fall in that window are held back (Secretary sign-off, consultation closures): each is delayed by
+    # `admin_delay` months, and a share `admin_hold` waits until the window ends. Sec.1402 (claims for
+    # disparate treatment) scales both by `admin_1402` under BAAJA. Forward runs only.
+    au = p.get("admin_until", 0) if p.get("start_year", 2026) >= 2026 else 0
+    if au > 0 and name in p.get("admin_types", ()):
+        inwin = nexus & (tDec >= 0) & (tDec < au)
+        sc = p.get("admin_1402", 1.0)
+        hold = inwin & (u_admd < p.get("admin_hold", 0.0) * sc)
+        tDec = np.where(hold, np.maximum(tDec, au), np.where(inwin, tDec + p.get("admin_delay", 0.0) * sc, tDec))
     # ---- sponsor withdrawal clock (drawn now; seeded projects are alive at month 0, memoryless) ----
     hz = p["hazard"] or {}
     h = np.where(mkt == 1, hz.get(f"{name}|non-ISO", hz.get(name, 0.02)), hz.get(f"{name}|ISO", hz.get(name, 0.02)))
@@ -142,7 +169,7 @@ def _pre(name, ty, p, rng, side, side_reg):
                 u_late=u_late, u_ex=u_ex, z_L=z_L, u_inj=u_inj, u_lose=u_lose, u_vac=u_vac, u_kill=u_kill, mkt=mkt,
                 region=reg, nexus=nexus, kind=kind, trunc=trunc, cut_months=cut_months, review_start=review_start,
                 tDec=tDec, W=W, Ew=-np.log1p(-u_w), hz=np.broadcast_to(h, (n,)).astype(float), IX=IX, build=build,
-                halt_u=halt_u, grid=None)
+                halt_u=halt_u, u_adm=u_adm, u_admk=u_admk, u_admt=u_admt, grid=None)
 
 
 def _post(s, p, hostile_to):
@@ -162,11 +189,14 @@ def _post(s, p, hostile_to):
         timely = s["u_late"] >= np.array(LATE_SHARE)[who] * (1 - p["late_adapt"])
         passes = timely & (s["u_ex"] < p["exhaust_injury"])
         sued = decided & (s["u_sue"] < lit_p * p["suit_payoff"] * p.get("nepa_suit_mult", 1.0)) & passes
-        inj = INJ * p["inj_nonNEPA"]; vac_share = 0.0
+        # Sec.1110(c)(5)(A) bars vacatur only for NEPA defects: suits won on other statutes (ESA, NHPA, CWA)
+        # keep current law's remedies
+        inj = INJ * p["inj_nonNEPA"]
+        vac_share = VAC * p.get("nepa_vac_mult", 1.0) * p.get("nonnepa_remedy_share", 0.0)
     else:
         dm = p.get("nepa_win_mult", 1.0)                    # court baseline after Seven County (2025): NEPA remedies
         sued = decided & (s["u_sue"] < lit_p * p.get("nepa_suit_mult", 1.0))
-        inj = INJ * dm; vac_share = VAC * dm
+        inj = INJ * p.get("nepa_inj_mult", dm); vac_share = VAC * p.get("nepa_vac_mult", 1.0)
     L = p["lit_months"] * np.exp(.5 * s["z_L"])
     paused = sued & (s["u_inj"] < inj)
     p_win = WIN[name] * np.array(WIN_REL)[who] * np.where(trunc, TRUNC_LOSS, 1.0) * p.get("nepa_win_mult", 1.0)
@@ -180,8 +210,12 @@ def _post(s, p, hostile_to):
         IX = np.where(ia_done, age0, g["tIA"] - t0)
     elif ty["ix"]:
         # Sec.2110 (all public-utility transmission providers) + Sec.2106 (Transmission Organizations only:
-        # RTO/ISO markets in the Senate-passed text), as study-time dials
-        cut = p["ix_cut"] + np.where(np.isin(s["region"], RTO_IDX), p["ix_cut_rto"], 0.0)   # FERC RTOs: not ERCOT
+        # RTO/ISO markets in the enacted text), as study-time dials
+        # FERC RTOs, not ERCOT; a region whose current process is already consolidated planning (SPP's CPP) is
+        # found compliant under s.228(d) and gets no Sec.2106 cut
+        cpp = [REGIONS.index(r) for r in p.get("cpp_law", ()) if p.get("cpp_law_2106", "compliant") == "compliant"]
+        rto = np.isin(s["region"], RTO_IDX) & ~np.isin(s["region"], cpp)
+        cut = p["ix_cut"] + np.where(rto, p["ix_cut_rto"], 0.0)
         IX = ix_cut(s["IX"], t0, cut, p["ix_rule_month"])
     else:
         IX = s["IX"]
@@ -189,6 +223,18 @@ def _post(s, p, hostile_to):
     tCOD = tStart + s["build"]
     # ---- executive halts after hostile turnovers (permitted, not yet online) ----
     halted = np.zeros(n, bool)
+    # current administration (to `admin_until`): halts at a yearly rate on permitted projects not yet online, the
+    # per-turnover HALT probability times `admin_halt_rate` per year live in the window [2025-26 record]
+    au = p.get("admin_until", 0) if p.get("start_year", 2026) >= 2026 else 0
+    if au > 0 and name in RENEWABLE_SIDE and p.get("admin_halt_rate", 0) > 0:
+        ph = HALT[name] * (1.0 if name == "Offshore wind" else p["halt_mult_other"]) * p["halt_mult"] * p["admin_halt_rate"]
+        a0 = np.maximum(tPermit, 0); a1 = np.minimum(np.minimum(tCOD, au), t0 + W)
+        span = np.clip(a1 - a0, 0, None) / 12
+        live = nexus & ~killed & (span > 0) & (gwd > a0)
+        hh = live & (s["u_adm"] < 1 - np.exp(-np.minimum(ph, 0.999) * span)) if ph < 1 else live
+        halted |= hh
+        killed |= hh & (s["u_admk"] < p["p_kill_halt"])
+        tCOD = np.where(hh, tCOD + p["halt_len"], tCOD); delay = delay + np.where(hh, p["halt_len"], 0)
     for k, tt in enumerate(p["turnovers"]):
         u_h, u_hk = s["halt_u"][k]
         hostile = (hostile_to[k] == "renew") == (name in RENEWABLE_SIDE)

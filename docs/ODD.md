@@ -136,7 +136,7 @@ probability `p_eis` (calibrated to CEQ EIS counts), else EA with share `ea_share
 lognormal around kind medians [D: CEQ, BLM]. Federal-land intake: lognormal around the MLRS median (10.5 months).
 BAAJA: Sec.1106 deadlines (1 year EA, 2 years EIS, +4 months) bind for a share `deadline_bind`; Sec.1105/1108 move a
 share `ce_shift` of EAs to CEs; Sec.2102 reconductoring CEs; Sec.2229 geothermal; Sec.2213 caps federal-land intake
-at 4 months where met (`comply_2213`); Sec.1402(c) 1-year CE cap; Sec.1202 hydro months outside NEPA.
+at 4 months where met (`comply_2213`); Sec.1403(b) 1-year CE cap; Sec.1202 hydro months outside NEPA.
 
 ### 7.3 Withdrawal clock
 `W = ceil(log(1-u) / log(1-h))` months, with `h` the regional hazard fitted to LBNL completion (exogenous mode). In grid

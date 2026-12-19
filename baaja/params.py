@@ -95,7 +95,7 @@ ASSUMPTIONS = {
     "nepa_suit_mult":    (0.6, 1.0, 1.0, "court baseline after Seven County: NEPA suits filed relative to 2001-22 rates, "
                           "law and BAAJA alike [A; low = filing falls with challengers' odds]"),
     "lit_months_baaja":  (8, 12, 16.4, "Sec.1110/2201: months in litigation with appeals-court original jurisdiction + expedited review"),
-    "halt_mult_1401":    (0.1, 0.5, 1.0, "Sec.1401: residual halt probability relative to current law. The Senate-passed "
+    "halt_mult_1401":    (0.1, 0.5, 1.0, "Sec.1401: residual halt probability relative to current law. The enacted "
                           "text adds exception (F), action 'taken pursuant to any applicable law or regulation', which "
                           "could cover stop-work orders like 2025's (issued under existing regulations); high = the "
                           "exception swallows the rule, low = courts read it narrowly"),
@@ -333,6 +333,12 @@ BASE = dict(T=T, turnovers=TURNOVERS, n_scale=1.0, seed_queue=True, arrivals=Non
             court="current", late_adapt=A["late_adapt"], exhaust_injury=A["exhaust_injury"], suit_payoff=1.0,
             inj_nonNEPA=A["inj_nonNEPA"], lit_months=LIT_MONTHS, halt_mult=1.0,
             nepa_win_mult=A["nepa_win_mult"], nepa_suit_mult=A["nepa_suit_mult"],   # court baseline (Seven County)
+            nepa_vac_mult=A["nepa_win_mult"], nepa_inj_mult=A["nepa_win_mult"],     # remedies (vacatur, injunction)
+            nonnepa_remedy_share=0.0,   # BAAJA: share of vacaturs resting on non-NEPA statutes (1110(c)(5)(A) is NEPA only)
+            read_2213="all", intake_2213_other=None,   # Sec.2213 reading: "all" eligible projects or "eis" only
+            # current administration to Jan 2029 (forward runs): delays and halts on wind, solar and storage
+            admin_until=26, admin_types=("Solar", "Onshore wind", "Offshore wind", "Storage"),
+            admin_delay=0.0, admin_hold=0.0, admin_1402=1.0, admin_halt_rate=0.0,
             overdue_months=12.0, overdue=None,          # overdue: calibrated per technology
             ix_cut=0.0, ix_cut_rto=0.0, ix_rule_month=A["ix_rule_month"],   # all providers / RTO-ISO only
             harm_w={"CE": 0.0, "EA": 0.3, "EIS": 1.0}, harm_mw_transmission=300, **GRID_BASE)

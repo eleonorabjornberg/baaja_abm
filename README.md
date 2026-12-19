@@ -17,7 +17,7 @@ Each one maps a research question to bill sections (`docs/bill_question_map.md`)
 
 | # | Simulation | Bill sections | Result file |
 |---|---|---|---|
-| 1 | Permitting and build-out time | 1105-1109, 1202, 1302, 1402(c), 2102, 2213, 2229 | `results/sim1_permitting.md` |
+| 1 | Permitting and build-out time | 1105-1109, 1202, 1302, 1403(b), 2102, 2213, 2229 | `results/sim1_permitting.md` |
 | 2 | Litigation: how much, by whom, outcome | 1110, 2201 (+ state courts outside the bill) | `results/sim2_litigation.md` |
 | 3 | Grid access | 2106, 2110 | `results/sim3_grid.md` |
 | 4 | Permit certainty across administrations | 1401, 1402, (1203, 1204 permit terms) | `results/sim4_certainty.md` |
