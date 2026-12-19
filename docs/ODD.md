@@ -146,12 +146,25 @@ happens if `W` runs out before construction starts (wait = time to start + litig
 ### 7.4 Litigation and halts
 Suit probability by review kind and technology [D: district-court suits per BLM + DOE review, 2012-21; NEPA case
 export]. Current law: injunction, challenger win (by challenger type, x1.6 for a deadline-truncated review), vacatur
-and remand (12 months), cancellation after vacatur. Post-*Seven County* baseline: win, injunction and vacatur scaled
-by `nepa_win_mult`, suits by `nepa_suit_mult`, in both runs. BAAJA (Sec.1110/2201): 150-day limit (late filers adapt
-by `late_adapt` [D]), comment exhaustion and direct injury (`exhaust_injury`), remand-only remedy (fewer suits,
-`suit_payoff`; injunctions only on non-NEPA claims, `inj_nonNEPA`), appeals-court case length. Halts: after each hostile
-turnover, permitted projects not yet online are halted with probability by technology [D for offshore wind 2025], for
-`halt_len` months, cancelled with `p_kill_halt`; Sec.1401 scales the probability by `halt_mult_1401`.
+and remand (12 months), cancellation after vacatur. Post-*Seven County* baseline (central, both runs): the NEPA part of challenger wins scaled
+by `nepa_win_mult` (0.5), of vacaturs by `nepa_vac_mult` (0.5), of injunctions by `nepa_inj_mult` (0.4), suits by
+`nepa_suit_mult` (0.9); the non-NEPA shares (`vac_nonNEPA`, `inj_nonNEPA`) are not scaled. BAAJA (Sec.1110/2201):
+150-day limit (late filers adapt by `late_adapt` [D]), comment exhaustion and direct injury (`exhaust_injury`), which
+suits with a non-NEPA claim pass anyway (`claim_nonNEPA`), remand-only remedy for NEPA claims (fewer suits,
+`suit_payoff`), vacatur and injunction only on non-NEPA grounds, injunction pauses capped (`inj_months_baaja`), remand
+`remand_months_baaja`, appeals-court case length. Current administration (forward runs, to Jan 2029 = month 26,
+`admin_until`): federal decisions on wind, solar and storage due in the window are delayed `admin_delay` months or held
+to its end (`ADMIN_HOLD` by technology x `admin_hold_mult`); onshore wind's construction start is delayed
+`admin_faa_delay` (FAA/DoD determinations); under BAAJA, Sec.1402 scales EA/EIS delays and holds by `admin_1402` and
+Sec.1403(b) scales those on permits needing no EA/EIS (and the FAA delay) by `admin_1403`. Halts: a yearly hazard
+(`HALT_YR` by technology x `halt_mult_off`/`halt_mult_other` [D for offshore wind 2025]) over the current window and
+over each later hostile four-year term (`TERM`), for permitted projects not yet online; a halt before construction lasts
+`halt_len_pre` months and cancels with `p_kill_pre`, one during construction `halt_len_build` and `p_kill_build`;
+Sec.1401 scales the hazard by `halt_mult_1401`. Tax credits (regime "post-OBBBA", central): request rates by technology
+change from month 26 (`REGIMES`), and wind and solar projects that lose the credit (no agreement or safe harbour by the
+July 2026 construction deadline; new requests) have value scaled by `CREDIT_LOSS` and complete less often
+(`CREDIT_COMPL`). Calibration runs with the 2021-25 settings (`CAL_ERA`), so none of these current-law changes is fitted
+away.
 
 ### 7.5 Grid agents (`baaja/grid.py`)
 - **Operator replay and fit.** Requests close into clusters every `C` months (12; ERCOT 1, individual studies). A
@@ -221,15 +234,20 @@ Agreement -> operation: LBNL measured medians by technology (2022-25). Exogenous
 fitted to LBNL completion timing. Seeded projects past the usual time finish within a calibrated window.
 
 ### 7.7 Supply and adequacy (`baaja/supply.py`)
-Existing fleet by region and group with announced retirements (share on schedule `ret_announced`) and an age hazard
-for coal, gas and oil past the median retirement age (`ret_hazard_old`). On-peak accredited capacity (`firm`
-in the code): dispatchable at net summer capacity; wind, solar, storage at NERC 2025 on-peak shares, declining towards
-PJM's 2041/42 ELCC class ratings by `elcc_decline`, except in PJM, whose reference margin is an installed reserve
-margin that already rises (18.6% to 35.1%) as the mix shifts to these resources, so its shares stay at 2026 values;
-a per-region factor to NERC's existing-certain basis in 2026, applied to additions too where it is below 1 (MISO's
-accredited basis); plus NERC firm transfers. Demand: NERC
-net internal demand, growth scaled by `demand_growth_mult`, extended past 2035 at the 2030-35 rate. Shortfall =
-max(0, (1 + reference margin) x demand - firm).
+Existing fleet by region and group with announced retirements (share on schedule `ret_announced`; a retirement dated
+September or later still counts at that year's summer peak, from EIA-860M months), five units held open by DOE section
+202(c) orders counted until `doe202c_last` (2026 / 2028 / 2030), and an age hazard for coal, gas and oil past the
+median retirement age (`ret_hazard_old`). Outside PJM, on-peak accredited capacity (`firm` in the code): dispatchable
+at net summer capacity; wind, solar, storage at NERC 2025 on-peak shares, declining towards PJM's 2041/42 ELCC class
+ratings by `elcc_decline` (MISO solar towards 0.40 / 0.25 / 0.10); a per-region factor to NERC's existing-certain
+basis in 2026, applied to additions too where it is below 1 (MISO's accredited basis); plus NERC firm transfers.
+Demand: NERC net internal demand, growth scaled by `demand_growth_mult`, extended past 2035 at the 2030-35 rate;
+MISO's peak and UCAP margin from the 2026 OMS-MISO survey (2027-31, then `miso_tail_growth`), demand response moved to
+the supply side of the margin; `miso_dlol` switches MISO to direct-LOL accreditation on both sides. PJM is on PJM's own
+accredited basis: each group at its 2026 ELCC/RRS class rating for the delivery year (`pjm_rating`), the existing
+fleet scaled by `pjm_scale`, demand response as supply at its rating, against FPR (`pjm_fpr` after 2036) x the 50/50
+summer peak of PJM's 2026 load forecast. Shortfall = max(0, (1 + requirement) x demand - firm), with PJM's
+requirement FPR - 1 and its shortfall in accredited MW.
 
 ### 7.8 Calibration, validation and uncertainty
 - Calibration (`baaja/calibrate.py`): EIS probabilities to CEQ counts; regional withdrawal hazards to LBNL completion;

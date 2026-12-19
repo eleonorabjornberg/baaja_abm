@@ -126,7 +126,9 @@ ASSUMPTIONS = {
     "comply_2213":       (0.25, 0.5, 0.8, "Sec.2213: share of new federal-land applications whose intake deadlines are met. "
                           "Same range as Sec.1106 (deadline_bind); 2213 has no sponsor petition or court order to enforce it, "
                           "so its compliance is not assumed higher than 1106's"),
-    "nonnepa_hydro_baaja": (30, 36, 42, "Sec.1202: hydro months outside NEPA with the s.401 clock"),
+    "nonnepa_hydro_baaja": (30, 36, 48, "Sec.1202: hydro months outside NEPA with the s.401 clock [the 1-year cap already "
+                            "exists and withdraw-and-resubmit is kept, so the cut rests on the 90-day completeness "
+                            "step, the evidence standard and the scope limit; high = no change (R3)]"),
     "late_adapt":        (round(LIMIT["low"], 2), round(LIMIT["central"], 2), LIMIT["high"],
                           "Sec.1110/2201: share of would-be late filers who file within 150 days instead [D: FHWA/FTA "
                           "limitation natural experiment, data/limitation_experiment.json; high end = all late highway "

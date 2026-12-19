@@ -17,7 +17,7 @@ SWEEP = ["halt_mult_1401", "admin_1402", "admin_1403", "halt_mult_off", "halt_mu
 
 
 def run(n_runs, cal, res_dir, fig_dir):
-    no1401 = dict(BAAJA, halt_mult=1.0)
+    no1401 = dict(BAAJA, halt_mult=1.0, admin_1402=1.0, admin_1403=1.0)   # BAAJA without Sec.1401-1403
     rows, halted, series = [], {}, {}
     for pname, path in POLITICS.items():
         b = ex.run_scenario({}, n_runs, cal, path)
@@ -36,16 +36,25 @@ def run(n_runs, cal, res_dir, fig_dir):
             for t in ab["by_type"] if ab["by_type"][t]["halted"]["mean"] > 0]
     ra = ENGINE["eia860"]["retirement_age"]
     life = [[t, f"{v['median_age']:.0f}", f"{v['mw_weighted_mean_age']:.0f}", f"{v['retired_since_2015_GW']:.1f}"] for t, v in ra.items()]
-    reg_md, reg_res = regime_block({"Current law": {}, "BAAJA": BAAJA, "BAAJA without Sec.1401": no1401}, n_runs, cal)
+    reg_md, reg_res = regime_block({"Current law": {}, "BAAJA": BAAJA, "BAAJA without Sec.1401-1403": no1401}, n_runs, cal)
     md = "\n\n".join([
         "# Simulation 4: permit certainty across administrations",
-        "Executive halts hit permitted projects that are not yet online after a change of administration hostile to their "
-        "side. Offshore wind's halt probability is anchored on the 2025 stop-work orders; other technologies are ranges. "
-        "Sec.1401 leaves a residual halt probability for its exceptions: central 50%, range 10-100%, because the enacted "
-        "text adds an exception for action 'taken pursuant to any applicable law or regulation', which could cover stop-work "
-        "orders like 2025's.",
-        "## Halted GW by political path, and what Sec.1401 adds (BAAJA with vs without Sec.1401)",
-        table(["political path", "halted GW, law", "BAAJA w/o 1401", "BAAJA"] + [f"1401 gain: {g}" for g in G3], rows),
+        "Current law starts inside a hostile term for wind and solar: the administration in office to January 2029 "
+        "has held and slowed federal decisions on wind and solar since 2025 (the 2025 Interior memo requiring "
+        "Secretary-level sign-off, DoD and FAA determinations delaying onshore wind, five offshore projects enjoined). "
+        "The model applies this to January 2029 under current law: decisions due in the window are delayed, some held "
+        "to its end, onshore wind's FAA/DoD clearance adds months, and permitted projects face a yearly halt hazard. "
+        "After that, each change of administration hostile to a technology starts a new four-year term with the same "
+        "hazard. Halt rates are per year and depend on the project's stage: a halt before construction is long and "
+        "often fatal; one during construction is short and rarely fatal (2025: Revolution Wind and Empire Wind "
+        "resumed within weeks). Offshore wind's rate is anchored on 2025's orders; others are ranges. "
+        "Sec.1401 (no revoking or interfering with permits in effect) leaves a residual halt probability for its "
+        "exceptions: central 35%, range 10-100%, because the enacted text adds an exception for action 'taken pursuant "
+        "to any applicable law or regulation'. Sec.1402 (suits over unequal treatment of a project type) and "
+        "Sec.1403(b) (one-year clock on permits needing no EA or EIS, with court enforcement) shrink the administration's "
+        "delays and holds (central to 85% and 80% of current law).",
+        "## Halted GW by political path, and what Sec.1401-1403 add (BAAJA with vs without them)",
+        table(["political path", "halted GW, law", "BAAJA w/o 1401-1403", "BAAJA"] + [f"1401-1403 gain: {g}" for g in G3], rows),
         reg_md,
         "## Projects halted and cancelled, by technology (random politics; law vs BAAJA)",
         table(["technology", "halted, law", "halted, BAAJA", "cancelled (courts or halts)"], tech),
@@ -57,7 +66,7 @@ def run(n_runs, cal, res_dir, fig_dir):
         "## Sensitivity (all provisions; other values central)", sweep_table(sw, SWEEP, ("halted_GW_total", "halted GW")),
     ])
     plots.grouped_bars(list(POLITICS), {"current law": [halted[p]["law"] for p in POLITICS],
-                                        "BAAJA without 1401": [halted[p]["no1401"] for p in POLITICS],
+                                        "BAAJA without 1401-1403": [halted[p]["no1401"] for p in POLITICS],
                                         "BAAJA": [halted[p]["baaja"] for p in POLITICS]},
                        os.path.join(fig_dir, "sim4_halted_GW.png"), "Sim 4: GW halted after hostile turnovers", "GW halted", fmt="{:.1f}")
     data = dict(regime_2021_25=reg_res, halted=halted, sweep=sw, lifetimes=ra)
