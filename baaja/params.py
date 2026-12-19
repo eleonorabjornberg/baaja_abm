@@ -384,6 +384,10 @@ GRID_LAW = {
                          "would-be requests kept out (least likely to complete), FERC-jurisdictional providers, current "
                          "law [J on F, R4: exits before the first study PJM Cycle 1 ~12-22%, MISO DPP-2023 ~50%, CAISO "
                          "C15 -53%, discounted for exits already counted as dated withdrawals]"),
+    "screen_cpp_law":   (0.25, 0.30, 0.40, "SPP's Consolidated Planning Process (current law from 1 Mar 2026): share of "
+                         "requests its non-refundable security and withdrawal forfeiture keep out, inclusive of q_min_law "
+                         "[J; same design as Sec.2106(a)(3), so the same central as screen_2106, but a separate "
+                         "current-law parameter so the bill's screen never reaches SPP]"),
     "tx_hosting_gw":    (0.5, 1.5, 3.0, "GW of interconnection room added by one transmission project"),
 }
 GRID_BILL = {
@@ -464,7 +468,7 @@ BASE = dict(T=T, turnovers=TURNOVERS, n_scale=1.0, seed_queue=True, arrivals=Non
             deadline_bind_law=A["deadline_bind_law"], deadline_slack_law=A["deadline_slack_law"],   # FRA 2023, current law
             deadline_bind=0.0, deadline_slack=A["deadline_slack"], clock_from_complete=False,       # Sec.1106 (BAAJA)
             intake_pub_eis=A["intake_pub_eis"], intake_agency_share=A["intake_agency_share"], gas_404=0.0,
-            ce_shift=0.0, recond_ce=0.0, geo_ce=0.0, ce_cap=None,
+            ce_shift=0.0, recond_ce=0.0, geo_ce=0.0, ce_cap=None, ce_cap_bind=None,
             court="current", late_adapt=A["late_adapt"], exhaust_injury=A["exhaust_injury"], suit_payoff=1.0,
             inj_nonNEPA=A["inj_nonNEPA"], lit_months=LIT_MONTHS, halt_mult=1.0,
             nepa_win_mult=A["nepa_win_mult"], nepa_suit_mult=A["nepa_suit_mult"],   # court baseline (Seven County)

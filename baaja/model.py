@@ -156,6 +156,11 @@ def _pre(name, ty, p, rng, side, side_reg):
         cap = cap - p.get("intake_agency_share", 0.5) * intake
         cap = np.maximum(cap, 1.0)
     applies = nexus & (review_start >= 0) & (u_trunc < bind)   # prospective only
+    if p["ce_cap"]:
+        # Sec.1403(b)'s 1-year clock binds with its own enforcement share (`ce_cap_bind`, default the Sec.1106
+        # share), so the CE row can run without switching on the EA/EIS deadlines
+        cb = p["deadline_bind"] if p.get("ce_cap_bind") is None else p["ce_cap_bind"]
+        applies = np.where(kind == 0, nexus & (review_start >= 0) & (u_trunc < cb), applies)
     trunc = applies & (D > cap) & (kind > 0)
     cut_months = np.where(applies & (D > cap), D - cap, 0.0)
     D = np.where(applies, np.minimum(D, cap), D)
@@ -266,7 +271,8 @@ def _post(s, p, hostile_to):
         # found compliant under s.228(d) and gets no Sec.2106 cut
         cpp = [REGIONS.index(r) for r in p.get("cpp_law", ()) if p.get("cpp_law_2106", "compliant") == "compliant"]
         rto = np.isin(s["region"], RTO_IDX) & ~np.isin(s["region"], cpp)
-        cut = p["ix_cut"] + np.where(rto, p["ix_cut_rto"], 0.0)
+        # Sec.2110 revises FERC's pro forma procedures: not ERCOT (no FERC-jurisdictional interconnection)
+        cut = np.where(s["region"] == REGIONS.index("ERCOT"), 0.0, p["ix_cut"]) + np.where(rto, p["ix_cut_rto"], 0.0)
         IX = ix_cut(s["IX"], t0, cut, p["ix_rule_month"])
     else:
         IX = s["IX"]
@@ -275,7 +281,8 @@ def _post(s, p, hostile_to):
     # ---- DoD/FAA radar review for onshore wind (all projects, not only the federal nexus), Nov 2026 - Jan 2029 ----
     au = p.get("admin_until", 0) if (p.get("start_year", 2026) >= 2026 and p.get("arrivals") is None) else 0
     if au > 0 and name == "Onshore wind" and p.get("admin_faa_delay", 0) > 0:
-        inw = (tStart >= 0) & (tStart < au)
+        # not projects already building at month 0 (seeded with a signed agreement): their FAA determination is done
+        inw = (tStart >= 0) & (tStart < au) & ~(s["seeded"] & s["ia_done"])
         fd = p["admin_faa_delay"] * p.get("admin_1403", 1.0)
         tStart = np.where(inw, tStart + fd, tStart)            # wait (tStart - t0) already includes it
     tCOD = tStart + s["build"]
@@ -309,7 +316,8 @@ def _post(s, p, hostile_to):
     if g is None and (s["cvm"] < 1).any():                  # dial: lost tax credit lowers completion (agents: value)
         cm = np.where(s["mkt"] == 1, np.interp(s["cvm"], CREDIT_COMPL["x"], CREDIT_COMPL["non-ISO"]),
                       np.interp(s["cvm"], CREDIT_COMPL["x"], CREDIT_COMPL["ISO"]))
-        withdrawn |= s["u_credc"] >= cm
+        # OBBBA keeps the credit for projects placed in service by end-2027 (month 13), whenever construction began
+        withdrawn |= (s["u_credc"] >= cm) & (tCOD >= 14)
     done = ~withdrawn & ~killed
     row = dict(type=name, t0=t0, seeded=seeded, nexus=nexus, kind=kind, decided=decided, tDec=tDec,
                sued=sued, who=np.where(sued, who, -1), lost=lost, vacated=vacated, paused=paused,

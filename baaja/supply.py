@@ -178,7 +178,7 @@ def demand(sa=SA):
                 continue
             if r == "MISO":
                 dr = d["demand_response"][j]
-                v0 = d["total_internal_demand"][0]
+                v0 = ADQ["MISO"]["2026"]["peak_implied"]          # same basis as the survey path
                 pk = v0 * (_miso_peak(y, sa) / v0) ** sa["demand_growth_mult"]
                 prm = ADQ["MISO"][str(min(y, 2041))]["prm_ucap_status_quo"]
                 if sa.get("miso_dlol", 0) >= 0.5 and y >= 2028:

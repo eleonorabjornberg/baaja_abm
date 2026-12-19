@@ -93,10 +93,14 @@ def test_current_law_has_zero_bill_effect_and_baaja_adds_firm(cal):
 
 def test_demand_from_nerc():
     nid, rml, tr = sp.demand()
-    d = sp.DEMAND["regions"]["PJM"]
     k = sp.YEARS.index(2030)
-    assert nid[REGIONS.index("PJM"), k] == pytest.approx(d["net_internal_demand"][4])
-    assert rml[REGIONS.index("PJM"), k] == pytest.approx(d["reference_margin_level"][4])
+    # NERC 2025 LTRA basis outside PJM and MISO
+    d = sp.DEMAND["regions"]["ERCOT"]
+    assert nid[REGIONS.index("ERCOT"), k] == pytest.approx(d["net_internal_demand"][4])
+    assert rml[REGIONS.index("ERCOT"), k] == pytest.approx(d["reference_margin_level"][4])
+    # PJM: 2026 load forecast peak, margin = FPR - 1 (UCAP basis)
+    assert nid[REGIONS.index("PJM"), k] == pytest.approx(sp.ADQ["PJM"]["2030"]["tid_2026LF"])
+    assert rml[REGIONS.index("PJM"), k] == pytest.approx(sp._pjm_fpr(2030, sp.SA) - 1)   # FPR < 1 on UCAP
 
 
 def test_joint_uncertainty_is_reproducible_and_wider_than_seed_noise(cal):

@@ -10,7 +10,7 @@ import numpy as np
 from . import experiments as ex
 from . import grid as gr
 from .model import online_by_region_year, simulate, summarize
-from .params import BACKCAST, ENGINE, REGIONS, _load
+from .params import BACKCAST, CAL_ERA, ENGINE, REGIONS, _load
 from .sims import table
 
 TECH = {"Solar": ["Solar"], "Onshore wind": ["Onshore wind"], "Gas": ["Gas CC", "Gas CT", "Gas ST"], "Storage": ["Storage"]}
@@ -40,7 +40,7 @@ def withdrawal_by_region(rows, window, months=gr.WD_MONTHS):
 
 
 def backcast_params(cal, grid):
-    return ex.params(dict(T=BACKCAST["T"], turnovers=BACKCAST["turnovers"], arrivals=_arrivals(),
+    return ex.params(dict(CAL_ERA, T=BACKCAST["T"], turnovers=BACKCAST["turnovers"], arrivals=_arrivals(),
                           start_year=BACKCAST["start_year"], seed_queue=False, region_by_year=True, grid=grid), cal)
 
 

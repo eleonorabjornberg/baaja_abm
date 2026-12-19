@@ -14,8 +14,8 @@ electricity, renewables vs gas. Model code: `baaja/sims/simN_*.py`; results: `re
 | Section | Change | Model consequence |
 |---|---|---|
 | 2106 | applies to each **Transmission Organization** (RTO/ISO) instead of each transmission planning region; fee is "subregional" instead of "zonal"; adds storage and transmission-service locations, a co-optimization aim, and 2106(d): FERC may find existing processes compliant | Sec.2106 applies in the six FERC-jurisdictional RTOs/ISOs only (`ix_cut_rto`; Sim 7 `adopt_2106`); 2106(d) strengthens the 0% floor. The introduced text already excluded ERCOT ("transmission planning region" as defined in new s.225(a), which excludes it), so the change removes the Southeast and the non-ISO West |
-| 1401 | permits in effect on/after **6 Nov 2026** (was 16 Sep); new exception (F): action "taken pursuant to any applicable law or regulation"; "materially" added to amend/alter | `halt_mult_1401` range 0.1 / 0.5 / 1.0 (was 0 / 0.1 / 0.3) |
-| 2213 | unchanged: 30-day completeness, 90-day NOI if an EIS is needed, decision or deferral within 30 days; still no enforcement | `comply_2213` 0.25 / 0.5 / 1.0 |
+| 1401 | permits in effect on/after **6 Nov 2026** (was 16 Sep); new exception (F): action "taken pursuant to any applicable law or regulation"; "materially" added to amend/alter | `halt_mult_1401` range 0.1 / 0.35 / 1.0 (was 0 / 0.1 / 0.3) |
+| 2213 | unchanged: 30-day completeness, 90-day NOI if an EIS is needed, decision or deferral within 30 days; still no enforcement | `comply_2213` 0.25 / 0.5 / 0.8 |
 | 2101 | offshore transmission removed from FERC backstop eligibility; "just and reasonable rates" added as a criterion | transmission permitting time; in Sim 7 finished lines add hosting room |
 | 2102 | adjacent area capped at a quarter mile; grid-enhancing technologies added | transmission timing (`recond_ce`); in Sim 7 finished lines add hosting room |
 | 1134 (new) | FAST-41 claims limited to 150 days (was 2 years) | with Sec.1110/2201 |
@@ -32,7 +32,7 @@ electricity, renewables vs gas. Model code: `baaja/sims/simN_*.py`; results: `re
 | 1109 | completeness notice within 60 days, then 60 days to a level-of-review decision or NOI, for any federal authorization; the notice starts the 1106 clock | modelled through `clock_from_complete` (Sec.1106) and `intake_agency_share`; not a separate cap on intake outside federal land | |
 | 1403(b) | 1-year deadline for permits needing no EA/EIS; applicant can sue (court decides within 120 days, agency acts within 60 days of the order) | modelled: CE-level reviews capped at 12 months; also scales the current administration's delays on such permits, including FAA/DoD determinations for wind (`admin_1403`, 0.5-1.0, central 0.8) | |
 | 1202 | CWA s.401: reasonable period up to 1 year (as under existing law), completeness within 90 days, waiver on failure to act, scope limited to water quality, clear-and-convincing standard; 9 months for pipelines and interstate transmission (401(g)) | modelled for hydro relicensing (48 -> 36 months, range 30-48: the 1-year cap already exists and withdraw-and-resubmit is kept); the 9-month transmission rule is not modelled | |
-| 1204 | s.404: EPA veto window limited; nationwide permits 5 -> 10 years | listed: gas plants' Corps permits are in the federal nexus and EA durations (Corps 5.7-month median), but the veto-window change has no measurable delay effect | Corps individual permits x EIA-860 |
+| 1204 | s.404: EPA veto window limited; nationwide permits 5 -> 10 years | modelled: `gas_404` share of gas Corps individual-permit reviews move to the nationwide-permit time (Sim 1 row) | Corps individual permits x EIA-860 |
 | 1302 | ESA s.7 formal consultation 90 -> 60 days (extension 150 -> 100); applicant may sue after 145 days; consultation must finish by the NEPA deadline | modelled: consultation months (3 -> 2 for a quarter of EA/EIS reviews), inside the review the 1106 cap applies to | |
 | 2102 | CE for reconductoring in existing rights-of-way | modelled (transmission EAs -> CE); in Sim 7 earlier transmission adds hosting room | |
 | 2213 | renewable rights-of-way on federal land: completeness notice within 30 days; for projects needing an EIS, NOI within 90 days of completeness | modelled on the text: only EIS projects' intake is capped, and only the agency's share of it (`read_2213`="eis", `intake_agency_share` 0.3-0.7); current-law EIS intake from BLM Federal Register notices (filing -> NOI median ~26 months); compliance 0.25-0.8 (no enforcement). The broad reading (all projects, all intake capped at 4 months) is a sensitivity row in Sim 1; storage is out of scope ("renewable energy project") except in that row | MLRS filing -> NEPA notice; BLM NOIs |
@@ -45,14 +45,14 @@ electricity, renewables vs gas. Model code: `baaja/sims/simN_*.py`; results: `re
 |---|---|---|---|
 | 1110 | NEPA claims within 150 days; only detailed commenters; direct injury; appeals-court original jurisdiction; remedy is remand without vacatur or injunction, <= 180 days; injunctions only on non-NEPA grounds; no NEPA review of tribal trust actions | modelled: 150-day filter from observed filing delays by challenger type x adaptation (0.39 [0.26, 1.0] from the FHWA/FTA limitation natural experiment); exhaustion/injury range; suit payoff range; no vacatur; injunctions x non-NEPA share | 1,821 NEPA cases: challenger mix, win rates, 61% filed > 150 days, injunctions 9.5%, vacatur 69% of remands, 13-month cases |
 | 2201 | 150 days and expedited review for all federal claims on energy authorizations | modelled together with 1110 (the filter applies to all suits) | |
-| 1205, 1305 | 150-day limits for s.404 program approvals and ESA biological opinions | listed (no separate claim type in the model) | |
+| 1205, 1305 | 150-day limits for s.404 program approvals and ESA biological opinions | listed (no separate claim type in the model); Sec.1302's 60-day ESA step is modelled (`esa_months`) | |
 | outside the bill | state-court and administrative litigation | reported, not simulated | Sabin: ~80% of litigated renewable projects in state/administrative venues |
 
 ## Simulation 3: grid access (`sim3_grid.py`)
 
 | Section | What it does | Model | Data |
 |---|---|---|---|
-| 2106 | FERC rule within 18 months: each RTO/ISO files consolidated interconnection + regional planning within 2 years; published locations with an upfront, fixed, subregional per-MW fee | modelled as a sweep on ISO-market projects: study-time cut 0-42% from month 36 (rule timing 24-48); floor = no measured effect of past reforms, ceiling = ERCOT's pace | LBNL request -> agreement times by region (`data/interconnection_benchmark.json`) |
+| 2106 | FERC rule within 18 months: each RTO/ISO files consolidated interconnection + regional planning within 2 years; published locations with an upfront, fixed, subregional per-MW fee | modelled as a sweep on RTO/ISO projects other than SPP (whose Consolidated Planning Process is current law): study-time cut 0-25% from month 40 (rule timing 30-54); floor = no measured effect of past reforms, central 0, ceiling = the gap to ERCOT left after Order 2023 (`IX_GAP_LAW`), with SPP's CPP template (45%) as a sensitivity | LBNL request -> agreement times by region (`data/interconnection_benchmark.json`) |
 | 2110 | FERC rulemaking on computing/AI queue practices; no target | central 0%, range 0-5% | |
 | 2101-2103 | transmission permitting, DOE congestion study, planning | Sim 7: transmission projects that finish add hosting room to their region (lowering upgrade costs); 2103 listed | `tx_hosting_gw` (assumption 0.5-3 GW per line) |
 
@@ -71,8 +71,8 @@ electricity, renewables vs gas. Model code: `baaja/sims/simN_*.py`; results: `re
 
 | Section | What it does | Model | Data |
 |---|---|---|---|
-| 1401 | no revoking or interfering with permits in effect on/after 6 Nov 2026 (exceptions: court order, breach, fraud, urgent new harm, sponsor request, any applicable law or regulation); agency burden | modelled: residual halt probability (0.1-1.0, central 0.5) on permitted, not-yet-online projects, by political path | 2025 offshore wind stop-work orders |
-| 1402(a)-(d) | suits over disparate treatment of a project type | folded into the 1401 residual | |
+| 1401 | no revoking or interfering with permits in effect on/after 6 Nov 2026 (exceptions: court order, breach, fraud, urgent new harm, sponsor request, any applicable law or regulation); agency burden | modelled: residual halt probability (0.1-1.0, central 0.35) on permitted, not-yet-online projects, by political path | 2025 offshore wind stop-work orders |
+| 1402(a)-(d) | suits over disparate treatment of a project type; damages for delays | modelled: `admin_1402` scales the current administration's holds and delays on EA/EIS decisions (central 0.85) | |
 | 1110(c)(6) | remanded permits stay in effect | in Sim 2 (no vacatur) | |
 | 1203, 1204 | NPDES and nationwide permit terms 5 -> 10 years | listed: affect existing plants' renewals; plants built 2026+ do not retire before 2041 | EIA-860 retirement ages (gas ~45 yr, wind ~21) |
 

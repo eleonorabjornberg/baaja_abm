@@ -187,7 +187,8 @@ def test_2213_compliance_zero_equals_no_2213_and_full_compliance_caps_all_new_fi
 
 
 def test_side_stream_leaves_current_law_draws_unchanged(cal):
-    # current law never reads the side stream, so its results depend on the main stream alone
+    # current law reads side-stream draws (admin window, credits) but never the 2213 compliance draw, so changing a
+    # bill-only setting leaves current law unchanged; and the bill's 2213 setting moves only bill runs
     p = P(cal)
     a = summarize(simulate(p, 14, POL), p); b = summarize(simulate(dict(p, comply_2213=0.123), 14, POL), p)
     assert a["Solar"]["GW_online"] == b["Solar"]["GW_online"]
@@ -213,3 +214,33 @@ def test_2106_cut_applies_only_to_iso_market_projects(cal):
     assert np.array_equal(s["tCOD"][non_iso], z["tCOD"][non_iso])           # non-ISO untouched
     assert (s["tCOD"][~non_iso] <= z["tCOD"][~non_iso] + 1e-9).all()
     assert (s["tCOD"][~non_iso] < z["tCOD"][~non_iso] - 1e-9).any()
+
+
+def test_faa_delay_spares_projects_already_building(cal):
+    a = {r["type"]: r for r in simulate(P(cal, admin_faa_delay=0.0), 3, POL)}["Onshore wind"]
+    b = {r["type"]: r for r in simulate(P(cal, admin_faa_delay=9.0, story_trace=True), 3, POL)}["Onshore wind"]
+    c = {r["type"]: r for r in simulate(P(cal, admin_faa_delay=0.0, story_trace=True), 3, POL)}["Onshore wind"]
+    building = b["seeded"] & (c["build_start"] <= 0)
+    assert building.any() and np.allclose(b["build_start"][building], c["build_start"][building])
+    assert (b["build_start"] > c["build_start"] + 1e-9).any()          # later starts in the window are delayed
+    assert a["done"].sum() >= 0
+
+
+def test_backcast_params_use_the_calibration_era_settings(cal):
+    from baaja.params import CAL_ERA
+    from baaja.validation import backcast_params
+    p = backcast_params(cal, "exogenous")
+    for k, v in CAL_ERA.items():
+        assert p[k] == v, k
+
+
+def test_credit_kept_for_projects_online_by_end_2027(cal):
+    # same arrivals and draws; credit loss switched off by setting its value multiplier to 1
+    from baaja.params import CREDIT_LOSS
+    lose = {r["type"]: r for r in simulate(P(cal, admin_faa_delay=0.0), 3, POL)}
+    keep = {r["type"]: r for r in simulate(P(cal, admin_faa_delay=0.0, credit_value={t: 1.0 for t in CREDIT_LOSS}), 3, POL)}
+    for t in ("Solar", "Onshore wind"):
+        a, b = lose[t], keep[t]
+        early = b["seeded"] & b["done"] & (b["tCOD"] < 14)
+        assert early.any() and a["done"][early].all(), t
+        assert a["done"].sum() < b["done"].sum(), t                  # later projects do lose some completions

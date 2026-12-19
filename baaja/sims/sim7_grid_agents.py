@@ -248,12 +248,13 @@ def run(n_runs, cal, res_dir, fig_dir, sweep_runs=None):
         sdata[key] = dict(low=lo, high=hi, diff_low=cells[0][0], diff_high=cells[1][0], law_low=cells[0][1], law_high=cells[1][1])
         srows.append([key + (" (current law)" if key in GRID_LAW else " (bill)"), f"{lo} / {hi}",
                       f"{cells[0][0]:+.1f} / {cells[1][0]:+.1f}", f"{cells[0][1]:.0f} / {cells[1][1]:.0f}", note])
-    # current law already screens requests (Order 2023 readiness deposits): both runs screen out a 0.1 share; and the
-    # previous absolute Sec.2106 screen (enter only if P(cost <= value) >= 0.25), kept as a sensitivity
+    # current law already screens requests (Order 2023 readiness deposits, q_min_law central 0.25 in both runs); rows:
+    # central, no current-law screen, and the previous absolute Sec.2106 screen (enter only if P(cost <= value) >= 0.25)
     scr = {}
-    for lab, q, bo in (("current law: none; Sec.2106: relative 0.25 (central)", 0.0, {}),
-                       ("current law: 0.1 share screened (Order 2023 deposits)", 0.1, {}),
-                       ("Sec.2106: absolute screen at 0.25 (previous specification)", 0.0, dict(screen_2106=0.0, q_abs_2106=0.25))):
+    _q, _s = GRID_LAW["q_min_law"][1], GRID_BILL["screen_2106"][1]
+    for lab, q, bo in ((f"current law {_q:g} share screened (Order 2023); Sec.2106 {_s:g} (central)", _q, {}),
+                       (f"no current-law screen; Sec.2106 {_s:g}", 0.0, {}),
+                       ("Sec.2106: absolute screen at 0.25 (previous specification)", _q, dict(screen_2106=0.0, q_abs_2106=0.25))):
         Ls = run_set(dict(AG, q_min_law=q), ns, cal)[0]
         Bs = run_set(dict(scen["BAAJA"], q_min_law=q, **bo), ns, cal)[0]
         As = run_set(dict(scen["BAAJA, Sec.2106 adopted by every RTO"], q_min_law=q, **bo), ns, cal)[0]
@@ -293,7 +294,7 @@ def run(n_runs, cal, res_dir, fig_dir, sweep_runs=None):
         "extra hosting room and Titles I-II.",
         t_head,
         "## Timing: new capacity online, cumulative difference from current law",
-        "Sec.2106 and Sec.2110 apply from the rule month (ix_rule_month, central 36 months after enactment: an "
+        "Sec.2106 and Sec.2110 apply from the rule month (ix_rule_month, central 40 months after enactment: an "
         "assumption; the statute gives FERC 18 months for the rule and providers 2 years to file), to requests made "
         "from then on; requests already in the queue keep the current process.",
         t_time,
@@ -346,11 +347,11 @@ def run(n_runs, cal, res_dir, fig_dir, sweep_runs=None):
         t_sens,
         "### Current law with an entry screen",
         "Sec.2106(a)(3)'s non-refundable security and withdrawal penalties are modelled as an entry screen: in an RTO "
-        "that changes its process, the share screen_2106 (central 0.25) of new requests least likely to complete, "
+        "that changes its process, the share screen_2106 (central 0.30, inclusive of current law's 0.25) of new requests least likely to complete, "
         "ranked within their technology and region, do not enter (requests that fail at any cost rank lowest, the rest "
         "by private value). Order 2023 already requires readiness deposits and "
-        "withdrawal penalties; the second row screens out a 0.1 share in both runs, to show how much of Sec.2106's "
-        "screening effect is already in place. The third row is the previous specification, an absolute threshold "
+        "withdrawal penalties, so current law screens out a share q_min_law (central 0.25) in both runs; the second "
+        "row removes it, to show how much of Sec.2106's screening effect is already in place. The third row is the previous specification, an absolute threshold "
         "(enter only if the chance that upgrade cost comes in below value is at least 0.25). It was replaced after "
         "the recalibration because that chance is in units the calibration moves: where a fitted value scale sits at "
         "its lower bound, almost no request passes.",

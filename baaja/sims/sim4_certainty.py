@@ -2,8 +2,8 @@
 Bill: Sec.1401 (enacted text: no revoking, suspending or interfering with permits in effect on/after 6 Nov 2026
 for non-federal sponsors, except court order, breach, fraud, urgent new harm, sponsor request, or (new in the passed
 text) action "taken pursuant to any applicable law or regulation"; agency bears a clear-and-convincing
-burden; sponsor recovers delay costs and 25-50% of project costs), Sec.1402 (suits over disparate treatment of a
-project type), Sec.1110(c)(6) (remanded authorizations stay in effect), Sec.1203/1204 (NPDES and nationwide permit
+burden; where the agency acted in bad faith the sponsor recovers delay costs and 25-50% of project costs), Sec.1402
+(suits over disparate treatment of a project type, with damages for delays more than 60 days past the deadlines), Sec.1110(c)(6) (remanded authorizations stay in effect), Sec.1203/1204 (NPDES and nationwide permit
 terms 5 -> 10 years)."""
 import os
 

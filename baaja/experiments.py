@@ -2,7 +2,7 @@
 import numpy as np
 
 from .model import simulate, summarize
-from .params import ASSUMPTIONS, BACKCAST, BASE, CF, ENGINE, GROUPS, TYPES
+from .params import ASSUMPTIONS, BACKCAST, BASE, CAL_ERA, CF, ENGINE, GROUPS, TYPES
 
 METRICS = ["completion_rate", "completion_rate_nexus", "GW_online", "projects_online", "median_months_to_COD", "decisions_per_year", "EIS_per_year",
            "EA_per_year", "suits", "suits_per_year", "vacated", "halted", "halted_GW", "killed_by_courts_or_halts",
@@ -104,7 +104,7 @@ def backcast(cal, n_runs=10):
     arr = {t: dict(v) for t, v in ((t, {int(y): n for y, n in d.items()}) for t, d in ENGINE["lbnl"]["arrivals_by_year"].items())}
     hyb = {int(y): n for y, n in ENGINE["lbnl"]["hybrid_storage"]["arrivals_by_year"].items()}
     arr["Storage"] = {y: arr["Storage"].get(y, 0) + hyb.get(y, 0) for y in set(arr["Storage"]) | set(hyb)}
-    p = params(dict(T=BACKCAST["T"], turnovers=BACKCAST["turnovers"], arrivals=arr, start_year=BACKCAST["start_year"],
+    p = params(dict(CAL_ERA, T=BACKCAST["T"], turnovers=BACKCAST["turnovers"], arrivals=arr, start_year=BACKCAST["start_year"],
                     seed_queue=False), cal)
     runs = [summarize(simulate(p, s, BACKCAST["politics"]), p)["_online_by_year"] for s in range(n_runs)]
     years = list(range(BACKCAST["start_year"], BACKCAST["start_year"] + int(np.ceil(BACKCAST["T"] / 12))))

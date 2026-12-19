@@ -443,7 +443,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     lag = (np.ceil(U["Elag"][idx] * exit_lag * np.where(adopt & (t0 >= rule), p["lag_2106"], 1.0)) if exit_lag > 0
            else np.zeros(len(idx)))
     g2110 = p["grid_2110"] if r != ERCOT else 0.0
-    # current-law entry screen (sensitivity only; Order 2023 readiness deposits), FERC-jurisdictional providers
+    # current-law entry screen (Order No. 2023 readiness deposits and penalties; central 0.25), FERC-jurisdictional providers
     q_law = p.get("q_min_law", 0.0) if (r != ERCOT and not backcast) else 0.0
     R = p["restudy_months"] if serial else 0
     xtra = float((p.get("restudy_extra") or {}).get(REGIONS[r], 0.0))   # months added after the calibrated study
@@ -615,7 +615,9 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
                     if b2106 or bcpp:
                         cg = cong(t)
                         vm = v0[ii] * np.exp(beta * sc)
-                        screen = rank >= max(p["screen_2106"], q_law)
+                        # current-law CPP (SPP) has its own screen; the bill's applies only where Sec.2106 changes the process
+                        scr = p["screen_2106"] if b2106 else p.get("screen_cpp_law", q_law)
+                        screen = rank >= max(scr, q_law)
                         q_abs = p.get("q_abs_2106", 0.0)               # previous absolute screen (sensitivity only)
                         if q_abs > 0:
                             qv = cst["zero_share"] + (1 - cst["zero_share"]) * ndtr(
