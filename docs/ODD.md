@@ -136,7 +136,11 @@ probability `p_eis` (calibrated to CEQ EIS counts), else EA with share `ea_share
 lognormal around kind medians [D: CEQ, BLM]. Federal-land intake: lognormal around the MLRS median (10.5 months).
 BAAJA: Sec.1106 deadlines (1 year EA, 2 years EIS, +4 months) bind for a share `deadline_bind`; Sec.1105/1108 move a
 share `ce_shift` of EAs to CEs; Sec.2102 reconductoring CEs; Sec.2229 geothermal; Sec.2213 caps federal-land intake
-at 4 months where met (`comply_2213`); Sec.1403(b) 1-year CE cap; Sec.1202 hydro months outside NEPA.
+at 4 months where met (`comply_2213`; FLPMA rights-of-way only, so not geothermal leases); Sec.1403(b) 1-year CE cap,
+binding with its own share `ce_cap_bind` (default `deadline_bind`); Sec.1202 hydro months outside NEPA. Current law:
+FRA 2023 deadlines bind a share `deadline_bind_law`; their clock already starts at the completeness notice for
+right-of-way applications (federal-land projects), which BAAJA extends to every application (`clock_from_complete`).
+Hydro relicensing outside NEPA (`nonnepa_hydro`) reflects EPA's December 2026 s.401 rule.
 
 ### 7.3 Withdrawal clock
 `W = ceil(log(1-u) / log(1-h))` months, with `h` the regional hazard fitted to LBNL completion (exogenous mode). In grid
@@ -149,7 +153,7 @@ export]. Current law: injunction, challenger win (by challenger type, x1.6 for a
 and remand (12 months), cancellation after vacatur. Post-*Seven County* baseline (central, both runs): the NEPA part of challenger wins scaled
 by `nepa_win_mult` (0.5), of vacaturs by `nepa_vac_mult` (0.5), of injunctions by `nepa_inj_mult` (0.4), suits by
 `nepa_suit_mult` (0.9); the non-NEPA shares (`vac_nonNEPA`, `inj_nonNEPA`) are not scaled. BAAJA (Sec.1110/2201):
-150-day limit (late filers adapt by `late_adapt` [D]), comment exhaustion and direct injury (`exhaust_injury`), which
+150-day limit for projects with an EA or EIS (late filers adapt by `late_adapt` [D]), comment exhaustion and direct injury (`exhaust_injury`), which
 suits with a non-NEPA claim pass anyway (`claim_nonNEPA`), remand-only remedy for NEPA claims (fewer suits,
 `suit_payoff`), vacatur and injunction only on non-NEPA grounds, injunction pauses capped (`inj_months_baaja`), remand
 `remand_months_baaja`, appeals-court case length. Current administration (forward runs, to Jan 2029 = month 26,
@@ -160,9 +164,11 @@ Sec.1403(b) scales those on permits needing no EA/EIS (and the FAA delay) by `ad
 (`HALT_YR` by technology x `halt_mult_off`/`halt_mult_other` [D for offshore wind 2025]) over the current window and
 over each later hostile four-year term (`TERM`), for permitted projects not yet online; a halt before construction lasts
 `halt_len_pre` months and cancels with `p_kill_pre`, one during construction `halt_len_build` and `p_kill_build`;
-Sec.1401 scales the hazard by `halt_mult_1401`. Tax credits (regime "post-OBBBA", central): request rates by technology
-change from month 26 (`REGIMES`), and wind and solar projects that lose the credit (no agreement or safe harbour by the
-July 2026 construction deadline; new requests) have value scaled by `CREDIT_LOSS` and complete less often
+Sec.1401 scales the hazard by stage: `halt_mult_1401` before construction and `halt_mult_1401_build` during it. Tax credits (regime "post-OBBBA", central): request rates by technology
+change from month 26 (`REGIMES`), and wind and solar projects that lose the credit (not safe-harboured by the July 2026 construction deadline: share `safe` of seeded
+projects with an agreement and `safe_noia` of those without, the 5% safe harbour having stayed open after Notice
+2025-42 was vacated; new requests) have value scaled by `CREDIT_LOSS`; new storage requests carry the FEOC sourcing
+value `feoc` (Notice 2026-15) until the phase-down and complete less often
 (`CREDIT_COMPL`). Calibration runs with the 2021-25 settings (`CAL_ERA`), so none of these current-law changes is fitted
 away.
 
@@ -210,11 +216,12 @@ away.
   above (`data/planned_tx.json`), which may be part of the recurring expansion already in `kappa`; `planned_tx` = 0
   leaves approved transmission out (Sim 7 sensitivities). Only the bill's change in transmission
   relative to current law (same draws) moves costs; the historical pace is in `kappa`.
-- **Bill.** Sec.2106 in RTOs that adopt (probability `adopt_2106`, drawn per RTO), from the rule month: a share
+- **Bill.** Sec.2106 in RTOs that adopt (probability `adopt_2106`; with probability `adopt_corr_2106` one draw
+  decides every RTO, otherwise each draws its own), from the rule month: a share
   `planned_share_2106` of new requests use a published location at a fixed fee (`fee_mult_2106` x the region's
   expected upgrade cost, zero-cost requests included, times the congestion multiplier; 1 = the fee recovers the
-  expected cost; no cost shock, no re-study); one decision at the first result on the first-result cost (the single
-  decision point; `sdp_cost_2106` = True keeps the re-study cost change but takes the decision at the first result;
+  expected cost; no cost shock, no re-study); one decision on the first-result cost, signed `sdp_gap_2106` months after the first result
+  (the total-cost step of new s.228(a)(3)(C); never after the current-law agreement date) (the single decision point; `sdp_cost_2106` = True keeps the re-study cost change but takes the decision at the first result;
   `sdp_scope_2106` = "planned" limits the single decision to published-location requests); the share `screen_2106`
   of new requests least likely to complete relative to others of the same technology and region do not enter,
   standing for non-refundable security and withdrawal penalties. Requests that fail at any cost rank lowest (in
@@ -243,7 +250,7 @@ ratings by `elcc_decline` (MISO solar towards 0.40 / 0.25 / 0.10); a per-region 
 basis in 2026, applied to additions too where it is below 1 (MISO's accredited basis); plus NERC firm transfers.
 Demand: NERC net internal demand, growth scaled by `demand_growth_mult`, extended past 2035 at the 2030-35 rate;
 MISO's peak and UCAP margin from the 2026 OMS-MISO survey (2027-31, then `miso_tail_growth`), demand response moved to
-the supply side of the margin; `miso_dlol` switches MISO to direct-LOL accreditation on both sides. PJM is on PJM's own
+the supply side of the margin; `miso_dlol` (central 1, FERC-approved from PY 2028/29) switches MISO to direct-LOL accreditation on both sides. PJM is on PJM's own
 accredited basis: each group at its 2026 ELCC/RRS class rating for the delivery year (`pjm_rating`), the existing
 fleet scaled by `pjm_scale`, demand response as supply at its rating, against FPR (`pjm_fpr` after 2036) x the 50/50
 summer peak of PJM's 2026 load forecast. Shortfall = max(0, (1 + requirement) x demand - firm), with PJM's

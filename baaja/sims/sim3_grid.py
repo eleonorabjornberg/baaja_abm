@@ -41,7 +41,7 @@ def run(n_runs, cal, res_dir, fig_dir):
         "fees, non-refundable security and withdrawal penalties s.228 describes, and s.228(d) lets FERC find an "
         "existing process compliant. The cut therefore applies to projects in CAISO, ISO-NE, MISO, NYISO and PJM; "
         "ERCOT (outside FERC's jurisdiction for these rules), SPP, the Southeast and the non-ISO West are unaffected. "
-        "Sec.2110 applies to all public-utility transmission providers and sets no target (central 0%, range 0-5%). "
+        "Sec.2110 applies to all public-utility transmission providers and sets no target (central 0%, range 0-10%). "
         "The cut is measured against current law, which already includes Order No. 2023 compliance (PJM's cycle "
         "process, MISO's one-restudy rule ER26-3813, CAISO's zonal intake): central request-to-agreement times of "
         f"about {32.9 * sum(IX_LAW[r][1] for r in ('PJM', 'MISO', 'CAISO', 'NYISO', 'ISO-NE')) / 5:.0f} months for "

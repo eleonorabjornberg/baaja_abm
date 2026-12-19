@@ -48,11 +48,13 @@ def run(n_runs, cal, res_dir, fig_dir):
         "hazard. Halt rates are per year and depend on the project's stage: a halt before construction is long and "
         "often fatal; one during construction is short and rarely fatal (2025: Revolution Wind and Empire Wind "
         "resumed within weeks). Offshore wind's rate is anchored on 2025's orders; others are ranges. "
-        "Sec.1401 (no revoking or interfering with permits in effect) leaves a residual halt probability for its "
-        "exceptions: central 35%, range 10-100%, because the enacted text adds an exception for action 'taken pursuant "
-        "to any applicable law or regulation'. Sec.1402 (suits over unequal treatment of a project type) and "
+        "Sec.1401 (no revoking or interfering with permits in effect) leaves a residual halt rate for its "
+        "exceptions, by stage: during construction (stop-work orders, the case the section targets) central 15%, range "
+        "5-50%; before construction (revocations, agency-requested remands) central 60%, range 30-100%, because the "
+        "enacted text adds an exception for action 'taken pursuant to any applicable law or regulation'. Sec.1402 (suits over unequal treatment of a project type) and "
         "Sec.1403(b) (one-year clock on permits needing no EA or EIS, with court enforcement) shrink the administration's "
-        "delays and holds (central to 85% and 80% of current law).",
+        "delays and holds (central to 95% and 80% of current law: Sec.1402 claims reach only delays more than 60 days "
+        "past the deadlines, after a 280-day wait, so little relief lands before January 2029).",
         "## Halted GW by political path, and what Sec.1401-1403 add (BAAJA with vs without them)",
         table(["political path", "halted GW, law", "BAAJA w/o 1401-1403", "BAAJA"] + [f"1401-1403 gain: {g}" for g in G3], rows),
         reg_md,

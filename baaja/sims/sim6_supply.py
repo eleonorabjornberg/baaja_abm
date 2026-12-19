@@ -161,7 +161,7 @@ def run(n_runs, cal, res_dir, fig_dir, regime=None):
         "level (RML, the reserve margin a region plans to) follow NERC's 2025 Long-Term Reliability Assessment (the 2026 "
         "assessment is due 27 Jan 2027); wind, solar and batteries count at an on-peak share that falls over time "
         "(central: halfway between NERC's 2025 national values and PJM's 2041/42 ratings; MISO solar to 0.25). MISO's "
-        "peak and margin follow the 2026 OMS-MISO survey (status-quo accreditation). PJM is on PJM's own accredited "
+        "peak and margin follow the 2026 OMS-MISO survey, moved to direct-LOL accreditation from 2028 (FERC-approved, ER24-1638) on both sides of the margin. PJM is on PJM's own accredited "
         "basis: every resource at its 2026 ELCC class rating for that delivery year, demand response as supply, "
         "against the forecast pool requirement times the 50/50 summer peak of PJM's January 2026 load forecast. PJM's "
         "firm MW and shortfall are therefore accredited (UCAP) MW, about 0.7 of installed-basis MW for an average "
