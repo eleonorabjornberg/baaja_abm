@@ -50,7 +50,7 @@ SUPPLY_ASSUMPTIONS = {
                          "146.6 GW, 2028/29) [A]"),
     "miso_tail_growth": (0.011, 0.015, 0.030, "MISO peak growth per year after 2031 (MISO 2026 long-term load forecast "
                          "range) [A]"),
-    "miso_dlol":        (0, 0, 1, "MISO direct-LOL accreditation from PY 2028/29: 1 = existing x 0.94-0.95, additions at "
+    "miso_dlol":        (0, 1, 1, "MISO direct-LOL accreditation from PY 2028/29: 1 = existing x 0.94-0.95, additions at "
                          "DLOL summer class ratings, with the DLOL reserve margin (3.6% falling to 1.2%); 0 = status quo "
                          "on both sides. Never mixed [A; ratios D: 2026 OMS-MISO survey]"),
 }

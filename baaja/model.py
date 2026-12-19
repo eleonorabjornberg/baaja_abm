@@ -37,10 +37,13 @@ def credit_value(name, p, t0, seeded, ia_done, u):
     if c is None or p.get("regime") not in CREDIT_REGIMES or p.get("arrivals") is not None:
         return out
     v = p.get("credit_value", {}).get(name, c["value"][1])
-    lose = np.where(seeded, ~ia_done | (u >= c["safe"]), t0 >= c["from_month"])
+    lose = np.where(seeded, u >= np.where(ia_done, c["safe"], c.get("safe_noia", 0.0)), t0 >= c["from_month"])
     if c["from_month"] > 0:
         lose = ~seeded & (t0 >= c["from_month"])
-    return np.where(lose, v, 1.0)
+    out = np.where(lose, v, 1.0)
+    if c.get("feoc") is not None:                         # FEOC sourcing cost on new requests before the phase-down
+        out = np.where(~seeded & (t0 < c["from_month"]), p.get("credit_feoc", c["feoc"]), out)
+    return out
 
 
 def seeded_queue(name, rng, n_scale):
@@ -127,7 +130,8 @@ def _pre(name, ty, p, rng, side, side_reg):
         row = p["intake_pub"] * np.exp(p["intake_pub_logsd"] * z_in)            # around the MLRS median
         if p.get("intake_pub_eis"):                         # EIS projects: filing -> NOI [R3: BLM Federal Register
             row = np.where(kind == 2, p["intake_pub_eis"] * np.exp(0.6 * z_in), row)   # sample, median ~26 months]
-        if p["intake_pub_2213"] is not None and (name != "Storage" or p["storage_2213"]):
+        if p["intake_pub_2213"] is not None and name != "Geothermal" and (name != "Storage" or p["storage_2213"]):
+            # 2213(b) reaches FLPMA s.501 right-of-way applications, not Geothermal Steam Act leases [F]
             met = (t0 >= 0) & (u_2213 < p["comply_2213"])  # Sec.2213 deadlines cap new applications, where the
             # agency meets them (no enforcement). Reading "eis" (the text): the 30-day completeness plus 90-day NOI
             # deadline (2213(b)(1)(B)) binds only projects needing an EIS, and only the agency's part of intake
@@ -151,10 +155,11 @@ def _pre(name, ty, p, rng, side, side_reg):
     cap = np.where(kind == 1, 12 + sl, np.where(kind == 2, 24 + sl, np.inf))
     if p["ce_cap"]:
         cap = np.where(kind == 0, p["ce_cap"], cap)          # Sec.1403(b): 1 year for permits needing no EA/EIS
-    if p.get("clock_from_complete"):                        # BAAJA (1106, 1109, 2213(b)(1)(A), 1403): the clocks start
-        # at the completeness notice, so the agency's part of intake counts against them
-        cap = cap - p.get("intake_agency_share", 0.5) * intake
-        cap = np.maximum(cap, 1.0)
+    # the clocks start at the completeness notice, so the agency's part of intake counts against them: BAAJA (1106,
+    # 1109, 2213(b)(1)(A), 1403) for every application; current law (FRA 2023, 42 USC 4336a(g)(1), "sooner of")
+    # already does so for right-of-way applications, i.e. the federal-land projects [F]
+    cfc = np.ones(n, bool) if p.get("clock_from_complete") else land
+    cap = np.where(cfc, np.maximum(cap - p.get("intake_agency_share", 0.5) * intake, 1.0), cap)
     applies = nexus & (review_start >= 0) & (u_trunc < bind)   # prospective only
     if p["ce_cap"]:
         # Sec.1403(b)'s 1-year clock binds with its own enforcement share (`ce_cap_bind`, default the Sec.1106
@@ -242,6 +247,7 @@ def _post(s, p, hostile_to):
     wmix = r_v + (1 - r_v) * wm                             # challenger wins on any ground, relative to 2001-22
     if p["court"] == "baaja":
         timely = s["u_late"] >= np.array(LATE_SHARE)[who] * (1 - p["late_adapt"])   # 2201(b): every federal claim
+        timely = timely | (s["kind"] == 0)                  # 2201(a)(3): only projects with an EA or EIS [F]
         # 1110's exhaustion and direct-injury rules bind NEPA claims only: suits with another claim still go ahead
         passes = timely & ((s["u_ex"] < p["exhaust_injury"]) | (s["u_cl"] < p.get("claim_nonNEPA", 0.0)))
         sued = decided & (s["u_sue"] < lit_p * p["suit_payoff"] * p.get("nepa_suit_mult", 1.0)) & passes
@@ -292,18 +298,26 @@ def _post(s, p, hostile_to):
     # were spread over the term and hit projects repeatedly]. Length and cancellation depend on the stage: a halt
     # during construction (stop-work order) or a revocation / agency remand before construction.
     halted = np.zeros(n, bool)
-    hy = HALT_YR[name] * (p["halt_mult_off"] if name == "Offshore wind" else p["halt_mult_other"]) * p["halt_mult"]
+    hy = HALT_YR[name] * (p["halt_mult_off"] if name == "Offshore wind" else p["halt_mult_other"])
+    # Sec.1401 scales the rate by stage: `halt_mult` before construction (revocations, remands), `halt_mult_build`
+    # during it (stop-work orders on fully permitted projects; None = same as `halt_mult`)
+    m_pre = p["halt_mult"]
+    m_bld = m_pre if p.get("halt_mult_build") is None else p["halt_mult_build"]
     wins = []                                                # (start, end, uniform for the time, uniform for the kill)
     if au > 0 and name in RENEWABLE_SIDE:
         wins.append((0.0, float(au), s["u_adm"], s["u_admk"]))
     for k, tt in enumerate(p["turnovers"]):
         if (hostile_to[k] == "renew") == (name in RENEWABLE_SIDE):
             wins.append((float(tt), float(tt + TERM), s["halt_u"][k][0], s["halt_u"][k][1]))
-    if hy > 0:
-        lam = -np.log1p(-min(hy, 0.999)) / 12                 # monthly rate
+    if hy > 0 and (m_pre > 0 or m_bld > 0):
+        lam = -np.log1p(-min(hy, 0.999)) / 12                 # monthly rate at current law
         for w0, w1, u_t, u_k in wins:
             a0 = np.maximum(tPermit, w0); a1 = np.minimum(np.minimum(tCOD, w1), t0 + W)
-            th = a0 - np.log1p(-u_t) / lam                    # month of the halt, if it comes before a1
+            H = -np.log1p(-u_t) / lam                         # exposure needed, in current-law months
+            sw = np.clip(tStart, a0, np.maximum(a1, a0))       # pre-construction part [a0, sw), building [sw, a1)
+            Hp = m_pre * (sw - a0)
+            th = np.where(H < Hp, a0 + H / max(m_pre, 1e-12),
+                          sw + (H - Hp) / max(m_bld, 1e-12))   # month of the halt, if it comes before a1
             hh = nexus & ~killed & (th < a1) & (a1 > a0) & (gwd > th)
             build_stage = th >= tStart
             ln = np.where(build_stage, p["halt_len_build"], p["halt_len_pre"])

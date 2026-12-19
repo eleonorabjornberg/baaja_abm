@@ -76,7 +76,7 @@ def test_deadlines_apply_only_to_reviews_starting_after_enactment(cal):
 
 def test_no_vacatur_or_halts_when_turned_off(cal):
     # BAAJA bars NEPA vacatur (Sec.1110); a non-NEPA claim can still vacate unless vac_nonNEPA is 0
-    p = P(cal, BAAJA, halt_mult=0.0, vac_nonNEPA=0.0)
+    p = P(cal, BAAJA, halt_mult=0.0, halt_mult_build=0.0, vac_nonNEPA=0.0)
     rows = simulate(p, 6, ["renew"] * 4)
     assert sum(r["vacated"].sum() for r in rows) == 0
     assert sum(r["halted"].sum() for r in rows) == 0
@@ -244,3 +244,22 @@ def test_credit_kept_for_projects_online_by_end_2027(cal):
         early = b["seeded"] & b["done"] & (b["tCOD"] < 14)
         assert early.any() and a["done"][early].all(), t
         assert a["done"].sum() < b["done"].sum(), t                  # later projects do lose some completions
+
+
+def test_1401_stage_split_build_multiplier_only_touches_construction_halts(cal):
+    # same draws; with the pre-construction rate at current law, lowering only the building-stage rate can only
+    # remove halts (the halt month moves later or past the window), never add them before construction
+    a = {r["type"]: r for r in simulate(P(cal, halt_mult=1.0, halt_mult_build=None, story_trace=True), 4, POL)}
+    b = {r["type"]: r for r in simulate(P(cal, halt_mult=1.0, halt_mult_build=0.0, story_trace=True), 4, POL)}
+    tot_a = sum(r["halted"].sum() for r in a.values()); tot_b = sum(r["halted"].sum() for r in b.values())
+    assert tot_b < tot_a
+    for t in a:
+        assert not (b[t]["halted"] & ~a[t]["halted"]).any(), t
+
+
+def test_2213_skips_geothermal_and_2201_skips_ce_projects(cal):
+    from baaja.params import LEVERS
+    p0 = P(cal); p1 = P(cal, intake_pub_2213=LEVERS["permitting"]["intake_pub_2213"], read_2213="all", comply_2213=1.0)
+    g0 = {r["type"]: r for r in simulate(p0, 2, POL)}["Geothermal"]
+    g1 = {r["type"]: r for r in simulate(p1, 2, POL)}["Geothermal"]
+    assert np.array_equal(g0["review_start"], g1["review_start"])

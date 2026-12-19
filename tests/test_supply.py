@@ -161,7 +161,7 @@ def test_doe202c_units_count_until_last_year_and_late_retirements_count_that_sum
 
 def test_miso_dlol_is_paired_on_both_sides():
     i = sp.REGIONS.index("MISO"); k = sp.YEARS.index(2030)
-    n0, r0, _ = sp.demand(); n1, r1, _ = sp.demand(dict(sp.SA, miso_dlol=1))
+    n0, r0, _ = sp.demand(dict(sp.SA, miso_dlol=0)); n1, r1, _ = sp.demand(dict(sp.SA, miso_dlol=1))
     assert np.allclose(n0, n1) and r1[i, k] < r0[i, k]
-    f0, _ = sp.firm_factors(); f1, _ = sp.firm_factors(dict(sp.SA, miso_dlol=1))
+    f0, _ = sp.firm_factors(dict(sp.SA, miso_dlol=0)); f1, _ = sp.firm_factors(dict(sp.SA, miso_dlol=1))
     assert (f1[i, :, k] < f0[i, :, k] + 1e-12).all()

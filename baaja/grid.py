@@ -247,9 +247,11 @@ def _supply_context():
         f_old, f_new = sp.firm_factors(sp.SA)
         firm = (fleet * f_old).sum(axis=1) + sp.dr_supply(sp.SA)
         nid, rml, tr = sp.demand(sp.SA)
-        # accredited MW per MW of a new project, by technology and region (first model year; PJM class ratings)
-        onpk = {t: np.array([f_new[i, sp.GROUPS.index(sp.MODEL_GROUP[t]), 0] if t in sp.MODEL_GROUP else 1.0
-                             for i in range(len(REGIONS))]) for t in TYPES}
+        # accredited MW per MW of a new project, by technology, region and year [region, year] (PJM class ratings,
+        # ELCC paths); indexed by the project's expected online year (grid review Dec 2026: was the first year)
+        ny = len(sp.YEARS)
+        onpk = {t: (f_new[:, sp.GROUPS.index(sp.MODEL_GROUP[t]), :] if t in sp.MODEL_GROUP
+                    else np.ones((len(REGIONS), ny))) for t in TYPES}
         _SCARCITY["ctx"] = dict(need=(1 + rml) * nid - tr - firm, nid=nid, onpeak=onpk, years=len(sp.YEARS))
     return _SCARCITY["ctx"]
 
@@ -331,6 +333,11 @@ def run_agents(states, p, seed, hostile_to):
             states[i] = _cat(states[i], x)
     g = np.random.default_rng([seed, 32452843])
     u_adopt = g.random(len(REGIONS))
+    # one FERC: with probability `adopt_corr_2106` every RTO shares the same draw (FERC's strictness on compliance
+    # filings is common to all), otherwise each RTO draws its own; each RTO's adoption chance stays `adopt_2106`
+    u_c, u_same = g.random(), g.random()
+    if u_same < p.get("adopt_corr_2106", 0.0):
+        u_adopt = np.full(len(REGIONS), u_c)
     u_txreg = g.random(100000)
     # ---- flatten generation requests ----
     F = {k: np.concatenate([states[i][k] for i in gen_idx]) for k in
@@ -349,7 +356,7 @@ def run_agents(states, p, seed, hostile_to):
     Ua = g.random(n)                                               # cost-independent failure (added later, drawn last)
     ctx = _supply_context()
     onpk = np.array([ctx["onpeak"][states[i]["name"]] for i in gen_idx])[np.searchsorted(gen_idx, F["typ"]),
-                                                                          np.maximum(F["region"], 0)]
+                                                                          np.maximum(F["region"], 0)]   # [project, year]
     tx = _tx_counts(states, p, hostile_to, u_txreg, T_ext) if p["tx_hosting_gw"] > 0 else None
     out = dict(entered=F["seeded"].copy(), tIA=np.full(n, np.inf), gwd=np.full(n, np.inf), cost=np.full(n, np.nan),
                planned=np.zeros(n, bool), cpp=np.zeros(n, bool), W=F["W"].copy(), stage=np.zeros(n, np.int8), tres=np.full(n, np.nan))
@@ -470,7 +477,8 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     ia0 = seeded & ia_done
     if ia0.any():
         m = np.clip(np.maximum(tDec[ia0], 0) + build[ia0], 0, len(known) - 1).astype(int)
-        np.add.at(known, m, mw[ia0] * onpk[idx][ia0])
+        yk = np.clip(m // 12, 0, onpk.shape[1] - 1)
+        np.add.at(known, m, mw[ia0] * onpk[idx][ia0][np.arange(ia0.sum()), yk])
     beta = 0.0 if backcast else p["scarcity_beta"]
     s0 = scar(0)
     A = np.zeros(T_ext + 2)                                         # GW signed since month 0, by month (increments)
@@ -506,7 +514,8 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
         mi = np.clip(np.ceil(w[ok]).astype(int), 0, len(A) - 1)
         np.add.at(A, mi, mw[ok] / 1000)
         cod = np.maximum(tDec[ok], w[ok]) + build[ok]
-        for sm, cm, f in zip(mi, cod, mw[ok] * onpk[idx][ok]):
+        yk = np.clip((np.maximum(cod, 0) // 12).astype(int), 0, onpk.shape[1] - 1)
+        for sm, cm, f in zip(mi, cod, mw[ok] * onpk[idx][ok][np.arange(ok.sum()), yk]):
             ev.setdefault(int(sm), []).append((int(min(max(cm, 0), len(known) - 1)), f))
         return ok
 
@@ -692,7 +701,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
                 s1 = mem & single
                 sc = p.get("sdp_cost_2106", False) and not cpp_l
                 t1 = (tsig if p.get("sdp_sign_2106", "first") == "agreement" and not cpp_l
-                      else tres)                                     # sign at the current-law date
+                      else tres if cpp_l else np.minimum(tres + p.get("sdp_gap_2106", 0.0), tsig))
                 w1 = decide(s1, tres, t1, c, True, t, sc, pool=mem)
                 decide(mem & ~single, tres, tsig, c, False, t, pool=mem, w_extra=w1)
             else:

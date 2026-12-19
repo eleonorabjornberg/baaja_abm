@@ -12,12 +12,12 @@ from .. import plots
 from ..params import BAAJA, ENGINE, POLITICS
 from . import regime_block, G3, fmt, save, sweep_table, table
 
-SWEEP = ["halt_mult_1401", "admin_1402", "admin_1403", "halt_mult_off", "halt_mult_other", "p_kill_pre", "halt_len_pre",
+SWEEP = ["halt_mult_1401", "halt_mult_1401_build", "admin_1402", "admin_1403", "halt_mult_off", "halt_mult_other", "p_kill_pre", "halt_len_pre",
          "admin_hold_mult", "admin_faa_delay"]
 
 
 def run(n_runs, cal, res_dir, fig_dir):
-    no1401 = dict(BAAJA, halt_mult=1.0, admin_1402=1.0, admin_1403=1.0)   # BAAJA without Sec.1401-1403
+    no1401 = dict(BAAJA, halt_mult=1.0, halt_mult_build=None, admin_1402=1.0, admin_1403=1.0)   # BAAJA without Sec.1401-1403
     rows, halted, series = [], {}, {}
     for pname, path in POLITICS.items():
         b = ex.run_scenario({}, n_runs, cal, path)
