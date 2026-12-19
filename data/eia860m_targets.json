@@ -70,5 +70,28 @@
  "files": [
   "december_generator2021.xlsx",
   "september_generator2026.xlsx"
- ]
+ ],
+ "gas_window": {
+  "planned_GW_nov2026_oct2028": 24.919299999999996,
+  "source": "october_generator2026.xlsx",
+  "realisation_in_2yr": 0.632376127670076,
+  "cohorts": {
+   "2020": {
+    "planned_GW": 19.9678,
+    "online_GW": 10.045200000000001
+   },
+   "2021": {
+    "planned_GW": 17.777199999999997,
+    "online_GW": 12.4218
+   },
+   "2022": {
+    "planned_GW": 10.880499999999998,
+    "online_GW": 8.838
+   },
+   "2023": {
+    "planned_GW": 9.724899999999998,
+    "online_GW": 5.5943999999999985
+   }
+  }
+ }
 }

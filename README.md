@@ -157,7 +157,7 @@ the JSON summaries in `data/` from them.
 | `remand_months` | 6 | 12 | 18 | delay after vacatur, current law |
 | `delay_weight` | 0 | 1 | 1 | weight of litigation/halt delay in the sponsor's withdrawal clock |
 | `halt_len`, `p_kill_halt`, `halt_mult_other` | 4, 0.1, 0.5 | 8, 0.25, 1 | 12, 0.5, 2 | executive halts (offshore wind's probability is from 2025 data) |
-| `deadline_bind` | 0.25 | 0.5 | 1.0 | Sec.1106: share of over-deadline reviews cut to deadline + 4 months |
+| `deadline_bind` | 0.10 | 0.30 | 0.55 | Sec.1106: share of over-deadline reviews cut to deadline + slack (current law `deadline_bind_law` 0 / 0.05 / 0.30, from the EPA EIS database) |
 | `ce_shift` | 0 | 0.1 | 0.25 | Sec.1105/1108: EAs that become CEs |
 | `recond_ce` | 0.1 | 0.25 | 0.5 | Sec.2102: transmission EAs that become CEs |
 | `geo_ce` | 0.5 | 0.85 | 1.0 | Sec.2229: geothermal reviews that stop being major actions |
@@ -171,7 +171,9 @@ the JSON summaries in `data/` from them.
 | `nepa_win_mult` | 0.5 | 1.0 | 1.0 | court baseline after *Seven County* (May 2025): challengers' NEPA win, injunction and vacatur rates relative to 2001-22, in both runs |
 | `nepa_suit_mult` | 0.6 | 1.0 | 1.0 | court baseline after *Seven County*: NEPA suits filed relative to 2001-22, in both runs |
 | `lit_months_baaja` | 8 | 12 | 16.4 | Sec.1110/2201: months in litigation under appeals-court jurisdiction |
-| `halt_mult_1401` | 0.1 | 0.5 | 1.0 | Sec.1401: residual halt probability; the passed text exempts action "pursuant to any applicable law or regulation" |
+| `halt_mult_1401` | 0.38 | 0.69 | 1.0 | Sec.1401 before construction: residual halt rate; **from data**: share of 2025-26 halts its exceptions would still allow (`docs/research/halts_1401.md`) |
+| `halt_mult_1401_build` | 0.05 | 0.38 | 1.0 | Sec.1401 during construction, same source |
+| `win_1402`, `lit_1402` | 0.5, 1 | 0.7, 4 | 0.9, 12 | Sec.1402: share of held EA/EIS sponsors who win, months from filing to relief (filing from deadline + 60 days, not before Sep 2027) |
 | `ix_2110`, `ix_2106` | 0, 0 | 0, 0 | 0.05, 0.42 | interconnection study-time cuts; 2110 all providers, 2106 RTO/ISO markets only. Sec.2106 ceiling **from data**: ERCOT's pace vs CAISO/MISO (`data/interconnection_benchmark.json`); Sim 3 sweeps 0-42% |
 | `ix_rule_month` | 24 | 36 | 48 | months until the rules affect studies |
 | `ret_hazard_old` | 0.01 | 0.03 | 0.06 | Supply: annual retirement probability of coal, gas, oil units past the median retirement age (ages from EIA-860) with no announced date |

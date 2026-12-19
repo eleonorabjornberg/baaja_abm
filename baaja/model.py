@@ -43,7 +43,7 @@ def credit_value(name, p, t0, seeded, ia_done, u):
     out = np.where(lose, v, 1.0)
     if c.get("feoc") is not None:                         # FEOC sourcing cost on new requests before the phase-down
         out = np.where(~seeded & (t0 < c["from_month"]), p.get("credit_feoc", c["feoc"]), out)
-    if p.get("regime") == "post-OBBBA, restored 2029":     # sensitivity: full credits for requests from month 27
+    if p.get("regime") == "post-OBBBA, restored 2029" and name != "Storage":   # sensitivity: wind/solar credits
         out = np.where(~seeded & (t0 >= RESTORE_MONTH), 1.0, out)
     return out
 
@@ -195,7 +195,9 @@ def _pre(name, ty, p, rng, side, side_reg):
         # 2026, month ~1.1); a winning claim (`win_1402`) brings relief `lit_1402` months after filing
         if p.get("win_1402", 0.0) > 0:
             u_1402 = np.mod(u_admd * 7919.0, 1.0)              # derived uniform: keeps the random streams aligned
-            dl = review_start + np.where(kind == 2, 24.0, 12.0)
+            # the FRA clocks, as the model's own deadline cap: from the completeness notice where `cfc` (BAAJA, and
+            # federal-land projects under current law), i.e. the agency's part of intake counts
+            dl = review_start - np.where(cfc, p.get("intake_agency_share", 0.5) * intake, 0.0) + np.where(kind == 2, 24.0, 12.0)
             t_rel = np.maximum(FILE_1402, dl + 2.0) + p.get("lit_1402", 4.0)
             won = inwin & (kind > 0) & (u_1402 < p["win_1402"])
             t_adm = np.where(won, np.minimum(t_adm, np.maximum(tDec, t_rel)), t_adm)
@@ -366,7 +368,7 @@ def _post(s, p, hostile_to):
         v = p.get("credit_value", {}).get(name, c["value"][1])
         cmv = np.where(s["mkt"] == 1, np.interp(v, CREDIT_COMPL["x"], CREDIT_COMPL["non-ISO"]),
                        np.interp(v, CREDIT_COMPL["x"], CREDIT_COMPL["ISO"]))
-        withdrawn |= miss & (s["u_credc"] >= cmv)
+        withdrawn |= miss & (s["u_credc"] >= cmv)   # agents mode too, after the fact: the project's grid room is not freed
     done = ~withdrawn & ~killed
     row = dict(type=name, t0=t0, seeded=seeded, nexus=nexus, kind=kind, decided=decided, tDec=tDec,
                sued=sued, who=np.where(sued, who, -1), lost=lost, vacated=vacated, paused=paused,

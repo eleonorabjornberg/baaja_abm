@@ -141,15 +141,14 @@ GAS_YEARS = 2      # gas is fitted on its first two model years (Nov 2026 - Oct 
 
 
 def gas_planned_target():
-    """Gas the seeded queue should deliver in model years 1-2 (Nov 2026 - Oct 2028), GW: EIA-860M planned
-    capacity by planned year (Sep 2026 file; 2026 entries spread over Sep-Dec, later years evenly over the year)
-    times the MW share of 860M planned gas that reached operation in the Dec 2021 cohort [D]. 2024-25 additions
+    """Gas the seeded queue should deliver in model years 1-2 (Nov 2026 - Oct 2028), GW: EIA-860M gas planned
+    for those months (Oct 2026 file, by planned month) times the MW share of gas planned for the next two years that
+    was operating by their end, Dec 2020-23 files (0.63; data/extract_gas_window.py) [D]. 2024-25 additions
     (3.8 GW/yr) understate the 2027-28 build: planned gas went from 26 GW (Dec 2024) to 70 GW (Oct 2026), most of it
     due online 2027-30 [research note credits_pipeline, Dec 2026]."""
     from .params import E860M
-    py = {int(y): v for y, v in E860M["gas_planned_GW_by_year"].items()}
-    win = py.get(2026, 0) * 2 / 4 + py.get(2027, 0) + py.get(2028, 0) * 10 / 12
-    return win * E860M["late_stage_completion"]["Gas"]["completed_MW_share"]
+    g = E860M["gas_window"]
+    return g["planned_GW_nov2026_oct2028"] * g["realisation_in_2yr"]
 
 
 def calibrate_overdue(cal, seeds=tuple(range(7, 15)), iters=14, base=None):

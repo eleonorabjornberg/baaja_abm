@@ -277,7 +277,7 @@ def _pw(a, b):
     return [(0, a), (26, b)]
 _OBBBA = {   # technology: ((2027-28, 2029+) low, central, high)
     "Solar": ((0.40, 0.35), (0.50, 0.50), (0.70, 0.85)), "Onshore wind": ((0.50, 0.35), (0.75, 0.60), (0.95, 0.90)),
-    "Offshore wind": ((0.0, 0.0), (0.0, 0.10), (0.05, 0.50)), "Storage": ((0.60, 0.55), (0.80, 0.75), (1.0, 1.0)),
+    "Offshore wind": ((0.0, 0.0), (0.0, 0.10), (0.10, 0.50)), "Storage": ((0.60, 0.55), (0.80, 0.75), (1.0, 1.0)),
     "Gas": ((1.8, 1.2), (2.5, 2.0), (3.5, 3.0)), "Geothermal": ((1.0, 1.0), (2.0, 2.0), (3.0, 3.0))}
 for _k, _lab in enumerate(("post-OBBBA-low", "post-OBBBA", "post-OBBBA-high")):
     REGIMES[_lab] = {t: _pw(*v[_k]) for t, v in _OBBBA.items()}
@@ -285,7 +285,7 @@ for _k, _lab in enumerate(("post-OBBBA-low", "post-OBBBA", "post-OBBBA-high")):
 # without the President's signature before then: H.R. 7977 and the American Energy Dominance Act did not pass) -
 # post-OBBBA request rates to month 27, then wind and solar at their 2021-25 rates with full credits [J; research note credits_pipeline]
 RESTORE_MONTH = 27
-REGIMES["post-OBBBA, restored 2029"] = {t: ([(0, v[1][0]), (RESTORE_MONTH, 1.0)] if t in ("Solar", "Onshore wind", "Offshore wind")
+REGIMES["post-OBBBA, restored 2029"] = {t: ([(0, v[1][0]), (26, v[1][1]), (RESTORE_MONTH, 1.0)] if t in ("Solar", "Onshore wind", "Offshore wind")
                                              else REGIMES["post-OBBBA"][t]) for t, v in _OBBBA.items()}   # gas, storage, geothermal unchanged
 # value of a request that will not get the credit, relative to calibration (2000-20 cohorts mostly had PTC/ITC)
 # [J: R5; low/central/high], with the share of seeded projects holding a signed agreement that are safe-harbored

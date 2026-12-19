@@ -292,12 +292,20 @@ online year in the grid agents. Judgment changes are marked "Dec 2026 review" in
 Still open after the second round (not modelled; named in the brief's limits):
 - Grid agents' current law has no Order No. 2023 discipline of its own (no `lag_law`); the agents' current-law study
   times are calibrated to 2016-23 and are not checked against `IX_LAW`.
-- OBBBA's 4-year continuity safe harbour: safe-harboured projects online after 2030 keep the credit in the model.
 - SPP RTO West (live 1 Apr 2026): the West region still includes the utilities that joined SPP.
 - FERC's large-load show-cause orders (EL26-67 to -71, 18 Jun 2026) and planning-led hosting under 2106.
 - Readings added as rows (19 Dec): Sec.1105 state-review equivalence (Sim 1, `fe_1105`); FAA determinations outside
   1403(a)(2) (Sim 4, `faa_1403`). Sec.1105's other-federal-law equivalence (s.106(a)(6)) has no row.
-- Judgment Fund lease buybacks (CATF) have no channel.
+- Judgment Fund lease buybacks (12 leases, ~19 GW, Mar-Aug 2026) have no channel: none had an approved COP and the
+  queue data carry no lease names, so the effect is under 1 GW (docs/research/credits_pipeline.md).
+
+Third round (19 Dec 2026, "the data decide"): four research briefs (docs/research/) set halt_mult_1401(_build),
+deadline_bind(_law), admin_faa_delay, sdp_gap_2106, adopt_corr_2106, the post-OBBBA solar/offshore rates and the gas
+timing target from data; Sec.1402 is modelled by its dates (`win_1402`, `lit_1402`); the continuity deadline is in
+(`p_cont`; in agents mode applied after the fact, the project's grid room is not freed); a credits-restored-2029
+sensitivity is in Sim 3. A blind review of that commit found the p_cont pairing, the 1402 clock and the restored
+regime touching storage; all fixed. Values that remain judgment: deadline_bind (new law), win_1402/lit_1402,
+p_cont, CONT_START_SHARE.
 - MISO ER26-3813 (one Phase III restudy): its ~1.5-year slip is for DPP-2022 only, so `IX_LAW` MISO is unchanged.
 - Sim 7 / Sec.2106: SPP's current law is now the CPP (`cpp_law`, `grid.py`), with an SPP-style reading of Sec.2106
   added. Commit e1ab4a8; rerun pending.
