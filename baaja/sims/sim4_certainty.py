@@ -36,6 +36,13 @@ def run(n_runs, cal, res_dir, fig_dir):
             for t in ab["by_type"] if ab["by_type"][t]["halted"]["mean"] > 0]
     ra = ENGINE["eia860"]["retirement_age"]
     life = [[t, f"{v['median_age']:.0f}", f"{v['mw_weighted_mean_age']:.0f}", f"{v['retired_since_2015_GW']:.1f}"] for t, v in ra.items()]
+    # reading of Sec.1403(a)(2): FAA/DoD no-hazard determinations are advisory, so not "necessary" authorizations
+    zf = ex.run_scenario(dict(BAAJA, faa_1403=False), n_runs, cal)
+    zc = ex.run_scenario(BAAJA, n_runs, cal)
+    faa = {g: ex.band([a[f"GW {g}"] - c[f"GW {g}"] for a, c in zip(map(ex.totals, zf), map(ex.totals, base))]) for g in G3}
+    faa_c = {g: ex.band([a[f"GW {g}"] - c[f"GW {g}"] for a, c in zip(map(ex.totals, zc), map(ex.totals, base))]) for g in G3}
+    faa_rows = [["BAAJA, Sec.1403 reaches FAA/DoD determinations (central)"] + [fmt(faa_c[g], 1, True) for g in G3],
+                ["BAAJA, FAA/DoD determinations not 'necessary' (1403 does not reach the radar delay)"] + [fmt(faa[g], 1, True) for g in G3]]
     reg_md, reg_res = regime_block({"Current law": {}, "BAAJA": BAAJA, "BAAJA without Sec.1401-1403": no1401}, n_runs, cal)
     md = "\n\n".join([
         "# Simulation 4: permit certainty across administrations",
@@ -66,11 +73,13 @@ def run(n_runs, cal, res_dir, fig_dir):
         "this model does not track.",
         table(["technology", "median age at retirement", "MW-weighted mean", "GW retired since 2015"], life),
         "## Sensitivity (all provisions; other values central)", sweep_table(sw, SWEEP, ("halted_GW_total", "halted GW")),
+        "## Reading of Sec.1403(a)(2): FAA/DoD determinations (BAAJA minus current law, random politics)",
+        table(["reading"] + [f"gain: {g}" for g in G3], faa_rows),
     ])
     plots.grouped_bars(list(POLITICS), {"current law": [halted[p]["law"] for p in POLITICS],
                                         "BAAJA without 1401-1403": [halted[p]["no1401"] for p in POLITICS],
                                         "BAAJA": [halted[p]["baaja"] for p in POLITICS]},
                        os.path.join(fig_dir, "sim4_halted_GW.png"), "Sim 4: GW halted after hostile turnovers", "GW halted", fmt="{:.1f}")
-    data = dict(regime_2021_25=reg_res, halted=halted, sweep=sw, lifetimes=ra)
+    data = dict(regime_2021_25=reg_res, halted=halted, sweep=sw, lifetimes=ra, faa_reading=dict(central=faa_c, not_necessary=faa))
     save("sim4_certainty", data, md, res_dir)
     return md, data

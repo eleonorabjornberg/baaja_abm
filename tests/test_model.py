@@ -263,3 +263,23 @@ def test_2213_skips_geothermal_and_2201_skips_ce_projects(cal):
     g0 = {r["type"]: r for r in simulate(p0, 2, POL)}["Geothermal"]
     g1 = {r["type"]: r for r in simulate(p1, 2, POL)}["Geothermal"]
     assert np.array_equal(g0["review_start"], g1["review_start"])
+
+
+def test_1105_functional_equivalence_only_moves_reviews_in_state_sepa_regions(cal):
+    from baaja.params import REGIONS, STATE_SEPA
+    a = {r["type"]: r for r in simulate(P(cal), 2, POL)}
+    b = {r["type"]: r for r in simulate(P(cal, fe_1105=1.0), 2, POL)}
+    moved = 0
+    for t in a:
+        ch = a[t]["kind"] != b[t]["kind"]
+        assert (b[t]["kind"][ch] == 0).all(), t
+        assert all(STATE_SEPA.get(REGIONS[k], 0) > 0 for k in a[t]["region"][ch]), t
+        moved += ch.sum()
+    assert moved > 0
+
+
+def test_faa_reading_removes_1403_relief_on_the_radar_delay(cal):
+    from baaja.params import BAAJA
+    a = {r["type"]: r for r in simulate(P(cal, BAAJA, story_trace=True), 3, POL)}["Onshore wind"]
+    b = {r["type"]: r for r in simulate(P(cal, BAAJA, faa_1403=False, story_trace=True), 3, POL)}["Onshore wind"]
+    assert (b["build_start"] >= a["build_start"] - 1e-9).all() and (b["build_start"] > a["build_start"]).any()

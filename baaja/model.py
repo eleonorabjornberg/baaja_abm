@@ -8,7 +8,7 @@ from statistics import NormalDist
 
 import numpy as np
 
-from .params import (IX_LAW, IX_LAW_SIGMA, CREDIT_COMPL, CREDIT_LOSS, CREDIT_REGIMES, REGIMES, REGIONS, REGION_SHARE, REGION_BY_YEAR, NON_ISO_IDX, RTO_IDX, SINCE_IA, IA_TO_COD, CHALLENGER_MIX, CHALLENGERS, COURT_GROUP, ADMIN_HOLD, ENGINE, GROUPS, HALT_YR, TERM, INJ, LATE_SHARE,
+from .params import (STATE_SEPA, IX_LAW, IX_LAW_SIGMA, CREDIT_COMPL, CREDIT_LOSS, CREDIT_REGIMES, REGIMES, REGIONS, REGION_SHARE, REGION_BY_YEAR, NON_ISO_IDX, RTO_IDX, SINCE_IA, IA_TO_COD, CHALLENGER_MIX, CHALLENGERS, COURT_GROUP, ADMIN_HOLD, ENGINE, GROUPS, HALT_YR, TERM, INJ, LATE_SHARE,
                      RENEWABLE_SIDE, TRUNC_LOSS, TYPES, VAC, WIN, WIN_REL)
 
 KIND = np.array(["CE", "EA", "EIS"])
@@ -119,6 +119,11 @@ def _pre(name, ty, p, rng, side, side_reg):
         kind = np.where(u_kind < p["geo_ce"], 0, kind)
     if name == "Gas" and p.get("gas_404", 0) > 0 and p_ea > 0:   # Sec.1204: s.404(e)(3)-(4), a share of the gas
         kind = np.where((kind == 1) & ((u_kind - p_eis) / p_ea < p["gas_404"]), 0, kind)   # Corps reviews at NWP level
+    if p.get("fe_1105", 0) > 0:                             # Sec.1105 new NEPA 106(a)(5): no NEPA document where a
+        # state review statute served a similar function, if the lead agency so determines (sensitivity reading);
+        # share of projects under such a statute by region [J], times `fe_1105`; uniform derived from u_kind
+        st = np.array([STATE_SEPA.get(r, 0.0) for r in REGIONS])[reg]
+        kind = np.where((kind > 0) & (np.mod(u_kind * 7919.0, 1.0) < st * p["fe_1105"]), 0, kind)
     med = np.where(kind == 0, ty["ce_med"], np.where(kind == 1, ty["ea_med"], ty["eis_med"]))
     sig = np.where(kind == 0, 1.0, np.where(kind == 1, .6, .74))
     D = med * np.exp(sig * z_D)
@@ -289,7 +294,9 @@ def _post(s, p, hostile_to):
     if au > 0 and name == "Onshore wind" and p.get("admin_faa_delay", 0) > 0:
         # not projects already building at month 0 (seeded with a signed agreement): their FAA determination is done
         inw = (tStart >= 0) & (tStart < au) & ~(s["seeded"] & s["ia_done"])
-        fd = p["admin_faa_delay"] * p.get("admin_1403", 1.0)
+        # Sec.1403(a)(2) covers "determinations" that are "necessary" for construction; `faa_1403` False = the reading
+        # that FAA no-hazard determinations are advisory, so 1403 does not reach the radar delay
+        fd = p["admin_faa_delay"] * (p.get("admin_1403", 1.0) if p.get("faa_1403", True) else 1.0)
         tStart = np.where(inw, tStart + fd, tStart)            # wait (tStart - t0) already includes it
     tCOD = tStart + s["build"]
     # ---- executive halts (permitted with a federal nexus, not yet online) ----

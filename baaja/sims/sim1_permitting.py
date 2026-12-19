@@ -30,6 +30,7 @@ READ_2213 = {
     "Sec.2213 broad reading, storage eligible": dict(P, read_2213="all", storage_2213=True),
     "Sec.2213 literal, storage eligible": dict(P, storage_2213=True),
     "Sec.2213 low case (agency share 0.3, compliance 0.25)": dict(P, intake_agency_share=0.3, comply_2213=0.25),
+    "Sec.1105 functional equivalence: half of EA/EIS projects under a state review statute skip NEPA": dict(P, fe_1105=0.5),
 }
 SWEEP = ["deadline_bind", "deadline_bind_law", "ce_shift", "comply_2213", "intake_agency_share", "intake_pub_eis",
          "intake_pub", "ea_share_nonEIS", "gas_404", "geo_ce", "delay_weight", "admin_delay", "admin_hold_mult"]

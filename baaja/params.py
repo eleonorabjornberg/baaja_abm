@@ -283,6 +283,10 @@ CREDIT_LOSS = {"Solar": dict(value=(0.6, 0.85, 1.0), safe=0.70, safe_noia=0.15, 
                "Onshore wind": dict(value=(0.15, 0.35, 0.7), safe=0.25, safe_noia=0.10, from_month=0),
                "Offshore wind": dict(value=(0.15, 0.35, 0.7), safe=0.25, safe_noia=0.0, from_month=0),
                "Storage": dict(value=(0.8, 0.9, 1.0), safe=1.0, safe_noia=1.0, from_month=50, feoc=0.95)}
+# Sec.1105 reading (new NEPA 106(a)(5)): share of projects by region sited in a state with a NEPA-like review
+# statute (CA CEQA, NY SEQRA, WA SEPA, MA MEPA, MN MEPA, MT MEPA) [J: state lists from CEQ's state-NEPA page, weighted
+# roughly by where the region's queue sits]; used only in Sim 1's functional-equivalence row (`fe_1105`)
+STATE_SEPA = {"CAISO": 1.0, "NYISO": 1.0, "ISO-NE": 0.5, "West": 0.3, "MISO": 0.1}
 CREDIT_REGIMES = ("post-OBBBA-low", "post-OBBBA", "post-OBBBA-high")
 # completion with the dial (no value structure): from a value multiplier, using the grid agents' value-cost fit
 # [J: R5's approximation from data/grid_targets.json]: value x (0.3, 0.5, 0.8, 1) -> completion x
@@ -488,7 +492,7 @@ BASE = dict(T=T, turnovers=TURNOVERS, n_scale=1.0, seed_queue=True, arrivals=Non
             deadline_bind_law=A["deadline_bind_law"], deadline_slack_law=A["deadline_slack_law"],   # FRA 2023, current law
             deadline_bind=0.0, deadline_slack=A["deadline_slack"], clock_from_complete=False,       # Sec.1106 (BAAJA)
             intake_pub_eis=A["intake_pub_eis"], intake_agency_share=A["intake_agency_share"], gas_404=0.0,
-            ce_shift=0.0, recond_ce=0.0, geo_ce=0.0, ce_cap=None, ce_cap_bind=None,
+            ce_shift=0.0, recond_ce=0.0, geo_ce=0.0, ce_cap=None, ce_cap_bind=None, fe_1105=0.0,
             court="current", late_adapt=A["late_adapt"], exhaust_injury=A["exhaust_injury"], suit_payoff=1.0,
             inj_nonNEPA=A["inj_nonNEPA"], lit_months=LIT_MONTHS, halt_mult=1.0, halt_mult_build=None,
             nepa_win_mult=A["nepa_win_mult"], nepa_suit_mult=A["nepa_suit_mult"],   # court baseline (Seven County)

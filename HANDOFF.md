@@ -276,9 +276,29 @@ rerun that feeds the brief:
 6. **Stopping rule amended.** Checks 1-3 are facts, not methods disagreements. They run before every final review,
    and a finding that changes current law or the reading of the bill reopens the model.
 
-## Current-law audit, 19 Dec 2026 (open)
-Audit of Sims 1-6 by two blind agents. Bill text: KAT26804 V62 as enacted (signed 3 Dec 2026). Nothing below is fixed
-yet unless marked.
+## Current-law audit, 19 Dec 2026
+Audit of Sims 1-6 by two blind agents. Bill text: KAT26804 V62 as enacted (signed 3 Dec 2026). All items in the
+list below were fixed in commits 234b499 through the "December 2026 review" commits (see `git log`); the list is kept
+as the record of what was wrong.
+
+Second round (blind permitting and grid reviewers, then a separate fact check of their 18 claims against primary
+sources, 19 Dec 2026). Fixed: Notice 2025-42 vacatur (`safe_noia`), storage FEOC (`feoc`), MISO DLOL central,
+EPA s.401 rule (`nonnepa_hydro`), FRA completeness trigger for rights-of-way (current law), Sec.2213(b) not reaching
+geothermal leases, Sec.2201 only for EA/EIS projects, Sec.2229 scope (`geo_ce`), 1401 split by stage, 1403(b)
+cap independent of 1106, FAA delay after the 6 Aug 2026 stay, `admin_1402`, `deadline_bind`, `gas_404`, `ix_2110`
+high, single-decision signing gap (`sdp_gap_2106`), one FERC draw across RTOs (`adopt_corr_2106`), accreditation by
+online year in the grid agents. Judgment changes are marked "Dec 2026 review" in `params.py`.
+
+Still open after the second round (not modelled; named in the brief's limits):
+- Grid agents' current law has no Order No. 2023 discipline of its own (no `lag_law`); the agents' current-law study
+  times are calibrated to 2016-23 and are not checked against `IX_LAW`.
+- OBBBA's 4-year continuity safe harbour: safe-harboured projects online after 2030 keep the credit in the model.
+- SPP RTO West (live 1 Apr 2026): the West region still includes the utilities that joined SPP.
+- FERC's large-load show-cause orders (EL26-67 to -71, 18 Jun 2026) and planning-led hosting under 2106.
+- Readings added as rows (19 Dec): Sec.1105 state-review equivalence (Sim 1, `fe_1105`); FAA determinations outside
+  1403(a)(2) (Sim 4, `faa_1403`). Sec.1105's other-federal-law equivalence (s.106(a)(6)) has no row.
+- Judgment Fund lease buybacks (CATF) have no channel.
+- MISO ER26-3813 (one Phase III restudy): its ~1.5-year slip is for DPP-2022 only, so `IX_LAW` MISO is unchanged.
 - Sim 7 / Sec.2106: SPP's current law is now the CPP (`cpp_law`, `grid.py`), with an SPP-style reading of Sec.2106
   added. Commit e1ab4a8; rerun pending.
 - Sim 3, and the Sec.2106 columns of Sims 5-6: `ix_cut_rto` also cuts SPP (`model.py:184`), which already has one
