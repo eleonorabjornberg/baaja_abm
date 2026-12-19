@@ -24,10 +24,15 @@ from .params import ASSUMPTIONS, BAAJA, CF, GRID_BILL, GRID_LAW, GROUPS, LEVER_K
 ADOPT_KEY = "adoption realised (share of RTO capacity)"
 
 
-def adoption_share(seed, adopt):
-    """Share of RTO fleet capacity whose operator adopts Sec.2106 in run `seed` (same draw as grid.run_agents)."""
+def adoption_share(seed, adopt, corr=0.0):
+    """Share of RTO fleet capacity whose operator adopts Sec.2106 in run `seed` (same draws, in the same order, as
+    grid.run_agents, including the common FERC draw `adopt_corr_2106`)."""
     from .grid import FLEET_GW
-    u = np.random.default_rng([seed, 32452843]).random(len(REGIONS))
+    g = np.random.default_rng([seed, 32452843])
+    u = g.random(len(REGIONS))
+    u_c, u_same = g.random(), g.random()
+    if u_same < corr:
+        u = np.full(len(REGIONS), u_c)
     w = np.array([FLEET_GW[r] for r in RTO_IDX])
     return float((w * (u[list(RTO_IDX)] < adopt)).sum() / w.sum())
 
@@ -85,7 +90,8 @@ def sample(n, cal, seed=2026, grid="central", supply_on=True):
         out["GW total"] = sum(out.values())
         out["GW new"] = out["GW total"] - out["GW Renewable (retained hydro)"]      # relicensed hydro is not new
         if agents:
-            out[ADOPT_KEY] = adoption_share(s, bill.get("adopt_2106", GRID_BILL["adopt_2106"][1]))
+            out[ADOPT_KEY] = adoption_share(s, bill.get("adopt_2106", GRID_BILL["adopt_2106"][1]),
+                                            bill.get("adopt_corr_2106", GRID_BILL["adopt_corr_2106"][1]))
         out["suits"] = sum(rb[t]["suits"] for t in TYPES) - sum(rl[t]["suits"] for t in TYPES)
         if supply_on:
             sl, sb = sp.supply(rl, sa), sp.supply(rb, sa)

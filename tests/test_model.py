@@ -273,7 +273,7 @@ def test_1105_functional_equivalence_only_moves_reviews_in_state_sepa_regions(ca
     for t in a:
         ch = a[t]["kind"] != b[t]["kind"]
         assert (b[t]["kind"][ch] == 0).all(), t
-        assert all(STATE_SEPA.get(REGIONS[k], 0) > 0 for k in a[t]["region"][ch]), t
+        assert all(k >= 0 and STATE_SEPA.get(REGIONS[k], 0) > 0 for k in a[t]["region"][ch]), t
         moved += ch.sum()
     assert moved > 0
 

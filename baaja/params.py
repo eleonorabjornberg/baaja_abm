@@ -168,7 +168,8 @@ ASSUMPTIONS = {
                           "current law. 1401 bars interfering with permits in effect; exception (F) is a catch-all, "
                           "but a stop-work order on a permitted project under construction is the core case the section "
                           "targets, and 1401(b)(4)(E) voids the 2025 orders [J, permitting review Dec 2026]"),
-    "halt_mult_1401":    (0.3, 0.6, 1.0, "Sec.1401 before construction: residual halt rate relative to current law [split "
+    "halt_mult_1401":    (0.3, 0.6, 1.0, "Sec.1401 before construction: residual halt rate (monthly hazard, not yearly "
+                          "probability) relative to current law [split "
                           "by stage in the Dec 2026 review: was one multiplier, 0.1/0.35/1.0; earlier "
                           "lowered from 0.5 (R1): 1401 blocks stop-work orders on fully permitted projects and (E) voids new "
                           "actions against the five enjoined offshore projects; revocations may use exception (F) and "

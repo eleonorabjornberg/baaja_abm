@@ -122,7 +122,8 @@ def _pre(name, ty, p, rng, side, side_reg):
     if p.get("fe_1105", 0) > 0:                             # Sec.1105 new NEPA 106(a)(5): no NEPA document where a
         # state review statute served a similar function, if the lead agency so determines (sensitivity reading);
         # share of projects under such a statute by region [J], times `fe_1105`; uniform derived from u_kind
-        st = np.array([STATE_SEPA.get(r, 0.0) for r in REGIONS])[reg]
+        tab = np.array([STATE_SEPA.get(r, 0.0) for r in REGIONS])
+        st = np.where(reg >= 0, tab[np.maximum(reg, 0)], 0.0)   # no region (transmission, hydro): none
         kind = np.where((kind > 0) & (np.mod(u_kind * 7919.0, 1.0) < st * p["fe_1105"]), 0, kind)
     med = np.where(kind == 0, ty["ce_med"], np.where(kind == 1, ty["ea_med"], ty["eis_med"]))
     sig = np.where(kind == 0, 1.0, np.where(kind == 1, .6, .74))

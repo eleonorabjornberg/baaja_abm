@@ -335,7 +335,7 @@ def run_agents(states, p, seed, hostile_to):
     u_adopt = g.random(len(REGIONS))
     # one FERC: with probability `adopt_corr_2106` every RTO shares the same draw (FERC's strictness on compliance
     # filings is common to all), otherwise each RTO draws its own; each RTO's adoption chance stays `adopt_2106`
-    u_c, u_same = g.random(), g.random()
+    u_c, u_same = g.random(), g.random()   # added Dec 2026 here, not last: later grid draws shifted (refit in --all)
     if u_same < p.get("adopt_corr_2106", 0.0):
         u_adopt = np.full(len(REGIONS), u_c)
     u_txreg = g.random(100000)
