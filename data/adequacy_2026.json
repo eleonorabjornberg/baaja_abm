@@ -1,0 +1,1033 @@
+{
+ "meta": {
+  "created": "2026-12-19",
+  "years": [
+   2026,
+   2027,
+   2028,
+   2029,
+   2030,
+   2031,
+   2032,
+   2033,
+   2034,
+   2035,
+   2036,
+   2037,
+   2038,
+   2039,
+   2040,
+   2041
+  ],
+  "notes": "model year y = summer peak y = PJM delivery year y/y+1 = MISO planning year y/y+1. All values MW or fractions. sourced vs extrapolated flagged per year. See R6_adequacy.md."
+ },
+ "PJM": {
+  "2026": {
+   "tid_2026LF": 156373,
+   "tid_model_current": 158937,
+   "winter_peak_2026LF": 142536,
+   "irm": {
+    "low": 0.186,
+    "central": 0.186,
+    "high": 0.186
+   },
+   "fpr": {
+    "low": 0.9291,
+    "central": 0.9291,
+    "high": 0.9291
+   },
+   "pool_aucap_factor_central": null,
+   "basis": "sourced",
+   "dr_icap_central": 8184,
+   "rml_on_nid_icap_option": 0.1963,
+   "ucap_requirement_MW_central": 145286,
+   "icap_requirement_MW_central": 185458
+  },
+  "2027": {
+   "tid_2026LF": 160451,
+   "tid_model_current": 164186,
+   "winter_peak_2026LF": 147807,
+   "irm": {
+    "low": 0.2,
+    "central": 0.2,
+    "high": 0.2
+   },
+   "fpr": {
+    "low": 0.926,
+    "central": 0.926,
+    "high": 0.926
+   },
+   "pool_aucap_factor_central": 0.7717,
+   "basis": "sourced",
+   "dr_icap_central": 8439,
+   "rml_on_nid_icap_option": 0.2111,
+   "ucap_requirement_MW_central": 148578,
+   "icap_requirement_MW_central": 192541
+  },
+  "2028": {
+   "tid_2026LF": 165567,
+   "tid_model_current": 169981,
+   "winter_peak_2026LF": 153434,
+   "irm": {
+    "low": 0.2,
+    "central": 0.2,
+    "high": 0.2
+   },
+   "fpr": {
+    "low": 0.9401,
+    "central": 0.9401,
+    "high": 0.9401
+   },
+   "pool_aucap_factor_central": 0.7834,
+   "basis": "sourced",
+   "dr_icap_central": 8703,
+   "rml_on_nid_icap_option": 0.2111,
+   "ucap_requirement_MW_central": 155650,
+   "icap_requirement_MW_central": 198680
+  },
+  "2029": {
+   "tid_2026LF": 171530,
+   "tid_model_current": 176094,
+   "winter_peak_2026LF": 160126,
+   "irm": {
+    "low": 0.204,
+    "central": 0.204,
+    "high": 0.204
+   },
+   "fpr": {
+    "low": 0.9232,
+    "central": 0.9232,
+    "high": 0.9232
+   },
+   "pool_aucap_factor_central": 0.7668,
+   "basis": "sourced",
+   "dr_icap_central": 9002,
+   "rml_on_nid_icap_option": 0.2153,
+   "ucap_requirement_MW_central": 158356,
+   "icap_requirement_MW_central": 206522
+  },
+  "2030": {
+   "tid_2026LF": 183008,
+   "tid_model_current": 183883,
+   "winter_peak_2026LF": 172202,
+   "irm": {
+    "low": 0.217,
+    "central": 0.217,
+    "high": 0.217
+   },
+   "fpr": {
+    "low": 0.9099,
+    "central": 0.9099,
+    "high": 0.9099
+   },
+   "pool_aucap_factor_central": 0.7476,
+   "basis": "sourced",
+   "dr_icap_central": 9398,
+   "rml_on_nid_icap_option": 0.2287,
+   "ucap_requirement_MW_central": 166519,
+   "icap_requirement_MW_central": 222721
+  },
+  "2031": {
+   "tid_2026LF": 191017,
+   "tid_model_current": 192647,
+   "winter_peak_2026LF": 180899,
+   "irm": {
+    "low": 0.225,
+    "central": 0.225,
+    "high": 0.225
+   },
+   "fpr": {
+    "low": 0.8995,
+    "central": 0.8995,
+    "high": 0.8995
+   },
+   "pool_aucap_factor_central": 0.7343,
+   "basis": "sourced",
+   "dr_icap_central": 9845,
+   "rml_on_nid_icap_option": 0.2372,
+   "ucap_requirement_MW_central": 171820,
+   "icap_requirement_MW_central": 233996
+  },
+  "2032": {
+   "tid_2026LF": 198915,
+   "tid_model_current": 200507,
+   "winter_peak_2026LF": 188145,
+   "irm": {
+    "low": 0.229,
+    "central": 0.229,
+    "high": 0.229
+   },
+   "fpr": {
+    "low": 0.8935,
+    "central": 0.8935,
+    "high": 0.8935
+   },
+   "pool_aucap_factor_central": 0.727,
+   "basis": "sourced",
+   "dr_icap_central": 10250,
+   "rml_on_nid_icap_option": 0.2414,
+   "ucap_requirement_MW_central": 177731,
+   "icap_requirement_MW_central": 244467
+  },
+  "2033": {
+   "tid_2026LF": 206084,
+   "tid_model_current": 204197,
+   "winter_peak_2026LF": 194182,
+   "irm": {
+    "low": 0.231,
+    "central": 0.231,
+    "high": 0.231
+   },
+   "fpr": {
+    "low": 0.8765,
+    "central": 0.8765,
+    "high": 0.8765
+   },
+   "pool_aucap_factor_central": 0.712,
+   "basis": "sourced",
+   "dr_icap_central": 10409,
+   "rml_on_nid_icap_option": 0.2433,
+   "ucap_requirement_MW_central": 180633,
+   "icap_requirement_MW_central": 253689
+  },
+  "2034": {
+   "tid_2026LF": 211882,
+   "tid_model_current": 207253,
+   "winter_peak_2026LF": 199622,
+   "irm": {
+    "low": 0.244,
+    "central": 0.244,
+    "high": 0.244
+   },
+   "fpr": {
+    "low": 0.8725,
+    "central": 0.8725,
+    "high": 0.8725
+   },
+   "pool_aucap_factor_central": 0.7014,
+   "basis": "sourced",
+   "dr_icap_central": 10533,
+   "rml_on_nid_icap_option": 0.2568,
+   "ucap_requirement_MW_central": 184867,
+   "icap_requirement_MW_central": 263581
+  },
+  "2035": {
+   "tid_2026LF": 216872,
+   "tid_model_current": 209923,
+   "winter_peak_2026LF": 204650,
+   "irm": {
+    "low": 0.256,
+    "central": 0.256,
+    "high": 0.256
+   },
+   "fpr": {
+    "low": 0.871,
+    "central": 0.871,
+    "high": 0.871
+   },
+   "pool_aucap_factor_central": 0.6935,
+   "basis": "sourced",
+   "dr_icap_central": 10629,
+   "rml_on_nid_icap_option": 0.2692,
+   "ucap_requirement_MW_central": 188896,
+   "icap_requirement_MW_central": 272391
+  },
+  "2036": {
+   "tid_2026LF": 222106,
+   "tid_model_current": null,
+   "winter_peak_2026LF": 209797,
+   "irm": {
+    "low": 0.264,
+    "central": 0.264,
+    "high": 0.264
+   },
+   "fpr": {
+    "low": 0.865,
+    "central": 0.865,
+    "high": 0.865
+   },
+   "pool_aucap_factor_central": 0.6843,
+   "basis": "sourced",
+   "dr_icap_central": 10629,
+   "rml_on_nid_icap_option": 0.2773,
+   "ucap_requirement_MW_central": 192122,
+   "icap_requirement_MW_central": 280742
+  },
+  "2037": {
+   "tid_2026LF": 228100,
+   "tid_model_current": null,
+   "winter_peak_2026LF": 214699,
+   "irm": {
+    "low": 0.264,
+    "central": 0.2684,
+    "high": 0.2727
+   },
+   "fpr": {
+    "low": 0.865,
+    "central": 0.8612,
+    "high": 0.8575
+   },
+   "pool_aucap_factor_central": 0.679,
+   "basis": "extrapolated",
+   "dr_icap_central": 10629,
+   "rml_on_nid_icap_option": 0.2815,
+   "ucap_requirement_MW_central": 196440,
+   "icap_requirement_MW_central": 289322
+  },
+  "2038": {
+   "tid_2026LF": 232653,
+   "tid_model_current": null,
+   "winter_peak_2026LF": 218231,
+   "irm": {
+    "low": 0.264,
+    "central": 0.2727,
+    "high": 0.2815
+   },
+   "fpr": {
+    "low": 0.865,
+    "central": 0.8575,
+    "high": 0.85
+   },
+   "pool_aucap_factor_central": 0.6738,
+   "basis": "extrapolated",
+   "dr_icap_central": 10629,
+   "rml_on_nid_icap_option": 0.2858,
+   "ucap_requirement_MW_central": 199500,
+   "icap_requirement_MW_central": 296097
+  },
+  "2039": {
+   "tid_2026LF": 235913,
+   "tid_model_current": null,
+   "winter_peak_2026LF": 221206,
+   "irm": {
+    "low": 0.264,
+    "central": 0.2771,
+    "high": 0.2903
+   },
+   "fpr": {
+    "low": 0.865,
+    "central": 0.8537,
+    "high": 0.8426
+   },
+   "pool_aucap_factor_central": 0.6685,
+   "basis": "extrapolated",
+   "dr_icap_central": 10629,
+   "rml_on_nid_icap_option": 0.2902,
+   "ucap_requirement_MW_central": 201399,
+   "icap_requirement_MW_central": 301284
+  },
+  "2040": {
+   "tid_2026LF": 238817,
+   "tid_model_current": null,
+   "winter_peak_2026LF": 223715,
+   "irm": {
+    "low": 0.264,
+    "central": 0.2815,
+    "high": 0.299
+   },
+   "fpr": {
+    "low": 0.865,
+    "central": 0.8499,
+    "high": 0.8351
+   },
+   "pool_aucap_factor_central": 0.6632,
+   "basis": "extrapolated",
+   "dr_icap_central": 10629,
+   "rml_on_nid_icap_option": 0.2946,
+   "ucap_requirement_MW_central": 202971,
+   "icap_requirement_MW_central": 306044
+  },
+  "2041": {
+   "tid_2026LF": 241416,
+   "tid_model_current": null,
+   "winter_peak_2026LF": 226539,
+   "irm": {
+    "low": 0.264,
+    "central": 0.2859,
+    "high": 0.3078
+   },
+   "fpr": {
+    "low": 0.865,
+    "central": 0.846,
+    "high": 0.8276
+   },
+   "pool_aucap_factor_central": 0.6579,
+   "basis": "extrapolated",
+   "dr_icap_central": 10629,
+   "rml_on_nid_icap_option": 0.2991,
+   "ucap_requirement_MW_central": 204238,
+   "icap_requirement_MW_central": 310437
+  }
+ },
+ "PJM_elcc_class_ratings": {
+  "Onshore wind": {
+   "2028": 0.34,
+   "2029": 0.37,
+   "2030": 0.4,
+   "2031": 0.41,
+   "2032": 0.38,
+   "2033": 0.34,
+   "2034": 0.3,
+   "2035": 0.29,
+   "2036": 0.28,
+   "2037": 0.26,
+   "2038": 0.21,
+   "2039": 0.19,
+   "2040": 0.19,
+   "2041": 0.18,
+   "2042": 0.18
+  },
+  "Offshore wind": {
+   "2028": 0.6,
+   "2029": 0.65,
+   "2030": 0.67,
+   "2031": 0.7,
+   "2032": 0.63,
+   "2033": 0.55,
+   "2034": 0.5,
+   "2035": 0.48,
+   "2036": 0.46,
+   "2037": 0.4,
+   "2038": 0.32,
+   "2039": 0.29,
+   "2040": 0.27,
+   "2041": 0.26,
+   "2042": 0.25
+  },
+  "Solar fixed": {
+   "2028": 0.07,
+   "2029": 0.06,
+   "2030": 0.07,
+   "2031": 0.07,
+   "2032": 0.07,
+   "2033": 0.07,
+   "2034": 0.08,
+   "2035": 0.08,
+   "2036": 0.08,
+   "2037": 0.08,
+   "2038": 0.09,
+   "2039": 0.07,
+   "2040": 0.08,
+   "2041": 0.08,
+   "2042": 0.07
+  },
+  "Solar tracking": {
+   "2028": 0.1,
+   "2029": 0.07,
+   "2030": 0.08,
+   "2031": 0.08,
+   "2032": 0.07,
+   "2033": 0.07,
+   "2034": 0.08,
+   "2035": 0.08,
+   "2036": 0.08,
+   "2037": 0.08,
+   "2038": 0.08,
+   "2039": 0.07,
+   "2040": 0.08,
+   "2041": 0.07,
+   "2042": 0.07
+  },
+  "Storage 4h": {
+   "2028": 0.59,
+   "2029": 0.57,
+   "2030": 0.42,
+   "2031": 0.34,
+   "2032": 0.3,
+   "2033": 0.26,
+   "2034": 0.24,
+   "2035": 0.23,
+   "2036": 0.22,
+   "2037": 0.22,
+   "2038": 0.22,
+   "2039": 0.21,
+   "2040": 0.2,
+   "2041": 0.2,
+   "2042": 0.19
+  },
+  "Storage 6h": {
+   "2028": 0.68,
+   "2029": 0.66,
+   "2030": 0.52,
+   "2031": 0.44,
+   "2032": 0.4,
+   "2033": 0.36,
+   "2034": 0.34,
+   "2035": 0.33,
+   "2036": 0.31,
+   "2037": 0.32,
+   "2038": 0.32,
+   "2039": 0.32,
+   "2040": 0.3,
+   "2041": 0.3,
+   "2042": 0.29
+  },
+  "Storage 8h": {
+   "2028": 0.71,
+   "2029": 0.69,
+   "2030": 0.57,
+   "2031": 0.5,
+   "2032": 0.47,
+   "2033": 0.44,
+   "2034": 0.41,
+   "2035": 0.41,
+   "2036": 0.39,
+   "2037": 0.4,
+   "2038": 0.41,
+   "2039": 0.4,
+   "2040": 0.39,
+   "2041": 0.38,
+   "2042": 0.37
+  },
+  "Storage 10h": {
+   "2028": 0.78,
+   "2029": 0.76,
+   "2030": 0.66,
+   "2031": 0.6,
+   "2032": 0.57,
+   "2033": 0.54,
+   "2034": 0.52,
+   "2035": 0.51,
+   "2036": 0.5,
+   "2037": 0.51,
+   "2038": 0.52,
+   "2039": 0.51,
+   "2040": 0.49,
+   "2041": 0.48,
+   "2042": 0.47
+  },
+  "Demand resource": {
+   "2028": 0.91,
+   "2029": 0.9,
+   "2030": 0.84,
+   "2031": 0.82,
+   "2032": 0.82,
+   "2033": 0.8,
+   "2034": 0.78,
+   "2035": 0.76,
+   "2036": 0.75,
+   "2037": 0.76,
+   "2038": 0.77,
+   "2039": 0.77,
+   "2040": 0.75,
+   "2041": 0.75,
+   "2042": 0.75
+  },
+  "Nuclear": {
+   "2028": 0.96,
+   "2029": 0.96,
+   "2030": 0.96,
+   "2031": 0.95,
+   "2032": 0.95,
+   "2033": 0.95,
+   "2034": 0.94,
+   "2035": 0.94,
+   "2036": 0.94,
+   "2037": 0.93,
+   "2038": 0.93,
+   "2039": 0.93,
+   "2040": 0.92,
+   "2041": 0.92,
+   "2042": 0.92
+  },
+  "Coal": {
+   "2028": 0.85,
+   "2029": 0.84,
+   "2030": 0.84,
+   "2031": 0.83,
+   "2032": 0.83,
+   "2033": 0.81,
+   "2034": 0.8,
+   "2035": 0.8,
+   "2036": 0.8,
+   "2037": 0.78,
+   "2038": 0.77,
+   "2039": 0.75,
+   "2040": 0.75,
+   "2041": 0.75,
+   "2042": 0.74
+  },
+  "Steam": {
+   "2028": 0.75,
+   "2029": 0.75,
+   "2030": 0.74,
+   "2031": 0.74,
+   "2032": 0.74,
+   "2033": 0.74,
+   "2034": 0.73,
+   "2035": 0.73,
+   "2036": 0.72,
+   "2037": 0.72,
+   "2038": 0.72,
+   "2039": 0.72,
+   "2040": 0.71,
+   "2041": 0.71,
+   "2042": 0.71
+  },
+  "Diesel utility": {
+   "2028": 0.93,
+   "2029": 0.92,
+   "2030": 0.92,
+   "2031": 0.92,
+   "2032": 0.92,
+   "2033": 0.92,
+   "2034": 0.92,
+   "2035": 0.91,
+   "2036": 0.91,
+   "2037": 0.91,
+   "2038": 0.91,
+   "2039": 0.91,
+   "2040": 0.91,
+   "2041": 0.91,
+   "2042": 0.91
+  },
+  "Gas CC": {
+   "2028": 0.78,
+   "2029": 0.75,
+   "2030": 0.73,
+   "2031": 0.73,
+   "2032": 0.74,
+   "2033": 0.74,
+   "2034": 0.75,
+   "2035": 0.75,
+   "2036": 0.74,
+   "2037": 0.74,
+   "2038": 0.75,
+   "2039": 0.75,
+   "2040": 0.75,
+   "2041": 0.75,
+   "2042": 0.75
+  },
+  "Gas CT": {
+   "2028": 0.67,
+   "2029": 0.59,
+   "2030": 0.57,
+   "2031": 0.57,
+   "2032": 0.6,
+   "2033": 0.62,
+   "2034": 0.64,
+   "2035": 0.64,
+   "2036": 0.64,
+   "2037": 0.66,
+   "2038": 0.68,
+   "2039": 0.69,
+   "2040": 0.7,
+   "2041": 0.71,
+   "2042": 0.71
+  },
+  "Gas CT dual fuel": {
+   "2028": 0.79,
+   "2029": 0.76,
+   "2030": 0.75,
+   "2031": 0.75,
+   "2032": 0.77,
+   "2033": 0.77,
+   "2034": 0.77,
+   "2035": 0.77,
+   "2036": 0.77,
+   "2037": 0.77,
+   "2038": 0.78,
+   "2039": 0.78,
+   "2040": 0.78,
+   "2041": 0.78,
+   "2042": 0.79
+  },
+  "Landfill intermittent": {
+   "2028": 0.5,
+   "2029": 0.5,
+   "2030": 0.49,
+   "2031": 0.49,
+   "2032": 0.49,
+   "2033": 0.49,
+   "2034": 0.49,
+   "2035": 0.49,
+   "2036": 0.49,
+   "2037": 0.49,
+   "2038": 0.49,
+   "2039": 0.47,
+   "2040": 0.48,
+   "2041": 0.47,
+   "2042": 0.47
+  },
+  "Hydro intermittent": {
+   "2028": 0.35,
+   "2029": 0.34,
+   "2030": 0.35,
+   "2031": 0.36,
+   "2032": 0.37,
+   "2033": 0.36,
+   "2034": 0.36,
+   "2035": 0.36,
+   "2036": 0.36,
+   "2037": 0.37,
+   "2038": 0.38,
+   "2039": 0.37,
+   "2040": 0.36,
+   "2041": 0.36,
+   "2042": 0.36
+  }
+ },
+ "MISO": {
+  "2026": {
+   "peak_implied": 125531,
+   "prm_ucap_status_quo": 0.079,
+   "basis": "sourced"
+  },
+  "2027": {
+   "peak_implied": 130896,
+   "prm_ucap_status_quo": 0.094,
+   "basis": "sourced"
+  },
+  "2028": {
+   "peak_implied": 137838,
+   "prm_ucap_status_quo": 0.11,
+   "basis": "sourced"
+  },
+  "2029": {
+   "peak_implied": 143378,
+   "prm_ucap_status_quo": 0.125,
+   "basis": "sourced"
+  },
+  "2030": {
+   "peak_implied": 146797,
+   "prm_ucap_status_quo": 0.124,
+   "basis": "sourced"
+  },
+  "2031": {
+   "peak_implied": 149065,
+   "prm_ucap_status_quo": 0.123,
+   "basis": "sourced"
+  },
+  "2032": {
+   "peak_implied": {
+    "low": 150705,
+    "central": 151301,
+    "high": 153537
+   },
+   "prm_ucap_status_quo": 0.123,
+   "basis": "extrapolated (flat PRM)"
+  },
+  "2033": {
+   "peak_implied": {
+    "low": 152362,
+    "central": 153570,
+    "high": 158143
+   },
+   "prm_ucap_status_quo": 0.123,
+   "basis": "extrapolated (flat PRM)"
+  },
+  "2034": {
+   "peak_implied": {
+    "low": 154038,
+    "central": 155874,
+    "high": 162887
+   },
+   "prm_ucap_status_quo": 0.123,
+   "basis": "extrapolated (flat PRM)"
+  },
+  "2035": {
+   "peak_implied": {
+    "low": 155733,
+    "central": 158212,
+    "high": 167774
+   },
+   "prm_ucap_status_quo": 0.123,
+   "basis": "extrapolated (flat PRM)"
+  },
+  "2036": {
+   "peak_implied": {
+    "low": 157446,
+    "central": 160585,
+    "high": 172807
+   },
+   "prm_ucap_status_quo": 0.123,
+   "basis": "extrapolated (flat PRM)"
+  },
+  "2037": {
+   "peak_implied": {
+    "low": 159178,
+    "central": 162994,
+    "high": 177991
+   },
+   "prm_ucap_status_quo": 0.123,
+   "basis": "extrapolated (flat PRM)"
+  },
+  "2038": {
+   "peak_implied": {
+    "low": 160929,
+    "central": 165439,
+    "high": 183331
+   },
+   "prm_ucap_status_quo": 0.123,
+   "basis": "extrapolated (flat PRM)"
+  },
+  "2039": {
+   "peak_implied": {
+    "low": 162699,
+    "central": 167921,
+    "high": 188831
+   },
+   "prm_ucap_status_quo": 0.123,
+   "basis": "extrapolated (flat PRM)"
+  },
+  "2040": {
+   "peak_implied": {
+    "low": 164489,
+    "central": 170439,
+    "high": 194496
+   },
+   "prm_ucap_status_quo": 0.123,
+   "basis": "extrapolated (flat PRM)"
+  },
+  "2041": {
+   "peak_implied": {
+    "low": 166298,
+    "central": 172996,
+    "high": 200331
+   },
+   "prm_ucap_status_quo": 0.123,
+   "basis": "extrapolated (flat PRM)"
+  }
+ },
+ "MISO_DLOL": {
+  "prm_summer_dlol": {
+   "2026": 0.044,
+   "2028": 0.036,
+   "2029": 0.024,
+   "2030": 0.014,
+   "2031": 0.012
+  },
+  "committed_capacity_ratio_dlol_to_sq": {
+   "2028": 0.948,
+   "2029": 0.941,
+   "2030": 0.939,
+   "2031": 0.938
+  },
+  "new_capacity_ratio_dlol_to_sq": {
+   "2028": 0.734,
+   "2029": 0.749,
+   "2030": 0.757,
+   "2031": 0.78
+  },
+  "prmr_ratio_dlol_to_sq": {
+   "2028": 0.933,
+   "2029": 0.911,
+   "2030": 0.902,
+   "2031": 0.901
+  },
+  "class_ucap_pct_PY2627_indicative": {
+   "Coal": {
+    "summer": 0.88,
+    "winter": 0.69
+   },
+   "Combined cycle": {
+    "summer": 0.95,
+    "winter": 0.74
+   },
+   "Gas (CT etc.)": {
+    "summer": 0.91,
+    "winter": 0.63
+   },
+   "Dual fuel": {
+    "summer": 0.89,
+    "winter": 0.67
+   },
+   "Nuclear": {
+    "summer": 0.95,
+    "winter": 0.85
+   },
+   "Oil": {
+    "summer": 0.84,
+    "winter": 0.52
+   },
+   "Pumped storage": {
+    "summer": 0.96,
+    "winter": 0.85
+   },
+   "Solar": {
+    "summer": 0.4,
+    "winter": 0.02
+   },
+   "Storage": {
+    "summer": 0.55,
+    "winter": 0.74
+   },
+   "Wind": {
+    "summer": 0.07,
+    "winter": 0.24
+   },
+   "Run-of-river hydro": {
+    "summer": 0.93,
+    "winter": 0.86
+   }
+  }
+ },
+ "DOE_202c_orders": [
+  {
+   "plant": "J.H. Campbell",
+   "units": "1,2,3",
+   "eia_plant_id": 1710,
+   "region": "MISO",
+   "group": "Coal",
+   "summer_mw_eia860m": 1330.5,
+   "nameplate_mw": 1560.8,
+   "eia860m_sep2026_planned_retirement": "Nov 2026",
+   "in_model": "MISO Coal retirements 2026 (2,822 MW)",
+   "orders": "202-25-3 (23 May 2025), 202-25-7, 202-25-9, 202-26-16, 202-26-22, 202-26-39, 202-26-51 (13 Nov 2026, to 12 Feb 2027)",
+   "litigation": "First order vacated, Michigan v. DOE, No. 25-1159 (D.C. Cir. 11 Sep 2026); en banc denied 4 Dec 2026; later orders challenged"
+  },
+  {
+   "plant": "Eddystone",
+   "units": "3,4",
+   "eia_plant_id": 3161,
+   "region": "PJM",
+   "group": "Gas ST",
+   "summer_mw_eia860m": 760,
+   "nameplate_mw": 782,
+   "eia860m_sep2026_planned_retirement": "Nov 2026",
+   "in_model": "PJM Gas ST retirements 2026 (760 MW) - exact match",
+   "orders": "202-25-4 (30 May 2025), 202-25-8, 202-25-10, 202-26-17, 202-26-24, 202-26-40, 202-26-52 (20 Nov 2026, to 18 Feb 2027)",
+   "litigation": "Petition in D.C. Cir. (Sep 2025) on 202-25-4; no decision found"
+  },
+  {
+   "plant": "R.M. Schahfer",
+   "units": "17,18",
+   "eia_plant_id": 6085,
+   "region": "MISO",
+   "group": "Coal",
+   "summer_mw_eia860m": 722,
+   "nameplate_mw": 847,
+   "eia860m_sep2026_planned_retirement": "Dec 2026",
+   "in_model": "MISO Coal retirements 2026",
+   "orders": "202-25-12 (23 Dec 2025), 202-26-19, 202-26-29, 202-26-46 (to 18 Dec 2026); no renewal on DOE page as of 14 Dec entry",
+   "litigation": "Rehearing at DOE; no court petition found"
+  },
+  {
+   "plant": "F.B. Culley",
+   "units": "2",
+   "eia_plant_id": 1012,
+   "region": "MISO",
+   "group": "Coal",
+   "summer_mw_eia860m": 90,
+   "nameplate_mw": 103.7,
+   "eia860m_sep2026_planned_retirement": "Dec 2026",
+   "in_model": "MISO Coal retirements 2026",
+   "orders": "202-25-13 (23 Dec 2025), 202-26-20, 202-26-30, 202-26-47 (to 18 Dec 2026); no renewal posted as of 14 Dec entry",
+   "litigation": "none found"
+  },
+  {
+   "plant": "Craig",
+   "units": "1",
+   "eia_plant_id": 6021,
+   "region": "West",
+   "group": "Coal",
+   "summer_mw_eia860m": 427,
+   "nameplate_mw": 446.4,
+   "eia860m_sep2026_planned_retirement": "Dec 2026",
+   "in_model": "West Coal retirements 2026 (757 MW)",
+   "orders": "202-25-14 (30 Dec 2025), 202-26-21, 202-26-31, 202-26-49 (to 25 Dec 2026)",
+   "litigation": "Rehearing requests (Tri-State, PRPA, Colorado, NGOs)"
+  },
+  {
+   "plant": "Centralia",
+   "units": "2",
+   "eia_plant_id": 3845,
+   "region": "West",
+   "group": "Coal",
+   "summer_mw_eia860m": 670,
+   "nameplate_mw": 729.9,
+   "eia860m_sep2026_planned_retirement": "none listed",
+   "in_model": "not retired; in unannounced_by_vintage (1973), age hazard from 2029",
+   "orders": "202-25-11 (16 Dec 2025), 202-26-18, 202-26-28, 202-26-44, 202-26-54 (11 Dec 2026, to 11 Mar 2027)",
+   "litigation": "Washington AG and NGOs, 9th Cir. (filed Mar 2026); pending"
+  },
+  {
+   "plant": "Stanton Energy Center",
+   "units": "1",
+   "eia_plant_id": 564,
+   "region": "Southeast",
+   "group": "Coal",
+   "summer_mw_eia860m": 453.4,
+   "nameplate_mw": 464.5,
+   "eia860m_sep2026_planned_retirement": "none listed",
+   "in_model": "not retired; unannounced (1987)",
+   "orders": "202-26-26 (4 Jun 2026), 202-26-42, 202-26-53 (30 Nov 2026, to 28 Feb 2027)",
+   "litigation": "none found"
+  },
+  {
+   "plant": "Cumberland (TN)",
+   "units": "1,2",
+   "eia_plant_id": 3399,
+   "region": "Southeast",
+   "group": "Coal",
+   "summer_mw_eia860m": 2470,
+   "nameplate_mw": 2600,
+   "eia860m_sep2026_planned_retirement": "Unit 1 Dec 2028, Unit 2 Dec 2034",
+   "in_model": "Southeast Coal retirements 2028 (U1) and 2034 (U2)",
+   "orders": "202-26-55 (14 Dec 2026, 15 Dec 2026-14 Mar 2027): permit allows only one coal unit after 27 Nov 2026; requested by TVA",
+   "litigation": "none found"
+  },
+  {
+   "plant": "H.A. Wagner",
+   "units": "4",
+   "eia_plant_id": 1554,
+   "region": "PJM",
+   "group": "Oil",
+   "summer_mw_eia860m": 397,
+   "nameplate_mw": 414.7,
+   "eia860m_sep2026_planned_retirement": "Jun 2029 (RMR)",
+   "in_model": "PJM Oil retirements 2029",
+   "orders": "202-25-6/6A (2025), 202-26-25, 25A, 25B (to 31 Dec 2026): operating-limit waivers, not retirement deferral",
+   "litigation": "none found"
+  }
+ ],
+ "DOE_202c_proposal": {
+  "units": [
+   "Campbell 1-3",
+   "Eddystone 3-4",
+   "Schahfer 17-18",
+   "Culley 2",
+   "Craig 1"
+  ],
+  "mw_by_region_summer": {
+   "MISO": 2142.5,
+   "PJM": 760,
+   "West": 427
+  },
+  "last_peak_year": {
+   "low": 2026,
+   "central": 2028,
+   "high": 2030
+  },
+  "availability_probability_judgment": {
+   "2027": 0.65,
+   "2028": 0.45,
+   "2029": 0.15,
+   "2030": 0.1,
+   "2031+": 0.05
+  },
+  "note": "low=orders lapse by early 2027 (current model). Schahfer/Culley: 0.4 for 2027 given no renewal posted by 18 Dec."
+ },
+ "ISO_NE_2026_CELT": {
+  "net_5050_summer": {
+   "2026": 25228,
+   "2035": 26849
+  },
+  "model": {
+   "2026": 24877,
+   "2035": 27331
+  },
+  "change": "not material (<2%)"
+ },
+ "NYISO_2026_GoldBook": {
+  "nyca_coincident_summer_2027_IRM_basis": 32024.4,
+  "model_tid_2027": 32280,
+  "change": "not material (<1%)"
+ },
+ "ERCOT": {
+  "status": "Dec 2026 CDR skipped (PUC good-cause request 17 Nov 2026); next CDR May 2027; keep NERC 2025"
+ },
+ "NERC_2026_LTRA": {
+  "status": "not published; scheduled release 27 Jan 2027"
+ }
+}

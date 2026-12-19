@@ -194,6 +194,12 @@ IX_LAW = {"PJM": (0.67, 0.85, 1.20), "MISO": (0.67, 0.91, 1.28), "CAISO": (0.67,
           "ISO-NE": (0.55, 0.73, 1.09), "SPP": (0.27, 0.43, 0.67),
           **{r: (round(_RS[r] / _PS, 2),) * 3 for r in ("ERCOT", "Southeast", "West")}}
 IX_LAW_SIGMA = (0.30, 0.40, 0.55)   # log-sd in cluster RTOs (one restudy caps, one decision point) [J, R4]
+# remaining gap between ERCOT and the current-law time of the five RTOs Sec.2106 changes (SPP excluded): the most a
+# consolidated process could cut if it brought them to ERCOT's pace [J on D; R4 s.3]
+_RTO5 = ("PJM", "MISO", "CAISO", "NYISO", "ISO-NE")
+IX_GAP_LAW = {lev: round(1 - IX_LAW["ERCOT"][0] / (sum(IX_LAW[r][j] for r in _RTO5) / 5), 2)
+              for j, lev in enumerate(("low", "central", "high"))}
+IX_CPP_TEMPLATE = 0.45   # full adoption of SPP's CPP design (~14 months on paper vs ~28): unproven sensitivity [J, R4]
 
 # ---- technologies ---------------------------------------------------------------------------------------------
 _eis_all = CEQ["meta"]["all_eis_median_months"]

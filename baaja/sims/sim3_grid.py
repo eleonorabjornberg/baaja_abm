@@ -1,5 +1,5 @@
 """Simulation 3: grid access - interconnection and transmission.
-Bill (Senate-passed text, 19 Nov 2026): Sec.2106 (FERC rule within 18 months requiring each Transmission Organization,
+Bill (enacted text, signed 3 Dec 2026): Sec.2106 (FERC rule within 18 months requiring each Transmission Organization,
 i.e. RTO/ISO, to file a consolidated interconnection + regional planning process within 2 years: published interconnection
 locations with an upfront, fixed, subregional per-MW fee, a single decision point, non-refundable security, withdrawal
 penalties; FERC may find existing processes compliant), Sec.2110 (FERC rulemaking within 1 year on
@@ -9,10 +9,12 @@ import os
 
 from .. import experiments as ex
 from .. import plots
-from ..params import BAAJA, IXB
+from ..params import BAAJA, IX_CPP_TEMPLATE, IX_GAP_LAW, IX_LAW, IXB
 from . import regime_block, G3, fmt, headline, save, table
 
-CUTS = [0.0, 0.05, 0.10, 0.20, 0.30, round(IXB["ercot_gap_cut"], 2)]   # last = ERCOT-pace ceiling [D]
+# 0.10 = R4's central (adoption 0.5 x the remaining gap); IX_GAP_LAW["central"] = ERCOT pace against current-law RTO
+# times; 0.25 = the high end; IX_CPP_TEMPLATE = full adoption of SPP's CPP design (unproven sensitivity)
+CUTS = [0.0, 0.05, 0.10, IX_GAP_LAW["central"], 0.25, IX_CPP_TEMPLATE]
 
 
 def run(n_runs, cal, res_dir, fig_dir):
@@ -24,24 +26,35 @@ def run(n_runs, cal, res_dir, fig_dir):
         out.append((c, a))
         for g in G3:
             lines[g].append(a["diff_vs_baseline"][f"GW {g}"])
-    for m in (24, 48):   # timing of the rules, at a 10% cut
+    for m in (30, 54):   # timing of the rules, at a 10% cut (range of ix_rule_month)
         rule[m] = ex.aggregate(ex.run_scenario(dict(BAAJA, ix_cut_rto=0.10, ix_rule_month=m), n_runs, cal), base)["diff_vs_baseline"]
-    rows = [[f"{100*c:.0f}%", fmt(a["diff_vs_baseline"]["GW_total"], 1, True)] + [fmt(a["diff_vs_baseline"][f"GW {g}"], 1, True) for g in G3]
+    rows = [[f"{100*c:.0f}%" + (" (CPP template)" if c == IX_CPP_TEMPLATE else " (ERCOT pace)" if c == IX_GAP_LAW["central"] else ""), fmt(a["diff_vs_baseline"]["GW_total"], 1, True)] + [fmt(a["diff_vs_baseline"][f"GW {g}"], 1, True) for g in G3]
             + [f"{100*a['diff_vs_baseline']['renewable share of new TWh']['mean']:+.2f}"] for c, a in out]
     b = ex.aggregate(base)["by_type"]
     ixrows = [[t, f"{b[t]['median_months_to_COD']['mean']:.0f}"] for t in ("Solar", "Onshore wind", "Offshore wind", "Gas", "Storage", "Geothermal")]
     reg_md, reg_res = regime_block({"Current law": {}, "BAAJA, 0% cut": BAAJA, "BAAJA, 10% cut": dict(BAAJA, ix_cut_rto=0.10)}, n_runs, cal)
     md = "\n\n".join([
         "# Simulation 3: grid access",
-        "All data-based BAAJA provisions are on in every row; only the Sec.2106 study-time cut varies. In the Senate-passed "
-        "text Sec.2106 applies to Transmission Organizations (RTO/ISO markets) only, so the cut applies to projects in "
-        "the six FERC-jurisdictional RTOs/ISOs (CAISO, ISO-NE, MISO, NYISO, PJM, SPP); ERCOT (outside FERC's jurisdiction "
-        "for these rules), the Southeast and the non-ISO West are unaffected. "
-        "Sec.2110 applies to all public-utility transmission providers and sets no target (central 0%, range 0-5%). For Sec.2106 the data give a bracket, not a point: no measured "
-        f"shortening from past queue reforms (floor 0%), and ERCOT's pace as a ceiling: ERCOT {IXB['median_months_2015_19']['ERCOT']:.0f} vs "
-        f"CAISO/MISO {IXB['pooled_non_ERCOT_median']:.0f} months from request to signed agreement (2015-19 requests), a "
-        f"{100*IXB['ercot_gap_cut']:.0f}% cut. Reaching it fully would also need energy-only interconnection, which the bill does not mandate. "
-        "The cut applies to study months after the rules take effect (central month 36 = late 2029).",
+        "All data-based BAAJA provisions are on in every row; only the Sec.2106 study-time cut varies. Sec.2106 (FPA "
+        "s.228) applies to Transmission Organizations (RTO/ISO markets) only. SPP is excluded: its Consolidated Planning "
+        "Process (FERC ER26-414, approved 13 Mar 2026) already has the single decision point, fixed subregional per-MW "
+        "fees, non-refundable security and withdrawal penalties s.228 describes, and s.228(d) lets FERC find an "
+        "existing process compliant. The cut therefore applies to projects in CAISO, ISO-NE, MISO, NYISO and PJM; "
+        "ERCOT (outside FERC's jurisdiction for these rules), SPP, the Southeast and the non-ISO West are unaffected. "
+        "Sec.2110 applies to all public-utility transmission providers and sets no target (central 0%, range 0-5%). "
+        "The cut is measured against current law, which already includes Order No. 2023 compliance (PJM's cycle "
+        "process, MISO's one-restudy rule ER26-3813, CAISO's zonal intake): central request-to-agreement times of "
+        f"about {32.9 * sum(IX_LAW[r][1] for r in ('PJM', 'MISO', 'CAISO', 'NYISO', 'ISO-NE')) / 5:.0f} months for "
+        "requests from 2027, against "
+        f"{32.9 * IX_LAW['ERCOT'][1]:.0f} in ERCOT. For Sec.2106 the evidence gives a bracket, not a point: no measured "
+        "shortening from past queue reforms (floor 0%), and ERCOT's pace as a ceiling, a "
+        f"{100 * IX_GAP_LAW['central']:.0f}% cut at central current-law times ({100 * max(IX_GAP_LAW['low'], 0):.0f}% "
+        f"to {100 * IX_GAP_LAW['high']:.0f}% across the current-law range). The previous version of this model used "
+        f"{100 * IXB['ercot_gap_cut']:.0f}%, which compared ERCOT with 2015-19 CAISO/MISO requests rather than with "
+        "current law. Reaching ERCOT's pace fully would also need energy-only interconnection, which the bill does not "
+        f"mandate. The last row ({100 * IX_CPP_TEMPLATE:.0f}%) is full adoption of SPP's CPP design (about 14 months on "
+        "paper); no CPP agreement has yet been signed, so it is a sensitivity, not a ceiling. "
+        "The cut applies to study months after the rules take effect (central month 40, early 2030).",
         "## GW gained vs current law by interconnection cut",
         table(["study-time cut", "total GW", "renewable GW", "gas GW", "storage GW", "renewable share pts"], rows),
         reg_md,

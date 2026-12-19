@@ -3,7 +3,8 @@
 Question: does BAAJA change whether each region has enough firm capacity to meet peak demand, 2027-2041?
 Supply = existing fleet (EIA-860, end-2025) - retirements + queue additions from the model, by LBNL region.
 Firm capacity and reserve margins follow NERC's 2025 Long-Term Reliability Assessment convention; demand and the
-reference margin level (RML) are NERC's (2026-35, extended to 2041). See baaja/supply.py.
+reference margin level (RML) are NERC's (2026-35, extended to 2041), except PJM (PJM's 2026 load forecast and its own
+accredited basis) and MISO (2026 OMS-MISO survey). See baaja/supply.py.
 Every scenario is paired with current law (same seeds and political draws). Intervals: 5th-95th percentile across
 runs (seed noise only; joint parameter uncertainty is Phase 3).
 """
@@ -13,18 +14,18 @@ import numpy as np
 
 from .. import experiments as ex
 from .. import supply as sp
-from ..params import BAAJA, IXB, REGIONS
+from ..params import BAAJA, IX_GAP_LAW, REGIONS
 from . import save, table
 
 YRS = sp.YEARS
 SHOW = (2030, 2035, 2041)
-CEIL = round(IXB["ercot_gap_cut"], 2)
+CEIL = 0.25       # high end of ix_2106 (ERCOT pace against current law, rounded up)
 
 
 def _scen():
     return {"Current law": {}, "BAAJA (data-sized provisions)": BAAJA,
             "BAAJA + Sec.2106 10% cut": dict(BAAJA, ix_cut_rto=0.10),
-            f"BAAJA + Sec.2106 ceiling ({100 * CEIL:.0f}% cut)": dict(BAAJA, ix_cut_rto=CEIL)}
+            f"BAAJA + Sec.2106 high ({100 * CEIL:.0f}% cut)": dict(BAAJA, ix_cut_rto=CEIL)}
 
 
 def _supplies(runs, sa):
@@ -45,7 +46,11 @@ def _f(b, d=1, sign=False, scale=1.0):
 def national(sups):
     """National totals per run: dict of arrays [run, year]."""
     out = {k: np.array([s[k].sum(axis=0) for s in sups]) for k in ("installed", "firm", "nid", "shortfall", "twh")}
-    out["reserve_margin"] = out["firm"] / out["nid"] - 1
+    # national margin over the regions on NERC's basis (PJM is on its own accredited basis, so it is left out here;
+    # shortfalls and regions below their requirement include PJM)
+    nn = [i for i, r in enumerate(REGIONS) if r not in sp.UCAP]
+    out["reserve_margin"] = (np.array([s["firm"][nn].sum(axis=0) for s in sups])
+                             / np.array([s["nid"][nn].sum(axis=0) for s in sups]) - 1)
     out["regions_below_rml"] = np.array([(s["reserve_margin"] < s["rml"]).sum(axis=0) for s in sups])
     for c in sp.CLASS:
         out[f"installed|{c}"] = np.array([s[f"installed|{c}"].sum(axis=0) for s in sups])
@@ -77,8 +82,9 @@ def run(n_runs, cal, res_dir, fig_dir, regime=None):
                      f"{lawn['firm'][:, k].mean() / 1000:.0f}", _f(_band(lawn["reserve_margin"][:, k]), 1, scale=100),
                      f"{lawn['regions_below_rml'][:, k].mean():.1f}", _f(_band(lawn["shortfall"][:, k]), 1, scale=1e-3),
                      f"{lawn['twh'][:, k].mean():.0f}"])
-    t_nat = table(["peak year", "peak demand GW (NERC)", "installed GW", "renewable / gas / storage / coal+oil GW",
-                   "firm GW", "reserve margin %", "regions below RML (of 9)", "shortfall GW", "generation TWh"], rows)
+    t_nat = table(["peak year", "peak demand GW", "installed GW", "renewable / gas / storage / coal+oil GW",
+                   "firm GW (PJM accredited)", "reserve margin % (excl. PJM)", "regions below requirement (of 9)",
+                   "shortfall GW", "generation TWh"], rows)
 
     # ---- regional, current law ----
     rows = []
@@ -151,15 +157,26 @@ def run(n_runs, cal, res_dir, fig_dir, regime=None):
     md = "\n\n".join([
         title,
         "Supply = existing fleet (EIA-860, end-2025) minus retirements plus what the model's queue brings online, by "
-        "LBNL region. On-peak accredited capacity (\"firm\" below), peak demand and the reference margin level (RML, the reserve margin a region "
-        "plans to) follow NERC's 2025 Long-Term Reliability Assessment. Wind, solar and batteries count at an on-peak "
-        "share that falls over time (central: halfway between NERC's 2025 national values and PJM's 2041/42 ratings), "
-        "except in PJM, whose reference margin is an installed-capacity margin that already rises as accreditation falls. "
-        "This simpler model has no feedback from scarcity to building, so surpluses in some regions are not "
-        "self-correcting and shortfalls are not filled by new entry; the grid-agent model (Sim 7) adds an entry response.",
+        "LBNL region. Outside PJM, on-peak accredited capacity (\"firm\" below), peak demand and the reference margin "
+        "level (RML, the reserve margin a region plans to) follow NERC's 2025 Long-Term Reliability Assessment (the 2026 "
+        "assessment is due 27 Jan 2027); wind, solar and batteries count at an on-peak share that falls over time "
+        "(central: halfway between NERC's 2025 national values and PJM's 2041/42 ratings; MISO solar to 0.25). MISO's "
+        "peak and margin follow the 2026 OMS-MISO survey (status-quo accreditation). PJM is on PJM's own accredited "
+        "basis: every resource at its 2026 ELCC class rating for that delivery year, demand response as supply, "
+        "against the forecast pool requirement times the 50/50 summer peak of PJM's January 2026 load forecast. PJM's "
+        "firm MW and shortfall are therefore accredited (UCAP) MW, about 0.7 of installed-basis MW for an average "
+        "resource. Until this version PJM mixed NERC's installed reserve margin with national on-peak shares, which "
+        "counted solar about four times what PJM credits it. Five coal and gas-steam units held open by DOE section "
+        "202(c) orders (3.3 GW) run to summer 2028 (range 2026-2030); retirements dated after the summer peak count "
+        "that summer. This simpler model has no feedback from scarcity to building, so surpluses in some regions are "
+        "not self-correcting and shortfalls are not filled by new entry; the grid-agent model (Sim 7) adds an entry "
+        "response. The model is summer-only: PJM's risk is now mostly winter (78-96% of expected unserved energy in "
+        "PJM's 2029/30 study) and MISO's 2026 survey shows a smaller winter surplus than summer, which it cannot see.",
         "## Current law: the United States",
         t_nat,
         "## Current law: by region (reserve margin, % of peak demand; 5th-95th percentile across runs)",
+        "PJM's margin and requirement are on its accredited basis (accredited MW over the 50/50 peak, against the "
+        "forecast pool requirement minus 1), so both are negative: PJM is short when its margin is below its requirement.",
         t_reg,
         "## What BAAJA changes: the United States (difference from current law, paired)",
         t_eff_nat,
@@ -169,8 +186,10 @@ def run(n_runs, cal, res_dir, fig_dir, regime=None):
         t_sens,
         "## Checks against NERC",
         "Existing fleet firm capacity in 2026 vs NERC's existing-certain resources; the ratio is applied to the existing "
-        "fleet so that reserve margins are on NERC's basis. NERC's anticipated reserve margin counts only Tier 1 "
-        "additions (signed contracts, under construction), so it falls faster than the model's after 2028.",
+        "fleet so that reserve margins are on NERC's basis. PJM: the fleet at PJM's DY2028/29 class ratings after "
+        "announced retirements vs PJM's own accredited total for that year (no scale applied centrally). NERC's "
+        "anticipated reserve margin counts only Tier 1 additions (signed contracts, under construction), so it falls "
+        "faster than the model's after 2028; PJM's and MISO's NERC margins are on a different basis from the model's.",
         t_chk,
     ])
     data = dict(years=YRS, regions=REGIONS, effects=eff,
@@ -199,7 +218,7 @@ def _plot(sups, scen, path):
             ax.plot(YRS, rm.mean(axis=0), color=col[k], lw=1.6, label=k)
             if k == keys[0]:
                 ax.fill_between(YRS, np.percentile(rm, 5, axis=0), np.percentile(rm, 95, axis=0), color=col[k], alpha=0.15, lw=0)
-        ax.plot(YRS, 100 * sups[keys[0]][0]["rml"][i], color="#c0392b", ls="--", lw=1, label="NERC reference margin")
+        ax.plot(YRS, 100 * sups[keys[0]][0]["rml"][i], color="#c0392b", ls="--", lw=1, label="requirement (RML; PJM: FPR - 1)")
         ax.set_title(r, fontsize=10); ax.grid(alpha=0.3)
         if i % 3 == 0:
             ax.set_ylabel("reserve margin, %")

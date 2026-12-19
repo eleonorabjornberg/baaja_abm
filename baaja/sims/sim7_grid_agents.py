@@ -304,7 +304,8 @@ def run(n_runs, cal, res_dir, fig_dir, sweep_runs=None):
         t_cmp,
         "### Current law: capacity shortfall below reference margins",
         "With grid agents, developers respond to their region's projected shortfall, so surpluses and shortfalls are no "
-        "longer fixed by the 2021-25 request mix, but fewer projects get through the queue overall.",
+        "longer fixed by the request mix, but fewer projects get through the queue overall. Supply accounting as in Sim 6: "
+        "PJM's firm MW and shortfall are on PJM's accredited (UCAP) basis.",
         t_adq,
         t_adr,
         "## By region (requests made in the first five model years, Nov 2026 to Oct 2031; mean across runs)",

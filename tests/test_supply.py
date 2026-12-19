@@ -76,6 +76,9 @@ def test_fleet_retirements_only_reduce_capacity():
 def test_firm_scale_matches_nerc_2026():
     chk = sp.check_2026()
     for r, v in chk.items():
+        if r in sp.UCAP:     # PJM: fleet at class ratings vs PJM's own accredited total, no fitted scale
+            assert v["model_unscaled"] == pytest.approx(v["nerc"], rel=0.03), r
+            continue
         assert (v["model_unscaled"] - sp.DEMAND["regions"][r]["net_firm_transfers"][0]) * v["scale"] \
             + sp.DEMAND["regions"][r]["net_firm_transfers"][0] == pytest.approx(v["nerc"], rel=1e-9)
 
@@ -113,8 +116,48 @@ def test_joint_uncertainty_is_reproducible_and_wider_than_seed_noise(cal):
     assert np.std([r["GW total"] for r in r1]) >= 0.8 * np.std(seed_only)
 
 
-def test_pjm_onpeak_not_double_counted():
+def test_pjm_ratings_ignore_elcc_decline_and_miso_solar_follows_its_own_path():
     from baaja import supply as sp
-    hi = dict(sp.SA, elcc_decline=1.0)
-    assert sp.onpeak("Solar", 2041, hi, "PJM") == sp.onpeak("Solar", 2026, hi, "PJM")
-    assert sp.onpeak("Solar", 2041, hi, "MISO") < sp.onpeak("Solar", 2026, hi, "MISO")
+    lo, hi = dict(sp.SA, elcc_decline=0.0), dict(sp.SA, elcc_decline=1.0)
+    assert sp.onpeak("Solar", 2041, hi, "PJM") == sp.onpeak("Solar", 2041, lo, "PJM") == sp.pjm_rating("Solar", 2041)
+    assert sp.onpeak("Solar", 2041, hi, "MISO") == pytest.approx(0.10)
+    assert sp.onpeak("Solar", 2041, sp.SA, "MISO") == pytest.approx(0.25)
+
+
+def test_pjm_on_its_accredited_basis():
+    i = sp.REGIONS.index("PJM"); k = sp.YEARS.index(2035)
+    nid, rml, tr = sp.demand()
+    assert nid[i, k] == pytest.approx(sp.ADQ["PJM"]["2035"]["tid_2026LF"])        # 50/50 summer peak, 2026 forecast
+    assert rml[i, k] == pytest.approx(sp.ADQ["PJM"]["2035"]["fpr"]["central"] - 1)  # requirement = FPR x peak
+    assert tr[i].sum() == 0
+    f_old, f_new = sp.firm_factors()
+    j = sp.GROUPS.index("Solar")
+    assert f_new[i, j, k] == pytest.approx(0.08) and f_new[i, j, k] < 0.15          # PJM credits solar ~8%
+    assert sp.dr_supply()[i, k] == pytest.approx(10629 * 0.76)
+    # outside PJM, demand response stays netted from demand and nothing else is added
+    assert sp.dr_supply()[[x for x in range(len(sp.REGIONS)) if x != i]].sum() == 0
+
+
+def test_doe202c_units_count_until_last_year_and_late_retirements_count_that_summer():
+    lo = sp.existing_fleet(dict(sp.SA, doe202c_last=2026)); hi = sp.existing_fleet(dict(sp.SA, doe202c_last=2030))
+    k27, k31 = sp.YEARS.index(2027), sp.YEARS.index(2031)
+    held = sum(u["summer_mw_eia860m"] for u in sp.DOE202C)
+    assert held == pytest.approx(3330, abs=5)
+    assert (hi - lo)[:, :, k27].sum() == pytest.approx(held, rel=1e-6)
+    assert (hi - lo)[:, :, k31].sum() == pytest.approx(0, abs=1e-6)
+    # a retirement dated after the summer peak is still there that summer
+    no_late = dict(sp.FLEET); late = no_late.pop("retire_after_peak_share")
+    try:
+        sp.FLEET.pop("retire_after_peak_share")
+        a = sp.existing_fleet()
+    finally:
+        sp.FLEET["retire_after_peak_share"] = late
+    assert (sp.existing_fleet() >= a - 1e-9).all() and (sp.existing_fleet() - a).sum() > 0
+
+
+def test_miso_dlol_is_paired_on_both_sides():
+    i = sp.REGIONS.index("MISO"); k = sp.YEARS.index(2030)
+    n0, r0, _ = sp.demand(); n1, r1, _ = sp.demand(dict(sp.SA, miso_dlol=1))
+    assert np.allclose(n0, n1) and r1[i, k] < r0[i, k]
+    f0, _ = sp.firm_factors(); f1, _ = sp.firm_factors(dict(sp.SA, miso_dlol=1))
+    assert (f1[i, :, k] < f0[i, :, k] + 1e-12).all()

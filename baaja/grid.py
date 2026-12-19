@@ -244,10 +244,12 @@ def _supply_context():
     if "ctx" not in _SCARCITY:
         from . import supply as sp
         fleet = sp.existing_fleet(sp.SA)
-        fac = np.array([[[sp.onpeak(g, y, sp.SA, r) for y in sp.YEARS] for g in sp.GROUPS] for r in REGIONS])
-        firm = (fleet * fac).sum(axis=1) * sp.FIRM_SCALE[:, None]
+        f_old, f_new = sp.firm_factors(sp.SA)
+        firm = (fleet * f_old).sum(axis=1) + sp.dr_supply(sp.SA)
         nid, rml, tr = sp.demand(sp.SA)
-        onpk = {t: sp.ONPEAK_2026.get(t, 1.0) for t in TYPES}
+        # accredited MW per MW of a new project, by technology and region (first model year; PJM class ratings)
+        onpk = {t: np.array([f_new[i, sp.GROUPS.index(sp.MODEL_GROUP[t]), 0] if t in sp.MODEL_GROUP else 1.0
+                             for i in range(len(REGIONS))]) for t in TYPES}
         _SCARCITY["ctx"] = dict(need=(1 + rml) * nid - tr - firm, nid=nid, onpeak=onpk, years=len(sp.YEARS))
     return _SCARCITY["ctx"]
 
@@ -346,7 +348,8 @@ def run_agents(states, p, seed, hostile_to):
     Zr = g.normal(0, 1, n)                                         # re-study cost shock (added later, drawn last)
     Ua = g.random(n)                                               # cost-independent failure (added later, drawn last)
     ctx = _supply_context()
-    onpk = np.array([ctx["onpeak"][states[i]["name"]] for i in gen_idx])[np.searchsorted(gen_idx, F["typ"])]
+    onpk = np.array([ctx["onpeak"][states[i]["name"]] for i in gen_idx])[np.searchsorted(gen_idx, F["typ"]),
+                                                                          np.maximum(F["region"], 0)]
     tx = _tx_counts(states, p, hostile_to, u_txreg, T_ext) if p["tx_hosting_gw"] > 0 else None
     out = dict(entered=F["seeded"].copy(), tIA=np.full(n, np.inf), gwd=np.full(n, np.inf), cost=np.full(n, np.nan),
                planned=np.zeros(n, bool), cpp=np.zeros(n, bool), W=F["W"].copy(), stage=np.zeros(n, np.int8), tres=np.full(n, np.nan))

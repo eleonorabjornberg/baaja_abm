@@ -33,7 +33,7 @@ def adoption_share(seed, adopt):
 
 GRID_KEYS = ["ix_2110", "ix_2106"]                            # interconnection dials the bill does not size
 MODEL_KEYS = [k for k, v in ASSUMPTIONS.items() if v[0] is not None and k not in GRID_KEYS]
-SUPPLY_KEYS = list(sp.SUPPLY_ASSUMPTIONS)
+SUPPLY_KEYS = [k for k in sp.SUPPLY_ASSUMPTIONS if k != "miso_dlol"]   # DLOL: a paired switch, not a range
 AGENT_KEYS = list(GRID_LAW) + list(GRID_BILL)
 
 

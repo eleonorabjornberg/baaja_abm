@@ -11,39 +11,47 @@ from ..params import A, BAAJA, CASES, CEQ, CHALLENGERS, LATE_SHARE, LEVERS, _loa
 from . import regime_block, G3, fmt, headline, save, sweep_table, table
 
 L = LEVERS["litigation"]
-SWEEP = ["late_adapt", "exhaust_injury", "suit_payoff", "inj_nonNEPA", "lit_months_baaja", "lit_data_mult", "lit_ea", "p_kill_vac", "remand_months"]
+SWEEP = ["late_adapt", "exhaust_injury", "suit_payoff", "inj_nonNEPA", "vac_nonNEPA", "claim_nonNEPA", "remand_months_baaja",
+         "inj_months_baaja", "lit_months_baaja", "lit_data_mult", "lit_ea", "p_kill_vac", "remand_months"]
 
 
-# court baseline after Seven County (May 2025): challengers' NEPA win/injunction/vacatur rates and suit filing relative
-# to the 2001-22 cases, applied to current law and BAAJA alike. No 2023-26 case data: an assumption range.
-COURT_ERA = [("2001-22 case rates (central)", 1.0, 1.0), ("NEPA remedies x0.7", 0.7, 1.0),
-             ("NEPA remedies x0.7, suits x0.8", 0.7, 0.8), ("NEPA remedies x0.5, suits x0.6", 0.5, 0.6)]
+# court baseline after Seven County (May 2025): challengers' NEPA win, vacatur and injunction rates and suit filing
+# relative to the 2001-22 cases, applied to current law and BAAJA alike. Central = the model's central run (R2, 19 Dec
+# 2026: appellate win ratios 0.3-0.6, vacatur in about a third of remands, flat filing counts); no case-level 2025-26
+# data, so an assumption range. Non-NEPA claims (ESA, CWA, NHPA, APA) are not scaled: Seven County is a NEPA decision.
+COURT_ERA = [("2001-22 case rates", dict(nepa_win_mult=1.0, nepa_vac_mult=1.0, nepa_inj_mult=1.0, nepa_suit_mult=1.0)),
+             ("after Seven County, central", dict(nepa_win_mult=0.5, nepa_vac_mult=0.5, nepa_inj_mult=0.4, nepa_suit_mult=0.9)),
+             ("after Seven County, less deferential", dict(nepa_win_mult=0.75, nepa_vac_mult=0.7, nepa_inj_mult=0.7, nepa_suit_mult=1.0)),
+             ("after Seven County, more deferential", dict(nepa_win_mult=0.3, nepa_vac_mult=0.35, nepa_inj_mult=0.2, nepa_suit_mult=0.65))]
 
 
 def court_era(n_runs, cal, law_central):
     """BAAJA's court provisions and the whole data-sized bill, each paired against current law under the same court
-    baseline; plus how much the court baseline alone moves current law."""
+    baseline; plus how much the court baseline alone moves current law (vs the central run)."""
     rows, out = [], {}
-    for lab, w, f in COURT_ERA:
-        base = dict(nepa_win_mult=w, nepa_suit_mult=f)
+    for lab, base in COURT_ERA:
         raw = {k: ex.run_scenario(o, n_runs, cal) for k, o in
                (("law", base), ("courts", {**base, **L}), ("all", {**base, **BAAJA}))}
         law, crt, al = ex.aggregate(raw["law"], law_central), ex.aggregate(raw["courts"], raw["law"]), ex.aggregate(raw["all"], raw["law"])
-        out[lab] = dict(nepa_win_mult=w, nepa_suit_mult=f, law_vs_central_law=law["diff_vs_baseline"],
+        out[lab] = dict(**base, law_vs_central_law=law["diff_vs_baseline"],
                         law=law["totals"], courts=crt["diff_vs_baseline"], all=al["diff_vs_baseline"], courts_totals=crt["totals"])
-        rows.append([lab, f"{law['totals']['suits_total']['mean']:.0f} -> {crt['totals']['suits_total']['mean']:.0f}",
+        rows.append([lab, " / ".join(f"{base[k]:g}" for k in ("nepa_win_mult", "nepa_vac_mult", "nepa_inj_mult", "nepa_suit_mult")),
+                     f"{law['totals']['suits_total']['mean']:.0f} -> {crt['totals']['suits_total']['mean']:.0f}",
                      fmt(law["diff_vs_baseline"]["GW_total"], 1, True), fmt(crt["diff_vs_baseline"]["GW_total"], 1, True),
                      fmt(al["diff_vs_baseline"]["GW_total"], 1, True)])
     md = "\n\n".join([
         "## Court baseline after Seven County (2025)",
         "In *Seven County Infrastructure Coalition v. Eagle County* (May 2025) the Supreme Court told lower courts to "
         "defer to agencies on the scope of NEPA review and said a flawed review need not void the project approval. "
-        "The case rates in this model are from 2001-22. No 2023-26 case data were available, so the later baseline is an "
-        "assumption range: challengers' NEPA win, injunction and vacatur rates scaled down, and in two rows fewer suits "
-        "filed as well. The same scaling applies under current law and BAAJA, so each row pairs the bill against the "
-        "same court baseline. BAAJA's remaining injunctions rest on non-NEPA laws and are not scaled.",
-        table(["court baseline", "suits 2026-41, law -> court provisions", "current law: GW vs 2001-22 baseline",
-               "court provisions (Sec.1110/2201): GW vs law", "all data-sized provisions: GW vs law"], rows),
+        "The case rates in this model are from 2001-22, so current law scales challengers' NEPA wins, vacaturs and "
+        "injunctions and the suit filing rate down (central row; it is the model's central run). Reported 2025-26 "
+        "decisions put appellate challenger win rates at 0.3-0.6 of the earlier rate, with vacatur in about a third of "
+        "remands; filing counts have not visibly fallen. No case-level 2025-26 data comparable to the 1,821 cases were "
+        "available, so the other rows bound it. The same scaling applies under current law and BAAJA, so each row pairs "
+        "the bill against the same court baseline. Non-NEPA claims (ESA, Clean Water Act, NHPA, APA) are not scaled, and "
+        "BAAJA's remaining vacaturs and injunctions rest on them (Sec.2201 sets no exhaustion or injury rule).",
+        table(["court baseline", "NEPA win / vacatur / injunction / suits (x 2001-22)", "suits 2026-41, law -> court provisions",
+               "current law: GW vs central", "court provisions (Sec.1110/2201): GW vs law", "all data-sized provisions: GW vs law"], rows),
     ])
     return md, out
 
@@ -82,7 +90,9 @@ def run(n_runs, cal, res_dir, fig_dir):
     md = "\n\n".join([
         "# Simulation 2: litigation",
         "Suits are drawn only for projects with a federal decision that are still alive at that decision. Challenger mix, win "
-        "rates, injunction and vacatur rates, filing delays and case length come from 1,821 NEPA cases (2001-22).",
+        "rates, injunction and vacatur rates, filing delays and case length come from 1,821 NEPA cases (2001-22), with "
+        "NEPA remedies and filings scaled to the courts after Seven County (2025) under current law and BAAJA alike "
+        "(section below).",
         "## Outcome vs current law (GW)", headline(res, scen),
         reg_md,
         "## Who sues: suits 2026-41 by lead challenger (current law / court provisions / all provisions)",

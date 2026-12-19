@@ -75,7 +75,7 @@ def test_deadlines_apply_only_to_reviews_starting_after_enactment(cal):
 
 
 def test_no_vacatur_or_halts_when_turned_off(cal):
-    # BAAJA bars NEPA vacatur (Sec.2301); a non-NEPA claim can still vacate unless vac_nonNEPA is 0
+    # BAAJA bars NEPA vacatur (Sec.1110); a non-NEPA claim can still vacate unless vac_nonNEPA is 0
     p = P(cal, BAAJA, halt_mult=0.0, vac_nonNEPA=0.0)
     rows = simulate(p, 6, ["renew"] * 4)
     assert sum(r["vacated"].sum() for r in rows) == 0
