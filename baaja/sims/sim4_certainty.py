@@ -9,15 +9,15 @@ import os
 
 from .. import experiments as ex
 from .. import plots
-from ..params import BAAJA, ENGINE, POLITICS
+from ..params import ASSUMPTIONS as A, BAAJA, ENGINE, FILE_1402, POLITICS
 from . import regime_block, G3, fmt, save, sweep_table, table
 
-SWEEP = ["halt_mult_1401", "halt_mult_1401_build", "admin_1402", "admin_1403", "halt_mult_off", "halt_mult_other", "p_kill_pre", "halt_len_pre",
+SWEEP = ["halt_mult_1401", "halt_mult_1401_build", "win_1402", "lit_1402", "admin_1403", "halt_mult_off", "halt_mult_other", "p_kill_pre", "halt_len_pre",
          "admin_hold_mult", "admin_faa_delay"]
 
 
 def run(n_runs, cal, res_dir, fig_dir):
-    no1401 = dict(BAAJA, halt_mult=1.0, halt_mult_build=None, admin_1402=1.0, admin_1403=1.0)   # BAAJA without Sec.1401-1403
+    no1401 = dict(BAAJA, halt_mult=1.0, halt_mult_build=None, win_1402=0.0, admin_1403=1.0)   # BAAJA without Sec.1401-1403
     rows, halted, series = [], {}, {}
     for pname, path in POLITICS.items():
         b = ex.run_scenario({}, n_runs, cal, path)
@@ -56,12 +56,19 @@ def run(n_runs, cal, res_dir, fig_dir):
         "often fatal; one during construction is short and rarely fatal (2025: Revolution Wind and Empire Wind "
         "resumed within weeks). Offshore wind's rate is anchored on 2025's orders; others are ranges. "
         "Sec.1401 (no revoking or interfering with permits in effect) leaves a residual halt rate for its "
-        "exceptions, by stage: during construction (stop-work orders, the case the section targets) central 15%, range "
-        "5-50%; before construction (revocations, agency-requested remands) central 60%, range 30-100%, because the "
-        "enacted text adds an exception for action 'taken pursuant to any applicable law or regulation'. Sec.1402 (suits over unequal treatment of a project type) and "
-        "Sec.1403(b) (one-year clock on permits needing no EA or EIS, with court enforcement) shrink the administration's "
-        "delays and holds (central to 95% and 80% of current law: Sec.1402 claims reach only delays more than 60 days "
-        "past the deadlines, after a 280-day wait, so little relief lands before January 2029).",
+        "exceptions, by stage, set from the 2025-26 record (the share of that period's halts its exceptions would still "
+        "allow): during construction (stop-work orders and suspensions) central "
+        f"{100 * A['halt_mult_1401_build'][1]:.0f}%, range {100 * A['halt_mult_1401_build'][0]:.0f}-"
+        f"{100 * A['halt_mult_1401_build'][2]:.0f}%; before construction (revocations, agency-requested remands) central "
+        f"{100 * A['halt_mult_1401'][1]:.0f}%, range {100 * A['halt_mult_1401'][0]:.0f}-{100 * A['halt_mult_1401'][2]:.0f}%. "
+        "The range runs from a narrow reading of the exception for action 'taken pursuant to any applicable law or "
+        "regulation' to its literal text. Sec.1402 (suits over unequal treatment of a project type) is modelled by its "
+        "dates: a claim on an EA/EIS decision can be filed once it is more than 60 days past its FRA deadline and no "
+        f"earlier than 280 days after enactment (month {FILE_1402:.0f}, September 2027); a share "
+        f"{A['win_1402'][1]:.0%} of held sponsors win (range {A['win_1402'][0]:.0%}-{A['win_1402'][2]:.0%}) and the "
+        f"decision follows {A['lit_1402'][1]:.0f} months after filing (range {A['lit_1402'][0]:.0f}-{A['lit_1402'][2]:.0f}; "
+        "2025-26 suits won relief in three weeks to three months). Sec.1403(b) (one-year clock on permits needing no EA or "
+        f"EIS, with court enforcement) scales those delays and holds to {A['admin_1403'][1]:.0%} of current law.",
         "## Halted GW by political path, and what Sec.1401-1403 add (BAAJA with vs without them)",
         table(["political path", "halted GW, law", "BAAJA w/o 1401-1403", "BAAJA"] + [f"1401-1403 gain: {g}" for g in G3], rows),
         reg_md,

@@ -8,7 +8,7 @@ from statistics import NormalDist
 
 import numpy as np
 
-from .params import (STATE_SEPA, IX_LAW, IX_LAW_SIGMA, CREDIT_COMPL, CREDIT_LOSS, CREDIT_REGIMES, REGIMES, REGIONS, REGION_SHARE, REGION_BY_YEAR, NON_ISO_IDX, RTO_IDX, SINCE_IA, IA_TO_COD, CHALLENGER_MIX, CHALLENGERS, COURT_GROUP, ADMIN_HOLD, ENGINE, GROUPS, HALT_YR, TERM, INJ, LATE_SHARE,
+from .params import (RESTORE_MONTH, CONT_DEADLINE, CONT_START_SHARE, FILE_1402, STATE_SEPA, IX_LAW, IX_LAW_SIGMA, CREDIT_COMPL, CREDIT_LOSS, CREDIT_REGIMES, REGIMES, REGIONS, REGION_SHARE, REGION_BY_YEAR, NON_ISO_IDX, RTO_IDX, SINCE_IA, IA_TO_COD, CHALLENGER_MIX, CHALLENGERS, COURT_GROUP, ADMIN_HOLD, ENGINE, GROUPS, HALT_YR, TERM, INJ, LATE_SHARE,
                      RENEWABLE_SIDE, TRUNC_LOSS, TYPES, VAC, WIN, WIN_REL)
 
 KIND = np.array(["CE", "EA", "EIS"])
@@ -43,6 +43,8 @@ def credit_value(name, p, t0, seeded, ia_done, u):
     out = np.where(lose, v, 1.0)
     if c.get("feoc") is not None:                         # FEOC sourcing cost on new requests before the phase-down
         out = np.where(~seeded & (t0 < c["from_month"]), p.get("credit_feoc", c["feoc"]), out)
+    if p.get("regime") == "post-OBBBA, restored 2029":     # sensitivity: full credits for requests from month 27
+        out = np.where(~seeded & (t0 >= RESTORE_MONTH), 1.0, out)
     return out
 
 
@@ -180,14 +182,24 @@ def _pre(name, ty, p, rng, side, side_reg):
     # ---- current administration, Nov 2026 to its end (`admin_until`, Jan 2029): federal decisions on wind, solar and
     # storage that fall in that window are held back (Secretary sign-off, consultation and eagle-permit pauses): each
     # is delayed by `admin_delay` months, and a share ADMIN_HOLD x `admin_hold_mult` waits until the window ends
-    # [R1]. Under BAAJA, Sec.1402 claims scale both by `admin_1402` for EA/EIS decisions and Sec.1403(b)'s 1-year
+    # [R1]. Under BAAJA, Sec.1402 claims (below, `win_1402`, `lit_1402`) release EA/EIS decisions and Sec.1403(b)'s 1-year
     # clock by `admin_1403` for permits needing neither. Forward runs only.
     au = p.get("admin_until", 0) if (p.get("start_year", 2026) >= 2026 and p.get("arrivals") is None) else 0
     if au > 0 and name in p.get("admin_types", ()):
         inwin = nexus & (tDec >= 0) & (tDec < au)
-        sc = np.where(kind == 0, p.get("admin_1403", 1.0), p.get("admin_1402", 1.0))
+        sc = np.where(kind == 0, p.get("admin_1403", 1.0), 1.0)
         hold = inwin & (u_admd < min(ADMIN_HOLD.get(name, 0.0) * p.get("admin_hold_mult", 1.0), 1.0) * sc)
-        tDec = np.where(hold, np.maximum(tDec, au), np.where(inwin, tDec + p.get("admin_delay", 0.0) * sc, tDec))
+        t_adm = np.where(hold, np.maximum(tDec, au), np.where(inwin, tDec + p.get("admin_delay", 0.0) * sc, tDec))
+        # Sec.1402 (EA/EIS decisions): a claim can be filed once the decision is more than 60 days past its FRA
+        # deadline (EA 12, EIS 24 months from the NEPA start) and no earlier than 280 days after enactment (3 Dec
+        # 2026, month ~1.1); a winning claim (`win_1402`) brings relief `lit_1402` months after filing
+        if p.get("win_1402", 0.0) > 0:
+            u_1402 = np.mod(u_admd * 7919.0, 1.0)              # derived uniform: keeps the random streams aligned
+            dl = review_start + np.where(kind == 2, 24.0, 12.0)
+            t_rel = np.maximum(FILE_1402, dl + 2.0) + p.get("lit_1402", 4.0)
+            won = inwin & (kind > 0) & (u_1402 < p["win_1402"])
+            t_adm = np.where(won, np.minimum(t_adm, np.maximum(tDec, t_rel)), t_adm)
+        tDec = t_adm
     # ---- sponsor withdrawal clock (drawn now; seeded projects are alive at month 0, memoryless) ----
     hz = p["hazard"] or {}
     h = np.where(mkt == 1, hz.get(f"{name}|non-ISO", hz.get(name, 0.02)), hz.get(f"{name}|ISO", hz.get(name, 0.02)))
@@ -340,6 +352,21 @@ def _post(s, p, hostile_to):
                       np.interp(s["cvm"], CREDIT_COMPL["x"], CREDIT_COMPL["ISO"]))
         # OBBBA keeps the credit for projects placed in service by end-2027 (month 13), whenever construction began
         withdrawn |= (s["u_credc"] >= cm) & (tCOD >= 14)
+    c = CREDIT_LOSS.get(name)
+    if (c is not None and c["from_month"] == 0 and p.get("regime") in CREDIT_REGIMES and p.get("arrivals") is None
+            and p.get("p_cont", 0.0) > 0):
+        # continuity safe harbor (Notices 2013-29 to 2022-61, in force again after the vacatur of Notice 2025-42):
+        # a safe-harbored project placed in service after the end of the fourth calendar year after construction
+        # began keeps the credit only if it passes the case-by-case continuous-construction test; it loses it with
+        # probability `p_cont`, and then completes as an uncredited request would
+        sh = s["seeded"] & (s["cvm"] >= 1)
+        u_y = np.mod(s["u_credc"] * 7919.0, 1.0)
+        dl = np.array(CONT_DEADLINE)[np.searchsorted(np.cumsum(CONT_START_SHARE), u_y, side="right").clip(0, 2)]
+        miss = sh & (tCOD > dl) & (np.mod(s["u_credc"] * 104729.0, 1.0) < p["p_cont"])
+        v = p.get("credit_value", {}).get(name, c["value"][1])
+        cmv = np.where(s["mkt"] == 1, np.interp(v, CREDIT_COMPL["x"], CREDIT_COMPL["non-ISO"]),
+                       np.interp(v, CREDIT_COMPL["x"], CREDIT_COMPL["ISO"]))
+        withdrawn |= miss & (s["u_credc"] >= cmv)
     done = ~withdrawn & ~killed
     row = dict(type=name, t0=t0, seeded=seeded, nexus=nexus, kind=kind, decided=decided, tDec=tDec,
                sued=sued, who=np.where(sued, who, -1), lost=lost, vacated=vacated, paused=paused,

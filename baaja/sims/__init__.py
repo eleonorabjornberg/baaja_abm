@@ -40,11 +40,12 @@ def headline(res, scen):
     return table(["scenario", "renewable GW", "gas GW", "storage GW", "renewable share of new TWh"], rows)
 
 
-def regime_block(scen, n_runs, cal, title="Same comparison if the 2021-25 request mix and tax credits had continued (regime \"2021-25\")"):
+def regime_block(scen, n_runs, cal, title="Same comparison if the 2021-25 request mix and tax credits had continued (regime \"2021-25\")",
+                 regime="2021-25"):
     """Re-run `scen` (first entry = current law) with the 2021-25 request rates and the pre-OBBBA tax credits, paired
     within that regime, so the bill's effect is shown separately from the 2025 tax-credit change (central run:
     "post-OBBBA")."""
-    res = ex.compare({k: dict(v, regime="2021-25") for k, v in scen.items()}, n_runs, cal)
+    res = ex.compare({k: dict(v, regime=regime) for k, v in scen.items()}, n_runs, cal)
     return f"## {title}\n\n" + headline(res, list(scen)), res
 
 

@@ -300,7 +300,8 @@ def test_sec2106_leaves_a_compliant_cpp_region_alone(cal):
     in SPP, whatever the reading."""
     c = cal["calibration"]
     s = REGIONS.index("SPP")
-    law = _gen(simulate(ex.params(dict(grid="agents"), c), 3, POL))
+    # against BAAJA without Sec.2106 (the other provisions, e.g. Sec.1402, may change SPP projects themselves)
+    law = _gen(simulate(ex.params(dict(BAAJA, grid="agents", adopt_2106=0.0, grid_2109=0.0, grid_2110=0.0), c), 3, POL))
     for sc in ("all", "cpp"):
         bill = _gen(simulate(ex.params(dict(BAAJA, grid="agents", adopt_2106=1.0, sdp_scope_2106=sc,
                                             grid_2109=0.0, grid_2110=0.0), c), 3, POL))

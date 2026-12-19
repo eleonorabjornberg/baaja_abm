@@ -33,6 +33,10 @@ def run(n_runs, cal, res_dir, fig_dir):
     b = ex.aggregate(base)["by_type"]
     ixrows = [[t, f"{b[t]['median_months_to_COD']['mean']:.0f}"] for t in ("Solar", "Onshore wind", "Offshore wind", "Gas", "Storage", "Geothermal")]
     reg_md, reg_res = regime_block({"Current law": {}, "BAAJA, 0% cut": BAAJA, "BAAJA, 10% cut": dict(BAAJA, ix_cut_rto=0.10)}, n_runs, cal)
+    rst_md, rst_res = regime_block({"Current law": {}, "BAAJA, 0% cut": BAAJA}, n_runs, cal,
+                                   title="Same comparison if wind and solar credits were restored for requests from Feb 2029 "
+                                         "(regime \"post-OBBBA, restored 2029\"; no such bill has passed)",
+                                   regime="post-OBBBA, restored 2029")
     md = "\n\n".join([
         "# Simulation 3: grid access",
         "All data-based BAAJA provisions are on in every row; only the Sec.2106 study-time cut varies. Sec.2106 (FPA "
@@ -58,6 +62,7 @@ def run(n_runs, cal, res_dir, fig_dir):
         "## GW gained vs current law by interconnection cut",
         table(["study-time cut", "total GW", "renewable GW", "gas GW", "storage GW", "renewable share pts"], rows),
         reg_md,
+        rst_md,
         "## Timing of the rules (10% cut)",
         table(["rules affect studies from", "renewable GW", "gas GW"],
               [[f"month {m}", fmt(d["GW Renewable (new)"], 1, True), fmt(d["GW Fossil (gas)"], 1, True)] for m, d in rule.items()]),
@@ -69,6 +74,6 @@ def run(n_runs, cal, res_dir, fig_dir):
     ])
     plots.sweep([100 * c for c in CUTS], lines, os.path.join(fig_dir, "sim3_grid_sweep.png"),
                 "Sim 3: GW gained vs interconnection study-time cut (all other provisions on)", "study-time cut (%)", "GW vs current law")
-    data = dict(regime_2021_25=reg_res, cuts=CUTS, results={str(c): a for c, a in out}, rule_timing={str(k): v for k, v in rule.items()})
+    data = dict(regime_2021_25=reg_res, regime_restored_2029=rst_res, cuts=CUTS, results={str(c): a for c, a in out}, rule_timing={str(k): v for k, v in rule.items()})
     save("sim3_grid", data, md, res_dir)
     return md, data

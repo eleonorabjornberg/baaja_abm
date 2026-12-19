@@ -132,12 +132,29 @@ def overdue_targets():
     """First-year additions (GW) the seeded queue should deliver: mean of EIA-860 2024 and 2025 additions [D]."""
     import json, os
     e = json.load(open(os.path.join(os.path.dirname(__file__), "..", "data", "eia860_additions.json")))
-    return {t: (e[t]["2024"] + e[t]["2025"]) / 2 / 1000 for t in ("Solar", "Storage", "Onshore wind", "Gas")}
+    out = {t: (e[t]["2024"] + e[t]["2025"]) / 2 / 1000 for t in ("Solar", "Storage", "Onshore wind", "Gas")}
+    out["Gas"] = gas_planned_target()
+    return out
+
+
+GAS_YEARS = 2      # gas is fitted on its first two model years (Nov 2026 - Oct 2028)
+
+
+def gas_planned_target():
+    """Gas the seeded queue should deliver in model years 1-2 (Nov 2026 - Oct 2028), GW: EIA-860M planned
+    capacity by planned year (Sep 2026 file; 2026 entries spread over Sep-Dec, later years evenly over the year)
+    times the MW share of 860M planned gas that reached operation in the Dec 2021 cohort [D]. 2024-25 additions
+    (3.8 GW/yr) understate the 2027-28 build: planned gas went from 26 GW (Dec 2024) to 70 GW (Oct 2026), most of it
+    due online 2027-30 [research note credits_pipeline, Dec 2026]."""
+    from .params import E860M
+    py = {int(y): v for y, v in E860M["gas_planned_GW_by_year"].items()}
+    win = py.get(2026, 0) * 2 / 4 + py.get(2027, 0) + py.get(2028, 0) * 10 / 12
+    return win * E860M["late_stage_completion"]["Gas"]["completed_MW_share"]
 
 
 def calibrate_overdue(cal, seeds=tuple(range(7, 15)), iters=14, base=None):
     """Window W (months) over which seeded projects already past the usual post-IA construction time reach operation,
-    per technology, so that model year 1 (Nov 2026 - Oct 2027) matches overdue_targets(). Wider W -> fewer in year 1."""
+    per technology, so that model year 1 (Nov 2026 - Oct 2027; gas: years 1-2) matches overdue_targets(). Wider W -> fewer early."""
     targets = overdue_targets()
     p = dict(BASE, **cal); p.update(base or {})
     lo = {t: 1.0 for t in targets}; hi = {t: 480.0 for t in targets}
@@ -146,7 +163,8 @@ def calibrate_overdue(cal, seeds=tuple(range(7, 15)), iters=14, base=None):
         p["overdue"] = x
         r = [summarize(simulate(p, s, POL), p)["_online_by_year"] for s in seeds]
         for t in targets:
-            got = np.mean([rr[t][0] for rr in r])
+            ny = GAS_YEARS if t == "Gas" else 1
+            got = np.mean([sum(rr[t][:ny]) for rr in r])
             if got > targets[t]:
                 lo[t] = x[t]
             else:

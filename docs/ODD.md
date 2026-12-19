@@ -159,8 +159,8 @@ suits with a non-NEPA claim pass anyway (`claim_nonNEPA`), remand-only remedy fo
 `remand_months_baaja`, appeals-court case length. Current administration (forward runs, to Jan 2029 = month 26,
 `admin_until`): federal decisions on wind, solar and storage due in the window are delayed `admin_delay` months or held
 to its end (`ADMIN_HOLD` by technology x `admin_hold_mult`); onshore wind's construction start is delayed
-`admin_faa_delay` (FAA/DoD determinations); under BAAJA, Sec.1402 scales EA/EIS delays and holds by `admin_1402` and
-Sec.1403(b) scales those on permits needing no EA/EIS (and the FAA delay) by `admin_1403`. Halts: a yearly hazard
+`admin_faa_delay` (FAA/DoD determinations); under BAAJA, Sec.1402 releases a held or delayed EA/EIS decision for a share `win_1402` of
+sponsors `lit_1402` months after the first date a claim can be filed (deadline + 60 days, not before Sep 2027), and Sec.1403(b) scales those on permits needing no EA/EIS (and the FAA delay) by `admin_1403`. Halts: a yearly hazard
 (`HALT_YR` by technology x `halt_mult_off`/`halt_mult_other` [D for offshore wind 2025]) over the current window and
 over each later hostile four-year term (`TERM`), for permitted projects not yet online; a halt before construction lasts
 `halt_len_pre` months and cancels with `p_kill_pre`, one during construction `halt_len_build` and `p_kill_build`;

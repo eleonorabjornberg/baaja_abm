@@ -283,3 +283,30 @@ def test_faa_reading_removes_1403_relief_on_the_radar_delay(cal):
     a = {r["type"]: r for r in simulate(P(cal, BAAJA, story_trace=True), 3, POL)}["Onshore wind"]
     b = {r["type"]: r for r in simulate(P(cal, BAAJA, faa_1403=False, story_trace=True), 3, POL)}["Onshore wind"]
     assert (b["build_start"] >= a["build_start"] - 1e-9).all() and (b["build_start"] > a["build_start"]).any()
+
+
+def test_1402_only_brings_decisions_forward_and_never_before_filing_is_possible(cal):
+    from baaja.params import FILE_1402
+    a = {r["type"]: r for r in simulate(P(cal, win_1402=0.0), 3, POL)}
+    b = {r["type"]: r for r in simulate(P(cal, win_1402=1.0, lit_1402=0.0), 3, POL)}
+    moved = 0
+    for t in a:
+        ch = a[t]["tDec"] != b[t]["tDec"]
+        assert (b[t]["tDec"][ch] < a[t]["tDec"][ch]).all(), t           # relief only brings a decision forward
+        assert (b[t]["tDec"][ch] >= FILE_1402 - 1e-9).all(), t          # no earlier than the first filing date
+        assert (b[t]["kind"][ch] > 0).all(), t                          # EA/EIS decisions only
+        moved += ch.sum()
+    assert moved > 0
+
+
+def test_continuity_deadline_only_removes_seeded_projects_finishing_late(cal):
+    from baaja.params import CONT_DEADLINE
+    a = {r["type"]: r for r in simulate(P(cal, p_cont=0.0), 3, POL)}
+    b = {r["type"]: r for r in simulate(P(cal, p_cont=1.0), 3, POL)}
+    lost = 0
+    for t in ("Solar", "Onshore wind"):
+        gone = a[t]["done"] & ~b[t]["done"]
+        assert not (b[t]["done"] & ~a[t]["done"]).any(), t
+        assert b[t]["seeded"][gone].all() and (a[t]["tCOD"][gone] > min(CONT_DEADLINE)).all(), t
+        lost += gone.sum()
+    assert lost > 0
