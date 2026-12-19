@@ -249,6 +249,62 @@ reopen the model).
   results). Edit the source, never the rendered brief.
 - Stopping rule applied: the final review is verification only (numbers, quotes, code against text).
 
+## Review protocol (from 19 Dec 2026)
+Why: every review through 25 Nov checked the model against its own sources: numbers against results, quotes
+against the bill, code against the text. None asked whether those sources were still current. On 1 Mar 2026 SPP
+replaced its two-phase DISIS with the Consolidated Planning Process (FERC order 13 Mar 2026, ER26-414). That
+process is close to the single decision point Sec.2106 asks for, and commentators name it as the template. The
+model kept SPP's 2016-23 DISIS data as SPP's current law. CATF's article, cited in the brief since 29 Nov, names SPP,
+and nobody followed it up. The 19 Dec audit of Sims 1-6 found the same pattern elsewhere (next section).
+
+Run these checks, in this order, whenever the baseline, the bill text or a data source changes, and before every
+rerun that feeds the brief:
+1. **Current law as of today.** For each current-law assumption in `baaja/params.py`, ask "is this still the rule
+   today?" Search dated sources (agency orders, FERC dockets, court rulings, executive actions) for changes since
+   that assumption's data end. Write the check date in the parameter's comment, e.g. `# SPP: CPP from 1 Mar 2026,
+   checked 19 Dec 2026`. Treat a date older than three months as stale.
+2. **Outside evidence.** For each provision the brief simulates, search who has written about it since the enacted
+   text was settled: CRS, law firms, think tanks, FERC and agency actions. List the sources the brief does not cite,
+   and follow every reference in the sources it does cite.
+3. **Readings.** Read each provision in the enacted text, using the enacted section number, not the introduced one.
+   List every reading the text allows. The brief gives each one a row or says why it is excluded. Never present one
+   reading as the only one.
+4. **Blind reviewer.** At least one reviewer gets the question, the enacted text and the code, but not the brief or
+   its conclusions, and finds the evidence on their own. A reviewer handed the conclusion tends to confirm it.
+5. **Questions get research.** When Eleonora asks to narrow or check something, answer with searches and sources,
+   or say plainly that it has not been done yet. Never answer with a list of options alone.
+6. **Stopping rule amended.** Checks 1-3 are facts, not methods disagreements. They run before every final review,
+   and a finding that changes current law or the reading of the bill reopens the model.
+
+## Current-law audit, 19 Dec 2026 (open)
+Audit of Sims 1-6 by two blind agents. Bill text: KAT26804 V62 as enacted (signed 3 Dec 2026). Nothing below is fixed
+yet unless marked.
+- Sim 7 / Sec.2106: SPP's current law is now the CPP (`cpp_law`, `grid.py`), with an SPP-style reading of Sec.2106
+  added. Commit e1ab4a8; rerun pending.
+- Sim 3, and the Sec.2106 columns of Sims 5-6: `ix_cut_rto` also cuts SPP (`model.py:184`), which already has one
+  cluster study under the CPP. That overstates each row by about 10-15%. The 42% ceiling and `ix_median` come from
+  requests before Order 2023, the CPP and MISO's ER26-3813, so the gains are probably too large.
+- Cross-cutting: forward runs have no hostile federal actions before the Jan 2029 turnover (`params.py:47`). The
+  2025-26 actions are missing: Interior's 15 Jul 2025 memo, IPaC closure, eagle reviews, the Corps density metric,
+  offshore stop-work orders and lease settlements. Some were enjoined (21 Apr 2026; all five Dec 2025 offshore
+  orders by Feb 2026).
+- Sim 1: Sec.2213(b)(1)(B)'s 90-day NOI deadline covers only EIS projects, but the model caps every eligible project
+  at 4 months (`model.py:95-99`). That is the largest single reading risk in Sims 1-6. Also: OBBBA credit deadlines
+  are not modeled; FRA deadlines get zero force under current law (`deadline_bind=0`); Sec.1204's 404(e)(3)
+  water-quality-only review is skipped; 1402 and 1403(b) are mislabeled in README, `sim1_permitting.py` and the map.
+- Sim 2: the central case puts post-*Seven County* suit and win rates at 1.0, although agencies win over 80% of 449
+  decisions since the ruling (WilmerHale, Jun 2026). No-vacatur is applied to every suit, but 1110(c)(5)(A) covers
+  only NEPA defects.
+- Sim 4: halt length (8 months) and kill share (0.25) do not match 2025-26, when halts lasted about a month or were
+  enjoined and none was cancelled. 1401(b)(4)(D)-(E) (reinstatement, damages, the same-judge rule) are unmodeled.
+  1402's channel is permit delay, not halts.
+- Sim 5: the enacted Sec.2105 defers to FERC rules in effect at enactment, which largely codifies Order 1000. The
+  text says it "changes who builds transmission". The docstring still describes the introduced scope of 2106.
+  Sec.2107's non-firm service and s.229(c)(1)(E) are not mentioned anywhere.
+- Sim 6: PJM's demand and margin are 2025 vintage. PJM's 30 Oct 2026 study (IRM 24.4% for 2034/35, peak 211.9 GW)
+  would cut PJM's shortfall by about 12 of 52.6 GW. DOE 202(c) orders (about 4 GW of coal) are not in the central
+  case. NERC's 2026 LTRA is due about Jan 2027.
+
 ## Known issues carried forward
 - Grid agents: completed projects take too long from request to operation (a longer wait does not raise withdrawal,
   so no selection for short waits). In the backcast, 2020-22 storage and solar requests take 62-66 months to operate
@@ -263,7 +319,7 @@ reopen the model).
   that signed agreements (Phase 2 calibration with survival methods).
 - Sims 1-6 have no feedback from scarcity to entry; only Sim 7's agents do.
 - Court parameters from 2001-22 cases; the post-*Seven County* baseline is an assumption range (no 2023-26 case data).
-- Bill version: Senate-passed text, read from the Senate PDF; congress.gov status not yet confirmed (site refuses automated requests). The House may change it.
+- Bill version: enacted text (KAT26804 V62), signed into law 3 Dec 2026; check every section number against it, since the introduced text numbered some differently (Sec.2106 was FPA s.318, enacted as s.228).
 
 ## Data access from the cloud environment
 eia.gov file downloads, govinfo.gov and nerc.com work. emp.lbl.gov, congress.gov and ferc.gov refuse automated
