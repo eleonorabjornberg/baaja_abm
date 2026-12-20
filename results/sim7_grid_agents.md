@@ -8,12 +8,12 @@ New capacity excludes relicensed hydro (existing plants kept in service), shown 
 
 | scenario (grid agents) | renewable GW | gas GW | storage GW | new capacity GW | relicensed hydro GW (not new) | on-peak accredited GW 2035 | shortfall GW 2035 | shortfall GW 2041 |
 |---|---|---|---|---|---|---|---|---|
-| BAAJA | -5.1 [-16.0, +2.8] | +1.8 [+0.2, +4.5] | -4.1 [-11.0, +0.8] | -7.3 [-23.6, +5.1] | +0.7 [+0.4, +1.0] | +0.5 [-0.4, +1.4] | -0.1 [-0.7, +0.5] | +1.6 [-0.6, +4.4] |
-| BAAJA without Sec.2106 | +2.0 [+1.2, +3.1] | +1.2 [+0.4, +2.0] | +0.6 [+0.3, +1.0] | +3.8 [+2.5, +5.3] | +0.7 [+0.4, +1.0] | +0.5 [+0.1, +1.0] | -0.2 [-0.6, +0.0] | -0.3 [-0.7, -0.1] |
-| BAAJA without Sec.2109 hosting | -6.3 [-17.3, +1.6] | +0.9 [-0.7, +3.3] | -4.5 [-11.2, +0.2] | -9.9 [-25.9, +1.9] | +0.7 [+0.4, +1.0] | +0.3 [-0.4, +1.1] | -0.1 [-0.7, +0.5] | +1.8 [-0.3, +4.6] |
-| Sec.2106 only | -7.1 [-18.2, +0.0] | +0.6 [-1.1, +3.1] | -4.6 [-11.4, +0.0] | -11.2 [-27.3, +0.0] | +0.0 [+0.0, +0.0] | -0.1 [-0.7, +0.5] | +0.1 [-0.4, +0.7] | +1.9 [+0.0, +4.7] |
-| BAAJA, Sec.2106 adopted by every RTO | -13.8 [-17.4, -10.3] | +2.6 [-0.7, +5.8] | -9.8 [-11.6, -7.8] | -21.1 [-25.7, -16.1] | +0.7 [+0.4, +1.0] | +0.2 [-1.1, +1.6] | +0.0 [-0.8, +0.8] | +3.7 [+2.7, +4.9] |
-| BAAJA + Sec.2110 throughput +25% | -0.7 [-13.1, +9.1] | +8.3 [+5.3, +11.3] | -1.3 [-8.9, +4.5] | +6.3 [-13.7, +22.2] | +0.7 [+0.4, +1.0] | +10.1 [+7.8, +12.5] | -1.0 [-3.2, +0.3] | +1.6 [-0.6, +4.4] |
+| BAAJA | -4.8 [-14.4, +2.3] | +1.8 [-0.4, +5.2] | -4.0 [-11.1, +0.9] | -7.0 [-22.5, +4.3] | +0.7 [+0.4, +1.0] | +0.4 [-0.5, +1.1] | -0.0 [-0.8, +0.7] | +1.6 [-0.4, +4.3] |
+| BAAJA without Sec.2106 | +1.7 [+0.8, +2.8] | +1.1 [+0.2, +2.0] | +0.6 [+0.2, +1.1] | +3.4 [+2.1, +4.7] | +0.7 [+0.4, +1.0] | +0.5 [+0.1, +0.8] | -0.1 [-0.5, +0.0] | -0.2 [-0.5, -0.0] |
+| BAAJA without Sec.2109 hosting | -5.9 [-15.3, +1.2] | +0.9 [-1.1, +4.5] | -4.5 [-11.5, +0.2] | -9.4 [-24.3, +1.6] | +0.7 [+0.4, +1.0] | +0.2 [-0.7, +0.9] | +0.0 [-0.7, +0.8] | +1.7 [-0.2, +4.4] |
+| Sec.2106 only | -6.5 [-15.7, +0.0] | +0.7 [-1.4, +4.2] | -4.6 [-11.6, +0.0] | -10.4 [-25.7, +0.0] | +0.0 [+0.0, +0.0] | -0.1 [-1.1, +0.6] | +0.1 [-0.6, +0.8] | +1.8 [+0.0, +4.6] |
+| BAAJA, Sec.2106 adopted by every RTO | -12.7 [-15.6, -10.3] | +3.0 [+0.0, +6.2] | -9.7 [-11.6, -8.0] | -19.4 [-24.5, -14.5] | +0.7 [+0.4, +1.0] | +0.3 [-0.7, +1.3] | +0.0 [-0.8, +0.8] | +3.6 [+2.5, +4.7] |
+| BAAJA + Sec.2110 throughput +25% | -0.2 [-11.3, +8.6] | +8.8 [+5.1, +12.5] | -0.9 [-8.6, +4.5] | +7.7 [-11.7, +23.3] | +0.7 [+0.4, +1.0] | +10.3 [+7.7, +12.6] | -1.3 [-4.1, +0.3] | +1.6 [-0.4, +4.3] |
 
 ## Timing: new capacity online, cumulative difference from current law
 
@@ -21,13 +21,13 @@ Sec.2106 and Sec.2110 apply from the rule month (ix_rule_month, central 40 month
 
 | year (to Nov) | current law: new GW online that year | BAAJA: cumulative GW vs current law | BAAJA without Sec.2106: cumulative GW vs current law | BAAJA, Sec.2106 adopted by every RTO: cumulative GW vs current law |
 |---|---|---|---|---|
-| 2028 | 89 | +0.1 [+0.0, +0.2] | +0.1 [+0.0, +0.2] | +0.1 [+0.0, +0.2] |
-| 2030 | 91 | +1.1 [+0.3, +2.1] | +1.1 [+0.3, +2.1] | +1.1 [+0.3, +2.1] |
-| 2032 | 64 | +0.8 [+0.1, +1.7] | +0.8 [+0.1, +1.7] | +0.8 [+0.1, +1.7] |
-| 2033 | 58 | +0.8 [+0.1, +1.6] | +0.8 [+0.1, +1.6] | +0.8 [+0.1, +1.5] |
-| 2035 | 51 | +0.5 [-1.5, +2.1] | +1.1 [+0.4, +2.1] | -0.4 [-2.2, +1.7] |
-| 2038 | 48 | -3.2 [-13.4, +2.8] | +2.2 [+1.4, +3.3] | -10.0 [-14.3, -5.7] |
-| 2041 | 45 | -7.3 [-23.6, +5.1] | +3.8 [+2.5, +5.3] | -21.1 [-25.7, -16.1] |
+| 2028 | 89 | +0.1 [+0.0, +0.3] | +0.1 [+0.0, +0.3] | +0.1 [+0.0, +0.3] |
+| 2030 | 90 | +1.0 [+0.3, +1.9] | +1.0 [+0.3, +1.9] | +1.0 [+0.3, +1.9] |
+| 2032 | 64 | +0.6 [+0.1, +1.4] | +0.6 [+0.1, +1.4] | +0.6 [+0.1, +1.4] |
+| 2033 | 58 | +0.6 [+0.1, +1.4] | +0.6 [+0.1, +1.4] | +0.6 [+0.0, +1.4] |
+| 2035 | 50 | +0.3 [-1.4, +1.6] | +0.9 [+0.3, +1.7] | -0.4 [-1.8, +1.1] |
+| 2038 | 47 | -2.9 [-10.9, +2.6] | +1.9 [+0.9, +2.9] | -8.6 [-12.5, -4.3] |
+| 2041 | 45 | -7.0 [-22.5, +4.3] | +3.4 [+2.1, +4.7] | -19.4 [-24.5, -14.5] |
 
 ## Exogenous study times vs grid agents
 
@@ -35,8 +35,8 @@ Sims 1-6 draw each request's study time; here it comes out of the queue. The two
 
 | grid model | current law new GW 2041 | BAAJA minus current law, new GW | renewable GW | gas GW | storage GW |
 |---|---|---|---|---|---|
-| exogenous study times (Sims 1-6) | 1096 [1074, 1116] | +7.3 [+5.5, +9.1] | +3.2 [+2.0, +4.8] | +3.8 [+2.4, +5.6] | +0.3 [+0.0, +0.6] |
-| grid agents (this simulation) | 909 [890, 927] | -7.3 [-23.6, +5.1] | -5.1 [-16.0, +2.8] | +1.8 [+0.2, +4.5] | -4.1 [-11.0, +0.8] |
+| exogenous study times (Sims 1-6) | 1087 [1069, 1106] | +6.4 [+4.5, +8.2] | +2.5 [+1.4, +3.8] | +3.5 [+2.2, +5.1] | +0.3 [+0.1, +0.6] |
+| grid agents (this simulation) | 900 [882, 917] | -7.0 [-22.5, +4.3] | -4.8 [-14.4, +2.3] | +1.8 [-0.4, +5.2] | -4.0 [-11.1, +0.9] |
 
 ### Current law: capacity shortfall below reference margins
 
@@ -44,17 +44,17 @@ With grid agents, developers respond to their region's projected shortfall, so s
 
 | grid model | shortfall GW 2027 | shortfall GW 2035 | shortfall GW 2041 | regions below reference margin, 2035 |
 |---|---|---|---|---|
-| exogenous study times (Sims 1-6) | 7 [6, 8] | 40 [37, 43] | 77 [74, 80] | 3.2 [3.0, 4.0] |
-| grid agents (this simulation) | 7 [6, 8] | 43 [39, 46] | 78 [75, 81] | 3.6 [3.0, 4.0] |
+| exogenous study times (Sims 1-6) | 7 [6, 8] | 40 [37, 43] | 77 [74, 80] | 3.3 [3.0, 4.0] |
+| grid agents (this simulation) | 7 [7, 8] | 43 [40, 47] | 78 [75, 81] | 3.7 [3.0, 4.0] |
 
 | region | reserve margin 2035: exogenous / agents | shortfall GW 2035: exogenous / agents |
 |---|---|---|
-| CAISO | 9% / 6% | 6.5 / 8.3 |
+| CAISO | 9% / 6% | 6.5 / 8.5 |
 | ERCOT | 82% / 63% | 0.0 / 0.0 |
-| ISO-NE | 9% / 7% | 1.1 / 1.5 |
-| MISO | 6% / 1% | 0.0 / 1.0 |
-| NYISO | 16% / 17% | 0.1 / 0.0 |
-| PJM | -28% / -28% | 32.3 / 31.9 |
+| ISO-NE | 9% / 7% | 1.0 / 1.5 |
+| MISO | 6% / 1% | 0.0 / 1.3 |
+| NYISO | 16% / 18% | 0.1 / 0.0 |
+| PJM | -28% / -28% | 32.3 / 32.0 |
 | SPP | 60% / 31% | 0.0 / 0.0 |
 | Southeast | 42% / 33% | 0.0 / 0.0 |
 | West | 40% / 30% | 0.0 / 0.0 |
@@ -63,15 +63,15 @@ With grid agents, developers respond to their region's projected shortfall, so s
 
 | region | law: requests/yr | law: months to agreement | law: share signed | law: withdrawn at results | law: GW online 2041 | BAAJA: requests/yr | BAAJA: months | BAAJA: share signed | BAAJA: GW | 2106 everywhere: GW |
 |---|---|---|---|---|---|---|---|---|---|---|
-| CAISO | 97 | 38 | 0.13 | 0.21 | 32 | -1 | -0.2 | -0.005 | -0.9 | -1.9 |
-| ERCOT | 390 | 26 | 0.20 | 0.62 | 199 | +0 | +0.0 | +0.000 | +0.2 | +0.2 |
-| ISO-NE | 62 | 30 | 0.18 | 0.43 | 16 | -1 | -0.2 | -0.007 | -0.9 | -2.3 |
-| MISO | 342 | 32 | 0.13 | 0.40 | 159 | -3 | +0.0 | -0.004 | -2.4 | -8.0 |
-| NYISO | 121 | 30 | 0.10 | 0.41 | 23 | -1 | -0.1 | -0.006 | -1.4 | -3.4 |
-| PJM | 239 | 30 | 0.16 | 0.46 | 103 | -3 | -0.3 | -0.005 | -3.1 | -6.8 |
-| SPP | 13 | 26 | 0.65 | 0.20 | 47 | +0 | -0.0 | -0.000 | +0.2 | +0.2 |
-| Southeast | 263 | 30 | 0.23 | 0.20 | 152 | +0 | +0.0 | +0.000 | +0.2 | +0.2 |
-| West | 397 | 40 | 0.18 | 0.48 | 179 | +0 | -0.0 | +0.000 | +0.8 | +0.8 |
+| CAISO | 95 | 38 | 0.13 | 0.21 | 32 | -1 | -0.4 | -0.005 | -0.8 | -1.8 |
+| ERCOT | 385 | 26 | 0.20 | 0.62 | 198 | +0 | +0.0 | +0.000 | +0.2 | +0.2 |
+| ISO-NE | 61 | 30 | 0.17 | 0.44 | 16 | -1 | -0.3 | -0.007 | -0.8 | -2.2 |
+| MISO | 331 | 33 | 0.13 | 0.40 | 158 | -3 | -0.0 | -0.004 | -2.1 | -6.8 |
+| NYISO | 119 | 30 | 0.11 | 0.41 | 23 | -1 | -0.3 | -0.006 | -1.5 | -3.5 |
+| PJM | 229 | 30 | 0.16 | 0.47 | 100 | -2 | -0.4 | -0.005 | -3.0 | -6.4 |
+| SPP | 13 | 26 | 0.64 | 0.21 | 47 | +0 | +0.0 | +0.000 | +0.2 | +0.2 |
+| Southeast | 253 | 30 | 0.24 | 0.20 | 150 | +0 | +0.0 | +0.000 | +0.2 | +0.2 |
+| West | 385 | 41 | 0.18 | 0.47 | 177 | +0 | -0.0 | +0.000 | +0.7 | +0.7 |
 
 ## Validation
 
@@ -99,13 +99,13 @@ Withdrawal is fitted in the 2010-25 backcast, where model and data cohorts are t
 |---|---|---|---|---|
 | CAISO | 0.58 / 0.58 | 0.62 / 0.60 | 0.66 / 0.65 | 0.71 / 0.69 |
 | ERCOT | 0.10 / 0.10 | 0.17 / 0.17 | 0.25 / 0.24 | 0.40 / 0.35 |
-| ISO-NE | 0.29 / 0.29 | 0.41 / 0.40 | 0.50 / 0.50 | 0.62 / 0.59 |
+| ISO-NE | 0.29 / 0.29 | 0.40 / 0.40 | 0.50 / 0.50 | 0.62 / 0.59 |
 | MISO | 0.16 / 0.16 | 0.39 / 0.43 | 0.56 / 0.56 | 0.73 / 0.62 |
-| NYISO | 0.40 / 0.39 | 0.51 / 0.52 | 0.59 / 0.59 | 0.71 / 0.69 |
-| PJM | 0.30 / 0.30 | 0.38 / 0.42 | 0.47 / 0.48 | 0.60 / 0.59 |
-| SPP | 0.14 / 0.14 | 0.17 / 0.23 | 0.24 / 0.27 | 0.33 / 0.58 |
+| NYISO | 0.40 / 0.39 | 0.50 / 0.52 | 0.59 / 0.59 | 0.70 / 0.69 |
+| PJM | 0.30 / 0.30 | 0.37 / 0.42 | 0.47 / 0.48 | 0.60 / 0.59 |
+| SPP | 0.13 / 0.14 | 0.16 / 0.23 | 0.24 / 0.27 | 0.34 / 0.58 |
 | Southeast | 0.47 / 0.46 | 0.55 / 0.58 | 0.61 / 0.61 | 0.67 / 0.71 |
-| West | 0.09 / 0.09 | 0.22 / 0.24 | 0.35 / 0.42 | 0.63 / 0.68 |
+| West | 0.09 / 0.09 | 0.22 / 0.24 | 0.35 / 0.42 | 0.62 / 0.68 |
 
 | region | background withdrawal hazard, %/month: first 12 months | after 12 months, to construction | mean hold after an adverse study result, months |
 |---|---|---|---|
@@ -166,8 +166,8 @@ Known gap: in the agents model, waiting longer does not make a request more like
 | technology | LBNL median months request -> operation (completed) | exogenous grid (model) | grid agents (model) |
 |---|---|---|---|
 | Solar | 62 | 61 | 64 |
-| Onshore wind | 52 | 51 | 66 |
-| Gas | 37 | 38 | 48 |
+| Onshore wind | 52 | 50 | 66 |
+| Gas | 37 | 38 | 49 |
 | Storage | - | 41 | 63 |
 
 ### Developers: completion by allocated network-upgrade cost (ISO regions)
@@ -189,24 +189,24 @@ kappa's low end is 0 (upgrade cost does not rise with capacity signed): it shows
 
 | assumption | low / high | BAAJA minus current law, new GW | current law new GW | what it is |
 |---|---|---|---|---|
-| entry_wait_elast (current law) | 0.0 / 1.0 | -4.5 / -3.5 | 885 / 963 | elasticity of new requests to the published wait for a study result |
-| scarcity_beta (current law) | 0.0 / 3.0 | -2.9 / -4.6 | 911 / 908 | developer value and entry rise by exp(beta x change in the region's projected capacity shortfall as a share of peak demand, 4 years ahead) |
-| kappa (current law) | 0.0 / 5.14 | -7.1 / +0.2 | 965 / 858 | growth of network-upgrade cost with capacity signed, per share of the regional fleet [D: LBNL cost data, 2018+ vs 2010-17 requests; central = median of MISO, SPP, PJM, high = PJM, low = 0; not ERCOT] |
-| restudy_rho (current law) | 0.0 / 0.6 | -3.9 / -1.9 | 914 / 898 | re-study: cost change for remaining requests per unit withdrawn MW share above SPP's median (0.45), on top of SPP's request-level changes [D: SPP, slope of cluster cost ratio on withdrawn share through the origin, 0.11, s.e. about 0.8; zero not excluded] |
-| restudy_scale (current law) | 0.5 / 1.5 | +1.4 / -8.3 | 869 / 944 | re-study: scale on the request-level log change in upgrade cost, drawn from SPP's changes from Phase 2 to the latest posting [D: data/spp_restudy.json, 325 requests; median -0.17, 10th and 90th percentiles -2.85 and +0.51] |
-| restudy_months (current law) | 8 / 29 | -4.0 / -3.5 | 911 / 911 | months from the first complete study result to the agreement in cluster regions under the current process [D: SPP, Phase 2 to the latest restudy posting, censored, median of 8 clusters 16.8, high 28.7 (SPP's active-queue file gives no agreement dates); low 8 = Order No. 2023's pro forma 150-day cluster restudy plus 90-day facilities study] |
-| q_min_law (current law) | 0.1 / 0.4 | -3.4 / -2.9 | 904 / 904 | Order No. 2023 readiness deposits and withdrawal penalties: share of would-be requests kept out (least likely to complete), FERC-jurisdictional providers, current law [J on F, R4: exits before the first study PJM Cycle 1 ~12-22%, MISO DPP-2023 ~50%, CAISO C15 -53%, discounted for exits already counted as dated withdrawals] |
-| screen_cpp_law (current law) | 0.25 / 0.4 | -3.5 / -3.5 | 911 / 911 | SPP's Consolidated Planning Process (current law from 1 Mar 2026): share of requests its non-refundable security and withdrawal forfeiture keep out, inclusive of q_min_law [J; same design as Sec.2106(a)(3), so the same central as screen_2106, but a separate current-law parameter so the bill's screen never reaches SPP] |
-| tx_hosting_gw (current law) | 0.5 / 3.0 | -5.0 / +0.1 | 900 / 927 | GW of interconnection room added by one transmission project |
-| adopt_corr_2106 (bill) | 0.0 / 1.0 | -6.6 / -2.2 | 911 / 911 | Sec.2106(d): probability that one FERC strictness draw decides adoption in every RTO at once (Order No. 2023 compliance outcomes were alike across RTOs) [J, grid review Dec 2026]; 0 = independent per RTO (previous specification) |
-| sdp_gap_2106 (bill) | 4.0 / 8.0 | -2.8 / -3.6 | 911 / 911 | Sec.2106 single decision point: months from the first study result to signing (s.228(a)(3)(C) total-cost step) [J, grid review Dec 2026] |
-| adopt_2106 (bill) | 0.0 / 1.0 | +3.8 / -22.1 | 911 / 911 | Sec.2106(d): probability that an RTO's process changes rather than being found compliant, drawn per RTO [A; check: under Order No. 2023 FERC accepted each of the five RTO filings only in part and required further filings, so outcomes were alike across RTOs; independence per RTO understates that] |
-| planned_share_2106 (bill) | 0.25 / 0.9 | -3.8 / -2.9 | 911 / 911 | Sec.2106(a)(2): share of requests able to use a published location |
-| screen_2106 (bill) | 0.25 / 0.5 | -3.2 / -7.3 | 911 / 911 | Sec.2106(a)(3): share of requests that non-refundable security and withdrawal penalties keep out, inclusive of current law's q_min_law (increment 0 / 0.05 / 0.25) [R4], those least likely to complete within their technology and region [A; check: LBNL 12-month withdrawal shares of 2015-19 requests in FERC RTOs run 0.14 (SPP) to 0.58 (CAISO), median about 0.3; Johnston, Liu and Yang find deposits deter mainly such quick leavers] |
-| lag_2106 (bill) | 0.0 / 1.0 | -3.5 / -3.5 | 911 / 911 | Sec.2106(a)(3): months a developer holds its queue position after an adverse study result, relative to current law, with a single decision point and withdrawal penalties (0 = leaves at once) |
-| fee_mult_2106 (bill) | 0.8 / 1.5 | -3.3 / -3.8 | 911 / 911 | Sec.2106(a)(2): fixed fee as a multiple of the region's expected (mean) upgrade cost, zero-cost requests included; 1 = the fee recovers expected upgrade cost |
-| g_2110 (bill) | 0.0 / 0.25 | -3.5 / +10.1 | 911 / 911 | Sec.2110: study throughput gain (rulemaking with no target) |
-| hosting_2109 (bill) | 0.0 / 0.3 | -6.0 / +1.7 | 911 / 911 | Sec.2109: extra hosting room per transmission project (advanced transmission technologies) |
+| entry_wait_elast (current law) | 0.0 / 1.0 | -3.8 / -3.2 | 873 / 956 | elasticity of new requests to the published wait for a study result |
+| scarcity_beta (current law) | 0.0 / 3.0 | -3.0 / -4.6 | 901 / 897 | developer value and entry rise by exp(beta x change in the region's projected capacity shortfall as a share of peak demand, 4 years ahead) |
+| kappa (current law) | 0.0 / 5.14 | -6.1 / +0.1 | 951 / 850 | growth of network-upgrade cost with capacity signed, per share of the regional fleet [D: LBNL cost data, 2018+ vs 2010-17 requests; central = median of MISO, SPP, PJM, high = PJM, low = 0; not ERCOT] |
+| restudy_rho (current law) | 0.0 / 0.6 | -3.3 / -2.0 | 902 / 887 | re-study: cost change for remaining requests per unit withdrawn MW share above SPP's median (0.45), on top of SPP's request-level changes [D: SPP, slope of cluster cost ratio on withdrawn share through the origin, 0.11, s.e. about 0.8; zero not excluded] |
+| restudy_scale (current law) | 0.5 / 1.5 | +1.5 / -7.0 | 858 / 932 | re-study: scale on the request-level log change in upgrade cost, drawn from SPP's changes from Phase 2 to the latest posting [D: data/spp_restudy.json, 325 requests; median -0.17, 10th and 90th percentiles -2.85 and +0.51] |
+| restudy_months (current law) | 8 / 29 | -3.6 / -3.1 | 900 / 900 | months from the first complete study result to the agreement in cluster regions under the current process [D: SPP, Phase 2 to the latest restudy posting, censored, median of 8 clusters 16.8, high 28.7 (SPP's active-queue file gives no agreement dates); low 8 = Order No. 2023's pro forma 150-day cluster restudy plus 90-day facilities study] |
+| q_min_law (current law) | 0.1 / 0.4 | -3.4 / -2.5 | 894 / 894 | Order No. 2023 readiness deposits and withdrawal penalties: share of would-be requests kept out (least likely to complete), FERC-jurisdictional providers, current law [J on F, R4: exits before the first study PJM Cycle 1 ~12-22%, MISO DPP-2023 ~50%, SPP 2024 >30%, CAISO C15 -53%, discounted for exits already counted as dated withdrawals] |
+| screen_cpp_law (current law) | 0.25 / 0.4 | -3.1 / -3.1 | 900 / 900 | SPP's Consolidated Planning Process (current law from 1 Mar 2026): share of requests its non-refundable security and withdrawal forfeiture keep out, inclusive of q_min_law [J; same design as Sec.2106(a)(3), so the same central as screen_2106, but a separate current-law parameter so the bill's screen never reaches SPP] |
+| tx_hosting_gw (current law) | 0.5 / 3.0 | -5.1 / -1.0 | 890 / 916 | GW of interconnection room added by one transmission project |
+| adopt_corr_2106 (bill) | 0.3 / 0.95 | -5.4 / -2.2 | 900 / 900 | Sec.2106(d): probability that one FERC strictness draw decides adoption in every RTO at once (Order No. 2023 compliance outcomes were alike across RTOs) [D: all six first Order 2023 and Order 845 compliance orders were 'partially complies', p=0.031 under independence; posterior median 0.70-0.79, 5th pct 0.20-0.35; research note interconnection, Dec 2026]; 0 = independent per RTO (previous specification) |
+| sdp_gap_2106 (bill) | 3.0 / 8.0 | -2.4 / -3.8 | 900 / 900 | Sec.2106 single decision point: months from the first study result to signing (s.228(a)(3)(C) total-cost step) [D: ERCOT median 4.2 after full study (n=95), ISO-NE ~5 from interim report, PJM TC1 3-5, MISO tariff 5.5-8.5, SPP CPP 2-6.5; was 4/6/8] |
+| adopt_2106 (bill) | 0.0 / 1.0 | +3.4 / -19.3 | 900 / 900 | Sec.2106(d): probability that an RTO's process changes rather than being found compliant, drawn per RTO [A; check: under Order No. 2023 FERC accepted each of the five RTO filings only in part and required further filings, so outcomes were alike across RTOs; independence per RTO understates that] |
+| planned_share_2106 (bill) | 0.25 / 0.9 | -3.4 / -2.6 | 900 / 900 | Sec.2106(a)(2): share of requests able to use a published location |
+| screen_2106 (bill) | 0.25 / 0.5 | -2.8 / -7.2 | 900 / 900 | Sec.2106(a)(3): share of requests that non-refundable security and withdrawal penalties keep out, inclusive of current law's q_min_law (increment 0 / 0.05 / 0.25) [R4], those least likely to complete within their technology and region [A; check: LBNL 12-month withdrawal shares of 2015-19 requests in FERC RTOs run 0.14 (SPP) to 0.58 (CAISO), median about 0.3; Johnston, Liu and Yang find deposits deter mainly such quick leavers] |
+| lag_2106 (bill) | 0.0 / 1.0 | -3.1 / -3.1 | 900 / 900 | Sec.2106(a)(3): months a developer holds its queue position after an adverse study result, relative to current law, with a single decision point and withdrawal penalties (0 = leaves at once) |
+| fee_mult_2106 (bill) | 0.8 / 1.5 | -2.9 / -3.4 | 900 / 900 | Sec.2106(a)(2): fixed fee as a multiple of the region's expected (mean) upgrade cost, zero-cost requests included; 1 = the fee recovers expected upgrade cost |
+| g_2110 (bill) | 0.0 / 0.25 | -3.1 / +11.5 | 900 / 900 | Sec.2110: study throughput gain (rulemaking with no target) |
+| hosting_2109 (bill) | 0.0 / 0.3 | -5.6 / +1.7 | 900 / 900 | Sec.2109: extra hosting room per transmission project (advanced transmission technologies) |
 
 ### Current law with an entry screen
 
@@ -214,9 +214,9 @@ Sec.2106(a)(3)'s non-refundable security and withdrawal penalties are modelled a
 
 | entry screens | current law new GW | BAAJA minus current law | every RTO adopts Sec.2106 |
 |---|---|---|---|
-| current law 0.25 share screened (Order 2023); Sec.2106 0.3 (central) | 911 | -3.5 | -22.1 |
-| no current-law screen; Sec.2106 0.3 | 897 | -2.7 | -17.0 |
-| Sec.2106: absolute screen at 0.25 (previous specification) | 911 | -10.3 | -40.8 |
+| current law 0.25 share screened (Order 2023); Sec.2106 0.3 (central) | 900 | -3.1 | -19.3 |
+| no current-law screen; Sec.2106 0.3 | 887 | -2.5 | -14.2 |
+| Sec.2106: absolute screen at 0.25 (previous specification) | 900 | -9.4 | -36.8 |
 
 ## Planned transmission under current law
 
@@ -224,6 +224,6 @@ MISO's LRTP Tranches 1 and 2.1 (data/planned_tx.json) add hosting room in both r
 
 | approved transmission (both runs) | current law new GW | BAAJA minus current law | every RTO adopts Sec.2106 |
 |---|---|---|---|
-| MISO LRTP Tranches 1 and 2.1 (central) | 911 | -3.5 | -22.1 |
-| with SPP's 2025 ITP and PJM's 2025 RTEP | 918 | -3.2 | -22.1 |
-| left out | 895 | -4.1 | -22.1 |
+| MISO LRTP Tranches 1 and 2.1 (central) | 900 | -3.1 | -19.3 |
+| with SPP's 2025 ITP and PJM's 2025 RTEP | 907 | -2.8 | -19.0 |
+| left out | 885 | -4.4 | -20.6 |

@@ -6,10 +6,10 @@ Supply = existing fleet (EIA-860, end-2025) minus retirements plus what the mode
 
 | peak year | peak demand GW | installed GW | renewable / gas / storage / coal+oil GW | firm GW (PJM accredited) | reserve margin % (excl. PJM) | regions below requirement (of 9) | shortfall GW | generation TWh |
 |---|---|---|---|---|---|---|---|---|
-| 2027 | 824 | 1322 | 430 / 510 / 79 / 191 | 962 | 20.7 [20.4, 21.0] | 1.9 | 7.3 [6.5, 8.0] | 4483 |
-| 2030 | 898 | 1614 | 614 / 567 / 160 / 162 | 1066 | 27.0 [26.0, 28.0] | 2.9 | 16.0 [12.1, 19.4] | 4956 |
-| 2035 | 984 | 1950 | 786 / 692 / 223 / 139 | 1198 | 35.7 [34.4, 37.1] | 3.2 | 40.0 [37.4, 42.7] | 5681 |
-| 2041 | 1076 | 2247 | 896 / 824 / 293 / 123 | 1308 | 38.3 [36.7, 39.7] | 4.0 | 77.1 [74.2, 79.9] | 6319 |
+| 2027 | 824 | 1326 | 429 / 515 / 80 / 191 | 966 | 21.3 [20.9, 21.5] | 1.8 | 6.8 [6.0, 7.7] | 4498 |
+| 2030 | 898 | 1630 | 619 / 577 / 161 / 162 | 1076 | 28.3 [27.6, 29.3] | 2.8 | 13.7 [9.9, 18.0] | 5008 |
+| 2035 | 984 | 1949 | 785 / 692 / 223 / 139 | 1197 | 35.6 [34.6, 36.8] | 3.3 | 39.9 [37.2, 43.1] | 5682 |
+| 2041 | 1076 | 2238 | 886 / 824 / 294 / 123 | 1305 | 38.0 [36.6, 39.4] | 4.0 | 77.3 [74.3, 80.2] | 6304 |
 
 ## Current law: by region (reserve margin, % of peak demand; 5th-95th percentile across runs)
 
@@ -17,51 +17,51 @@ PJM's margin and requirement are on its accredited basis (accredited MW over the
 
 | region | RML 2035 % | reserve margin 2030 % | reserve margin 2035 % | reserve margin 2041 % | runs below RML in 2035 | median first year below RML | shortfall 2035 GW |
 |---|---|---|---|---|---|---|---|
-| CAISO | 18.0 | 21.8 [20.0, 23.5] | 8.9 [7.1, 10.6] | -8.2 [-10.2, -6.5] | 100% | 2032 | 6.5 [5.4, 7.9] |
-| ERCOT | 13.8 | 51.6 [48.2, 54.5] | 82.4 [76.8, 86.9] | 95.9 [91.4, 100.7] | 0% | - | 0.0 [0.0, 0.0] |
-| ISO-NE | 13.0 | 10.8 [8.1, 13.7] | 9.1 [5.9, 13.2] | 3.8 [-0.1, 8.4] | 93% | 2027 | 1.1 [0.0, 1.9] |
-| MISO | 1.3 | -3.2 [-5.3, -0.9] | 6.3 [3.2, 9.4] | 12.2 [8.7, 15.9] | 1% | 2027 | 0.0 [0.0, 0.0] |
-| NYISO | 15.0 | 22.1 [20.5, 24.5] | 15.8 [13.2, 19.6] | 6.0 [3.2, 8.9] | 31% | 2036 | 0.1 [0.0, 0.6] |
-| PJM | -12.9 | -13.8 [-14.9, -12.6] | -27.8 [-28.9, -26.9] | -35.9 [-37.0, -35.0] | 100% | 2030 | 32.3 [30.3, 34.8] |
-| SPP | 19.0 | 35.1 [30.8, 39.1] | 60.2 [54.0, 67.8] | 75.7 [67.6, 84.2] | 0% | - | 0.0 [0.0, 0.0] |
-| Southeast | 15.0 | 33.3 [31.4, 35.2] | 42.3 [39.4, 44.5] | 49.0 [45.3, 52.2] | 0% | - | 0.0 [0.0, 0.0] |
-| West | 12.8 | 37.8 [35.5, 40.2] | 40.1 [37.0, 43.0] | 36.0 [33.1, 39.0] | 0% | - | 0.0 [0.0, 0.0] |
+| CAISO | 18.0 | 22.0 [20.2, 23.8] | 9.0 [7.0, 10.8] | -8.1 [-9.9, -5.9] | 100% | 2032 | 6.5 [5.2, 7.9] |
+| ERCOT | 13.8 | 53.2 [50.1, 56.3] | 82.3 [76.8, 86.5] | 95.4 [90.5, 99.9] | 0% | - | 0.0 [0.0, 0.0] |
+| ISO-NE | 13.0 | 11.4 [8.6, 14.5] | 9.2 [6.0, 12.5] | 3.7 [-0.4, 7.3] | 98% | 2027 | 1.0 [0.1, 1.9] |
+| MISO | 1.3 | -2.1 [-4.3, -0.2] | 6.1 [2.9, 9.1] | 11.8 [9.0, 15.3] | 0% | 2027 | 0.0 [0.0, 0.0] |
+| NYISO | 15.0 | 22.2 [20.0, 24.3] | 15.9 [13.1, 18.5] | 6.0 [3.6, 8.7] | 29% | 2036 | 0.1 [0.0, 0.6] |
+| PJM | -12.9 | -13.6 [-14.5, -12.4] | -27.8 [-28.9, -26.8] | -36.0 [-37.0, -35.1] | 100% | 2030 | 32.3 [30.1, 34.7] |
+| SPP | 19.0 | 37.5 [33.7, 42.1] | 60.4 [55.2, 67.3] | 75.6 [68.5, 84.1] | 0% | - | 0.0 [0.0, 0.0] |
+| Southeast | 15.0 | 34.9 [32.8, 37.1] | 41.9 [38.9, 44.5] | 48.5 [45.1, 52.1] | 0% | - | 0.0 [0.0, 0.0] |
+| West | 12.8 | 39.5 [37.3, 42.0] | 40.1 [37.1, 43.6] | 35.9 [33.4, 38.8] | 0% | - | 0.0 [0.0, 0.0] |
 
 ## What BAAJA changes: the United States (difference from current law, paired)
 
 | scenario | firm GW 2030 | firm GW 2035 | firm GW 2041 | shortfall GW 2035 | shortfall GW 2041 | regions below RML 2035 | TWh 2041 |
 |---|---|---|---|---|---|---|---|
-| BAAJA (data-sized provisions) | +1.3 [+0.7, +2.1] | +2.8 [+1.8, +3.9] | +4.3 [+3.2, +5.9] | -0.3 [-0.7, +0.0] | -0.3 [-0.7, -0.0] | -0.04 | +23 |
-| BAAJA + Sec.2106 10% cut | +1.3 [+0.7, +2.1] | +6.3 [+4.8, +7.9] | +13.3 [+11.4, +16.1] | -1.6 [-2.3, -0.9] | -4.1 [-5.3, -3.2] | -0.17 | +62 |
-| BAAJA + Sec.2106 high (25% cut) | +1.3 [+0.7, +2.1] | +13.0 [+10.9, +15.5] | +30.2 [+27.5, +33.9] | -4.0 [-5.1, -3.0] | -11.5 [-13.1, -10.1] | -0.55 | +132 |
+| BAAJA (data-sized provisions) | +1.2 [+0.6, +2.1] | +2.6 [+1.5, +3.9] | +4.0 [+2.9, +5.5] | -0.2 [-0.6, +0.0] | -0.3 [-0.6, +0.0] | -0.04 | +20 |
+| BAAJA + Sec.2106 10% cut | +1.2 [+0.6, +2.1] | +6.1 [+4.3, +8.1] | +12.9 [+10.7, +15.8] | -1.5 [-2.2, -0.8] | -4.0 [-5.2, -2.9] | -0.18 | +57 |
+| BAAJA + Sec.2106 high (25% cut) | +1.2 [+0.6, +2.1] | +12.7 [+10.7, +15.2] | +29.4 [+26.7, +32.9] | -3.9 [-5.1, -3.0] | -11.3 [-12.8, -9.8] | -0.56 | +126 |
 
 ## What BAAJA changes: by region in 2035 (mean difference from current law)
 
 | region | BAAJA (data-sized provisions): firm GW / margin pts / shortfall GW (2035) | BAAJA + Sec.2106 10% cut: firm GW / margin pts / shortfall GW (2035) | BAAJA + Sec.2106 high (25% cut): firm GW / margin pts / shortfall GW (2035) |
 |---|---|---|---|
-| CAISO | +0.0 / +0.1 / -0.0 | +0.5 / +0.7 / -0.5 | +1.4 / +2.0 / -1.4 |
-| ERCOT | +0.4 / +0.4 / +0.0 | +0.4 / +0.4 / +0.0 | +0.4 / +0.4 / +0.0 |
-| ISO-NE | +0.1 / +0.2 / -0.0 | +0.3 / +1.1 / -0.3 | +0.8 / +3.0 / -0.7 |
-| MISO | +0.3 / +0.2 / -0.0 | +2.3 / +1.5 / -0.0 | +6.0 / +4.0 / -0.0 |
-| NYISO | +0.0 / +0.1 / -0.0 | +0.2 / +0.7 / -0.1 | +0.7 / +2.2 / -0.1 |
-| PJM | +0.2 / +0.1 / -0.2 | +0.7 / +0.3 / -0.7 | +1.8 / +0.8 / -1.8 |
-| SPP | +0.5 / +0.7 / +0.0 | +0.5 / +0.7 / +0.0 | +0.5 / +0.7 / +0.0 |
-| Southeast | +0.9 / +0.4 / +0.0 | +0.9 / +0.4 / +0.0 | +0.9 / +0.4 / +0.0 |
+| CAISO | +0.0 / +0.1 / -0.0 | +0.5 / +0.7 / -0.5 | +1.4 / +1.9 / -1.4 |
+| ERCOT | +0.3 / +0.4 / +0.0 | +0.3 / +0.4 / +0.0 | +0.3 / +0.4 / +0.0 |
+| ISO-NE | +0.0 / +0.1 / -0.0 | +0.3 / +1.0 / -0.2 | +0.8 / +2.9 / -0.6 |
+| MISO | +0.2 / +0.2 / +0.0 | +2.3 / +1.5 / +0.0 | +5.9 / +3.9 / +0.0 |
+| NYISO | +0.0 / +0.1 / -0.0 | +0.2 / +0.7 / -0.0 | +0.7 / +2.1 / -0.1 |
+| PJM | +0.1 / +0.1 / -0.1 | +0.7 / +0.3 / -0.7 | +1.8 / +0.8 / -1.8 |
+| SPP | +0.4 / +0.6 / +0.0 | +0.4 / +0.6 / +0.0 | +0.4 / +0.6 / +0.0 |
+| Southeast | +0.8 / +0.4 / +0.0 | +0.8 / +0.4 / +0.0 | +0.8 / +0.4 / +0.0 |
 | West | +0.5 / +0.4 / +0.0 | +0.5 / +0.4 / +0.0 | +0.5 / +0.4 / +0.0 |
 
 ## Sensitivity to the supply assumptions (each at its low and high end, others central; 2035)
 
 | assumption | low / high | law: shortfall 2035 GW | law: regions below RML 2035 | data-sized BAAJA: shortfall change GW | + 10% Sec.2106: shortfall change GW | what it is |
 |---|---|---|---|---|---|---|
-| ret_hazard_old | 0.01 / 0.06 | 36 / 47 | 2.8 / 4.0 | -0.2 / -0.3 | -1.4 / -1.8 | annual retirement probability of coal, gas and oil units with no announced retirement once past the median age at retirement (coal 56, gas/oil 45 years) [A; ages D: EIA-860] |
-| ret_announced | 0.9 / 1.0 | 39 / 40 | 3.2 / 3.2 | -0.3 / -0.3 | -1.6 / -1.6 | share of announced retirements (EIA-860/860M) that happen on schedule (ordinary slippage; DOE 202(c) orders are listed unit by unit, `doe202c_last`) |
-| doe202c_last | 2026 / 2030 | 40 / 40 | 3.2 / 3.2 | -0.3 / -0.3 | -1.6 / -1.6 | last summer peak at which the five units held open by DOE 202(c) orders and counted as retiring in 2026 (Campbell, Schahfer, Culley: MISO; Eddystone 3-4: PJM; Craig 1: West; 3.33 GW summer) are still running; 2026 = orders lapse (Michigan v. DOE vacated the first Campbell order, 11 Sep 2026), 2028 = renewed to the end of the term [A; units D: DOE, EIA-860M] |
-| elcc_decline | 0.0 / 1.0 | 32 / 51 | 1.4 / 4.0 | -0.2 / -0.3 | -0.8 / -1.6 | how far on-peak shares of wind, solar and batteries fall by 2041 outside PJM: 0 = NERC 2025 national values throughout, 1 = PJM's 2041/42 ELCC class ratings, linear in time; MISO solar falls to 0.40 / 0.25 / 0.10 (its summer DLOL rating is 0.40) [A] |
-| demand_growth_mult | 0.5 / 1.5 | 4 / 99 | 1.3 / 5.0 | -0.2 / -0.5 | -0.7 / -4.0 | multiplier on forecast demand growth from 2026 (NERC 2025 LTRA; PJM 2026 load forecast; MISO 2026 survey) [A] |
-| pjm_fpr | 0.0 / 1.0 | 40 / 40 | 3.2 / 3.2 | -0.3 / -0.3 | -1.6 / -1.6 | PJM forecast pool requirement after 2036/37, where the 2026 RRS stops: 0 = held at 0.865, 0.5 = half the 2030-36 trend (0.846 in 2041), 1 = the full trend (0.828) [A; to 2036 D] |
-| pjm_scale | 0.97 / 1.03 | 44 / 36 | 3.2 / 3.2 | -0.3 / -0.3 | -1.6 / -1.6 | PJM existing fleet x class ratings vs PJM's own accredited total (146.9 vs 146.6 GW, 2028/29) [A] |
-| miso_tail_growth | 0.011 / 0.03 | 40 / 42 | 3.2 / 4.0 | -0.3 / -0.4 | -1.6 / -3.0 | MISO peak growth per year after 2031 (MISO 2026 long-term load forecast range) [A] |
-| miso_dlol | 0 / 1 | 56 / 40 | 4.2 / 3.2 | -0.5 / -0.3 | -3.5 / -1.6 | MISO direct-LOL accreditation from PY 2028/29: 1 = existing x 0.94-0.95, additions at DLOL summer class ratings, with the DLOL reserve margin (3.6% falling to 1.2%); 0 = status quo on both sides. Never mixed [A; ratios D: 2026 OMS-MISO survey] |
+| ret_hazard_old | 0.01 / 0.06 | 36 / 47 | 2.7 / 4.1 | -0.2 / -0.3 | -1.4 / -1.7 | annual retirement probability of coal, gas and oil units with no announced retirement once past the median age at retirement (coal 56, gas/oil 45 years) [A; ages D: EIA-860] |
+| ret_announced | 0.9 / 1.0 | 39 / 40 | 3.2 / 3.3 | -0.2 / -0.2 | -1.5 / -1.5 | share of announced retirements (EIA-860/860M) that happen on schedule (ordinary slippage; DOE 202(c) orders are listed unit by unit, `doe202c_last`) |
+| doe202c_last | 2026 / 2030 | 40 / 40 | 3.3 / 3.3 | -0.2 / -0.2 | -1.5 / -1.5 | last summer peak at which the five units held open by DOE 202(c) orders and counted as retiring in 2026 (Campbell, Schahfer, Culley: MISO; Eddystone 3-4: PJM; Craig 1: West; 3.33 GW summer) are still running; 2026 = orders lapse (Michigan v. DOE vacated the first Campbell order, 11 Sep 2026), 2028 = renewed to the end of the term [A; units D: DOE, EIA-860M] |
+| elcc_decline | 0.0 / 1.0 | 32 / 51 | 1.3 / 4.0 | -0.2 / -0.2 | -0.8 / -1.5 | how far on-peak shares of wind, solar and batteries fall by 2041 outside PJM: 0 = NERC 2025 national values throughout, 1 = PJM's 2041/42 ELCC class ratings, linear in time; MISO solar falls to 0.40 / 0.25 / 0.10 (its summer DLOL rating is 0.40) [A] |
+| demand_growth_mult | 0.5 / 1.5 | 4 / 99 | 1.2 / 5.0 | -0.1 / -0.5 | -0.7 / -4.0 | multiplier on forecast demand growth from 2026 (NERC 2025 LTRA; PJM 2026 load forecast; MISO 2026 survey) [A] |
+| pjm_fpr | 0.0 / 1.0 | 40 / 40 | 3.3 / 3.3 | -0.2 / -0.2 | -1.5 / -1.5 | PJM forecast pool requirement after 2036/37, where the 2026 RRS stops: 0 = held at 0.865, 0.5 = half the 2030-36 trend (0.846 in 2041), 1 = the full trend (0.828) [A; to 2036 D] |
+| pjm_scale | 0.97 / 1.03 | 44 / 36 | 3.3 / 3.3 | -0.2 / -0.2 | -1.5 / -1.5 | PJM existing fleet x class ratings vs PJM's own accredited total (146.9 vs 146.6 GW, 2028/29) [A] |
+| miso_tail_growth | 0.011 / 0.03 | 40 / 43 | 3.3 / 4.0 | -0.2 / -0.4 | -1.5 / -2.9 | MISO peak growth per year after 2031 (MISO 2026 long-term load forecast range) [A] |
+| miso_dlol | 0 / 1 | 56 / 40 | 4.3 / 3.3 | -0.4 / -0.2 | -3.4 / -1.5 | MISO direct-LOL accreditation from PY 2028/29: 1 = existing x 0.94-0.95, additions at DLOL summer class ratings, with the DLOL reserve margin (3.6% falling to 1.2%); 0 = status quo on both sides. Never mixed [A; ratios D: 2026 OMS-MISO survey] |
 
 ## Checks against NERC
 
@@ -69,12 +69,12 @@ Existing fleet firm capacity in 2026 vs NERC's existing-certain resources; the r
 
 | region | fleet firm GW 2026 (unscaled) | NERC existing-certain + transfers GW | scale applied | reserve margin 2030: NERC anticipated / model | 2035: NERC / model |
 |---|---|---|---|---|---|
-| CAISO | 67.5 | 76.4 | 1.13 | 42.7 / 21.8 | 33.3 / 8.9 |
-| ERCOT | 112.4 | 93.9 | 0.83 | 29.9 / 51.6 | 22.8 / 82.4 |
-| ISO-NE | 32.5 | 27.6 | 0.85 | 23.6 / 10.8 | 16.9 / 9.1 |
-| MISO | 161.1 | 126.3 | 0.78 | 4.3 / -3.2 | -1.9 / 6.3 |
-| NYISO | 42.3 | 37.4 | 0.87 | 22.5 / 22.1 | 15.4 / 15.8 |
-| PJM | 149.9 | 146.6 | 1.00 | 13.9 / -13.8 | -0.3 / -27.8 |
-| SPP | 67.3 | 71.5 | 1.06 | 22.6 / 35.1 | 16.0 / 60.2 |
-| Southeast | 244.2 | 232.4 | 0.95 | 24.8 / 33.3 | 18.0 / 42.3 |
-| West | 157.4 | 123.2 | 0.77 | 25.5 / 37.8 | 7.3 / 40.1 |
+| CAISO | 67.5 | 76.4 | 1.13 | 42.7 / 22.0 | 33.3 / 9.0 |
+| ERCOT | 112.4 | 93.9 | 0.83 | 29.9 / 53.2 | 22.8 / 82.3 |
+| ISO-NE | 32.5 | 27.6 | 0.85 | 23.6 / 11.4 | 16.9 / 9.2 |
+| MISO | 161.1 | 126.3 | 0.78 | 4.3 / -2.1 | -1.9 / 6.1 |
+| NYISO | 42.3 | 37.4 | 0.87 | 22.5 / 22.2 | 15.4 / 15.9 |
+| PJM | 149.9 | 146.6 | 1.00 | 13.9 / -13.6 | -0.3 / -27.8 |
+| SPP | 67.3 | 71.5 | 1.06 | 22.6 / 37.5 | 16.0 / 60.4 |
+| Southeast | 244.2 | 232.4 | 0.95 | 24.8 / 34.9 | 18.0 / 41.9 |
+| West | 157.4 | 123.2 | 0.77 | 25.5 / 39.5 | 7.3 / 40.1 |

@@ -6,26 +6,26 @@ Each project is in an ISO/RTO market (mostly merchant developers) or a non-ISO r
 
 | technology | non-ISO share of requests | completion ISO / non-ISO | utility-owned share of new MW (EIA-860) | GW 2041, law | gain: BAAJA (data-based) | gain: BAAJA + Sec.2106 at 15% |
 |---|---|---|---|---|---|---|
-| Gas | 50% | 33% / 19% | 51% | 221 / 145 | +1.7 / +2.1 | +10.9 / +2.1 |
+| Gas | 50% | 33% / 19% | 51% | 221 / 145 | +1.5 / +2.0 | +10.7 / +2.0 |
 | Geothermal | 95% | 6% / 17% | 1% | 0 / 2 | +0.0 / +0.4 | +0.0 / +0.4 |
-| Offshore wind | 0% | 3% / - | 7% | 8 / 0 | +0.4 / +0.0 | +0.6 / +0.0 |
-| Onshore wind | 30% | 20% / 16% | 21% | 89 / 24 | +1.4 / +0.5 | +4.4 / +0.5 |
-| Solar | 39% | 13% / 12% | 16% | 226 / 154 | +0.3 / +0.2 | +12.2 / +0.2 |
-| Storage | 21% | 7% / 19% | 11% | 149 / 79 | +0.2 / +0.1 | +8.9 / +0.1 |
+| Offshore wind | 0% | 3% / - | 7% | 8 / 0 | +0.3 / +0.0 | +0.5 / +0.0 |
+| Onshore wind | 30% | 20% / 16% | 21% | 92 / 25 | +0.9 / +0.3 | +4.0 / +0.3 |
+| Solar | 39% | 13% / 12% | 16% | 219 / 148 | +0.4 / +0.2 | +11.0 / +0.2 |
+| Storage | 21% | 7% / 19% | 11% | 149 / 80 | +0.2 / +0.1 | +9.1 / +0.1 |
 
 ## Same comparison if the 2021-25 request mix and tax credits had continued (regime "2021-25")
 
 | scenario | renewable GW | gas GW | storage GW | renewable share of new TWh |
 |---|---|---|---|---|
-| Current law | 738 [723, 754] | 208 [196, 219] | 278 [268, 286] | 63.4% |
-| BAAJA (data-based) | +6.0 [+4.0, +8.5] | +1.9 [+0.9, +2.9] | +0.4 [+0.1, +0.8] | +0.04 pts |
+| Current law | 744 [730, 762] | 208 [196, 219] | 278 [268, 286] | 63.6% |
+| BAAJA (data-based) | +4.8 [+2.7, +7.4] | +1.7 [+0.9, +2.9] | +0.4 [+0.1, +0.8] | +0.00 pts |
 
 ## Who gets the gain: utility-owned vs merchant (EIA-860 ownership shares applied to each technology's gain)
 
 | scenario | total GW gain | utility-owned | merchant / other |
 |---|---|---|---|
-| BAAJA (data-based) | +7.3 | +2.5 | +4.8 |
-| BAAJA + Sec.2106 at 15% | +40.3 | +10.7 | +29.7 |
+| BAAJA (data-based) | +6.4 | +2.2 | +4.2 |
+| BAAJA + Sec.2106 at 15% | +38.4 | +10.2 | +28.1 |
 
 ## Not modelled with data
 

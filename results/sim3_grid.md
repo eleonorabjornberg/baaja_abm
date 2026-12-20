@@ -6,27 +6,34 @@ All data-based BAAJA provisions are on in every row; only the Sec.2106 study-tim
 
 | study-time cut | total GW | renewable GW | gas GW | storage GW | renewable share pts |
 |---|---|---|---|---|---|
-| 0% | +8.0 [+6.1, +9.8] | +3.2 [+2.0, +4.8] | +3.8 [+2.4, +5.6] | +0.3 [+0.0, +0.6] | -0.03 |
-| 5% | +17.9 [+14.8, +20.5] | +7.7 [+5.9, +9.2] | +6.7 [+5.1, +9.1] | +2.8 [+1.9, +4.0] | -0.01 |
-| 10% | +28.8 [+25.6, +32.6] | +12.7 [+10.5, +15.0] | +9.7 [+7.3, +12.9] | +5.7 [+4.5, +7.1] | +0.02 |
-| 18% (ERCOT pace) | +48.8 [+44.2, +53.2] | +21.8 [+19.0, +24.6] | +15.1 [+12.0, +18.9] | +11.3 [+9.5, +13.0] | +0.09 |
-| 25% | +69.5 [+64.6, +74.3] | +31.3 [+28.4, +34.8] | +20.0 [+17.1, +23.5] | +17.4 [+15.3, +19.6] | +0.20 |
-| 45% (CPP template) | +149.7 [+142.1, +156.6] | +68.4 [+63.3, +73.2] | +35.8 [+31.7, +41.1] | +44.9 [+41.9, +48.5] | +0.81 |
+| 0% | +7.0 [+5.2, +8.8] | +2.5 [+1.4, +3.8] | +3.5 [+2.2, +5.1] | +0.3 [+0.1, +0.6] | -0.05 |
+| 5% | +16.8 [+14.0, +19.5] | +6.7 [+5.1, +8.8] | +6.4 [+4.7, +8.7] | +3.0 [+2.1, +4.0] | -0.05 |
+| 10% | +27.4 [+24.0, +31.0] | +11.3 [+9.4, +13.3] | +9.4 [+6.9, +12.2] | +5.9 [+4.7, +7.3] | -0.02 |
+| 18% (ERCOT pace) | +46.7 [+42.4, +51.8] | +19.8 [+17.0, +22.7] | +14.8 [+11.5, +18.4] | +11.4 [+9.8, +13.5] | +0.03 |
+| 25% | +66.7 [+62.0, +72.1] | +28.7 [+25.8, +31.8] | +19.7 [+16.4, +23.3] | +17.6 [+15.2, +20.0] | +0.13 |
+| 45% (CPP template) | +144.1 [+139.3, +151.0] | +63.2 [+59.5, +67.9] | +35.4 [+31.1, +40.6] | +44.7 [+41.7, +48.3] | +0.66 |
 
 ## Same comparison if the 2021-25 request mix and tax credits had continued (regime "2021-25")
 
 | scenario | renewable GW | gas GW | storage GW | renewable share of new TWh |
 |---|---|---|---|---|
-| Current law | 738 [723, 754] | 208 [196, 219] | 278 [268, 286] | 63.4% |
-| BAAJA, 0% cut | +6.0 [+4.0, +8.5] | +1.9 [+0.9, +2.9] | +0.4 [+0.1, +0.8] | +0.04 pts |
-| BAAJA, 10% cut | +26.2 [+22.6, +30.4] | +4.8 [+3.1, +6.2] | +7.9 [+6.3, +9.7] | +0.35 pts |
+| Current law | 744 [730, 762] | 208 [196, 219] | 278 [268, 286] | 63.6% |
+| BAAJA, 0% cut | +4.8 [+2.7, +7.4] | +1.7 [+0.9, +2.9] | +0.4 [+0.1, +0.8] | +0.00 pts |
+| BAAJA, 10% cut | +24.9 [+21.5, +28.4] | +4.6 [+3.1, +6.2] | +7.9 [+6.2, +9.8] | +0.30 pts |
+
+## Same comparison if wind and solar credits were restored for requests from Feb 2029 (regime "post-OBBBA, restored 2029"; no such bill has passed)
+
+| scenario | renewable GW | gas GW | storage GW | renewable share of new TWh |
+|---|---|---|---|---|
+| Current law | 661 [643, 678] | 365 [351, 377] | 227 [219, 235] | 46.7% |
+| BAAJA, 0% cut | +3.8 [+2.2, +5.5] | +3.5 [+2.2, +5.1] | +0.3 [+0.0, +0.7] | -0.04 pts |
 
 ## Timing of the rules (10% cut)
 
 | rules affect studies from | renewable GW | gas GW |
 |---|---|---|
-| month 30 | +13.7 [+11.4, +16.3] | +10.2 [+8.2, +13.3] |
-| month 54 | +11.4 [+9.4, +13.9] | +9.0 [+6.9, +11.6] |
+| month 30 | +12.3 [+10.0, +14.6] | +9.9 [+7.8, +13.1] |
+| month 54 | +10.1 [+8.1, +12.0] | +8.7 [+6.7, +11.6] |
 
 ## Median months from request to signed agreement by request year (regions with reliable agreement dates)
 
@@ -41,8 +48,8 @@ All data-based BAAJA provisions are on in every row; only the Sec.2106 study-tim
 | technology | months |
 |---|---|
 | Solar | 61 |
-| Onshore wind | 51 |
-| Offshore wind | 48 |
+| Onshore wind | 50 |
+| Offshore wind | 52 |
 | Gas | 38 |
 | Storage | 41 |
 | Geothermal | 55 |
