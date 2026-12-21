@@ -79,6 +79,11 @@ ASSUMPTIONS = {
                           "deadline loses the credit) (the four-year safe harbor; past it, the continuous-construction "
                           "test is case by case and permitting, grid and litigation delays count as excusable) [J on F: "
                           "Notice 2013-29 s.4.06 and later notices; research note credits_pipeline, Dec 2026]"),
+    "gas_cap":           (0.0, 0.5, 1.0, "US gas additions a year that turbine supply allows: 0 = low, 0.5 = central, "
+                          "1 = high path of GAS_CAP_GW, interpolated [3P/G: GE Vernova 20 GW/yr run rate Q3 2026, 24 GW "
+                          "2028, 30 GW 2030 (8-K 22 Jul 2026); Siemens 15-16 GW FY2026; IEA <80 GW global 2025; US 43-50% "
+                          "of orders; ~18 months shipment to operation; CoBank 15-20 GW/yr, Wood Mackenzie ~12.6 GW/yr; "
+                          "research note gas_turbines, Dec 2026]"),
     "halt_len_pre":      (12, 18, 26, "months of delay from a revocation or agency remand of a permitted project not yet "
                           "under construction [F: SouthCoast remand open 13+ months; J: outlasts the term]"),
     "p_kill_build":      (0.0, 0.03, 0.10, "P(cancelled | halted during construction) [F: 0 of 5 after 7 events]"),
@@ -285,6 +290,9 @@ for _k, _lab in enumerate(("post-OBBBA-low", "post-OBBBA", "post-OBBBA-high")):
 # without the President's signature before then: H.R. 7977 and the American Energy Dominance Act did not pass) -
 # post-OBBBA request rates to month 27, then wind and solar at their 2021-25 rates with full credits [J; research note credits_pipeline]
 RESTORE_MONTH = 27
+# US gas capacity that turbine supply allows to reach operation, GW per model year (Nov-Oct; year k ~ calendar
+# 2027+k), low / central / high; held at the last value after 2032 [research note docs/research/gas_turbines.md]
+GAS_CAP_GW = {"low": (7, 12, 15, 15, 15, 15), "central": (10, 20, 26, 30, 32, 33), "high": (15, 26, 33, 38, 42, 45)}
 REGIMES["post-OBBBA, restored 2029"] = {t: ([(0, v[1][0]), (26, v[1][1]), (RESTORE_MONTH, 1.0)] if t in ("Solar", "Onshore wind", "Offshore wind")
                                              else REGIMES["post-OBBBA"][t]) for t, v in _OBBBA.items()}   # gas, storage, geothermal unchanged
 # value of a request that will not get the credit, relative to calibration (2000-20 cohorts mostly had PTC/ITC)
@@ -506,7 +514,7 @@ BASE = dict(T=T, turnovers=TURNOVERS, n_scale=1.0, seed_queue=True, arrivals=Non
             storage_2213=False,       # Sec.2213(d) "or store": standalone batteries arguably do not "use wind, solar,
                                       # or geothermal energy to store energy" [R3]; True = high case
             lit_ea=A["lit_ea"], lit_ce=A["lit_ce"], lit_data_mult=A["lit_data_mult"], p_kill_vac=A["p_kill_vac"], remand_months=A["remand_months"],
-            delay_weight=A["delay_weight"], p_cont=A["p_cont"], halt_len_build=A["halt_len_build"], halt_len_pre=A["halt_len_pre"],
+            delay_weight=A["delay_weight"], p_cont=A["p_cont"], gas_cap=A["gas_cap"], halt_len_build=A["halt_len_build"], halt_len_pre=A["halt_len_pre"],
             p_kill_build=A["p_kill_build"], p_kill_pre=A["p_kill_pre"], halt_mult_off=A["halt_mult_off"],
             halt_mult_other=A["halt_mult_other"],
             # current law: no BAAJA levers

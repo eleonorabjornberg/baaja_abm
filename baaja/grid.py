@@ -617,7 +617,9 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
                     # likely to complete are the lowest value ranks; a share of them is kept out
                     # rank by the chance of completing: requests that fail at any cost (Ua >= a) take the bottom
                     # 1 - a in random order, the rest rank by value above them; screen_rank="value" ranks by value only
-                    if p.get("screen_rank", "completion") == "value" or a_eff >= 1:
+                    # screen_rank reaches only the bill's Sec.2106 screen: current law's screen (q_law, every region
+                    # but ERCOT) keeps the completion ranking, so the reading cannot change regions the bill leaves alone
+                    if (b2106 and p.get("screen_rank", "completion") == "value") or a_eff >= 1:
                         rank = ndtr(zv[ii])
                     else:
                         rank = np.where(ua[ii] >= a_eff, ua[ii] - a_eff, (1 - a_eff) + a_eff * ndtr(zv[ii]))

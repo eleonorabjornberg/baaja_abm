@@ -310,3 +310,16 @@ def test_continuity_deadline_only_removes_seeded_projects_finishing_late(cal):
         assert b[t]["seeded"][gone].all() and (a[t]["tCOD"][gone] > min(CONT_DEADLINE)).all(), t
         lost += gone.sum()
     assert lost > 0
+
+
+def test_gas_turbine_queue_caps_each_year_and_only_delays():
+    from baaja.model import gas_turbine_queue, gas_turbine_cap
+    rng = np.random.default_rng(0)
+    t = rng.uniform(20, 40, 400)                      # 400 plants of 200 MW ready in model years 1-3
+    done = rng.random(400) < 0.9
+    out = gas_turbine_queue(t, done, 200.0, 0.5)
+    cap = gas_turbine_cap(0.5)
+    assert np.all(out >= t) and np.array_equal(out[~done], t[~done])
+    yrs = np.bincount((out[done] // 12).astype(int)) * 0.2
+    assert all(g <= cap[min(y, len(cap) - 1)] + 1e-9 for y, g in enumerate(yrs))
+    assert np.allclose(out % 12, t % 12)

@@ -8,7 +8,7 @@ from statistics import NormalDist
 
 import numpy as np
 
-from .params import (RESTORE_MONTH, CONT_DEADLINE, CONT_START_SHARE, FILE_1402, STATE_SEPA, IX_LAW, IX_LAW_SIGMA, CREDIT_COMPL, CREDIT_LOSS, CREDIT_REGIMES, REGIMES, REGIONS, REGION_SHARE, REGION_BY_YEAR, NON_ISO_IDX, RTO_IDX, SINCE_IA, IA_TO_COD, CHALLENGER_MIX, CHALLENGERS, COURT_GROUP, ADMIN_HOLD, ENGINE, GROUPS, HALT_YR, TERM, INJ, LATE_SHARE,
+from .params import (GAS_CAP_GW, RESTORE_MONTH, CONT_DEADLINE, CONT_START_SHARE, FILE_1402, STATE_SEPA, IX_LAW, IX_LAW_SIGMA, CREDIT_COMPL, CREDIT_LOSS, CREDIT_REGIMES, REGIMES, REGIONS, REGION_SHARE, REGION_BY_YEAR, NON_ISO_IDX, RTO_IDX, SINCE_IA, IA_TO_COD, CHALLENGER_MIX, CHALLENGERS, COURT_GROUP, ADMIN_HOLD, ENGINE, GROUPS, HALT_YR, TERM, INJ, LATE_SHARE,
                      RENEWABLE_SIDE, TRUNC_LOSS, TYPES, VAC, WIN, WIN_REL)
 
 KIND = np.array(["CE", "EA", "EIS"])
@@ -244,6 +244,34 @@ def _pre(name, ty, p, rng, side, side_reg):
                 halt_u=halt_u, cvm=credit_value(name, p, t0, seeded, ia_done, u_cred), u_credc=u_credc, u_cl=u_cl, u_adm=u_adm, u_admk=u_admk, u_admt=u_admt, grid=None)
 
 
+def gas_turbine_cap(u):
+    """GW per model year (Nov-Oct, from month 0) that turbine supply allows, for u in [0, 1] (low, central, high)."""
+    lo, c, hi = (np.array(GAS_CAP_GW[k], float) for k in ("low", "central", "high"))
+    return lo + (c - lo) * min(u, 0.5) * 2 + (hi - c) * max(u - 0.5, 0.0) * 2
+
+
+def gas_turbine_queue(tCOD, done, mw, u):
+    """Forward runs: gas plants reach operation in the order they are ready, at most the turbine-supply cap a model
+    year; a plant ready in a full year waits for the first year with room, at the same month of the year. The wait
+    does not feed back into withdrawal or the grid (a turbine slot is held once ordered) [research note gas_turbines].
+    Applies to current law and the bill alike, so the pair stays fair."""
+    cap = gas_turbine_cap(u)
+    out = tCOD.copy()
+    idx = np.where(done & (tCOD >= 0))[0]
+    if not len(idx):
+        return out
+    idx = idx[np.argsort(tCOD[idx], kind="stable")]
+    used = {}
+    for i in idx:
+        y = int(tCOD[i] // 12)
+        while used.get(y, 0.0) + mw / 1000 > cap[min(y, len(cap) - 1)] + 1e-9:
+            y += 1
+        used[y] = used.get(y, 0.0) + mw / 1000
+        if y > tCOD[i] // 12:
+            out[i] = 12 * y + (tCOD[i] % 12)
+    return out
+
+
 def _post(s, p, hostile_to):
     """Litigation, interconnection, construction and executive halts for one technology -> one row of results.
     s["grid"] (agents mode) carries each project's signed-agreement month and grid withdrawal month."""
@@ -370,6 +398,8 @@ def _post(s, p, hostile_to):
                        np.interp(v, CREDIT_COMPL["x"], CREDIT_COMPL["ISO"]))
         withdrawn |= miss & (s["u_credc"] >= cmv)   # agents mode too, after the fact: the project's grid room is not freed
     done = ~withdrawn & ~killed
+    if name == "Gas" and p.get("gas_cap") is not None and p.get("arrivals") is None:
+        tCOD = gas_turbine_queue(tCOD, done, ty["mw"], p["gas_cap"])
     row = dict(type=name, t0=t0, seeded=seeded, nexus=nexus, kind=kind, decided=decided, tDec=tDec,
                sued=sued, who=np.where(sued, who, -1), lost=lost, vacated=vacated, paused=paused,
                trunc=trunc, cut_months=s["cut_months"], halted=halted, killed=killed, done=done,

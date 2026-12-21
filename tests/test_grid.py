@@ -308,3 +308,16 @@ def test_sec2106_leaves_a_compliant_cpp_region_alone(cal):
         for t in law:
             ml, mb = law[t]["region"] == s, bill[t]["region"] == s
             assert np.array_equal(law[t]["done"][ml], bill[t]["done"][mb]), (sc, t)
+
+
+def test_value_ranked_screen_leaves_regions_outside_rtos_alone(cal):
+    """The 'screen ranked by value' reading changes only the bill's Sec.2106 screen: current law's screen in ERCOT's
+    neighbours outside RTOs (Southeast, West) keeps its ranking, so those regions are the same with or without it."""
+    c = cal["calibration"]
+    out = [REGIONS.index(r) for r in ("Southeast", "West", "ERCOT")]
+    base = dict(BAAJA, grid="agents", adopt_2106=1.0, grid_2109=0.0, grid_2110=0.0)
+    a = _gen(simulate(ex.params(base, c), 3, POL))
+    b = _gen(simulate(ex.params(dict(base, screen_rank="value"), c), 3, POL))
+    for t in a:
+        ma, mb = np.isin(a[t]["region"], out), np.isin(b[t]["region"], out)
+        assert np.array_equal(a[t]["done"][ma], b[t]["done"][mb]), t
