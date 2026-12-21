@@ -206,8 +206,9 @@ away.
   rate) enter with probability `(mult - 1) / (entry_max - 1)`, where `mult = (W_ref / W_pub)^entry_wait_elast x
   exp(scarcity_beta x change in scarcity)`, bounded to [0.2, `entry_max`] (the lower bound keeps at least a fifth of
   requests entering however long the published wait; an assumption). The scarcity signal uses central demand and
-  supply assumptions, and is off in the backcast. Current law has no entry screen; Sim 7's sensitivity adds one
-  (`q_min_law` = 0.1, the share of requests screened out, standing for Order 2023's readiness deposits) to both runs.
+  supply assumptions, and is off in the backcast. Current law screens requests outside ERCOT (`q_min_law` = 0.25, range 0.10-0.40, the share of requests screened
+  out by Order No. 2023's readiness deposits and withdrawal penalties) in both runs; SPP's CPP has its own screen
+  (`screen_cpp_law` = 0.30).
 - **Transmission.** Transmission projects through the same permitting and court pipeline; each completion adds
   `tx_hosting_gw` of room in a region drawn by generation request shares. Transmission already approved under current
   law adds room in its own region from July of its in-service year, in both runs, counted in project-equivalents of
@@ -230,8 +231,9 @@ away.
   calibration, so it was replaced after the recalibrated results were seen, and it is kept as a sensitivity
   (`q_abs_2106`); the post-result hold shrinks by `lag_2106`. Requests made before the rule month keep the current
   process (an assumption: new s.228 has no transition clause). `ix_rule_month` (24 / 36 / 48) is an assumption; the
-  statute gives FERC 18 months for the rule and providers 2 years to file. Sec.2110: throughput x (1 + `g_2110`)
-  outside ERCOT. Sec.2109: hosting room x (1 + `hosting_2109` x public-utility share) for transmission projects
+  statute gives FERC 18 months for the rule and providers 2 years to file. Sec.2110: throughput x (1 + `g_2110`) in RTOs, and x (1 + `g_2110` x public-utility share) in the Southeast and
+  West, where non-public utilities (TVA, BPA, municipal systems, most cooperatives) are not bound by the pro forma
+  procedures; not ERCOT. The dial version (`ix_cut`) is scaled the same way. Sec.2109: hosting room x (1 + `hosting_2109` x public-utility share) for transmission projects
   reaching operation from the rule month on, the model's lines and the approved MISO lines alike (`covered_2109`); FPA s.232(d) applies only to public utilities, and the share is the investor-owned share of the region's
   retail sales (EIA-861 2025, `data/pu_share.json`; ERCOT 0, its utilities being outside FERC's FPA transmission
   jurisdiction).
@@ -239,6 +241,11 @@ away.
 ### 7.6 Construction
 Agreement -> operation: LBNL measured medians by technology (2022-25). Exogenous mode for new requests: a build time
 fitted to LBNL completion timing. Seeded projects past the usual time finish within a calibrated window.
+Gas in forward runs: plants reach operation in the order they are ready, at most `GAS_CAP_GW` a model year (turbine
+supply: low 15, central 39, high 53 GW a year from 2032; `gas_cap` 0 / 0.5 / 1, interpolated; in `LAW_KEYS`, so both
+runs of a pair get the same value). A plant ready in a full year waits for the first year with room. The wait does
+not feed back into withdrawal or the grid agents' scarcity signal. The cap is off in the backcast and in calibration
+(`CAL_ERA`), and scales with `n_scale` (`docs/research/gas_turbines.md`).
 
 ### 7.7 Supply and adequacy (`baaja/supply.py`)
 Existing fleet by region and group with announced retirements (share on schedule `ret_announced`; a retirement dated

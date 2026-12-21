@@ -13,7 +13,7 @@ New capacity excludes relicensed hydro (existing plants kept in service), shown 
 | BAAJA without Sec.2109 hosting | -5.9 [-15.3, +1.2] | +0.9 [-1.1, +4.5] | -4.5 [-11.5, +0.2] | -9.4 [-24.3, +1.6] | +0.7 [+0.4, +1.0] | +0.2 [-0.7, +0.9] | +0.0 [-0.7, +0.8] | +1.7 [-0.2, +4.4] |
 | Sec.2106 only | -6.5 [-15.7, +0.0] | +0.7 [-1.4, +4.2] | -4.6 [-11.6, +0.0] | -10.4 [-25.7, +0.0] | +0.0 [+0.0, +0.0] | -0.1 [-1.1, +0.6] | +0.1 [-0.6, +0.8] | +1.8 [+0.0, +4.6] |
 | BAAJA, Sec.2106 adopted by every RTO | -12.7 [-15.6, -10.3] | +3.0 [+0.0, +6.2] | -9.7 [-11.6, -8.0] | -19.4 [-24.5, -14.5] | +0.7 [+0.4, +1.0] | +0.3 [-0.7, +1.3] | +0.0 [-0.8, +0.8] | +3.6 [+2.5, +4.7] |
-| BAAJA + Sec.2110 throughput +25% | -0.2 [-11.3, +8.6] | +8.8 [+5.1, +12.5] | -0.9 [-8.6, +4.5] | +7.7 [-11.7, +23.3] | +0.7 [+0.4, +1.0] | +10.3 [+7.7, +12.6] | -1.3 [-4.1, +0.3] | +1.6 [-0.4, +4.3] |
+| BAAJA + Sec.2110 throughput +25% | -0.7 [-12.0, +8.1] | +8.4 [+4.9, +12.0] | -1.4 [-9.1, +4.2] | +6.4 [-13.1, +22.7] | +0.7 [+0.4, +1.0] | +8.9 [+6.5, +11.0] | -1.3 [-4.1, +0.3] | +1.6 [-0.4, +4.3] |
 
 ## Timing: new capacity online, cumulative difference from current law
 
@@ -205,7 +205,7 @@ kappa's low end is 0 (upgrade cost does not rise with capacity signed): it shows
 | screen_2106 (bill) | 0.25 / 0.5 | -2.8 / -7.2 | 900 / 900 | Sec.2106(a)(3): share of requests that non-refundable security and withdrawal penalties keep out, inclusive of current law's q_min_law (increment 0 / 0.05 / 0.25) [R4], those least likely to complete within their technology and region [A; check: LBNL 12-month withdrawal shares of 2015-19 requests in FERC RTOs run 0.14 (SPP) to 0.58 (CAISO), median about 0.3; Johnston, Liu and Yang find deposits deter mainly such quick leavers] |
 | lag_2106 (bill) | 0.0 / 1.0 | -3.1 / -3.1 | 900 / 900 | Sec.2106(a)(3): months a developer holds its queue position after an adverse study result, relative to current law, with a single decision point and withdrawal penalties (0 = leaves at once) |
 | fee_mult_2106 (bill) | 0.8 / 1.5 | -2.9 / -3.4 | 900 / 900 | Sec.2106(a)(2): fixed fee as a multiple of the region's expected (mean) upgrade cost, zero-cost requests included; 1 = the fee recovers expected upgrade cost |
-| g_2110 (bill) | 0.0 / 0.25 | -3.1 / +11.5 | 900 / 900 | Sec.2110: study throughput gain (rulemaking with no target) |
+| g_2110 (bill) | 0.0 / 0.25 | -3.1 / +10.4 | 900 / 900 | Sec.2110: study throughput gain (rulemaking with no target) |
 | hosting_2109 (bill) | 0.0 / 0.3 | -5.6 / +1.7 | 900 / 900 | Sec.2109: extra hosting room per transmission project (advanced transmission technologies) |
 
 ### Current law with an entry screen

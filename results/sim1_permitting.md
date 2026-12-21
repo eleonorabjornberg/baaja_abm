@@ -38,7 +38,7 @@ Federal review applies only to projects with a federal nexus (data: land, federa
 | group | months to permit, law | BAAJA | months to COD, law | BAAJA | permitted (of decided) | decisions |
 |---|---|---|---|---|---|---|
 | Renewable (new) | 10.1 [8.9, 11.2] | 9.6 [8.8, 10.6] | 59.6 [58.9, 60.4] | 59.6 [58.9, 60.4] | 99.7% -> 99.7% | 523 -> 572 |
-| Fossil (gas) | 9.7 [9.2, 10.1] | 8.7 [8.2, 9.2] | 37.5 [37.0, 38.0] | 37.4 [36.8, 37.9] | 99.9% -> 99.9% | 711 -> 763 |
+| Fossil (gas) | 9.7 [9.2, 10.1] | 8.7 [8.2, 9.2] | 37.9 [37.3, 38.7] | 37.8 [37.1, 38.6] | 99.9% -> 99.9% | 711 -> 763 |
 | Storage | 6.8 [6.1, 7.5] | 6.6 [6.0, 7.2] | 40.9 [40.3, 41.6] | 40.9 [40.3, 41.6] | 100.0% -> 100.0% | 823 -> 838 |
 
 ## By technology (permitting provisions, central)

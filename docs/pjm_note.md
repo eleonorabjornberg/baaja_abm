@@ -42,11 +42,11 @@ years, GW of nameplate capacity:
 
 | design | months, first result to agreement | GW signing | GW leaving at first result | GW leaving at the agreement stage | PJM GW online 2041 vs today, PJM revisions | same, SPP revisions |
 |---|---|---|---|---|---|---|
-| current process | 24 | 31.7 | 174.8 | 2.1 | 97.8 (level) | 108.2 (level) |
-| binding at the first estimate, sign at once | 0 | 34.8 | 178.2 | 0.0 | +13.3 | +7.8 |
-| binding at the first estimate, sign at today's date | 24 | 29.6 | 180.0 | 0.0 | -1.8 | -7.0 |
-| binding after the revised cost, sign at once | 0 | 38.6 | 173.9 | 0.0 | +17.7 | +20.8 |
-| binding after the revised cost, sign at today's date | 24 | 32.9 | 175.9 | 0.0 | +1.1 | +2.2 |
+| current process | 24 | 20.3 | 77.7 | 1.4 | 80.7 (level) | 88.6 (level) |
+| binding at the first estimate, sign at once | 5 | 22.2 | 80.7 | 0.0 | +7.1 | +3.8 |
+| binding at the first estimate, sign at today's date | 24 | 19.3 | 80.7 | 0.0 | -0.8 | -4.0 |
+| binding after the revised cost, sign at once | 5 | 24.2 | 78.7 | 0.0 | +9.2 | +11.1 |
+| binding after the revised cost, sign at today's date | 24 | 21.0 | 78.6 | 0.0 | +0.6 | +1.2 |
 
 Every column but the last uses PJM's revisions; the SPP-revision figures are in `results/pjm_case.md`. Signing at once
 means the agreement comes at the first result; today's date means it comes when it would under the current process.
@@ -54,24 +54,25 @@ means the agreement comes at the first result; today's date means it comes when 
 Three results stand out. First, the signing date does most of the work: every design that signs at once adds capacity, and with the
 agreement at today's date binding at the first estimate loses capacity on both sets of revisions. Second, which cost the decision follows matters less on PJM's revisions than on
 SPP's: binding after the revised cost, signing at once, adds
-4.4 GW more than binding at the first estimate on
-PJM's revisions and 13.0 GW more on SPP's, because on SPP's
+2.1 GW more than binding at the first estimate on
+PJM's revisions and 7.3 GW more on SPP's, because on SPP's
 survivor revisions the first estimate pushes out
-8.9 GW of requests the re-study would have kept, against
-3.4 GW on PJM's. Third, solar carries most of the effect. It is
-95 of the 175 GW that leave at the first result today, and binding at the first estimate,
+6.3 GW of requests the re-study would have kept, against
+3.0 GW on PJM's. Third, solar carries most of the effect. It is
+36 of the 78 GW that leave at the first result today, and binding at the first estimate,
 signing at once, changes the solar that signs by
-+1.1 GW on PJM's revisions and
--2.9 GW on SPP's; storage changes by
-+1.0 and
-+0.1 GW, and gas and wind by 0.5 GW or less. Even where fewer requests
++0.3 GW on PJM's revisions and
+-1.7 GW on SPP's; storage changes by
++0.5 and
+-0.2 GW, and gas and wind by 1.1 GW or less. Even where fewer requests
 sign, PJM can gain capacity by 2041, because those that sign do so two years sooner.
 
 The threshold is the wait between first result and agreement under today's process. Binding at the first estimate
 and signing at once saves that wait and loses the requests the re-study would have kept. I vary the wait in both
 arms of the comparison: on SPP's revisions the time saved outweighs the requests lost once the wait exceeds about
-14 months, and on PJM's revisions it does at every wait I tested, down to
-7 months. TC1's 24 months are above both, so for PJM a rule that binds at the first
+17 months, and on PJM's revisions once it exceeds about
+10 months (at the 7 months of the calibrated model the design changes PJM's capacity by
+-1.1 GW). TC1's 24 months are above both, so for PJM a rule that binds at the first
 estimate gains capacity under either set of revisions, provided the agreement comes with the decision.
 
 ## When should financial commitments kick in?
@@ -85,10 +86,10 @@ three things about when the financial commitment should start.
    following the decision closely.
 2. Let the commitment start once the developer has the cost it decides on, including the contingencies the statute
    names. Where re-studies mostly lower costs, as SPP's survivors suggest, a penalty that bites on the first estimate
-   pushes out requests that would have stayed; on PJM's pooled data the capacity that costs is about a third as large.
+   pushes out requests that would have stayed; on PJM's pooled data the capacity that costs is about half as large.
 3. The faster today's process, the less a first-estimate decision point is worth. In the PJM experiment, on SPP's
    revisions, it costs capacity if the wait from first result to agreement is under about
-   14 months; I would expect the same in an RTO with a fast process unless its re-studies mostly raise costs.
+   17 months; I would expect the same in an RTO with a fast process unless its re-studies mostly raise costs.
 
 What I cannot settle with these data is which revisions are right. SPP's are measured on survivors and lean toward
 falls; PJM's pooled changes include requests that left, but come from one transition cycle of a process PJM

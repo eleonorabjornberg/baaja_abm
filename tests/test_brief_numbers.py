@@ -59,6 +59,6 @@ def test_variance_ranks_match_the_names_the_brief_gives_them():
     u = json.load(open(p))
     top = lambda k: [n for n, *_ in u[k]["variance"]["GW new"]["top"]]
     g = top("grid agents (Phase 2), their assumptions drawn")
-    assert g[0] == "g_2110" and g[1].startswith("adoption realised") and g[2] == "restudy_scale", g[:3]
-    assert top("grid dials at 0 (data-sized provisions)")[0] == "comply_2213"
+    assert g[0].startswith("adoption realised") and g[1] == "g_2110" and g[2] == "restudy_scale", g[:3]
+    assert top("grid dials at 0 (data-sized provisions)")[:3] == ["gas_cap", "admin_1403", "gas_404"]
     assert top("grid dials across their ranges")[0] == "ix_2106"

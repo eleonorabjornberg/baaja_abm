@@ -219,7 +219,8 @@ def main():
     national = [{"label": label, **national_comparison[key]["diff_GW_new"]} for label, key in (
         ("First estimate at the single decision", "A|+ relative screen (central)"),
         ("Only published locations skip the re-study", "A|only published locations skip the round"),
-        ("Revised cost at the single decision", "A|re-study cost change kept"),
+                ("Revised cost at the single decision", "A|re-study cost change kept"),
+        ("SPP-style fixed network charge", "A|SPP-style: fixed network charge for every request"),
     )]
     exported = {"pjm": {"projects": paths(pjm_options, cal, "pjm"), "cases": pjm, "meta": pjm_run["_meta"],
                        "observed": observed, "national": national}, **extras}

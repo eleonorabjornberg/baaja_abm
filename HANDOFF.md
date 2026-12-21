@@ -333,6 +333,26 @@ p_cont, CONT_START_SHARE.
   would cut PJM's shortfall by about 12 of 52.6 GW. DOE 202(c) orders (about 4 GW of coal) are not in the central
   case. NERC's 2026 LTRA is due about Jan 2027.
 
+## Fourth round: turbine supply and a second leak hunt (21 Dec 2026)
+
+- Gas turbine supply caps US gas additions a model year (`GAS_CAP_GW`, `gas_cap`, a LAW_KEY;
+  `docs/research/gas_turbines.md`): central 12, 24, 31, 35, 38, 39 GW from model year 2027; low 15 GW a year (CoBank,
+  Wood Mackenzie); high to 53. Plants wait in order of readiness; no withdrawal or grid feedback; off in the
+  backcast and `CAL_ERA`; scales with `n_scale`. Commit d506c56, revised in cae2cfc (steam-turbine uplift 1.33).
+- Leaks of bill-only readings into current law, found and fixed: `screen_rank="value"` re-ranked the q_law screen
+  outside RTOs (-24 GW spurious; d506c56); `cpp_fee_base="mean"` and `q_abs_2106` reached SPP's compliant
+  current-law CPP (-7 GW for SPP in the mean-charge row; cae2cfc). Sim 1's Sec.2213 low case moved
+  `intake_agency_share` (a LAW_KEY) in the bill arm only; now paired with its own current-law run. Regression tests
+  for the first two.
+- Sec.2110 outside RTOs is scaled by the public-utility share (as Sec.2109); in RTOs every member uses the RTO
+  tariff.
+- Accepted simplifications: grid agents' scarcity signal uses uncapped gas dates (equal in both arms).
+- Rerun (21 Dec, logs not kept): the cap binds from model year 2029 (central gas 30.8 against 31); the first two
+  years and the 860M window fit are unchanged (17.2 GW against 15.8). Grid-agent results almost unchanged (900 GW
+  current law; -7.0 central; -19.4 every RTO; +3.4 without Sec.2106; SPP-style -45.2). Simpler model: data-sized
+  median +5.8 [+1.7, +10.4] (was +6.9), with `gas_cap` the top variance share (28%). PJM break-even 17 / 10 months;
+  on PJM's revisions the 7-month point is now -1.1 GW, so the brief and note no longer say it never loses.
+
 ## Known issues carried forward
 - Grid agents: completed projects take too long from request to operation (a longer wait does not raise withdrawal,
   so no selection for short waits). In the backcast, 2020-22 storage and solar requests take 62-66 months to operate

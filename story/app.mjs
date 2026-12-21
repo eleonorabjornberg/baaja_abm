@@ -495,7 +495,7 @@ function observed() {
   });
   table.append(rows);
   const national = create('div');
-  national.append(create('h3','Zoom out to Experiment 7'),create('p','Nationwide change in new capacity online by 2041 under three readings, assuming every covered grid operator changes its process.'));
+  national.append(create('h3','Zoom out to Experiment 7'),create('p','Nationwide change in new capacity online by 2041 under four readings, assuming every covered grid operator changes its process. SPP, whose process is already consolidated, is found compliant in each.'));
   const nationalTable = create('table');
   const nationalHead = nationalTable.createTHead().insertRow();
   for (const label of ['Model rule', 'Mean change', '5th to 95th percentile']) nationalHead.append(create('th',label));

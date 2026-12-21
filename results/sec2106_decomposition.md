@@ -45,16 +45,16 @@ Paired with the central current law. 'Only published locations skip the round' r
 | re-study cost change kept | +10.3 [+6.8, +14.0] | +9.3 [+5.9, +12.8] |
 | re-study cost known, sign at current-law date | +5.2 [+2.5, +7.7] | +4.2 [+1.3, +6.7] |
 | SPP-style: fixed network charge for every request | -45.2 [-51.6, -38.7] | -46.2 [-52.8, -39.3] |
-| SPP-style, charge at the mean allocated cost | -71.9 [-78.7, -65.1] | -72.9 [-79.5, -66.2] |
+| SPP-style, charge at the mean allocated cost | -65.5 [-72.9, -59.5] | -66.5 [-73.7, -60.6] |
 | SPP-style, no screen | -45.0 [-51.6, -38.6] | -46.0 [-52.8, -39.3] |
-| screen ranked by value | -56.8 [-63.4, -50.4] | -32.8 [-37.9, -27.9] |
+| screen ranked by value | -27.8 [-32.2, -23.1] | -28.8 [-33.5, -24.2] |
 | p=0.5: relative screen (central) | -7.0 [-22.5, +4.3] | -8.0 [-23.2, +3.2] |
 | p=0.5: only published locations skip the round | +3.5 [+0.9, +6.1] | +2.5 [+0.1, +4.6] |
 | p=0.5: re-study cost change kept | +6.3 [+2.2, +12.0] | +5.3 [+1.6, +10.8] |
 | p=0.5: re-study cost known, sign at current-law date | +4.1 [+1.8, +7.2] | +3.1 [+1.0, +6.2] |
 | p=0.5: SPP-style: fixed network charge for every request | -19.2 [-50.5, +4.3] | -20.2 [-51.9, +3.2] |
-| p=0.5: SPP-style, charge at the mean allocated cost | -34.4 [-76.8, -1.5] | -35.5 [-78.0, -2.7] |
-| p=0.5: screen ranked by value | -45.8 [-62.3, -33.6] | -21.9 [-35.6, -11.2] |
+| p=0.5: SPP-style, charge at the mean allocated cost | -28.0 [-69.7, +4.3] | -29.0 [-70.8, +3.2] |
+| p=0.5: screen ranked by value | -10.6 [-30.3, +4.3] | -11.6 [-31.2, +3.2] |
 
 ## S. SPP's current law
 

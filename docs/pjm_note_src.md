@@ -70,8 +70,9 @@ sign, PJM can gain capacity by 2041, because those that sign do so two years soo
 The threshold is the wait between first result and agreement under today's process. Binding at the first estimate
 and signing at once saves that wait and loses the requests the re-study would have kept. I vary the wait in both
 arms of the comparison: on SPP's revisions the time saved outweighs the requests lost once the wait exceeds about
-{{pjm:_meta/break_even/SPP revisions (model central) ; .0f}} months, and on PJM's revisions it does at every wait I tested, down to
-{{pjm:_meta/sweep_gap/PJM TC1 revisions/0 ; .0f}} months. TC1's {{pjm:_meta/restudy_months_pjm ; .0f}} months are above both, so for PJM a rule that binds at the first
+{{pjm:_meta/break_even/SPP revisions (model central) ; .0f}} months, and on PJM's revisions once it exceeds about
+{{pjm:_meta/break_even/PJM TC1 revisions ; .0f}} months (at the {{pjm:_meta/sweep_gap/PJM TC1 revisions/0 ; .0f}} months of the calibrated model the design changes PJM's capacity by
+{{pjm:sweep X=0 PJM TC1 revisions|binding at first estimate, sign at first result/diff_pjm_online/mean ; +.1f}} GW). TC1's {{pjm:_meta/restudy_months_pjm ; .0f}} months are above both, so for PJM a rule that binds at the first
 estimate gains capacity under either set of revisions, provided the agreement comes with the decision.
 
 ## When should financial commitments kick in?
@@ -85,7 +86,7 @@ three things about when the financial commitment should start.
    following the decision closely.
 2. Let the commitment start once the developer has the cost it decides on, including the contingencies the statute
    names. Where re-studies mostly lower costs, as SPP's survivors suggest, a penalty that bites on the first estimate
-   pushes out requests that would have stayed; on PJM's pooled data the capacity that costs is about a third as large.
+   pushes out requests that would have stayed; on PJM's pooled data the capacity that costs is about half as large.
 3. The faster today's process, the less a first-estimate decision point is worth. In the PJM experiment, on SPP's
    revisions, it costs capacity if the wait from first result to agreement is under about
    {{pjm:_meta/break_even/SPP revisions (model central) ; .0f}} months; I would expect the same in an RTO with a fast process unless its re-studies mostly raise costs.

@@ -27,62 +27,74 @@ Each one maps a research question to bill sections (`docs/bill_question_map.md`)
 
 ## Results
 
-Numbers from the full rerun of 1 Dec 2026 on the text signed into law on 3 Dec (the Senate-passed text; see
-`docs/bill_question_map.md`). The brief, [`docs/brief.md`](docs/brief.md), has the full account with figures and
-limits; every number below comes from the result file named with it. Intervals are the 5th-95th percentile across 100
-paired runs unless noted.
+Numbers from the full rerun of 21 Dec 2026 on the text signed into law on 3 Dec (see `docs/bill_question_map.md`).
+The brief, [`docs/brief.md`](docs/brief.md), has the full account with figures and limits; every number below comes
+from the result file named with it. Intervals are the 5th-95th percentile across 100 paired runs unless noted.
 
-**Current law.** About 983 GW of new capacity comes online by Nov 2041 with the grid agents of Sim 7
-(`results/sim7_grid_agents.md`). The simpler model of Sims 1-6 brings about 1,090 GW: renewables 659 GW, gas 178 GW,
-storage 254 GW, with renewables 64% of new-build generation (`results/sim1_permitting.md`).
+**Current law.** About 900 GW [882, 917] of new capacity comes online by Nov 2041 with the grid agents of Sim 7
+(`results/sim7_grid_agents.md`). The simpler model of Sims 1-6 brings about 1,090 GW: renewables 493 GW, gas 365 GW,
+storage 228 GW, with renewables 39% of new-build generation (`results/sim1_permitting.md`). Current law is the law of
+December 2026: SPP's Consolidated Planning Process (in force 1 March 2026), Order No. 2023's readiness deposits, the
+OBBBA credit deadlines, the current administration's holds on wind and solar to January 2029, courts after *Seven
+County*, and gas no faster than turbine supply allows.
 
-**Sec.2106 decides the sign** (`results/sec2106_decomposition.md`, brief section 2). The bill requires each RTO's study
-process to have "a single decision point" without saying what that point replaces. With every RTO changing its
+**Sec.2106 decides the sign** (`results/sec2106_decomposition.md`, brief section 4.1). The bill requires each RTO's
+study process to have "a single decision point" without saying what that point replaces. With every RTO changing its
 process:
 
 | reading of the single decision point | GW by Nov 2041 vs current law |
 |---|---|
-| a request decides once, on its first-result cost (17-month current-law re-study) | -17.9 |
-| the same, with an 8-month re-study | -20.9 |
-| only requests at the published locations skip the re-study | +13.3 |
-| requests learn their re-studied cost and decide once, signing when they would under current law | +19.9 |
-| requests learn their re-studied cost but decide and sign at the first result | +44.0 |
+| a request decides once, on its first-result cost (17-month current-law re-study) | -19.4 [-24.5, -14.5] |
+| the same, with an 8-month re-study | -20.7 |
+| every RTO copies SPP's process: a fixed network charge at the region's median cost, nothing re-studied | -45.2 |
+| only requests at the published locations skip the re-study | +4.0 |
+| requests learn their re-studied cost and decide once, signing when they would under current law | +5.2 |
+| requests learn their re-studied cost but decide and sign at the first result | +10.3 |
 
 If no RTO changes its process, which FERC may allow under the new s.228(d), the permitting, court and permit-certainty
-provisions and Sec.2109 add **+6.9 GW [+5.0, +9.1]** (renewables +4.4, gas +0.6, storage +1.9). With each RTO changing
-with probability one half, on the first-result reading, the result is -7.0 GW [-18.6, +4.2]; the probability of one
-half is a convention and no forecast. With SPP's measured re-study changes halved in log terms, the central case
-becomes +6.5 GW (20 paired runs), and the brief (sections 2 and 6) gives the reasons the negative numbers are likely
-too negative.
+provisions and Sec.2109 add **+3.4 GW [+2.1, +4.7]** (renewables +1.7, gas +1.1, storage +0.6). With each RTO
+changing with probability one half, on the first-result reading, the result is -7.0 GW [-22.5, +4.3]; the
+probability of one half is a convention and no forecast. With SPP's measured re-study changes halved in log terms, the
+central case becomes +1.5 GW (20 paired runs), and the brief (sections 4.7 and 6) gives the reasons the negative
+numbers are likely too negative.
 
-**Timing and regions.** Little changes before 2033. On the first-result reading with every RTO changing, the gain
-peaks at 6.8 GW in 2034 and turns negative by 2037; of the new requests in RTO regions, 20.5 GW fewer are online by
-2041 but 53.7 GW fewer ever complete. PJM loses most (-8.9 GW); MISO gains +2.1 GW, mostly from Sec.2109 on its
-approved long-range lines, and takes 27.4 of the 44.0 GW on the reading that keeps the re-studied cost.
+**PJM case study** (`results/pjm_case.md`, brief section 4.7, two-page note `docs/pjm_note.md`). PJM's Transition
+Cycle 1 posted cost estimates for the same 306 requests (62.6 GW) four times in 24 months. Applied in PJM alone,
+binding at the first estimate and signing at once adds +3.8 GW by 2041 on SPP's re-study changes and +7.1 GW on PJM's;
+signing when requests would today, the same rule gives -4.0 and -0.8 GW. It gains capacity once the wait from first
+result to agreement exceeds about 17 months (SPP's changes) or 10 months (PJM's).
+
+**Timing and regions.** Little changes before 2033: the bill gives FERC 18 months for its rule and RTOs two years to
+file, and the model starts reformed studies at three years. On the first-result reading with every RTO changing, the
+bill is ahead by 1.0 GW in 2034 and behind from 2035; of the new requests in RTO regions, 20.7 GW fewer are
+online by 2041 but 38.6 GW fewer ever complete. MISO (-6.8 GW) and PJM (-6.4 GW) lose most; MISO takes 7.2 of the
+10.3 GW on the reading that keeps the re-studied cost.
 
 **Adequacy** (brief section 4.6). Under current law the national shortfall below NERC's Reference Margin Levels is
-9 GW in 2027, 70 GW [66, 74] in 2035 and 115 GW in 2041; 57 GW of the 2035 shortfall is in PJM. The bill changes the
-2035 shortfall by -0.3 GW (no RTO changes) to -3.1 GW (every RTO, first-result reading) and raises the 2041 shortfall
-by 7.1 GW on that reading. It does not close the gap on any reading.
+7 GW in 2027, 43 GW [40, 47] in 2035 and 78 GW in 2041; 32 GW of the 2035 shortfall is in PJM, on PJM's accredited
+basis. The bill changes the 2035 shortfall by 0.1 GW or less (no RTO, probability one half, every RTO) and raises the 2041 shortfall by
+3.6 GW with every RTO on the first-result reading. It does not close the gap on any reading.
 
 **The simpler model (Sims 1-6).** These runs size each provision on its own, with Sec.2106 as a dial on RTO study
 time instead of the grid agents:
-1. Permitting (Sim 1, `results/sim1_permitting.md`): renewables +4.1 GW [+2.8, +5.8], gas +1.0, storage +4.9;
-   Sec.2213's federal-land right-of-way deadlines are the largest single provision.
-2. Litigation (Sim 2, `results/sim2_litigation.md`): the court provisions alone add renewables +0.6 GW; all
-   data-sized provisions together add renewables +5.2, gas +1.0, storage +5.0 GW.
-3. Grid access (Sim 3, `results/sim3_grid.md`): a 10% cut in RTO study time gives +44.9 GW in total, ERCOT's pace
-   (a 42% cut) +212.9 GW. Nothing measured picks a point between no change and ERCOT's pace; Sim 7 replaces this dial.
-4. Permit certainty (Sim 4, `results/sim4_certainty.md`): Sec.1401 cuts halted capacity from 5.5 to 3.2 GW in a
-   random political future, worth renewables +0.4 GW (+0.7 GW if every administration is hostile to renewables).
+1. Permitting (Sim 1, `results/sim1_permitting.md`): renewables +0.9 GW [+0.5, +1.4], gas +3.4, storage +0.2.
+   Sec.1204's s.404 change for gas plants (+1.3 GW of gas) and the categorical-exclusion provisions are the largest
+   single provisions; Sec.2213's right-of-way deadlines, read as the statute words them, add 0.1 GW.
+2. Litigation (Sim 2, `results/sim2_litigation.md`): after *Seven County* the court provisions alone add 0.1 GW of
+   renewables; all data-sized provisions together add renewables +2.5, gas +3.5, storage +0.3 GW.
+3. Grid access (Sim 3, `results/sim3_grid.md`): a 10% cut in RTO study time gives +27.4 GW in total, ERCOT's pace
+   (an 18% cut) +46.7 GW. Nothing measured picks a point between no change and ERCOT's pace; Sim 7 replaces this dial.
+4. Permit certainty (Sim 4, `results/sim4_certainty.md`): Secs. 1401-1403 cut halted capacity from 10.3 to 6.4 GW in
+   a random political future, worth renewables +1.5 GW [+0.6, +2.8].
 5. Decision control (Sim 5, `results/sim5_decision_control.md`): who owns the capacity the bill adds, utility or
    merchant, by region.
-6. Supply and adequacy (Sim 6, `results/sim6_supply.md`): the current-law shortfall is 9 GW in 2027, 59 GW in 2035
-   and 106 GW in 2041, almost all in PJM and later CAISO.
+6. Supply and adequacy (Sim 6, `results/sim6_supply.md`): the current-law shortfall is 7 GW in 2027, 40 GW in 2035
+   and 77 GW in 2041, mostly in PJM and later CAISO; the data-sized provisions reduce the 2035 shortfall by 0.2 GW.
 
 **All assumption ranges at once** (`results/uncertainty.md`, 400 Latin-hypercube samples, median [5th, 95th]):
-data-sized provisions +11.4 GW [+6.9, +19.6]; grid agents with their assumptions drawn, first-result reading,
-+4.2 GW [-31.0, +32.5].
+data-sized provisions +5.8 GW [+1.7, +10.4], with turbine supply the largest source of variance (28%); grid agents
+with their assumptions drawn, first-result reading, +1.2 GW [-28.5, +19.3], where whether RTOs change their process
+accounts for 52% of the variance.
 
 ## Validation
 Backcast, current law, Jan 2010 to Dec 2025, with LBNL requests by year and each request's region drawn from LBNL's
@@ -168,8 +180,8 @@ the JSON summaries in `data/` from them.
 | `exhaust_injury` | 0.6 | 0.8 | 0.95 | Sec.1110: timely suits passing comment exhaustion + direct injury |
 | `suit_payoff` | 0.4 | 0.6 | 1.0 | Sec.1110: suits filed when the only remedy is remand, relative to now |
 | `inj_nonNEPA` | 0 | 0.3 | 0.5 | Sec.1110: injunctions resting on non-NEPA laws (still allowed) |
-| `nepa_win_mult` | 0.5 | 1.0 | 1.0 | court baseline after *Seven County* (May 2025): challengers' NEPA win, injunction and vacatur rates relative to 2001-22, in both runs |
-| `nepa_suit_mult` | 0.6 | 1.0 | 1.0 | court baseline after *Seven County*: NEPA suits filed relative to 2001-22, in both runs |
+| `nepa_win_mult`, `nepa_vac_mult`, `nepa_inj_mult` | 0.3, 0.35, 0.2 | 0.5, 0.5, 0.4 | 0.75, 0.7, 0.7 | court baseline after *Seven County* (May 2025): challengers' NEPA win, vacatur and injunction rates relative to 2001-22, in both runs (agencies win most NEPA cases decided since the ruling) |
+| `nepa_suit_mult` | 0.65 | 0.9 | 1.0 | court baseline after *Seven County*: NEPA suits filed relative to 2001-22, in both runs (environmental suits against the US: 141 in FY2026 vs 138 a year in FY2020-23) |
 | `lit_months_baaja` | 8 | 12 | 16.4 | Sec.1110/2201: months in litigation under appeals-court jurisdiction |
 | `halt_mult_1401` | 0.38 | 0.69 | 1.0 | Sec.1401 before construction: residual halt rate; **from data**: share of 2025-26 halts its exceptions would still allow (`docs/research/halts_1401.md`) |
 | `halt_mult_1401_build` | 0.05 | 0.38 | 1.0 | Sec.1401 during construction, same source |
@@ -188,11 +200,18 @@ the JSON summaries in `data/` from them.
 | `tx_hosting_gw` | 0.5 | 1.5 | 3.0 | Grid agents: GW of interconnection room added by one transmission project |
 | `adopt_2106` | 0 | 0.5 | 1.0 | Sec.2106(d): chance that an RTO's process changes rather than being found compliant, drawn per RTO |
 | `planned_share_2106` | 0.25 | 0.5 | 0.9 | Sec.2106(a)(2): share of requests able to use a published location |
-| `screen_2106` | 0.1 | 0.25 | 0.5 | Sec.2106(a)(3): share of new requests that non-refundable security and withdrawal penalties keep out, those least likely to complete within their technology and region |
+| `screen_2106` | 0.25 | 0.30 | 0.5 | Sec.2106(a)(3): share of new requests that non-refundable security and withdrawal penalties keep out, those least likely to complete within their technology and region, including current law's screen |
+| `q_min_law`, `screen_cpp_law` | 0.10, 0.25 | 0.25, 0.30 | 0.40, 0.40 | current law: share of requests screened out by Order No. 2023's readiness deposits (not ERCOT), and by SPP's Consolidated Planning Process |
+| `sdp_gap_2106` | 3 | 5 | 8 | Sec.2106: months from a request's first study result to its signing decision |
+| `adopt_corr_2106` | 0.3 | 0.7 | 0.95 | Sec.2106(d): correlation of the RTOs' adoption draws (FERC rules on all of them under one standard) |
 | `lag_2106` | 0 | 0.5 | 1.0 | Sec.2106(a)(3): how long a developer holds its queue position after an adverse study result, relative to current law (withdrawal penalties shorten it; 0 = leaves at once) |
 | `fee_mult_2106` | 0.8 | 1.0 | 1.5 | Sec.2106(a)(2): fixed fee as a multiple of the region's median upgrade cost |
-| `g_2110` | 0 | 0 | 0.25 | Sec.2110: study throughput gain (the bill sets no target) |
+| `g_2110` | 0 | 0 | 0.25 | Sec.2110: study throughput gain (the bill sets no target); outside RTOs scaled by the public-utility share |
 | `hosting_2109` | 0 | 0.1 | 0.3 | Sec.2109: extra hosting room per transmission project |
+| `p_cont` | 0.25 | 0.5 | 1.0 | OBBBA continuity: chance that a safe-harbored wind or solar project placed in service after its four-year continuity deadline loses the credit |
+| `admin_1403` | 0.5 | 0.8 | 1.0 | Sec.1403: scale on administration delays to permits needing no EA/EIS, FAA determinations included (1 = no effect; current law 1) |
+| `admin_faa_delay` | 1 | 3 | 6 | current law: months DoD/FAA radar review adds to onshore wind before Jan 2029 (FAA case archive) |
+| `gas_cap` | 0 | 0.5 | 1 | turbine supply: US gas additions a year, low 15 GW, central 12-39 GW rising to 2032, high to 53 GW (`GAS_CAP_GW`, `docs/research/gas_turbines.md`); in both runs |
 
 Other assumptions without a range: transmission and hydro-relicensing arrival rates; offshore wind (800 MW) and
 geothermal (40 MW) project sizes; EIS litigation rates for offshore wind, hydro and storage; relative court-loss odds
@@ -227,8 +246,10 @@ of a truncated review (1.6); halt probabilities other than offshore wind.
   the hold only delays when the withdrawal is recorded. Sec.2106(a)(3)'s penalties act through `screen_2106` alone.
 - **Suit counts differ between grid models**: with the agents, more requests stay alive to a federal decision, so
   current-law suits 2026-41 are 185 (exogenous 119) and BAAJA's cut in suits is larger.
-- **Courts after *Seven County* (May 2025)** are an assumption range (`nepa_win_mult`, `nepa_suit_mult`): no
-  case data after 2022 were available.
+- **Courts after *Seven County* (May 2025)** rest on decisions since the ruling and a weak proxy for filings
+  (`nepa_win_mult`, `nepa_suit_mult`); no case-level data after 2022 were available.
+- **Gas turbine supply** is a cap with no feedback: a gas plant waits for a slot and neither withdraws nor changes
+  the grid agents' scarcity signal; the US share of deliveries is inferred from orders.
 
 ## Run
 ```bash

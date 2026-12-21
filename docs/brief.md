@@ -1,8 +1,8 @@
 # What BAAJA would do to US electricity supply: a simulation of permitting, courts and the interconnection queue
 
-*Methods and results brief, 1 December 2026. Model, data and code: this repository. Full model description:
-[`docs/ODD.md`](ODD.md). Section map of the bill: [`docs/bill_question_map.md`](bill_question_map.md). Every model
-number in this brief is generated from the results files by `baaja/brief_numbers.py` from the template
+*Methods and results brief, 21 December 2026 (revised from the version of 1 December). Model, data and code: this
+repository. Full model description: [`docs/ODD.md`](ODD.md). Section map of the bill: [`docs/bill_question_map.md`](bill_question_map.md).
+Every model number in this brief is generated from the results files by `baaja/brief_numbers.py` from the template
 `docs/brief_src.md`.*
 
 ## Summary
@@ -10,14 +10,26 @@ number in this brief is generated from the results files by `baaja/brief_numbers
 The Bipartisan American Affordability and Jobs Act (BAAJA) was introduced as S.5653 on 30 September 2026 and adopted
 with changes as S.Amdt. 6883 to H.R. 2347, which the Senate passed on 19 November 2026 by 62 to 33. The House passed it
 on 1 December 2026 by 249 to 176 (Yilek 2026), and the President signed it into law on 3 December 2026 (The White House
-2026), so the Senate-passed text is the law. The question I put first is one of queue design: what cost and grid information should a developer
-have before it must make a binding decision to stay in an interconnection queue, and when should its financial
-commitment begin? Sec.2106 makes that a statutory question for every regional transmission organization (RTO), and in
-my model the answer decides whether the bill adds capacity or removes it. I estimate how much generating and storage
-capacity the Senate-passed text would bring online in the United States by November 2041, and I test the design
-question on PJM's own cluster postings (section 4.7). The model assumes enactment in November 2026; with the signature on 3 December, every date below
-is about one month early. Current law brings about
-983 GW of new capacity online by then.
+2026); the text modeled here is the enacted one. The question I put first is one of queue design: what cost and grid
+information should a developer have before it must make a binding decision to stay in an interconnection queue, and
+when should its financial commitment begin? Sec.2106 makes that a statutory question for every regional transmission
+organization (RTO), and in my model the answer decides whether the bill adds capacity or removes it. I estimate how
+much generating and storage capacity the enacted text would bring online in the United States by November 2041, and I
+test the design question on PJM's own cluster postings (section 4.7). The model assumes enactment in November 2026;
+with the signature on 3 December, every date below is about one month early. Current law brings about
+900 GW of new capacity online by then.
+
+Current law in this version is the law as it stands in December 2026, which an audit on 19 December found the
+earlier versions had partly missed. SPP replaced its two-phase cluster study with a Consolidated Planning Process on
+1 March 2026 (FERC order of 13 March 2026, Docket ER26-414): one study, a fixed per-megawatt charge for network
+upgrades known before a request enters, and non-refundable security. That is close to what Sec.2106 asks for, so I
+assume FERC finds it compliant under s.228(d) and Sec.2106 changes SPP only through Secs. 2109 and 2110. Order No.
+2023's readiness deposits keep out a share of new requests in every region but ERCOT (a quarter, range a tenth to
+two fifths). Wind and solar tax credits follow the 2025 budget law (OBBBA), with the safe harbors restored after
+Notice 2025-42 was vacated, and a safe-harbored project that finishes after its continuity deadline may lose its
+credit. The administration in office to January 2029 holds and slows federal decisions on wind and solar, as it has
+since 2025, and courts follow *Seven County* (2025). The judgment parameters that set how strongly each bill
+provision bites were set from data where data exist (section 2 and `docs/research/`).
 
 Whether the bill adds capacity or removes it depends on how its interconnection reform is read, and the statute does
 not settle that. Sec.2106 requires the study process of each RTO to have "a single decision point" (new Federal Power Act
@@ -25,38 +37,44 @@ s.228(a)(3)(A)) without saying what that point replaces. The commentaries I foun
 Institute for Progress, writing on the introduced text, describes it as the point "at which developers must decide to
 either move forward or withdraw from the queue" without saying which study result it follows (Mackenzie 2026), and
 the Clean Air Task Force notes that the provision "leaves all necessary details on how to meet these requirements to
-FERC" (Saltzman and Fidler 2026). FERC's rule will decide it. Under current law RTOs re-study a cluster after its first
-results, and in SPP's posted studies the upgrade costs of most requests that stayed fell at the re-study. I model four
-readings, each with every RTO changing its process:
+FERC" (Saltzman and Fidler 2026). FERC's rule will decide it. Under current law the other RTOs re-study a cluster
+after its first results, and in SPP's posted studies before 2026 the upgrade costs of most requests that stayed fell
+at the re-study. I model five readings, each with every RTO changing its process:
 
 - If a request decides once, on its first-result cost, the bill brings
-  17.9 GW less online than
-  current law with SPP's re-study round of 17 months, and
-  20.9 GW less with an 8-month round.
+  19.4 GW less online than
+  current law with a re-study round of 17 months, and
+  20.7 GW less with an 8-month round.
   Requests that the re-study would have kept leave at the first result.
+- If every RTO copies SPP's new process, so that each request pays a fixed network charge set at the region's median
+  upgrade cost and nothing is re-studied, the bill brings
+  45.2 GW less. Requests whose own
+  upgrades would have cost little but whose value is below the charge stay out.
 - If only requests at the planned locations Sec.2106 publishes skip the re-study, the bill adds
-  13.3 GW.
+  4.0 GW.
 - If requests still learn their re-studied cost but decide and sign at the first result, the bill adds
-  44.0 GW.
+  10.3 GW.
 - If requests learn their re-studied cost and decide once, but sign when they would under current law, the bill adds
-  19.9 GW. The difference from the reading
+  5.2 GW. The difference from the reading
   above is what signing sooner is worth; the rest is the value of deciding on the revised cost.
 
 If no RTO changes its process, which the Federal Energy Regulatory Commission (FERC) may allow under s.228(d), the bill adds
-6.9 GW
-[5.0,
-9.1] (5th-95th percentile across 100 paired
+3.4 GW
+[2.1,
+4.7] (5th-95th percentile across 100 paired
 runs) from the permitting, court and permit-certainty provisions and from advanced transmission technologies
 (Sec.2109). With each RTO changing its process with probability one half, on the first-result reading, the result is
 -7.0 GW
-[-18.6, +4.2].
-The probability of one half is a convention, and I do not treat that number as a forecast.
+[-22.5, +4.3].
+The probability of one half is a convention, and I do not treat that number as a forecast. Because one FERC rule
+sets the standard for every RTO, adoption is drawn as a common outcome with probability 0.7 (range 0.3 to 0.95) and
+independently otherwise.
 
 The precedent on adoption cuts against reading s.228(d) as an easy way out. Under Order No. 2023, FERC required each
 of the five RTOs whose compliance orders I could read (CAISO, ISO-NE, NYISO, PJM and SPP) to file further changes, and
 accepted none of the five filings as filed; ISO-NE moved from serial to cluster studies and NYISO ended its Class Year
-process. What FERC will count as a single decision point is not known, and one rule sets the standard for every RTO,
-so outcomes are likely to move together.
+process. What FERC will count as a single decision point is not known; SPP's process is the one design of that kind
+FERC has approved, and on this model it removes more capacity than any other reading above.
 
 PJM's Transition Cycle 1 shows what the choice turns on. PJM posted cost estimates for the same requests four times
 between May 2024 and May 2026. Of the 62.6 GW in the Phase I posting,
@@ -67,37 +85,35 @@ had seen theirs rise (+0.37). The survivor-only change that the
 model takes from SPP therefore overstates what a re-study saves. With Sec.2106 applied in PJM alone and PJM's
 24 months from first result to agreement, binding at the first estimate and
 signing at once changes PJM's capacity online by 2041 by
-+7.8 GW
++3.8 GW
 with SPP's revisions and
-+13.3 GW with PJM's.
++7.1 GW with PJM's.
 If requests instead sign when they would today, the same rule gives
--7.0 and
--1.8 GW, so the gain is the time saved. On SPP's
-revisions that time outweighs the requests lost once the current wait from first result to agreement exceeds about
-14 months; on PJM's it does at every wait I tested.
+-4.0 and
+-0.8 GW, so the gain is the time saved. The time saved outweighs the
+requests lost once the current wait from first result to agreement exceeds about
+17 months on SPP's revisions and about
+10 months on PJM's.
 
 Little changes before 2033. The bill gives FERC 18 months for the rule and RTOs two years from enactment to file; at
 Order No. 2023's pace a first compliance order would come 35 to 38 months after enactment, and the model starts
-reformed studies at three years (range two to four). On the first-result reading the bill first brings capacity
-sooner, because requests that stay sign without waiting for the re-study, and then less: with every RTO changing its
-process the gain peaks at
-6.8 GW in 2034 and turns negative by 2037. The loss also
+reformed studies at three years (range two to four). Until then the bill's effect comes from the permitting, court
+and certainty provisions, and it is small: with every RTO changing its process the bill is ahead by
+2.1 GW in 2029 and
+1.0 GW in 2034, and behind by 2041. The loss also
 keeps growing after 2041. Of the new requests in RTO regions,
-20.5 GW fewer are online by November 2041, but
-53.7 GW fewer ever complete.
+20.7 GW fewer are online by November 2041, but
+38.6 GW fewer ever complete.
 
-PJM loses most on the first-result reading
-(8.9 GW less with every RTO changing), and MISO gains a
-little (+2.1 GW), mostly from Sec.2109 on its approved long-range
-lines. Sec.2106 itself costs MISO only
-0.1 GW. The single
-decision point alone costs it 6.7 GW; published locations give back
-1.1 GW and the
-entry screen 5.5 GW, because
-MISO's study capacity falls well short of the requests arriving, and keeping out the requests least likely to complete
-shortens its queue for everyone. On the reading that keeps the re-studied cost,
-MISO gains 27.4 of the
-44.0 GW.
+PJM and MISO lose most on the first-result reading
+(6.4 and
+6.8 GW less with every RTO changing). Sec.2106 itself costs
+MISO 8.3 GW; the
+single decision point alone costs it 10.7 GW,
+and published locations and the entry screen give back
+2.4 GW between them. On the reading that keeps the re-studied cost,
+MISO gains 7.2 of the
+10.3 GW.
 
 The bill does not close the projected shortfall below NERC's planning reserve margins in any reading (section 4.6).
 
@@ -108,7 +124,7 @@ sign by 2041 set by a design choice the statute leaves to FERC.
 
 Two features of the evidence make the negative numbers likely to be too negative. SPP's re-study changes are measured
 on the requests still in a cluster at its later postings, which leans the sample toward cost falls; with the measured
-changes halved in log terms, the central case becomes +6.5 GW (20 paired runs). And in
+changes halved in log terms, the central case becomes +1.5 GW (20 paired runs). And in
 the 2010-25 backcast the model's completion falls more steeply with upgrade cost than in LBNL's data (section 6),
 which raises the cost of deciding on a higher first-result cost.
 
@@ -124,12 +140,22 @@ $69/kW for the requests that stayed, and SPP never posted their re-studied cost.
 So the requests I can follow support a smaller correction than the halved case, and whether the halved case is too
 large depends on requests whose re-studied cost is not observed.
 
-My previous draft gave 36.5 GW in the central case and 65.0 GW with every RTO changing its process. A third review
-found three bugs, and a design choice that favored the bill: in the model, the re-study could only push requests
-out, because a request whose cost fell at the re-study could not return. With SPP's measured cost changes and that
-return allowed, the current-law round keeps requests that a single decision on the first-result cost loses. If the
-re-study left costs unchanged, every RTO changing its process would add
-31.9 GW.
+What changed since the version of 1 December, which gave 7.0 GW less online in the central case and 17.9 GW less with
+every RTO changing. An audit of current law (19 December) found that the model still ran SPP on its pre-2026 process,
+had no Order No. 2023 screen in its central case, no OBBBA credit deadlines and no 2025-26 federal holds, and placed courts before *Seven
+County*; all are now in. A third round set the strength of the bill's provisions from data: executive halts and
+stop-work orders from the 2025-26 record (Sec.1401), Sec.1402's claims by the dates in its text, the deadlines of
+Sec.1106 from EIS completion times after the Fiscal Responsibility Act, FAA radar delays from FAA's case archive, and
+gas timing from EIA-860M's planned months, with turbine supply capping how fast gas can come online (section 2). Three
+reviews found eight bugs that changed results, all fixed: a credit parameter drawn only in the bill's runs, Sec.1402's
+claim clock starting at the wrong date, a credit-restoration sensitivity that also restored storage credits and
+used the wrong rate in its last month before restoration, a screen reading that changed current law outside the
+RTOs, two readings of the fixed network charge that also changed SPP's current-law charge, Sec.2110 applied in full to
+utilities outside the RTOs that are not public utilities, and a Sim 1 case that changed a current-law setting in the
+bill's runs only. The turbine cap binds from 2029 in the central case; it leaves the grid-agent results almost
+unchanged, because fewer gas plants clear the queue there, and in the simpler model it is now the largest source of
+variance (section 5). Without the SPP change the first-result reading with every
+RTO changing would be -24.6 GW.
 
 ![Headline: BAAJA minus current law by 2041, by reading of the single decision point](../figures/brief_1_headline.png)
 
@@ -142,7 +168,7 @@ BAAJA is a permitting and transmission bill. The provisions that bear on generat
 |---|---|---|
 | Permitting | 1105 and 1108 (level of review), 1106 (enforcement of the existing one-year EA and two-year EIS deadlines, new deadlines for decisions after the review), 1202 (tighter rules on the existing one-year Clean Water Act s.401 clock), 1302 (ESA consultation timeline), 2213 (clocks for renewable and storage rights-of-way on federal land), 2229 | months to a federal permit |
 | Courts | 1110 (150-day limit, comment exhaustion and remand without vacatur for NEPA claims) and 2201 (150-day limit and expedited review for energy authorizations); 1134 sets a 150-day limit for FAST-41 claims (1205 and 1305, for s.404 approvals and ESA opinions, are listed but not modeled separately) | how many suits are filed and how many halt a project |
-| Permit certainty | 1401 | whether a permit can be revoked or suspended after issue |
+| Permit certainty | 1401 (no revoking or interfering with permits in effect), 1402 (suits over held or delayed decisions), 1403 (one-year deadline for permits needing no EA or EIS) | whether a permit can be revoked or suspended after issue, and how long a held decision can wait |
 | Grid access | 2106 (interconnection reform in RTOs/ISOs), 2110 (study automation), 2109 (advanced transmission technologies), 2101, 2102(a) and 2214 (transmission permitting) | who enters the interconnection queue, who leaves it, how long studies take, how much hosting room the grid has |
 
 An RTO or ISO (regional transmission organization, independent system operator) runs the grid and the wholesale
@@ -154,8 +180,10 @@ Hosting room is the capacity the existing grid can take without such upgrades. T
 I infer that it does not reach ERCOT, which is outside FERC's rate and interconnection jurisdiction, or the Southeast
 and most of the non-ISO West, which have no RTO.
 
-Sections 1203 and 1204 (NPDES permit term and Clean Water Act s.404) are listed but not modeled, because they act
-on existing plants and on wetlands permits the model cannot attach to generation projects.
+Section 1203 (NPDES permit term) and Sec.1204's longer nationwide-permit term are listed but not modeled, because
+they act on existing plants' renewals. Of Sec.1204 the model credits only a share of gas plants' Clean Water Act s.404
+individual-permit reviews that move to nationwide-permit times (central 15%, range 0 to 40%; the Corps' FY2024
+averages were 55 days against 253).
 
 The model asks how much capacity comes online by region and year with and without the bill, and what that does to
 each region's reserve margin. It does not estimate prices, emissions or customer bills.
@@ -207,8 +235,8 @@ of each in-service year, in project-equivalents at the cost of an
 average Tranche 1 project ($0.57 billion). SPP's 2025 Integrated Transmission Plan ($8.6 billion) and PJM's 2025
 Regional Transmission Expansion Plan lines of 500 kV and above ($9.8 billion) are a sensitivity (section 5).
 
-Under current law in cluster regions, the operator runs one re-study round between the first complete study result
-and the agreement. The first result comes no sooner than five months (150 days) after the cluster study starts. Each
+Under current law in the cluster regions other than SPP, the operator runs one re-study round between the first
+complete study result and the agreement. The first result comes no sooner than five months (150 days) after the cluster study starts. Each
 request's upgrade cost then changes by a factor drawn from the 325 request-level changes in SPP's posted results
 between Phase 2 and the latest posting, for its eight clusters from 2017-1 to 2023-1 (median -15%, with more falls than rises; SPP
 2020-26, `data/spp_restudy.json`), and by 0.1 times the amount by which the share of capacity that withdrew exceeds
@@ -218,7 +246,14 @@ within its value; a request whose cost rises above its value at re-study leaves 
 comes 17 months after the first result. That figure is the median time in SPP from the Phase 2 posting to the latest
 restudy posting, a censored measure, since SPP's queue file gives no agreement dates; the range is 8 months (the pro
 forma on-time path of Order No. 2023, a 150-day restudy plus a 90-day facilities study) to 29. SPP is the one RTO
-whose successive cluster postings I could obtain, and its clusters predate Order No. 2023.
+whose successive cluster postings I could obtain, and its clusters predate Order No. 2023. SPP itself no longer runs
+that process: since 1 March 2026 its Consolidated Planning Process studies each cluster once, charges every request a
+fixed per-megawatt rate for network upgrades known before it enters (the preliminary rate is $72/kW, which equals the
+model's median SPP network cost) and its own point-of-interconnection cost at the decision, and keeps out requests
+that will not post non-refundable security (30% of new requests in the model, range a quarter to two fifths). In
+every region but ERCOT, Order No. 2023's readiness deposits keep out a quarter of new requests in current law (range
+a tenth to two fifths; SPP's 2024 cluster lost more than 30% at its first deposit), ranked as the bill's screen is
+below.
 
 Developers enter on the published wait and on their region's projected capacity shortfall. At each study result they
 compare the allocated upgrade cost with the project's value and stay or leave. The shape of the value distribution
@@ -227,12 +262,39 @@ complete at any cost: 23% in the five RTOs with LBNL cost data (MISO, PJM, SPP, 
 balancing areas outside RTOs. In the model those requests leave whatever their cost. The
 share is refitted so that, in the 2010-25 backcast, requests with no upgrade cost complete at the fitted rate (77% and
 49%), since background withdrawal also acts on them; the refitted share that can complete is
-83% in the six RTOs and ERCOT and 49% in the Southeast and West. The level of value is one scale per technology and region,
+84% in the six RTOs and ERCOT and 51% in the Southeast and West. The level of value is one scale per technology and region,
 fitted so that completion matches LBNL's rates. Value here stands for every reason a project completes or not that the
 model does not otherwise represent; it is not revenue, and the model has no prices. Developers also withdraw over time
 at background rates fitted by region, including while they wait for the re-study. A developer whose result is adverse
 holds its position for a fitted time before leaving; the hold sets when its withdrawal is recorded and whether it is
 still in the queue when the re-study comes.
+
+Current law outside the queue. Wind and solar requests face the OBBBA credit rules: projects that began
+construction by 4 July 2026 keep the credit under the restored safe harbors, later ones lose it unless placed in
+service by the end of 2027, and the lost credit lowers their value (in the grid-agent model) or their completion (in
+the simpler model). A safe-harbored project placed in service after the end of the fourth calendar year after
+construction began keeps the credit only if it passes the case-by-case continuity test; the model takes the share
+that loses it as one half (range a quarter to all, a judgment) and splits their construction starts across 2024, 2025 and the first half of 2026 (10%, 50% and 40%, a judgment,
+since no split is published). To January 2029 the current administration holds and slows federal decisions on wind and solar and halts
+permitted projects at the 2025-26 rate (stop-work orders of about a month, revocations and remands of projects not yet
+built), and FAA radar determinations for onshore wind add three months (range one to six; FAA's case archive). Courts
+follow *Seven County*: agencies win most NEPA cases decided since the ruling, and challengers' NEPA remedies are
+scaled down accordingly. Gas plants already on EIA-860M's planned list come online at the pace past lists did: 63% of
+the 24.9 GW planned for November 2026 to October 2028 arrives in that window, the measured share for the lists of
+2020-23. From then on, gas reaches operation in the order plants are ready but no faster than turbine supply allows,
+about 24 GW in 2028 rising to 39 GW a year from 2032 (range 15 to 53; combined-cycle plants are rated about a third
+above their gas turbines), from GE Vernova's, Siemens Energy's and
+Mitsubishi Power's guidance and the US share of orders (`docs/research/gas_turbines.md`).
+
+The strength of the bill's provisions comes from data where data exist. Sec.1401 removes the share of 2025-26
+federal actions against permitted projects that its exceptions would not still allow (about a third before
+construction and three fifths during it, `docs/research/halts_1401.md`). Sec.1402 lets a sponsor sue over an EA or
+EIS decision held more than 60 days past its deadline, from 280 days after enactment; I take seven in ten such suits
+to win and the decision to follow four months later (ranges 0.5 to 0.9 and one to twelve months; a judgment, since no
+claim has yet been decided). Sec.1106's deadlines bind on three in ten reviews that would overrun them (range a tenth
+to 0.55), judged from FAST-41 milestone compliance and from EIS completion times since the Fiscal Responsibility Act
+of 2023, which set the same deadlines without enforcement and changed little (`docs/research/deadlines_faa.md`).
+Sec.1403 removes a fifth of the current administration's delay on permits needing no EA or EIS (range none to half).
 
 Supply. What comes online is added to the EIA-860 fleet, less announced and age-based retirements, and compared with
 NERC's 2025 peak-demand forecast and reference margin levels (NERC 2026). Wind, solar and batteries count at on-peak
@@ -246,34 +308,40 @@ upfront, fixed, subregional, per-megawatt fee" (new FPA s.228(a)(2)(B)) and esta
 single decision point; (B) meaningful and nonrefundable financial security; and (C) withdrawal penalties after the
 determination of total costs of interconnection and any limitations from contingencies are provided to the customer
 that are sufficient to deter speculative projects" (s.228(a)(3)). The statute does not say what the single decision
-point removes, and the result turns on it. I model four readings. In the central one, the single decision point
+point removes, and the result turns on it. I model five readings. In the central one, the single decision point
 removes the re-study round for every request made after the rule in an RTO whose process changes: requests decide
 once, at their first result and its cost, and those that stay sign then. In the second, only requests at published
 locations, whose cost is fixed, skip the round, and the rest keep it (with the shorter hold after an adverse result), since "any limitations from contingencies" may
 still have to be studied. In the third, the round's cost changes still happen but are known at the single decision,
 and requests that stay sign then. The fourth is the third with the agreement where it comes under current law, which
-separates the value of the revised cost from the value of signing sooner. In the PJM case study (section 4.7) I run
+separates the value of the revised cost from the value of signing sooner. In the fifth, every adopting RTO copies SPP's Consolidated Planning Process: each new request pays a
+fixed network charge at the region's median upgrade cost, known before it enters, and its own interconnection cost,
+known at the single decision, and nothing is re-studied. In the PJM case study (section 4.7) I run
 the first and third readings with each signing date, in PJM alone.
 The cost that other requests' withdrawals would have shifted onto those who stay is assumed to be covered by forfeited
 security and penalties, which the model does not check.
 
 The remaining choices are also mine. The fee is set at the region's expected upgrade cost, and requests at a
 published location are exempt from the screen. The security in (B) is represented as an entry screen, applied before
-costs are known: within each technology and region, the quarter of new requests least likely to complete (range a
-tenth to a half) do not enter, with the requests that fail at any cost at the bottom of that ranking. The penalty in
-(C) shortens how long a developer holds its position after an adverse result. A quarter is close to the median share
+costs are known: within each technology and region, the 30% of new requests least likely to complete (range a
+quarter to a half, inclusive of current law's quarter) do not enter, with the requests that fail at any cost at the
+bottom of that ranking. Requests that stay at the single decision sign five months after the first result (range
+three to eight), from ERCOT's median of 4.2 months after a full study, PJM's 3 to 5 in Transition Cycle 1 and MISO's
+and SPP's tariff timelines. The penalty in
+(C) shortens how long a developer holds its position after an adverse result. The central screen is close to the median share
 of 2015-19 requests that RTOs saw withdrawn within a year (about 0.3 across the six RTOs in LBNL's data, from 0.14 in
 SPP to 0.58 in CAISO), the requests that Johnston, Liu and Yang (2023, revised 2026) find higher entry costs deter.
 For PJM they find that higher queue-entry costs have little effect on completed capacity (-1.2% to +0.8% at $20,000 per MW), because
 they mainly deter requests that would have left quickly. Each RTO's process changes with probability 0.5 in the
-central case, drawn independently for each RTO.
+central case. With probability 0.7 one draw, standing for FERC's strictness, decides for every RTO (range 0.3 to
+0.95, from how alike FERC's Order No. 2023 compliance orders were); otherwise each RTO is drawn on its own.
 
 The screen was first specified as an absolute threshold on the modeled chance of completing. That depends on the
 fitted value scales, and after an earlier refit it kept out nearly all new storage requests in PJM. I changed to a
 relative screen, a share kept out, after seeing results; I should have specified it that way before running. The
 relative screen is a quota: it fixes the share kept out instead of deriving it from the size of the deposit. Both
 versions, and no screen, are in section 4.4. Sec.2110 is a study-throughput gain, zero in the central case because the
-bill sets no target.
+bill sets no target; outside the RTOs it reaches only the public-utility share of each region, as Sec.2109 does.
 
 Each bill scenario is run against current law with the same random numbers, so differences come from the bill
 instead of sampling noise. There are 100 paired runs per scenario and 400 joint Latin-hypercube samples of every
@@ -301,7 +369,14 @@ All inputs are public. Sources, retrieval dates and file hashes are in `data/SOU
 - Permitting: CEQ EIS timelines, BLM MLRS rights-of-way cases, Army Corps permit data.
 - Courts: a case-level export of 1,821 NEPA cases filed 2001-22 (supplied; publisher to be recorded in
   `data/SOURCES.md`); Sabin Center renewable-opposition database.
-- Fleet, retirements and generation: EIA-860 (2015-2025), EIA-860M, EIA-923.
+- Fleet, retirements and generation: EIA-860 (2015-2025), EIA-860M (the December lists of 2020-25 and October
+  2026, for gas timing), EIA-923.
+- Current law since 2025: FERC's order accepting SPP's Consolidated Planning Process (ER26-414, 13 March 2026); the
+  2025-26 record of federal actions against permitted wind and solar projects (`docs/research/halts_1401.md`); IRS
+  safe-harbor notices and the vacatur of Notice 2025-42 (`docs/research/credits_pipeline.md`); EPA's EIS database
+  and FAST-41 dashboard milestones (`docs/research/deadlines_faa.md`); FAA's obstruction-evaluation archive.
+- Gas turbine supply: GE Vernova, Siemens Energy and Mitsubishi Power filings and earnings calls (2026), IEA, and
+  trade reporting of US orders (`docs/research/gas_turbines.md`).
 - Demand and adequacy: NERC 2025 Long-Term Reliability Assessment; PJM ELCC class ratings.
 - Bill text: the Senate floor copy of S.Amdt. 6883 (KAT26804 V62), checked against the engrossed Senate amendment to
   H.R. 2347 (GovInfo, BILLS-119hr2347eas). All 83 sections are identical in letters and digits, apart from two section
@@ -318,21 +393,21 @@ reported separately. "Sec.2106 is worth" a number means the bill with Sec.2106 m
 
 | scenario (first-result reading unless stated) | new capacity GW | renewables GW | gas GW | storage GW |
 |---|---|---|---|---|
-| BAAJA, no RTO changes its process (Sec.2106 off) | +6.9 [+5.0, +9.1] | +4.4 | +0.6 | +1.9 |
-| BAAJA, each RTO changes its process with probability 0.5 (convention) | -7.0 [-18.6, +4.2] | -6.8 | +3.6 | -3.8 |
-| BAAJA, every RTO changes its process | -17.9 [-24.2, -10.4] | -15.8 | +6.7 | -8.8 |
-| BAAJA, probability 0.5, plus a 25% study-throughput gain under Sec.2110 | +14.1 [-3.2, +30.9] | +5.2 | +7.9 | +1.0 |
+| BAAJA, no RTO changes its process (Sec.2106 off) | +3.4 [+2.1, +4.7] | +1.7 | +1.1 | +0.6 |
+| BAAJA, each RTO changes its process with probability 0.5 (convention) | -7.0 [-22.5, +4.3] | -4.8 | +1.8 | -4.0 |
+| BAAJA, every RTO changes its process | -19.4 [-24.5, -14.5] | -12.7 | +3.0 | -9.7 |
+| BAAJA, probability 0.5, plus a 25% study-throughput gain under Sec.2110 | +6.4 [-13.1, +22.7] | -0.7 | +8.4 | -1.4 |
 
-Current law brings 983 GW of new capacity online by November 2041
-[964, 1004]. The first
+Current law brings 900 GW of new capacity online by November 2041
+[882, 917]. The first
 row keeps every provision except Sec.2106: the permitting, court and permit-certainty provisions (Division A, Titles
 I-IV; Division B, Titles I and II, apart from Sec.2106, 2109 and 2110), Sec.2109, and Sec.2110 at zero. On their own, with Sec.2109 also off, the permitting,
-court and certainty provisions add 4.0 GW
-[2.3,
-5.9]. Sec.2109's extra hosting room is worth
-3.2
+court and certainty provisions add 1.0 GW
+[0.3,
+2.2]. Sec.2109's extra hosting room is worth
+2.4
 GW in the central case. Existing hydro whose new license comes sooner accounts for a further
-1.8 GW in every bill scenario; it is
+0.7 GW in every bill scenario; it is
 existing capacity kept in service, and I do not count it as new. On the first-result reading gas rises while
 renewables and storage fall.
 
@@ -340,16 +415,25 @@ The readings of Sec.2106 change the result more than anything else:
 
 | reading of Sec.2106 | every RTO changes | each RTO with probability 0.5 |
 |---|---|---|
-| decision on the first-result cost, 17-month current-law round (central reading) | -17.9 [-24.2, -10.4] | -7.0 |
-| decision on the first-result cost, 8-month current-law round | -20.9 [-27.1, -13.4] | -8.6 |
-| only requests at published locations skip the round | +13.3 [+9.6, +18.3] | +9.6 |
-| re-studied cost known at the single decision, signing at the first result | +44.0 [+38.4, +50.9] | +25.8 |
-| re-studied cost known, signing at the current-law date | +19.9 [+15.8, +24.1] | +13.2 |
+| decision on the first-result cost, 17-month current-law round (central reading) | -19.4 [-24.5, -14.5] | -7.0 |
+| decision on the first-result cost, 8-month current-law round | -20.7 [-25.0, -15.7] | -7.6 |
+| only requests at published locations skip the round | +4.0 [+0.9, +6.8] | +3.5 |
+| re-studied cost known at the single decision, signing at the first result | +10.3 [+6.8, +14.0] | +6.3 |
+| every RTO copies SPP's process: fixed network charge at the region's median cost, nothing re-studied | -45.2 [-51.6, -38.7] | -19.2 |
+| SPP's process with the charge at the mean allocated cost | -65.5 [-72.9, -59.5] | -28.0 |
+| re-studied cost known, signing at the current-law date | +5.2 [+2.5, +7.7] | +4.1 |
 
-The last two rows separate the two things the re-studied-cost reading gives a developer. Both decide on the revised
+SPP's process, copied by every RTO, gives the largest loss of the readings. Every request pays the region's median
+network cost, whatever its own upgrades would have cost, so a request whose value lies below that charge stays out
+even where its own upgrades would have been cheap or free, and in LBNL's cost data many are. Under the current
+process those requests enter, draw their own cost and often complete. Charging the mean allocated cost instead, which
+with skewed costs is well above the median, removes more. In SPP itself the charge is current law in both runs, so
+this reading changes nothing there; it is the design spread to the other five RTOs that costs capacity.
+
+The two re-studied-cost rows separate the two things that reading gives a developer. Both decide on the revised
 cost; only the first also signs sooner. Restoring the current-law signing date takes the gain from
-44.0 to 19.9 GW, so
-24.1 GW of that reading's gain is
+10.3 to 5.2 GW, so
+5.0 GW of that reading's gain is
 the time saved, and the rest is fewer requests leaving on a first cost that would have fallen.
 
 The interval on the probability-0.5 row of the first table is wide because it mostly records which RTOs happen to
@@ -357,29 +441,28 @@ change their process in each run. The probability of one half is an assumption. 
 2023: FERC required further filings from each of the five RTOs whose orders I read and found none compliant as filed;
 under it ISO-NE moved from serial to cluster studies and NYISO replaced its Class Year process with a new cluster study process (FERC
 2025a-f; 2026a-b). FERC has therefore made RTOs change their processes, but under a rule that set specific requirements;
-s.228(d) lets FERC find an existing process compliant, or a comparable one sufficient. Adoption is drawn independently
-for each RTO here, although one rule sets the standard for all six, so the spread on that row understates the chance
-of all-or-nothing outcomes.
+s.228(d) lets FERC find an existing process compliant, or a comparable one sufficient. Because one rule sets the standard for all six, one draw decides for every RTO in seven runs in ten, and the
+spread on that row is mostly the gap between none and all.
 
 The simpler model, with study times drawn from history and Sec.2106 and Sec.2110 set to zero, gives
-+11.3 GW
-[+9.1,
-+13.6] for the permitting, court and certainty
++6.4 GW
+[+4.5,
++8.2] for the permitting, court and certainty
 provisions, and has no Sec.2109. With the grid agents the same provisions give
-4.0 GW. The simpler model validates better on these provisions
+1.0 GW. The simpler model validates better on these provisions
 (section 6), and I take its figure as the better estimate for them.
 
 ### 4.2 When
 
 | year (to November) | current law: new GW that year | BAAJA, probability 0.5: cumulative GW vs current law | no RTO changes | every RTO changes |
 |---|---|---|---|---|
-| 2028 | 90 | +0.0 | +0.0 | +0.0 |
-| 2030 | 107 | +0.3 | +0.3 | +0.3 |
-| 2032 | 56 | +0.8 | +0.8 | +0.8 |
-| 2034 | 61 | +4.4 | +1.8 | +6.8 |
-| 2035 | 58 | +4.3 [+1.5, +7.8] | +2.3 | +6.0 |
-| 2038 | 55 | -0.6 | +4.3 | -4.1 |
-| 2041 | 52 | -7.0 | +6.9 | -17.9 |
+| 2028 | 89 | +0.1 | +0.1 | +0.1 |
+| 2030 | 90 | +1.0 | +1.0 | +1.0 |
+| 2032 | 64 | +0.6 | +0.6 | +0.6 |
+| 2034 | 57 | +0.9 | +0.8 | +1.0 |
+| 2035 | 50 | +0.3 [-1.4, +1.6] | +0.9 | -0.4 |
+| 2038 | 47 | -2.9 | +1.9 | -8.6 |
+| 2041 | 45 | -7.0 | +3.4 | -19.4 |
 
 The bill adds under 1 GW before 2033. The permitting and court provisions add a little each year from the start. The
 model applies Sec.2106 only to requests made after reformed studies start (late 2029 in the central case, an
@@ -387,12 +470,12 @@ assumption; the new s.228 has no transition clause for requests already queued),
 around 2033. On the first-result reading the requests that stay at the single decision point sign without waiting
 for the re-study, so the bill first brings capacity sooner. The requests that the re-study would have kept are gone,
 so the gain turns into a loss in the late 2030s, and the loss is still growing in 2041: with every RTO changing its
-process, 20.5 GW fewer new requests in RTO regions are
-online by November 2041, and 53.7 GW fewer ever complete.
+process, 20.7 GW fewer new requests in RTO regions are
+online by November 2041, and 38.6 GW fewer ever complete.
 
-Current-law additions peak at 113 GW in 2029, while the queue standing at
-the end of 2025 is being built, then settle at 50 to 65 GW a year. The peak is about twice the largest year in EIA-860
-for these technologies (57.6 GW in 2025); the model puts no supply-chain or labor limit on construction.
+Current-law additions peak at 93 GW in 2029, while the queue standing at
+the end of 2025 is being built, then settle at 50 to 65 GW a year. The peak is well above the largest year in EIA-860 for these technologies (57.6 GW in 2025); the model limits gas
+by turbine supply (section 2) but puts no supply-chain or labor limit on the other technologies.
 
 ### 4.3 Where
 
@@ -400,15 +483,15 @@ for these technologies (57.6 GW in 2025); the model puts no supply-chain or labo
 
 | region | current law GW online by 2041 | probability 0.5, first-result reading | every RTO: first-result reading | every RTO: only published locations skip | every RTO: re-studied cost known |
 |---|---|---|---|---|---|
-| CAISO | 39 | -1.1 | -2.2 | -0.1 | +1.8 |
-| ISO-NE | 23 | -1.1 | -2.5 | +0.1 | +1.8 |
-| MISO | 158 | +2.0 | +2.1 | +15.5 | +27.4 |
-| NYISO | 30 | -2.0 | -4.1 | +0.2 | +2.2 |
-| PJM | 125 | -4.8 | -8.9 | -2.6 | +3.6 |
-| SPP | 62 | -2.6 | -4.9 | -2.3 | +4.6 |
-| ERCOT | 213 | +0.7 | +0.7 | +0.7 | +0.7 |
-| Southeast | 140 | +0.6 | +0.6 | +0.6 | +0.6 |
-| West | 194 | +1.3 | +1.3 | +1.3 | +1.3 |
+| CAISO | 32 | -0.8 | -1.8 | -0.1 | +0.6 |
+| ISO-NE | 16 | -0.8 | -2.2 | -0.1 | +0.2 |
+| MISO | 158 | -2.1 | -6.8 | +4.3 | +7.2 |
+| NYISO | 23 | -1.5 | -3.5 | -0.0 | +0.5 |
+| PJM | 100 | -3.0 | -6.4 | -1.3 | +0.6 |
+| SPP | 47 | +0.2 | +0.2 | +0.2 | +0.2 |
+| ERCOT | 198 | +0.2 | +0.2 | +0.2 | +0.2 |
+| Southeast | 150 | +0.2 | +0.2 | +0.2 | +0.2 |
+| West | 177 | +0.7 | +0.7 | +0.7 | +0.7 |
 
 ERCOT, the Southeast and the non-ISO West gain only from the provisions that apply everywhere; the Southeast and the
 West also gain from Sec.2109, which reaches the public-utility share of each region (s.232(d)).
@@ -418,18 +501,18 @@ MISO stands apart on every reading. Its fitted study capacity at the end of 2025
 0.97 in PJM, so in MISO the requests the entry screen keeps out shorten the
 queue for everyone, and that offsets the requests lost at the first result. The ratio is not the whole story: NYISO's is
 similar (0.56), yet there the screen changes the result by only
--0.3 GW. With PJM's ratio, MISO's result with every RTO
-changing on the first-result reading falls to -10.6
-GW, and the national result to -30.6 GW. On the
+-0.1 GW. With PJM's ratio, MISO's result with every RTO
+changing on the first-result reading falls to -9.1
+GW, and the national result to -21.7 GW. On the
 reading that keeps the re-studied cost, MISO carries
-27.4 of the
-44.0 GW.
+7.2 of the
+10.3 GW.
 
 PJM loses most on the first-result reading. In the model most PJM requests made from the rule month on that sign pay no upgrade
-cost: with every RTO changing its process, 227 of the
-322 solar signers and
-140 of the
-143 storage signers (averages across runs). In LBNL's
+cost: with every RTO changing its process, 107 of the
+152 solar signers and
+96 of the
+98 storage signers (averages across runs). In LBNL's
 PJM cost study 13.7% of requests pay no upgrade cost, against
 13.7% of PJM solar requests and
 7.5% of storage requests that complete, so the calibration sets low values
@@ -437,33 +520,32 @@ for both, and the storage value scale sits at its lower bound (section 6). The d
 completion: in LBNL's PJM cost data, 12% of completed solar projects queued since 2010 have no upgrade cost, against 14%
 of withdrawn ones (latest study for each project; my tabulation). With MISO's zero-cost share of
 2.5%, PJM's result with every RTO changing is
--11.4 GW, so this corner does not explain PJM's
+-7.2 GW, so this corner does not explain PJM's
 loss.
 
 ### 4.4 The entry screen
 
 | entry screen (first-result reading) | every RTO changes | each RTO with probability 0.5 |
 |---|---|---|
-| no entry screen | -19.6 | -7.4 |
-| bottom quarter within technology and region by chance of completing (central) | -17.9 | -7.0 |
-| bottom quarter ranked by value alone | -28.0 | -12.5 |
-| requests whose chance of completing is below 0.25 (first specification) | -66.8 | -33.5 |
+| no entry screen | -18.7 | -6.6 |
+| bottom quarter within technology and region by chance of completing (central) | -19.4 | -7.0 |
+| bottom quarter ranked by value alone | -27.8 | -10.6 |
+| requests whose chance of completing is below 0.25 (first specification) | -36.7 | -15.1 |
 
 The central screen ranks requests by their modeled chance of completing, with the requests that fail at any cost at
 the bottom, so it mostly removes requests that would have left anyway, which is what Johnston, Liu and Yang find for
 PJM's higher entry costs. On that ranking the screen changes the result by
-+1.7
+-0.7
 GW with every RTO changing. Ranking on value alone removes more completers. The absolute threshold I first specified
 removes most storage requests in the cells where the fitted value scale is at its lower bound, and gives the much
 lower row; I changed to the relative screen after seeing results (section 2).
 
-In 20 paired runs (central case -6.0
-GW with probability 0.5, -17.6
-GW with every RTO), assuming current law already screens out a tenth of requests, as Order No. 2023's readiness
-deposits may, gives -7.2 and
--21.3 GW. Keeping out half
-of new requests instead of a quarter gives -16.1 GW with probability 0.5,
-and keeping out a tenth gives -4.5 GW.
+In 20 paired runs (central case -3.1 GW with probability 0.5,
+-19.3 GW with every RTO), leaving out current law's screen, as the
+versions before December did, gives -2.5 and
+-14.2 GW. Keeping out half of new requests under the bill instead of
+30% gives -7.2 GW with probability 0.5, and keeping out only the
+quarter that current law already keeps out gives -2.8 GW.
 
 ### 4.5 What the single decision point does
 
@@ -475,18 +557,18 @@ request leaves. The table changes the round in current law and in the bill alike
 
 | current-law re-study round (law and bill) | current law GW | no RTO changes | single decision point only | full Sec.2106 | probability 0.5 |
 |---|---|---|---|---|---|
-| fitted to SPP, 17 months (central) | 983 | +6.9 | -21.4 | -17.9 | -7.0 |
-| 8 months (Order No. 2023 pro forma, on time) | 985 | +7.0 | -25.2 | -20.9 | -8.6 |
-| no request-level cost change | 871 | +6.1 | +29.5 | +33.8 | +20.1 |
-| costs unchanged by re-study | 876 | +6.3 | +27.7 | +31.9 | +19.1 |
-| no re-study round | 876 | +6.3 | +6.3 | +13.8 | +9.7 |
-| SPP round, no background withdrawal during it | 1019 | +7.4 | -36.4 | -33.0 | -14.6 |
-| SPP round, MISO's later withdrawal rate set to PJM's | 998 | +7.1 | -31.4 | -23.8 | -9.8 |
+| fitted to SPP, 17 months (central) | 900 | +3.4 | -20.9 | -19.4 | -7.0 |
+| 8 months (Order No. 2023 pro forma, on time) | 900 | +3.4 | -22.3 | -20.7 | -7.6 |
+| no request-level cost change | 819 | +3.4 | +8.7 | +10.2 | +6.4 |
+| costs unchanged by re-study | 822 | +3.4 | +7.8 | +9.3 | +6.0 |
+| no re-study round | 821 | +3.4 | +3.4 | +5.3 | +4.2 |
+| SPP round, no background withdrawal during it | 929 | +3.8 | -33.2 | -31.7 | -12.2 |
+| SPP round, MISO's later withdrawal rate set to PJM's | 911 | +3.4 | -23.1 | -21.9 | -8.2 |
 
 The sign comes from the cost changes. If the re-study left costs where they were, current law would bring about
-876 GW online and Sec.2106 would add capacity, because a
+822 GW online and Sec.2106 would add capacity, because a
 single decision then only saves the waiting. With SPP's measured changes current law brings about
-107 GW more online than with costs
+78 GW more online than with costs
 unchanged, because the round keeps requests whose costs fall, and the first-result reading gives most of those up. The length of the round matters less: 8 and 17 months give
 similar results, because the time to agreement is fitted to LBNL's data either way, and a shorter round places the
 first result later. Background withdrawal during the round works for the bill: with none, current law keeps more, and
@@ -502,8 +584,8 @@ ISO-NE and SPP's existing DISIS timeframes. The 8-month row is the on-time path 
 sign at their first-result cost; who pays for upgrades that withdrawn requests would have shared is not modeled.
 
 On the first-result reading published locations add little
-(+1.8 GW without the screen,
-+2.0 GW with it), because the fee is set
+(+2.2 GW without the screen,
++2.2 GW with it), because the fee is set
 at the region's expected upgrade cost, which with skewed costs is more than most requests would pay. On the second
 reading they are the only requests that skip the round.
 
@@ -514,39 +596,39 @@ reading they are the only requests that skip the round.
 The adequacy account compares on-peak accredited capacity with NERC's 2025 peak-demand forecast plus each region's
 Reference Margin Level, the reserve margin NERC uses as its planning benchmark. Under current law the national
 shortfall below those levels is
-9 GW in 2027,
-70 GW
-[66,
-74] in 2035 and
-115 GW in 2041. Those brackets are
+7 GW in 2027,
+43 GW
+[40,
+47] in 2035 and
+78 GW in 2041. Those brackets are
 the spread across runs; drawing demand growth, retirements and accreditation jointly gives
-69 GW
-[26,
-133] in 2035 (median and
+47 GW
+[8,
+114] in 2035 (median and
 5th-95th percentile, `results/uncertainty.json`). In 2035,
-57 GW of the shortfall is in PJM, whose
+32 GW of the shortfall is in PJM, whose
 Reference Margin Level, an installed reserve margin, rises in NERC's assessment from 18.6% in 2026 to 35.1% in 2034.
 PJM's own October 2026 study projects a lower path, 24.4% for 2034/35 (PJM 2026b); on NERC's 2035 PJM peak of 199 GW
 that difference is about 21 GW. CAISO
-(7 GW) and MISO
-(5 GW) account for most of the rest.
+(8 GW) and MISO
+(1 GW) account for most of the rest.
 NERC's forecast ends in 2035: for 2036-41 the model extends demand at its 2030-35 growth rate and holds each region's
 margin at its 2035 level, so the 2041 figures rest on that extension.
 
 | shortfall change vs current law, GW | 2035 | 2041 |
 |---|---|---|
-| no RTO changes its process | -0.3 | -1.2 |
-| probability 0.5, first-result reading | -1.7 [-3.8, -0.2] | +3.6 |
-| every RTO, first-result reading | -3.1 | +7.1 |
+| no RTO changes its process | -0.1 | -0.2 |
+| probability 0.5, first-result reading | -0.0 [-0.8, +0.7] | +1.6 |
+| every RTO, first-result reading | +0.0 | +3.6 |
 
 A negative number is a smaller shortfall. In 2035 the bill's capacity that comes sooner reduces the shortfall a
 little; by 2041, on the first-result reading, the requests lost at the first result raise it. Most of the shortfall
 is in PJM, where the bill adds least on the first-result and published-location readings, so the bill does not close
 the gap. Under the joint
 uncertainty analysis the 2035 shortfall change is
--1.2 GW
-[-5.4,
-+0.1].
+-0.2 GW
+[-4.0,
++0.5].
 
 These figures are a benchmark against planning margins. They are not a forecast of outages: apart from developers
 entering faster where a shortfall is projected, the model has no response from prices, no demand response beyond
@@ -594,61 +676,61 @@ separately, from PJM's pooled changes:
 
 | design (PJM only) | SPP revisions: PJM GW online 2041 vs current process | PJM revisions | GW signing, PJM revisions | months from first result to agreement |
 |---|---|---|---|---|
-| current process | 108.2 (level) | 97.8 (level) | 31.7 | 24 |
-| binding at first estimate, sign at first result | +7.8 | +13.3 | 34.8 | 0 |
-| binding at first estimate, sign at current-law date | -7.0 | -1.8 | 29.6 | 24 |
-| binding after revised cost, sign at first result | +20.8 | +17.7 | 38.6 | 0 |
-| binding after revised cost, sign at current-law date | +2.2 | +1.1 | 32.9 | 24 |
+| current process | 88.6 (level) | 80.7 (level) | 20.3 | 24 |
+| binding at first estimate, sign at first result | +3.8 | +7.1 | 22.2 | 5 |
+| binding at first estimate, sign at current-law date | -4.0 | -0.8 | 19.3 | 24 |
+| binding after revised cost, sign at first result | +11.1 | +9.2 | 24.2 | 5 |
+| binding after revised cost, sign at current-law date | +1.2 | +0.6 | 21.0 | 24 |
 
 The signing date does most of the work. Every design that signs at the first result adds capacity. With the
 agreement at the date it would come under the current process, binding at the first estimate gives
--7.0 GW on SPP's revisions and
--1.8 GW on PJM's, and binding after the revised cost
-+2.2 and
-+1.1 GW. Signing at the first result saves the
+-4.0 GW on SPP's revisions and
+-0.8 GW on PJM's, and binding after the revised cost
++1.2 and
++0.6 GW. Signing at the first result saves the
 24 months between first result and agreement, so that a request
 that signs reaches its agreement
-23 months after it applies
+28 months after it applies
 instead of 47, and that is where the capacity comes from.
 
 Which cost the decision follows matters next. When requests sign at once, binding after the revised cost adds
-13.0 GW more
+7.3 GW more
 than binding at the first estimate on SPP's revisions and
-4.4 GW more
+2.1 GW more
 on PJM's. The difference is in who leaves. Under the current process,
-168 GW of the cohort's requests leave at the first result and
-0.8 GW more at the agreement stage (SPP revisions). Binding
+74 GW of the cohort's requests leave at the first result and
+0.6 GW more at the agreement stage (SPP revisions). Binding
 at the first estimate adds
-8.9 GW
+6.3 GW
 to the first exit, requests that the re-study would have kept; binding after the revised cost removes
-3.8 GW
+0.7 GW
 from it. On PJM's revisions, where the median request's estimate rises at the re-study, the first estimate loses less
-(3.4 GW
+(3.0 GW
 more leave), and more requests sign than under the current process
-(34.8 against
-31.7 GW).
+(22.2 against
+20.3 GW).
 
 Solar carries most of the effect, because it is most of what leaves at the first result
-(90 of the
-168 GW under the current process, with storage
-60 GW). On SPP's revisions, binding at the first estimate
+(34 of the
+74 GW under the current process, with storage
+35 GW). On SPP's revisions, binding at the first estimate
 and signing at once changes the solar that signs by
--2.9 GW
+-1.7 GW
 and storage by
-+0.1 GW;
+-0.2 GW;
 binding after the revised cost changes them by
-+5.4 and
-+1.9 GW.
-Gas and wind change by 0.6 GW or less in every design. Fewer solar requests sign under the first design and
++2.4 and
++1.2 GW.
+Gas and wind change by 1.1 GW or less in every design. Fewer solar requests sign under the first design and
 PJM still gains capacity by 2041, because those that sign do so two years sooner. Every technology's figures are in
 `results/pjm_case.md`.
 
 The trade-off has a threshold. Binding at the first estimate and signing at once adds capacity in PJM only if the
 current process takes long enough from first result to agreement for the time saved to outweigh the requests lost.
 Varying that span in both arms of the comparison, the break-even is about
-14 months on SPP's revisions. On PJM's pooled revisions the design does not lose capacity at any
-span I tested, down to the 7 months of the calibrated model
-(+0.7 GW there). TC1's
+17 months on SPP's revisions. On PJM's pooled revisions it is about
+10 months, and at the 7 months of the calibrated model
+the design changes PJM's capacity by -1.1 GW. TC1's
 24 months are above both. A rule that binds at the first estimate is therefore worth more in an RTO
 whose re-studies are slow. Where the first result comes within about a year of the agreement it would cost capacity,
 unless the re-studies mostly raise costs.
@@ -659,26 +741,26 @@ unless the re-studies mostly raise costs.
 Two analyses answer this. The first moves one assumption at a time to the low and high end of its range, holding the
 others central, on the first-result reading with probability 0.5 (20 paired runs each,
 `results/sim7_grid_agents.json`). In these 20 runs the central case is
--6.0 GW, against -7.0 GW
+-3.1 GW, against -7.0 GW
 in the 100 runs of section 4; the difference is sampling. The second draws every assumption at once, 400
 Latin-hypercube samples, and splits the variance of the result by rank regression (`results/uncertainty.json`).
 
 | assumption (range) | BAAJA minus current law, new GW, low / high |
 |---|---|
-| probability an RTO changes its process (0 / 1) | +7.4 / -17.6 |
-| Sec.2110 study-throughput gain (0 / 25%) | -6.0 / +18.9 |
-| scale of SPP's re-study cost changes (0.5 / 1.5) | +6.5 / -17.1 |
-| share of requests the entry screen keeps out (0.1 / 0.5) | -4.5 / -16.1 |
-| growth of upgrade cost with capacity signed (0 / 5.14) | -9.4 / -1.5 |
-| hosting room added per transmission project, GW (0.5 / 3.0) | -8.9 / +0.4 |
-| Sec.2109 hosting room per new line (0 / 30%) | -9.0 / +0.5 |
-| cost rise for remaining requests per withdrawn share (0 / 0.6) | -6.8 / -2.3 |
-| entry response to the region's projected shortfall (0 / 3) | -5.2 / -8.3 |
-| entry response to the published wait (0 / 1) | -7.6 / -3.4 |
-| months from first result to agreement under current law (8 / 29) | -7.4 / -5.9 |
-| share able to use a published location (0.25 / 0.9) | -6.5 / -5.3 |
-| fee as a multiple of expected upgrade cost (0.8 / 1.5) | -5.5 / -6.4 |
-| hold after an adverse result under Sec.2106, relative to current law (0 / 1) | -6.0 / -6.0 |
+| probability an RTO changes its process (0 / 1) | +3.4 / -19.3 |
+| Sec.2110 study-throughput gain (0 / 25%) | -3.1 / +10.4 |
+| scale of SPP's re-study cost changes (0.5 / 1.5) | +1.5 / -7.0 |
+| share of requests the entry screen keeps out (0.1 / 0.5) | -2.8 / -7.2 |
+| growth of upgrade cost with capacity signed (0 / 5.14) | -6.1 / +0.1 |
+| hosting room added per transmission project, GW (0.5 / 3.0) | -5.1 / -1.0 |
+| Sec.2109 hosting room per new line (0 / 30%) | -5.6 / +1.7 |
+| cost rise for remaining requests per withdrawn share (0 / 0.6) | -3.3 / -2.0 |
+| entry response to the region's projected shortfall (0 / 3) | -3.0 / -4.6 |
+| entry response to the published wait (0 / 1) | -3.8 / -3.2 |
+| months from first result to agreement under current law (8 / 29) | -3.6 / -3.1 |
+| share able to use a published location (0.25 / 0.9) | -3.4 / -2.6 |
+| fee as a multiple of expected upgrade cost (0.8 / 1.5) | -2.9 / -3.4 |
+| hold after an adverse result under Sec.2106, relative to current law (0 / 1) | -3.1 / -3.1 |
 
 Whether RTOs change their process matters most, then the Sec.2110 gain, which the bill does not size, and then the
 scale of the re-study cost changes: halving SPP's measured changes in log terms turns the central case positive, and raising them
@@ -686,56 +768,58 @@ by half more than doubles the loss. On the first-result reading used in this tab
 construction: with a single
 decision point a held request has no later stage at which it could stay, so the hold only delays when its withdrawal
 is recorded. Upgrade-cost growth matters more for the level of current law than
-for the bill's effect: at zero, current law brings 1065 GW online, against
-915 GW at the high end. Adding SPP's 2025 ITP and PJM's 2025 RTEP to the
+for the bill's effect: at zero, current law brings 951 GW online, against
+850 GW at the high end. Adding SPP's 2025 ITP and PJM's 2025 RTEP to the
 approved transmission changes the result to
--5.3 GW
-(-17.1 GW with every RTO), and
-leaving out MISO's too gives -8.2 GW
-(-22.6 GW).
+-2.8 GW
+(-19.0 GW with every RTO), and
+leaving out MISO's too gives -4.4 GW
+(-20.6 GW).
 
 ![What drives the result](../figures/brief_4_drivers.png)
 
 Drawing every range in the table together, on the first-result reading, with the relative screen and the calibration
 held fixed, gives a median of
-+4.2 GW
-[-31.0,
-+32.5]. The Sec.2110 gain accounts for
-23% of the variance and realized
-adoption, the share of RTO capacity whose process changes, for
-22%, a tie within sampling error; the
++1.2 GW
+[-28.5,
++19.3]. Realized adoption, the share of RTO capacity whose
+process changes, accounts for
+52% of the variance and the Sec.2110 gain for
+10%; the
 scale of the re-study cost changes accounts for
-12%, and no other
-assumption accounts for more than 4%. When no RTO changes its process the median is
-+13.7 GW
-[+3.1,
-+35.0], above the first row of
+7%, and no other
+assumption for more than 2%. When no RTO changes its process the median is
++5.1 GW
+[+1.2,
++27.4], above the first row of
 section 4.1 because the Sec.2110 gain is drawn from 0 to 25%; when some do,
-+3.4 GW
-[-26.7,
-+31.6]; and when every one does,
--5.5 GW
-[-51.4,
-+25.0]. The probability that
+-4.8 GW
+[-22.2,
++19.1]; and when every one does,
+-14.6 GW
+[-34.7,
++10.0]. The probability that
 an RTO changes is drawn uniformly from 0 to 1. The joint draw leaves out the other readings of Sec.2106 (section 4.1),
 the screen's specification (section 4.4), every fitted parameter (value scales, failure shares, withdrawal hazards,
-the hold, study throughput), the structural errors the backcast shows (section 6) and any correlation in adoption
-across RTOs.
+the hold, study throughput), and the structural errors the backcast shows (section 6).
 
 In the simpler model, with Sec.2106 and Sec.2110 at zero, the result is a median of
-+11.4 GW
-[+6.9,
-+19.6], and
-72% of its variance comes from one assumption:
-the share of new applications for rights-of-way on federal land whose Sec.2213 intake deadlines are met. In that
-model Sec.2213 alone adds 2.7 GW of renewables and
-4.7 GW of storage; the storage part rests on Sec.2213(d), which adds "or store" to the
++5.8 GW
+[+1.7,
++10.4], and
+28% of its variance comes from turbine supply,
+which sets how much of the gas the bill permits sooner can be built sooner. Sec.1403's one-year deadline for permits
+that need no EA or EIS accounts for 12%, and the share of gas plants' Clean Water Act s.404
+reviews that Sec.1204 moves to nationwide-permit times for
+8%. In that
+model Sec.2213 alone adds 0.1 GW of renewables and
+0.0 GW of storage; the storage part rests on Sec.2213(d), which adds "or store" to the
 eligible-project definition, and is zero if storage is read as outside it. When that
 model's study-time cuts for Sec.2106 (zero to ERCOT's pace) and Sec.2110 (0 to 5%) are instead drawn across their
 ranges, the range becomes
-+36.6 GW
-[+9.0, +193.2],
-with 77% of the variance from the Sec.2106 cut alone. That
++20.0 GW
+[+3.9, +66.7],
+with 60% of the variance from the Sec.2106 cut alone. That
 model can only make a faster process add capacity; the grid agents show that what the process removes can matter
 more than how fast it is.
 
@@ -758,18 +842,18 @@ with the agents on, and the storage settings were chosen with the backcast in vi
 independent of the fit.
 
 How well the fit worked. Zero-cost completion in the six RTOs and ERCOT is
-0.770 against a target of 0.772.
+0.775 against a target of 0.772.
 Outside RTOs the fitted failure share sits at the upper bound of its range, which is the value from my fit to LBNL's
-data, and zero-cost completion is 0.424 against
+data, and zero-cost completion is 0.427 against
 0.493, on few requests; that value is a corner. Of the 28 technology
 and region cells with an LBNL completion rate of at least 5%, 26 are within 35% of it; ERCOT storage completes at
-15.6% against 11.7%, and
-geothermal outside the West at 23.6% against
+12.8% against 11.7%, and
+geothermal outside the West at 13.7% against
 13.7%. Eight value scales sit at a bound of their search range: solar
 in SPP, storage in ERCOT, MISO, PJM and SPP, and offshore wind at the lower bound, and gas and storage in the Southeast
 at the upper bound. In those cells the fitted value is a corner. The fitted hold after an adverse result is at its
 240-month upper bound in CAISO, ISO-NE and MISO, so no hold within the bound brings those regions' 60-month withdrawal
-shares down to the data (MISO 0.74 against
+shares down to the data (MISO 0.75 against
 0.62). The 24-month withdrawal shares, which were left out of the fit,
 are within 0.08 of the data in every region; the largest gap is SPP's,
 0.15 against 0.23. These
@@ -791,19 +875,19 @@ on a cost that is usually higher than its re-studied cost, and in the model a hi
 it does in the data, so the loss on that reading is likely overstated.
 
 National additions, 2018-25 (EIA-860, not used in fitting). The agents produce
-86.7 GW of solar against
-127.2 GW in EIA, 59.7
+88.5 GW of solar against
+127.2 GW in EIA, 58.6
 against 71.8 GW of onshore wind,
-55.9 against 69.3 GW of gas and
-18.3 against 43.1 GW of
+56.3 against 69.3 GW of gas and
+19.2 against 43.1 GW of
 storage. The simpler model with historical study times does better on solar and storage
 (104.3 and
 46.2 GW). Both miss the 2024-25 jump in solar; the agents also
 miss the jump in storage. By region, the weighted mean absolute log ratio of model to EIA additions is
 0.53 for the agents and 0.42 for the simpler model.
-MISO builds 23.4
+MISO builds 23.5
 GW against 46.8
-GW in EIA, and storage in PJM is 3.9 GW in the model against
+GW in EIA, and storage in PJM is 4.3 GW in the model against
 0.4 GW in EIA.
 
 ![Backcast: model vs EIA-860 additions, 2018-25](../figures/brief_5_backcast.png)
@@ -854,18 +938,18 @@ provisions is the better-validated part of the result. The uncertainty intervals
 
 | study | model | bill text | headline | how interconnection is treated |
 |---|---|---|---|---|
-| This brief | queue model with operator and developer rules, plus permitting and courts | enacted 3 Dec 2026 (Senate 19 Nov, House 1 Dec) | with every RTO changing, -20.9 to +44.0 GW of new capacity by Nov 2041 across readings of the single decision point; +6.9 GW if no RTO changes; 0.0 GW by 2028 | Sec.2106 only in FERC-jurisdictional RTOs; whether each changes its process, what the single decision point removes, and how strictly the security screens are assumptions |
+| This brief | queue model with operator and developer rules, plus permitting and courts | enacted 3 Dec 2026 (Senate 19 Nov, House 1 Dec) | with every RTO changing, -45.2 to +10.3 GW of new capacity by Nov 2041 across readings of the single decision point; +3.4 GW if no RTO changes; 0.1 GW by 2028 | Sec.2106 only in FERC-jurisdictional RTOs; whether each changes its process, what the single decision point removes, and how strictly the security screens are assumptions |
 | Rhodium Group (2 Nov 2026) | RHG-NEMS, capacity expansion | as introduced | 17 to 249 GW more clean capacity through 2040 across its high-, mid- and low-emissions scenarios (technology costs, fuel prices); mid case 56 GW | "we reduce barriers in the existing interconnection process" |
 | Resources for the Future (Rennert and Bergman, 29 Oct 2026) | ReEDS, capacity expansion | as introduced | about 60 GW more clean capacity in 2028; transmission about 30% above baseline in 2041 | baseline interconnection limits removed in the policy cases; overall clean build-out reported as robust to that representation, though its timing shifts |
 | SEIA (10 Nov 2026) | not retrieved | not stated | 167 GW more solar, 2028-35 | not retrieved |
 
 The closest quantity to the published figures is this model's change in clean capacity (new renewables and storage)
 by November 2041:
-+6.3
++2.3
 GW if no RTO changes its process,
--10.6
+-8.8
 GW with probability 0.5 and
--24.6
+-22.4
 GW with every RTO, on the first-result reading. Against Rhodium's 17 to 249 GW through 2040 and RFF's 60 GW in 2028,
 the difference has five sources, and from the published material they cannot be separated.
 
@@ -880,13 +964,14 @@ the difference has five sources, and from the published material they cannot be 
    This is a limit of this model.
 3. Permit certainty. RFF writes that "In the near term, the primary drivers are provisions intended to increase
    permitting certainty and consistency across administrations and provisions intended to speed the interconnection
-   of new generation." I disagree on the second driver by 2028, given the statute's clock. In the simpler model here,
-   Sec.1401 adds 0.3 to 0.7 GW of renewables (`results/sim4_certainty.md`). The difference is in the assumed baseline:
-   RFF's current law includes executive actions that impede wind, which its policy cases remove; this model's current
-   law has a residual risk of federal halts that Sec.1401 reduces. Rhodium did not model the permit-certainty
+   of new generation." I disagree on the second driver by 2028, given the statute's clock. In the simpler model here, Secs. 1401-1403 together add about 1.5 GW of renewables by 2041
+(`results/sim4_certainty.md`). Both models now put the current administration's actions against wind in current law;
+the difference is in how much of them the bill removes. RFF's policy cases remove them, while here Sec.1401 removes
+only the share its exceptions would not still allow, and the administration's holds on decisions not yet made, which
+Sec.1401 does not reach, last to January 2029 in both runs. Rhodium did not model the permit-certainty
    provisions, and calls its results conservative because it also left out the geothermal,
    advanced-transmission-technology and VPP provisions.
-4. Scope and timing. The Senate-passed Sec.2106 reaches only RTOs/ISOs; both studies used the introduced text, which
+4. Scope and timing. The enacted Sec.2106 reaches only RTOs/ISOs; both studies used the introduced text, which
    already excluded ERCOT but also covered the Southeast and most of the non-ISO West. The statute's own clock (rule
    in 18 months, filings two years from enactment) makes a large interconnection effect by 2028 unlikely, whatever the
    model.
@@ -924,8 +1009,8 @@ Cycle 1 adds a second RTO for the case study, but one cycle, run while PJM moved
 gives the cost at which a request actually decided. The cost rise per withdrawn share is not distinguishable from
 zero.
 
-Whether RTOs change their process. The probability is drawn independently for each RTO, but the closest precedent
-suggests their outcomes move together. MISO's Order No. 2023 compliance order could not be retrieved (MISO's and FERC's
+Whether RTOs change their process. The probability that one FERC draw decides for every RTO (0.7, range 0.3 to
+0.95) is my reading of how alike the Order No. 2023 compliance orders were, not a measured quantity. MISO's Order No. 2023 compliance order could not be retrieved (MISO's and FERC's
 sites refused automated requests).
 
 Completion and cost. The model's completion falls more steeply with upgrade cost than LBNL's data (from
@@ -945,9 +1030,10 @@ transmission. Any transmission Sec.2103 induces is outside the model; it would a
 costs, so leaving it out biases every reading of Sec.2106 downward, and most in the regions with the highest costs. The approved lines enter as project-equivalents at an average cost, Tranche 1's in-service years are my
 assumption, and the GW of hosting room per project is itself an assumption (0.5 to 3.0 GW in section 5).
 
-Developers respond to upgrade costs, published waits and their region's projected shortfall, but not to prices, tax
-credits or offtake contracts, so the model says nothing about how the bill interacts with federal tax credits or
-power prices. Demand is NERC's 2025 forecast and does not respond to the bill. Sec.2107's s.229(c)(1)(D) authority,
+Developers respond to upgrade costs, published waits, their region's projected shortfall and the loss of tax
+credits, but not to prices or offtake contracts, so the model says nothing about how the bill interacts with power
+prices. A credits-restored sensitivity (wind and solar credits back for requests from February 2029, which no bill
+has done) is in `results/sim3_grid.md`. Demand is NERC's 2025 forecast and does not respond to the bill. Sec.2107's s.229(c)(1)(D) authority,
 which lets a state require a data center to procure new generation sufficient to serve its demand, is outside the
 model; where states use it, it would add capacity tied to new load or slow that load, and either narrows the
 shortfall in section 4.6. On-peak shares of wind, solar and batteries start at NERC's
@@ -958,23 +1044,34 @@ Sec.2109's extra hosting room goes to every line that reaches operation from the
 MISO's approved lines alike. It uses the same rule month as Sec.2106 (three years), although s.232(e)(1) gives FERC
 one year for its order, and it counts a line finished soon after the rule even though most of its design came
 before. The first makes the gain late and the second makes it early. Sec.2109 is worth
-3.2 GW in the central case.
+2.4 GW in the central case.
 
 Requests already in the queue when the rule takes effect keep the current process, because the new s.228 has no
 transition clause; if FERC moved them into the reformed process, the effect would come sooner. The rule month (three
 years after enactment, range two to four) is an assumption, and Order No. 2023's pace puts three years at the early
 end; the two-year low end assumes no FERC review of the filings.
 
-Court parameters come from cases filed 2001-22, before *Seven County Infrastructure Coalition v. Eagle County*
-(2025), in which the Supreme Court told lower courts to defer to agencies on the scope of NEPA review. The central
-case assumes no change since. If challengers' NEPA remedies fall by 30-50% and suits by up to 40%, the court
-provisions are worth 0.2 to 0.5 GW instead of 0.9 GW in the simpler model (`results/sim2_litigation.md`). New NEPA
-s.111(d) (Sec.1110) requires courts to "afford substantial deference to the agency relating to the scope and contents
-of an environmental document", which codifies part of that holding, so part of what is credited to the bill here may
-already be current law.
+Court parameters come from 1,821 NEPA cases filed 2001-22. Current law scales challengers' NEPA wins, vacaturs,
+injunctions and filings down to the courts after *Seven County Infrastructure Coalition v. Eagle County* (2025), in
+which the Supreme Court told lower courts to defer to agencies on the scope of NEPA review; reported 2025-26
+decisions put challengers' appellate win rates at 0.3 to 0.6 of the earlier rate, but no case-level data comparable to
+the 1,821 cases exist yet. On that baseline the court provisions (Secs. 1110 and 2201) add little in the simpler
+model, a few tenths of a GW across the more and less deferential cases (`results/sim2_litigation.md`): most of what
+they would remove, *Seven County* already removed. New NEPA s.111(d) (Sec.1110) requires courts to "afford substantial
+deference to the agency relating to the scope and contents of an environmental document", which codifies part of
+that holding.
 
-The model's West region is treated as outside Sec.2106, but SPP's RTO expansion into the Western Interconnection
-began operating in April 2026, so Sec.2106 would reach those utilities if SPP changes its process.
+The model's West region is treated as outside Sec.2106. SPP's RTO expansion into the Western Interconnection began
+operating in April 2026 and brings utilities with about 5 GW of load under SPP's tariff; since SPP's process is found
+compliant in the central case, Sec.2106 would not change them, and I leave them in the West.
+
+Four of the values set in this revision remain judgments, because the provisions are new or the data are not
+published: how often Sec.1106's deadlines bind, Sec.1402's win rate and time to relief, the share of late
+safe-harbored projects that lose their credit, and the split of their construction starts by year. Each enters the
+uncertainty analysis across its full range. Two mechanisms are simplified. A grid-agent project that loses its credit
+at the continuity deadline is removed after the queue has run, so its grid room is not freed for others, which understates completions a little in both runs. And the turbine cap delays gas plants without feeding back into withdrawal or grid
+room; the US share of deliveries, as against orders, is not published, and the low path (15 GW a year from 2029,
+the rate CoBank and Wood Mackenzie expect) would cut current-law gas by 2041 far more than any bill provision moves it.
 
 The model does not estimate prices, emissions, customer bills or reliability events. The shortfall below NERC's
 Reference Margin Levels is a planning benchmark.
