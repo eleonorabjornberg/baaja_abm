@@ -292,7 +292,7 @@ for _k, _lab in enumerate(("post-OBBBA-low", "post-OBBBA", "post-OBBBA-high")):
 RESTORE_MONTH = 27
 # US gas capacity that turbine supply allows to reach operation, GW per model year (Nov-Oct; year k ~ calendar
 # 2027+k), low / central / high; held at the last value after 2032 [research note docs/research/gas_turbines.md]
-GAS_CAP_GW = {"low": (7, 12, 15, 15, 15, 15), "central": (10, 20, 26, 30, 32, 33), "high": (15, 26, 33, 38, 42, 45)}
+GAS_CAP_GW = {"low": (7, 12, 15, 15, 15, 15), "central": (12, 24, 31, 35, 38, 39), "high": (18, 31, 39, 45, 50, 53)}
 REGIMES["post-OBBBA, restored 2029"] = {t: ([(0, v[1][0]), (26, v[1][1]), (RESTORE_MONTH, 1.0)] if t in ("Solar", "Onshore wind", "Offshore wind")
                                              else REGIMES["post-OBBBA"][t]) for t, v in _OBBBA.items()}   # gas, storage, geothermal unchanged
 # value of a request that will not get the credit, relative to calibration (2000-20 cohorts mostly had PTC/ITC)
@@ -542,7 +542,7 @@ BASE = dict(T=T, turnovers=TURNOVERS, n_scale=1.0, seed_queue=True, arrivals=Non
 # not the Dec 2026 current law (credits as before, no 2026-29 administration window, 2001-22 court rates, 2015+
 # study times, no Order No. 2023 screen)
 CAL_ERA = dict(regime="2021-25", admin_until=0, deadline_bind_law=0.0, ix_law_level=None, nepa_win_mult=1.0, nepa_vac_mult=1.0,
-               nepa_inj_mult=1.0, nepa_suit_mult=1.0, q_min_law=0.0)
+               nepa_inj_mult=1.0, nepa_suit_mult=1.0, q_min_law=0.0, gas_cap=None)
 LEVERS = {   # BAAJA, central values, grouped by simulation
     "permitting": dict(deadline_bind=A["deadline_bind"], deadline_slack=A["deadline_slack"], clock_from_complete=True,
                        gas_404=A["gas_404"], ce_shift=A["ce_shift"], recond_ce=A["recond_ce"], geo_ce=A["geo_ce"],

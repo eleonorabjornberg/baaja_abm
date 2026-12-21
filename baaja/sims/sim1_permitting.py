@@ -32,6 +32,8 @@ READ_2213 = {
     "Sec.2213 low case (agency share 0.3, compliance 0.25)": dict(P, intake_agency_share=0.3, comply_2213=0.25),
     "Sec.1105 functional equivalence: half of EA/EIS projects under a state review statute skip NEPA": dict(P, fe_1105=0.5),
 }
+# rows that change a current-law assumption (in LAW_KEYS) are paired with a current-law run at the same value
+LAW_OVR = {"Sec.2213 low case (agency share 0.3, compliance 0.25)": dict(intake_agency_share=0.3)}
 SWEEP = ["deadline_bind", "deadline_bind_law", "ce_shift", "comply_2213", "intake_agency_share", "intake_pub_eis",
          "intake_pub", "ea_share_nonEIS", "gas_404", "geo_ce", "delay_weight", "admin_delay", "admin_hold_mult"]
 
@@ -42,7 +44,8 @@ def run(n_runs, cal, res_dir, fig_dir):
     scen.update(READ_2213)
     raw = {k: ex.run_scenario(o, n_runs, cal) for k, o in scen.items()}
     base = raw["Current law"]
-    res = {k: ex.aggregate(r, None if k == "Current law" else base) for k, r in raw.items()}
+    lbase = {k: ex.run_scenario(o, n_runs, cal) for k, o in LAW_OVR.items()}
+    res = {k: ex.aggregate(r, None if k == "Current law" else lbase.get(k, base)) for k, r in raw.items()}
     sw = ex.assumption_sweep(P, SWEEP, n_runs, cal, base)
     b, z = res["Current law"]["totals"], res["Permitting provisions (central)"]["totals"]
     proc = []

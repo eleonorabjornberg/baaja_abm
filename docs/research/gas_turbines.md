@@ -39,19 +39,25 @@ last value after 2032:
 
 | year | low | central | high |
 |---|---|---|---|
-| 2027 | 7 | 10 | 15 |
-| 2028 | 12 | 20 | 26 |
-| 2029 | 15 | 26 | 33 |
-| 2030 | 15 | 30 | 38 |
-| 2031 | 15 | 32 | 42 |
-| 2032+ | 15 | 33 | 45 |
+| 2027 | 7 | 12 | 18 |
+| 2028 | 12 | 24 | 31 |
+| 2029 | 15 | 31 | 39 |
+| 2030 | 15 | 35 | 45 |
+| 2031 | 15 | 38 | 50 |
+| 2032+ | 15 | 39 | 53 |
 
 Central: three-maker output of about 50, 62 and 78 GW in 2026, 2028 and 2030 (GE guidance, Siemens with its 2027
 expansion, MHI doubling by 2030, checked against IEA's ~50 GW for the three), times a 45% US share, lagged about 18
-months from shipment to operation, less a haircut for shipments below the run rate, plus about 10-15% for the steam
-turbine of a combined cycle (my inference). Low: CoBank's and Wood Mackenzie's rates. High: a 50-55% US share and
+months from shipment to operation, less a haircut for shipments below the run rate, times about 1.33 for the steam
+turbine of a combined cycle: the steam turbine adds about half the gas turbines' rating in a 1x1 or 2x1 plant, and
+combined cycle is 66% of the gas planned for 2027-28 in EIA-860M (45.8 of 69.8 GW), so plant capacity is about
+0.66 x 1.5 + 0.34 = 1.33 times gas-turbine capacity. (The first version of this table used 1.10-1.15, which a review
+found too low; central and high are 18% higher than in that version.) The low path is CoBank's and Wood
+Mackenzie's plant-level rates and needs no uplift. Low: CoBank's and Wood Mackenzie's rates. High: a 50-55% US share and
 aeroderivatives as a bridge, still below the 2002 record. Plants queue in the order they are ready; the wait does
-not feed back into withdrawal or the grid. The cap applies to current law and the bill alike.
+not feed back into withdrawal or the grid. On the low path about 150 GW of finished gas is still waiting at the
+2041 horizon; had those plants withdrawn instead, GW online by 2041 would be the same, since a binding cap sets
+the total, and only the order of the plants that get in would change. The cap applies to current law and the bill alike.
 
 Gaps: US share of deliveries; MHI, Ansaldo, Baker Hughes and aeroderivative output in GW; AEO2026 by year; the
 original McCoy table; the Jefferies and Gabelli figures (secondary sources only).

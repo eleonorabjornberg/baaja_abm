@@ -5,6 +5,8 @@ Common random numbers: every random draw is made for every project in every scen
 decision uses its own uniform, so scenarios with the same seed differ only through the policy.
 """
 from statistics import NormalDist
+import json
+import os
 
 import numpy as np
 
@@ -16,6 +18,10 @@ _N01 = NormalDist()
 _erf = np.vectorize(lambda z: _N01.cdf(z))
 _inv = np.vectorize(lambda u: _N01.inv_cdf(min(max(u, 1e-12), 1 - 1e-12)))
 MONTHS_BEFORE_START = 10          # end-2025 queue snapshot -> Nov 2026 start
+
+
+PU_SHARE = np.array([json.load(open(os.path.join(os.path.dirname(__file__), "..", "data", "pu_share.json")))["share"][r]
+                     for r in REGIONS])   # public-utility share by region (EIA-861; see grid.py)
 
 
 def ix_cut(IX, t0, cut, rule_month):
@@ -250,12 +256,12 @@ def gas_turbine_cap(u):
     return lo + (c - lo) * min(u, 0.5) * 2 + (hi - c) * max(u - 0.5, 0.0) * 2
 
 
-def gas_turbine_queue(tCOD, done, mw, u):
+def gas_turbine_queue(tCOD, done, mw, u, scale=1.0):
     """Forward runs: gas plants reach operation in the order they are ready, at most the turbine-supply cap a model
     year; a plant ready in a full year waits for the first year with room, at the same month of the year. The wait
     does not feed back into withdrawal or the grid (a turbine slot is held once ordered) [research note gas_turbines].
     Applies to current law and the bill alike, so the pair stays fair."""
-    cap = gas_turbine_cap(u)
+    cap = gas_turbine_cap(u) * scale    # the sample holds n_scale times the full-size population
     out = tCOD.copy()
     idx = np.where(done & (tCOD >= 0))[0]
     if not len(idx):
@@ -326,7 +332,9 @@ def _post(s, p, hostile_to):
         cpp = [REGIONS.index(r) for r in p.get("cpp_law", ()) if p.get("cpp_law_2106", "compliant") == "compliant"]
         rto = np.isin(s["region"], RTO_IDX) & ~np.isin(s["region"], cpp)
         # Sec.2110 revises FERC's pro forma procedures: not ERCOT (no FERC-jurisdictional interconnection)
-        cut = np.where(s["region"] == REGIONS.index("ERCOT"), 0.0, p["ix_cut"]) + np.where(rto, p["ix_cut_rto"], 0.0)
+        # outside RTOs, Sec.2110 reaches only the public-utility share of providers (as Sec.2109)
+        pu = np.where(np.isin(s["region"], RTO_IDX), 1.0, PU_SHARE[s["region"]])
+        cut = np.where(s["region"] == REGIONS.index("ERCOT"), 0.0, p["ix_cut"] * pu) + np.where(rto, p["ix_cut_rto"], 0.0)
         IX = ix_cut(s["IX"], t0, cut, p["ix_rule_month"])
     else:
         IX = s["IX"]
@@ -399,7 +407,7 @@ def _post(s, p, hostile_to):
         withdrawn |= miss & (s["u_credc"] >= cmv)   # agents mode too, after the fact: the project's grid room is not freed
     done = ~withdrawn & ~killed
     if name == "Gas" and p.get("gas_cap") is not None and p.get("arrivals") is None:
-        tCOD = gas_turbine_queue(tCOD, done, ty["mw"], p["gas_cap"])
+        tCOD = gas_turbine_queue(tCOD, done, ty["mw"], p["gas_cap"], p.get("n_scale", 1.0))
     row = dict(type=name, t0=t0, seeded=seeded, nexus=nexus, kind=kind, decided=decided, tDec=tDec,
                sued=sued, who=np.where(sued, who, -1), lost=lost, vacated=vacated, paused=paused,
                trunc=trunc, cut_months=s["cut_months"], halted=halted, killed=killed, done=done,

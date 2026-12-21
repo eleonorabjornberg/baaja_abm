@@ -71,7 +71,7 @@ electricity, renewables vs gas. Model code: `baaja/sims/simN_*.py`; results: `re
 
 | Section | What it does | Model | Data |
 |---|---|---|---|
-| 1401 | no revoking or interfering with permits in effect on/after 6 Nov 2026 (exceptions: court order, breach, fraud, urgent new harm, sponsor request, any applicable law or regulation); agency burden | modelled: residual halt rate on permitted, not-yet-online projects, by political path and stage (before construction 0.3-1.0, central 0.6; during construction 0.05-0.5, central 0.15) | 2025 offshore wind stop-work orders |
+| 1401 | no revoking or interfering with permits in effect on/after 6 Nov 2026 (exceptions: court order, breach, fraud, urgent new harm, sponsor request, any applicable law or regulation); agency burden | modelled: residual halt rate on permitted, not-yet-online projects, by political path and stage (before construction 0.38-1.0, central 0.69; during construction 0.05-1.0, central 0.38; from the 2025-26 halt record, docs/research/halts_1401.md) | 2025 offshore wind stop-work orders |
 | 1402(a)-(d) | suits over disparate treatment of a project type; damages for delays | modelled by its dates: a held or delayed EA/EIS decision can be sued over once it is >60 days past its FRA deadline and from 280 days after enactment (Sep 2027); a share `win_1402` (0.7, range 0.5-0.9) win and the decision follows `lit_1402` months later (4, range 1-12) | |
 | 1110(c)(6) | remanded permits stay in effect | in Sim 2 (no vacatur) | |
 | 1203, 1204 | NPDES and nationwide permit terms 5 -> 10 years | listed: affect existing plants' renewals; plants built 2026+ do not retire before 2041 | EIA-860 retirement ages (gas ~45 yr, wind ~21) |

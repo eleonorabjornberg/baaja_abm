@@ -321,3 +321,17 @@ def test_value_ranked_screen_leaves_regions_outside_rtos_alone(cal):
     for t in a:
         ma, mb = np.isin(a[t]["region"], out), np.isin(b[t]["region"], out)
         assert np.array_equal(a[t]["done"][ma], b[t]["done"][mb]), t
+
+
+def test_bill_cpp_readings_leave_spp_current_law_alone(cal):
+    """The bill's SPP-style readings (charge at the mean allocated cost, absolute screen) change only regions where
+    Sec.2106 applies: SPP, whose current-law CPP is found compliant, keeps its own charge and screen."""
+    c = cal["calibration"]
+    spp = REGIONS.index("SPP")
+    base = dict(BAAJA, grid="agents", adopt_2106=1.0, sdp_scope_2106="cpp", grid_2109=0.0, grid_2110=0.0)
+    a = _gen(simulate(ex.params(base, c), 3, POL))
+    for alt in (dict(cpp_fee_base="mean"), dict(q_abs_2106=0.5)):
+        b = _gen(simulate(ex.params(dict(base, **alt), c), 3, POL))
+        for t in a:
+            ma, mb = a[t]["region"] == spp, b[t]["region"] == spp
+            assert np.array_equal(a[t]["done"][ma], b[t]["done"][mb]), (alt, t)

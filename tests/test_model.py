@@ -323,3 +323,13 @@ def test_gas_turbine_queue_caps_each_year_and_only_delays():
     yrs = np.bincount((out[done] // 12).astype(int)) * 0.2
     assert all(g <= cap[min(y, len(cap) - 1)] + 1e-9 for y, g in enumerate(yrs))
     assert np.allclose(out % 12, t % 12)
+
+
+def test_gas_turbine_queue_scales_with_sample_size():
+    """At n_scale 0.5 the sample holds half the plants, so the cap on it is half the full-size cap."""
+    from baaja.model import gas_turbine_queue, gas_turbine_cap
+    cap0 = gas_turbine_cap(0.5)[0]
+    n = int(cap0 * 1000 / 500)                 # exactly a full-size year of 500 MW plants, all ready in year 0
+    t = np.zeros(n); done = np.ones(n, bool)
+    assert (gas_turbine_queue(t, done, 500, 0.5, 1.0) < 12).all()
+    assert (gas_turbine_queue(t, done, 500, 0.5, 0.5) < 12).sum() == n // 2

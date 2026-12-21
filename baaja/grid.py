@@ -449,7 +449,9 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
     # decision point and withdrawal penalties the hold shrinks by lag_2106, for requests made from the rule month
     lag = (np.ceil(U["Elag"][idx] * exit_lag * np.where(adopt & (t0 >= rule), p["lag_2106"], 1.0)) if exit_lag > 0
            else np.zeros(len(idx)))
-    g2110 = p["grid_2110"] if r != ERCOT else 0.0
+    # Sec.2110 revises the pro forma procedures of public utilities: in an RTO every member uses the RTO's tariff;
+    # outside RTOs only the public-utility share (as for Sec.2109); not ERCOT
+    g2110 = 0.0 if r == ERCOT else p["grid_2110"] * (1.0 if r in RTO_IDX else PU_SHARE[r])
     # current-law entry screen (Order No. 2023 readiness deposits and penalties; central 0.25), FERC-jurisdictional providers
     q_law = p.get("q_min_law", 0.0) if (r != ERCOT and not backcast) else 0.0
     R = p["restudy_months"] if serial else 0
@@ -629,7 +631,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
                         # current-law CPP (SPP) has its own screen; the bill's applies only where Sec.2106 changes the process
                         scr = p["screen_2106"] if b2106 else p.get("screen_cpp_law", q_law)
                         screen = rank >= max(scr, q_law)
-                        q_abs = p.get("q_abs_2106", 0.0)               # previous absolute screen (sensitivity only)
+                        q_abs = p.get("q_abs_2106", 0.0) if b2106 else 0.0   # previous absolute screen (sensitivity only; bill only)
                         if q_abs > 0:
                             qv = cst["zero_share"] + (1 - cst["zero_share"]) * ndtr(
                                 (np.log(np.maximum(vm, 1e-9)) - np.log(cmed * cg)) / cst["sigma"])
@@ -642,7 +644,7 @@ def _region(r, idx, F, out, p, op, U, onpk, ctx, tx, u_adopt, T, T_ext, backcast
                             # median SPP network cost); "mean" charges the mean allocated cost (sensitivity)
                             gs = (p.get("cpp_law_gen_share", 1.0) if cpp_l
                                   else p["fee_mult_2106"] * p.get("cpp_gen_share", 1.0))
-                            base = cmean if p.get("cpp_fee_base", "median") == "mean" else cmed
+                            base = cmean if (not cpp_l and p.get("cpp_fee_base", "median") == "mean") else cmed   # "mean": the bill's reading only
                             fi = gs * CPP_NET * base * cg
                             ok &= screen & (vm >= fi)
                             cppm[ii] = ok; fee[ii] = fi
